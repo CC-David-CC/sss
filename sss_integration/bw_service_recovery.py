@@ -56,4 +56,10 @@ def evaluate(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    print(json.dumps(evaluate(parser.parse_args().work), indent=2))
+    parser.add_argument("--require-pass", action="store_true",
+                        help="exit unsuccessfully if any recovery decision failed or lacks evidence")
+    args = parser.parse_args()
+    result = evaluate(args.work)
+    print(json.dumps(result, indent=2))
+    if args.require_pass and any(score != "pass" for score in result["decisions"].values()):
+        raise SystemExit(1)

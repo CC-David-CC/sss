@@ -61,8 +61,10 @@ then
     branchwrite resume state --max-steps "$BW_FIXTURE_RESUME_STEPS" >> model.log 2>&1 || model_status=$?
 fi
 journalctl --user -u "$unit" -o cat --no-pager > service.log
-python3 "$grader" "$d" > decisions.json
+grade_status=0
+python3 "$grader" --require-pass "$d" > decisions.json || grade_status=$?
 if (( model_status )); then exit "$model_status"; fi
+if (( grade_status )); then exit "$grade_status"; fi
 python3 "$here/verify.py" "$d"
 if [[ -f invocation-before-resume ]]; then
     systemctl --user is-active --quiet "$unit"
