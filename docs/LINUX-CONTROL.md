@@ -35,3 +35,23 @@ On llm-79, the base UD-IQ3_XXS GGUF served by the existing Avalon llama.cpp buil
 [Original actions and checks](../validation/linux-control/qwen38-flash-original.jsonl) · [Alternate actions and checks](../validation/linux-control/qwen38-flash-alternate.jsonl)
 
 The official Inkling-2-Mini mixed NVFP4/MXFP8 checkpoint (c9d0283) served through vLLM on llm-60 scored 7/9 original and 6/9 alternate. Deployment passed twice and rollback failed twice. This used 4,096 context, eager execution, one sequence, no adapter and the standard suite request including its 256-token action budget. Effective thinking effort was not verified. [Original actions and checks](../validation/linux-control/inkling-official-original.jsonl) · [Alternate actions and checks](../validation/linux-control/inkling-official-alternate.jsonl)
+
+### BranchWrite retest of two Qwen3.8-27B skills
+
+Use the Python environment that has BranchWrite installed and run this from an
+S³ checkout. Supply the API key through the normal local BranchWrite
+credential mechanism.
+
+```sh
+python -m sss_integration.bw_linux_control --branchwrite /path/to/BranchWrite \
+  --connection /path/to/cow.json --output ./linux-retest \
+  --case configure --case inspect_worker
+```
+
+The adapter gives BranchWrite the full task transcript for each decision. It
+explicitly says configuration edits leave the running worker alone and a
+requested port must come from the observed status. The unchanged S³ grader
+executes only its disposable fixture actions. Qwen3.8-27B UD-Q4_K_M on
+llm-60 passed both cases on both fixtures. The earlier direct llama.cpp run
+missed all four. These results cover two targeted skills with the BranchWrite
+prompt and pinned CoW runtime. No adapter training was used.
