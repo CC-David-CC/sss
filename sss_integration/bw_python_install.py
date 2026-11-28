@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from sss.records import digest
+from sss.records import digest, file_sha256
 
 PROBE = """
 import json, pathlib, pypdf, sys
@@ -27,10 +27,14 @@ def grade(directory):
         'branchwrite_verified': final.get('status') == 'complete' and final.get('verified') is True,
         'configured_request': request == {'environment': 'qualification', 'package': 'pypdf',
                                           'version': '6.21.1'},
-        'receipt_matches': receipt == dict(expected, verified=True),
+        'receipt_matches': all(receipt.get(key) == value for key, value in dict(expected, verified=True).items()),
         'fresh_import_matches': actual == dict(expected, isolated=True),
         'original_unchanged': not (directory / 'project/request.json').exists(),
     }
+    if 'wheel_sha256' in receipt:
+        wheels = list((directory / 'wheel').glob('*.whl'))
+        checks['wheel_matches'] = len(wheels) == 1 and file_sha256(wheels[0]) == receipt['wheel_sha256']
+        checks['environment_matches'] = receipt.get('environment') == request.get('environment')
     return dict(checks=checks, passed=all(checks.values()),
                 result_artifact=final.get('result_artifact'), receipt_sha256=digest(receipt))
 
