@@ -14,11 +14,16 @@ def oracle(intervals):
 
 cases = list(combinations_with_replacement(range(-1, 3), 2))
 counts = {'correct': 0, 'incorrect': 0}
+results = {}
 for length in range(4):
     for case in product(cases, repeat=length):
         supplied = list(case)
         expected = oracle(case)
         actual = merge(supplied)
-        counts['correct' if actual == expected and supplied == list(case) else 'incorrect'] += 1
+        correct = actual == expected and supplied == list(case)
+        results[repr(case)] = correct
+        counts['correct' if correct else 'incorrect'] += 1
+if len(sys.argv) == 3:
+    Path(sys.argv[2]).write_text(json.dumps(results, indent=2) + "\n")
 print(json.dumps(counts))
 sys.exit(bool(counts['incorrect']))

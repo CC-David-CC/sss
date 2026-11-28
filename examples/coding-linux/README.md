@@ -32,3 +32,5 @@ Give the model the printed task and the temporary project as its workspace. Afte
 | Python batching | `python3 -B "$suite/branchwrite-python-batches/grade.py" "$project"` |
 | Python intervals | `python3 -B "$suite/branchwrite-python-intervals/grade.py" "$project"` |
 | JavaScript retry delays | `node "$suite/branchwrite-js-retry/independent.cjs" "$project/retry.js"` |
+
+Append a result-file path to any of the three independent grading commands to save a JSON object mapping each input case to its pass/fail boolean. Use separate files per model run and compare identical case IDs within the same fixture revision. A change from false to true is a gain; true to false is a regression. Ordinary summary output and exit status remain available with either invocation.
