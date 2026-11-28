@@ -6,7 +6,12 @@ for (const base of [0, 1, 25, 100]) for (const cap of [0, 10, 100, 400, 999]) {
   let expected = Math.min(base, cap);
   for (let attempt=0; attempt<10; attempt++) {
     count++;
-    const correct = retryDelay(attempt,base,cap) === expected;
+    let correct;
+    try {
+      correct = retryDelay(attempt,base,cap) === expected;
+    } catch {
+      correct = false;
+    }
     results[`attempt=${attempt},base=${base},cap=${cap}`] = correct;
     if (!correct) failed++;
     expected = Math.min(cap, expected + expected);

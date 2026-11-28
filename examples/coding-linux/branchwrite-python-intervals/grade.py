@@ -19,8 +19,10 @@ for length in range(4):
     for case in product(cases, repeat=length):
         supplied = list(case)
         expected = oracle(case)
-        actual = merge(supplied)
-        correct = actual == expected and supplied == list(case)
+        try:
+            correct = merge(supplied) == expected and supplied == list(case)
+        except Exception:
+            correct = False
         results[repr(case)] = correct
         counts['correct' if correct else 'incorrect'] += 1
 if len(sys.argv) == 3:
