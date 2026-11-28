@@ -56,3 +56,5 @@ Both repair archives were tested against both fixture inputs with their correct 
 ![End-to-end time for both live recovery tasks](pair-wall.png)
 
 One SQ-20 worker on llm-60 handled both timeout tasks. Sequential execution ran first. Timings include service setup, model calls, local tools, deployment, probes and cleanup, with server startup excluded. Both modes produced the same archive for each task. One pair per mode leaves run order and timing variability unresolved. [Individual and pair timings](pair-wall.json)
+
+The timed sequential pair generated 966 tool-action tokens in 20 requests. The concurrent pair generated 844 in 19. Dividing by the measured pair wall times gives 7.69 and 12.27 output tokens per second respectively across the complete workflows. Different action sequences and output lengths limit attribution of the 1.83× task throughput ratio to concurrency alone. [Work measured from the four request ledgers](pair-work.csv)
