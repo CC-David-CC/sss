@@ -75,3 +75,9 @@ the same runner and pinned CoW profile on llm-60. Independent replay of all
 18 action sequences reproduced the grader checks. These are disposable
 Linux fixtures, with no model training or adapter changes.
 [Final actions and checks](../validation/linux-control/qwen38-27b-branchwrite-contract.jsonl)
+
+The same runner passed 9/9 with a fresh fixture using current port 5109,
+backup port 9824, requested deployment port 6751, and requested config edit
+port 9236. These values were supplied to the fixture without changing the
+prompt or model. Independent action replay confirmed all nine grades.
+[Fresh-fixture actions and checks](../validation/linux-control/qwen38-27b-branchwrite-fresh.jsonl)
