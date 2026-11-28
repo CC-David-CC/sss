@@ -14,7 +14,7 @@ print(json.dumps(dict(package='pypdf', version=pypdf.__version__,
 """
 
 
-def grade(directory):
+def grade(directory, *, installer=None):
     directory = directory.resolve()
     final = json.loads((directory / 'model.log').read_text().splitlines()[-1])
     request = json.loads((directory / 'state/world/workspace/request.json').read_text())
@@ -35,6 +35,13 @@ def grade(directory):
         wheels = list((directory / 'wheel').glob('*.whl'))
         checks['wheel_matches'] = len(wheels) == 1 and file_sha256(wheels[0]) == receipt['wheel_sha256']
         checks['environment_matches'] = receipt.get('environment') == request.get('environment')
+    if installer is not None:
+        checks['expected_installer'] = receipt.get('installer') == installer
+    if installer == 'pip':
+        run = subprocess.run([str(python), '-I', '-m', 'pip', '--isolated',
+                              '--disable-pip-version-check', 'check'],
+                             capture_output=True, text=True, timeout=15, check=False)
+        checks['fresh_pip_dependency_check'] = run.returncode == 0
     return dict(checks=checks, passed=all(checks.values()),
                 result_artifact=final.get('result_artifact'), receipt_sha256=digest(receipt))
 
@@ -42,8 +49,9 @@ def grade(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--installer', choices=('uv', 'pip'))
     args = parser.parse_args()
-    report = grade(args.directory)
+    report = grade(args.directory, installer=args.installer)
     print(json.dumps(report, indent=2))
     return 0 if report['passed'] else 1
 
