@@ -13,7 +13,9 @@ else
     echo "Usage: $0 [--live CONNECTION NEW_EVIDENCE_DIRECTORY]" >&2
     exit 2
 fi
-unit=bw-report-${work##*/}.service
+read -r run_uuid < /proc/sys/kernel/random/uuid
+unit="bw-report-$run_uuid.service"
+printf '%s\n' "$unit" > "$work/unit-name"
 cleanup() {
     systemctl --user stop "${unit%.service}.path" 2>/dev/null || true
     systemctl --user stop "$unit" 2>/dev/null || true
