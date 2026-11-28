@@ -53,6 +53,13 @@
     },
     "unmeasured": {
       "status": "planned"
+    },
+    "linux-control-v1": {
+      "composition": "one owned worker and three named files",
+      "context": "short interactive feedback",
+      "environment_complexity": "processes",
+      "autonomy": "explicit_task",
+      "status": "one_fixture_per_cell"
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "linux.control.backup",
+    "title": "Back up a configuration file",
+    "domains": [
+      "linux"
+    ],
+    "requires": [
+      "tools.read",
+      "tools.write"
+    ],
+    "bands": [
+      "linux-control-v1"
+    ],
+    "checker": "linux.control.backup",
+    "status": "implemented"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Interactive fixture in sss.suites.linux_control. Coverage is limited to the named actions and disposable worker."
+}

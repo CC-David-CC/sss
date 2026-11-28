@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "linux.control.deploy",
+    "title": "Apply and verify a requested configuration",
+    "domains": [
+      "linux"
+    ],
+    "requires": [
+      "linux.control.inspect",
+      "linux.control.backup",
+      "linux.control.configure",
+      "linux.control.restart"
+    ],
+    "bands": [
+      "linux-control-v1"
+    ],
+    "checker": "linux.control.deploy",
+    "status": "implemented"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Interactive fixture in sss.suites.linux_control. Coverage is limited to the named actions and disposable worker."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "linux.control.rollback",
+    "title": "Restore a backup, restrict permissions and verify the restarted worker",
+    "domains": [
+      "linux"
+    ],
+    "requires": [
+      "linux.control.backup",
+      "linux.control.mode",
+      "linux.control.restart"
+    ],
+    "bands": [
+      "linux-control-v1"
+    ],
+    "checker": "linux.control.rollback",
+    "status": "implemented"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Interactive fixture in sss.suites.linux_control. Coverage is limited to the named actions and disposable worker."
+}

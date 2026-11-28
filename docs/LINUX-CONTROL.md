@@ -1,0 +1,19 @@
+# Local Linux control assessment
+
+Nine bounded Skills³ cells exercise actual files, modes and a child process in a fresh temporary directory per task. The worker reads its configuration when started. Status checks the process and reports the port value it read at startup. It does not bind a socket. The harness accepts one documented action per turn, returns its observation and grades the final state, the requested result and required observations. Each attempt has twelve turns. Run `python3 -m sss.suites.linux_control http://127.0.0.1:PORT/v1` against a local OpenAI-compatible endpoint. No optimizer, practice or adapter loading is involved.
+
+| Task | Composition | Inkling | Qwen |
+|---|---|---|---|
+| Read requested port | Read file and report value | Fail | Fail |
+| Restrict permissions | Set mode to 0600 only | Pass | Fail |
+| Change config | Edit port and preserve other settings and worker | Pass | Fail |
+| Stop | Stop owned process | Pass | Fail |
+| Back up | Copy file and preserve original | Pass | Pass |
+| Inspect worker | Check status and report active port | Fail | Fail |
+| Restart and verify | Restart owned process and inspect active port | Pass | Pass |
+| Deploy | Read request, back up, edit, restart and verify | Pass | Pass |
+| Roll back | Copy backup back, restrict mode, restart and verify | Pass | Fail |
+
+One scored attempt per task per model, greedy requests, 256 completion tokens per action. Base Inkling-2-Mini SQ-20 used stock Strata on llm-60. Base Qwen3.6-35B-A3B UD-Q4_K_XL used llama.cpp on llm-49. Both received identical action specifications and feedback. Models ran on different hardware and inference stacks. The client requested thinking disabled through chat template kwargs. Effective reasoning settings were not independently verified. Results cover the action interface on disposable fixtures. Interactive shell use, GUI control, systemd, package management, socket health checks, and transfer to unfamiliar tasks remain unmeasured.
+
+[Inkling actions and grader checks](../validation/linux-control/inkling.jsonl) · [Qwen actions and grader checks](../validation/linux-control/qwen.jsonl)

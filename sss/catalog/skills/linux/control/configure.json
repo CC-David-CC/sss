@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "linux.control.configure",
+    "title": "Edit one configuration field",
+    "domains": [
+      "linux"
+    ],
+    "requires": [
+      "tools.edit"
+    ],
+    "bands": [
+      "linux-control-v1"
+    ],
+    "checker": "linux.control.configure",
+    "status": "implemented"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Interactive fixture in sss.suites.linux_control. Coverage is limited to the named actions and disposable worker."
+}

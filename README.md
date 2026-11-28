@@ -190,3 +190,5 @@ separate three Python passes/two shell failures from independently checked tiny
 native full/LoRA backprop. No MiniCPM weights were trained. Next: investigate BW,
 then qualify Muon and compare frozen-test performance at a fixed compute budget.
 Broader optimizer ablations are stretch goals.
+
+[Local Linux control skills, compositions and base-model results](docs/LINUX-CONTROL.md)

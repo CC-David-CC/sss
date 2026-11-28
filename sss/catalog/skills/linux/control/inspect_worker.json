@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "linux.control.inspect_worker",
+    "title": "Inspect the active worker setting",
+    "domains": [
+      "linux"
+    ],
+    "requires": [
+      "tools.read"
+    ],
+    "bands": [
+      "linux-control-v1"
+    ],
+    "checker": "linux.control.inspect_worker",
+    "status": "implemented"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Interactive fixture in sss.suites.linux_control. Coverage is limited to the named actions and disposable worker."
+}
