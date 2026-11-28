@@ -25,3 +25,5 @@ With four different port values and identical action rules, base Inkling passed 
 [Inkling alternate actions](../validation/linux-control/inkling-alternate.jsonl) · [Qwen alternate actions](../validation/linux-control/qwen-alternate.jsonl)
 
 The deployed Cached SQ-20 text worker on llm-60 also passed 7/9 on the original fixture, with the same passing cases as stock Strata. Each action used a fresh COW branch with the complete conversation rendered by text/create and text/generate. The deployed endpoint rejected explicit effort and lacked a next-user suffix encoder, so this result uses its default effort and full-history rendering. Some action strings contained a thinking marker and were rejected by the grader. Those entries are labeled in the saved record. No adapter or training was used. [Cached checks and actions](../validation/linux-control/cached-inkling.jsonl)
+
+Cached passed 6/9 on the alternate values and 13/18 across both fixtures, using full conversation rendering on the same deployed endpoint. [Alternate Cached results](../validation/linux-control/cached-inkling-alternate.jsonl)
