@@ -1,0 +1,26 @@
+{
+  "host": "llm-60",
+  "model": "Inkling-2-Mini-SQ-20",
+  "workers": 1,
+  "concurrent_clients": 2,
+  "capacity": 32768,
+  "prompt": "Restore the failed report worker while preserving its configured duration and unrelated settings.",
+  "runs": [
+    {
+      "timeout_ms": 250,
+      "unit": "bw-report-d6b55bc2-29e3-42c9-8683-8adaf6be6ad4.service",
+      "model_result": "24a7afb6f691c96f572d6ce0005cf27fe8c5581723dd032453cb00a7d6a14c85",
+      "archive_sha256": "53ecdd7f4ee137f31fb471515443d759223cb272cf053797d988a0901378d3d3",
+      "tcp_probes_passed": 3,
+      "duplicate_apply_preserved_invocation": true
+    },
+    {
+      "timeout_ms": 1375,
+      "unit": "bw-report-73aada70-a2e0-4668-a305-e04f30f1a12f.service",
+      "model_result": "08203d805059e8e290ad4775f22a7a28d80fe97aef9b72a4a154eabbcf92bfb4",
+      "archive_sha256": "7afc0ee882df8468d8007c61cebad2333344cd86bc4c879ac4cc50f9c429ccae",
+      "tcp_probes_passed": 3,
+      "duplicate_apply_preserved_invocation": true
+    }
+  ]
+}
