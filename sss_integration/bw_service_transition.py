@@ -18,9 +18,12 @@ def grade(directory, action, *, expect_lost_reply=False, reconciliation=None):
     receipt = read(receipt_name)
     mapping = read('service-map.json')
     configured = mapping.get(receipt['alias'])
-    actual_target = {'host': receipt.get('host'), 'unit': receipt['unit']}
+    actual_target = {'host': receipt.get('host'), 'unit': receipt['unit'], 'scope': receipt.get('scope', 'user')}
     if isinstance(configured, str):
-        configured = {'host': None, 'unit': configured}
+        configured = {'host': None, 'unit': configured, 'scope': 'user'}
+    elif isinstance(configured, dict):
+        configured = {'host': configured.get('host'), 'unit': configured.get('unit'),
+                      'scope': configured.get('scope', 'user')}
     before, after = receipt['before'], receipt['after']
     start = action == 'start'
     invocation = after if start else before
@@ -51,7 +54,7 @@ def grade(directory, action, *, expect_lost_reply=False, reconciliation=None):
         target_state = 'active' if start else 'inactive'
         checks['recovery_matches_original'] = recovery.get('original_receipt') == receipt and all(
             recovery.get(key) == receipt.get(key) for key in ('alias', 'action', 'host', 'unit', 'before')
-        )
+        ) and recovery.get('scope', 'user') == actual_target['scope']
         checks['recovery_observed_desired_state'] = (
             (recovery.get('current') or {}).get('ActiveState') == target_state
             and recovery.get('desired_state') == target_state
