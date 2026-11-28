@@ -6,7 +6,7 @@ from pathlib import Path
 from sss.records import digest
 
 
-def grade(directory, action):
+def grade(directory, action, *, expect_lost_reply=False):
     def read(name):
         return json.loads((directory / name).read_text())
 
@@ -28,12 +28,22 @@ def grade(directory, action):
         'branchwrite_verified': final.get('status') == 'complete' and final.get('verified') is True,
         'request_matches_receipt': request == {'service': receipt['alias'], 'action': action}
         and receipt['action'] == action and configured == actual_target,
-        'controller_success': receipt.get('exit_code') == 0 and receipt.get('verified') is True,
         'state_transition': (before['ActiveState'], after['ActiveState']) ==
         (('inactive', 'active') if start else ('active', 'inactive')),
         'process_transition': bool(invocation['InvocationID']) and int(invocation['MainPID']) > 0
         and (before if start else after)['MainPID'] == '0',
     }
+    if expect_lost_reply:
+        intent = read('service-intent.json')
+        checks['intent_matches'] = intent.get('service') == receipt['alias'] and intent.get('action') == action
+        checks['intent_observed_original_state'] = intent['observation']['after'] == before
+        checks['uncertainty_preserved'] = (
+            receipt.get('exit_code') == 255 and receipt.get('outcome') == 'uncertain'
+            and receipt.get('verified') is False and bool(receipt.get('operation_error'))
+            and receipt.get('target_observed') is True
+        )
+    else:
+        checks['controller_success'] = receipt.get('exit_code') == 0 and receipt.get('verified') is True
     if not start:
         checks['observed_invocation_matches'] = read('before.json')['after'] == before
     report = {
@@ -47,8 +57,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('action', choices=('start', 'stop'))
+    parser.add_argument('--expect-lost-reply', action='store_true')
     args = parser.parse_args()
-    report = grade(args.directory, args.action)
+    report = grade(args.directory, args.action, expect_lost_reply=args.expect_lost_reply)
     print(json.dumps(report, indent=2))
     return 0 if report['passed'] else 1
 
