@@ -6,7 +6,7 @@ from pathlib import Path
 from sss.records import digest
 
 
-def grade(directory, action, *, expect_lost_reply=False):
+def grade(directory, action, *, expect_lost_reply=False, reconciliation=None):
     def read(name):
         return json.loads((directory / name).read_text())
 
@@ -46,6 +46,17 @@ def grade(directory, action, *, expect_lost_reply=False):
         checks['controller_success'] = receipt.get('exit_code') == 0 and receipt.get('verified') is True
     if not start:
         checks['observed_invocation_matches'] = read('before.json')['after'] == before
+    if reconciliation is not None:
+        recovery = json.loads(reconciliation.read_text())
+        target_state = 'active' if start else 'inactive'
+        checks['recovery_matches_original'] = recovery.get('original_receipt') == receipt and all(
+            recovery.get(key) == receipt.get(key) for key in ('alias', 'action', 'host', 'unit', 'before')
+        )
+        checks['recovery_observed_desired_state'] = (
+            (recovery.get('current') or {}).get('ActiveState') == target_state
+            and recovery.get('desired_state') == target_state
+            and recovery.get('desired_state_observed') is True and recovery.get('observation_error') is None
+        )
     report = {
         'action': action, 'checks': checks, 'passed': all(checks.values()),
         'result_artifact': final.get('result_artifact'), 'receipt_sha256': digest(receipt),
@@ -58,8 +69,10 @@ def main():
     parser.add_argument('directory', type=Path)
     parser.add_argument('action', choices=('start', 'stop'))
     parser.add_argument('--expect-lost-reply', action='store_true')
+    parser.add_argument('--reconciliation', type=Path, help='read-only recovery report for this run')
     args = parser.parse_args()
-    report = grade(args.directory, args.action, expect_lost_reply=args.expect_lost_reply)
+    report = grade(args.directory, args.action, expect_lost_reply=args.expect_lost_reply,
+                   reconciliation=args.reconciliation)
     print(json.dumps(report, indent=2))
     return 0 if report['passed'] else 1
 
