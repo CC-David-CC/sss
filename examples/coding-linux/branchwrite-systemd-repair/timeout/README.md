@@ -50,3 +50,9 @@ This selects the original 1,375 ms input and its separately recorded BranchWrite
 ### Source matching
 
 Both repair archives were tested against both fixture inputs with their correct archive digests. The 250 ms and 1,375 ms archives each applied to their original input and produced the expected integer duration. Both crossed pairs were rejected because the input differed from the archive's immutable project baseline. Neither rejected attempt created its destination. This checks stale-source rejection independently of archive digest rejection.
+
+### Sequential and concurrent live recovery
+
+![End-to-end time for both live recovery tasks](pair-wall.png)
+
+One SQ-20 worker on llm-60 handled both timeout tasks. Sequential execution ran first. Timings include service setup, model calls, local tools, deployment, probes and cleanup, with server startup excluded. Both modes produced the same archive for each task. One pair per mode leaves run order and timing variability unresolved. [Individual and pair timings](pair-wall.json)

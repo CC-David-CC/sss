@@ -1,0 +1,36 @@
+{
+  "sequential": {
+    "seconds": 125.56909168600396,
+    "runs": [
+      {
+        "timeout_ms": 250,
+        "seconds": 57.029669962008484,
+        "exit_code": 0,
+        "archive_sha256": "53ecdd7f4ee137f31fb471515443d759223cb272cf053797d988a0901378d3d3"
+      },
+      {
+        "timeout_ms": 1375,
+        "seconds": 68.53262704999361,
+        "exit_code": 0,
+        "archive_sha256": "7afc0ee882df8468d8007c61cebad2333344cd86bc4c879ac4cc50f9c429ccae"
+      }
+    ]
+  },
+  "concurrent": {
+    "seconds": 68.78065755301213,
+    "runs": [
+      {
+        "timeout_ms": 250,
+        "seconds": 68.77535354699648,
+        "exit_code": 0,
+        "archive_sha256": "53ecdd7f4ee137f31fb471515443d759223cb272cf053797d988a0901378d3d3"
+      },
+      {
+        "timeout_ms": 1375,
+        "seconds": 60.63908739200269,
+        "exit_code": 0,
+        "archive_sha256": "7afc0ee882df8468d8007c61cebad2333344cd86bc4c879ac4cc50f9c429ccae"
+      }
+    ]
+  }
+}
