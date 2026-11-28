@@ -17,3 +17,9 @@ Nine bounded Skills³ cells exercise actual files, modes and a child process in 
 One scored attempt per task per model, greedy requests, 256 completion tokens per action. Base Inkling-2-Mini SQ-20 used stock Strata on llm-60. Base Qwen3.6-35B-A3B UD-Q4_K_XL used llama.cpp on llm-49. Both received identical action specifications and feedback. Models ran on different hardware and inference stacks. The client requested thinking disabled through chat template kwargs. Effective reasoning settings were not independently verified. Results cover the action interface on disposable fixtures. Interactive shell use, GUI control, systemd, package management, socket health checks, and transfer to unfamiliar tasks remain unmeasured.
 
 [Inkling actions and grader checks](../validation/linux-control/inkling.jsonl) · [Qwen actions and grader checks](../validation/linux-control/qwen.jsonl)
+
+### Alternate port fixture
+
+With four different port values and identical action rules, base Inkling passed 6/9 and base Qwen passed 3/9. Inkling wrote the correct new port on the configure-only task and then unnecessarily restarted the worker, costing one pass. Qwen passed the same three tasks in both fixtures. Both models deployed correctly twice and both missed the two read-and-report tasks twice. These eighteen attempts per model cover nine task templates with two value sets. Reproduce the second fixture with `--fixture alternate`.
+
+[Inkling alternate actions](../validation/linux-control/inkling-alternate.jsonl) · [Qwen alternate actions](../validation/linux-control/qwen-alternate.jsonl)
