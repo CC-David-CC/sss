@@ -55,3 +55,23 @@ executes only its disposable fixture actions. Qwen3.8-27B UD-Q4_K_M on
 llm-60 passed both cases on both fixtures. The earlier direct llama.cpp run
 missed all four. These results cover two targeted skills with the BranchWrite
 prompt and pinned CoW runtime. No adapter training was used.
+
+### Full Qwen3.8-27B qualification with a completion contract
+
+Omit the `--case` flags to run all nine tasks on both fixtures. The adapter
+requires `done NUMBER` for port reports and `done ok` for operations. It records
+one rejected completion and requests a correction. The retry can only submit
+a completion in the required format.
+
+| Run | Passed | What changed |
+| --- | ---: | --- |
+| Direct llama.cpp | 14/18 | Configure and worker inspection failed on both fixtures. |
+| BranchWrite general instructions | 12/18 | Those four cases passed. Restart, deploy, and rollback returned a port where the grader expected `done ok`. |
+| BranchWrite with revised wording | 14/18 | Both deploy cases passed. Restart and rollback still returned the wrong completion form. |
+| BranchWrite with an explicit completion contract | 18/18 | All actions and completion values passed. No retry was needed. |
+
+The final result combines eight targeted cases and ten remaining cases using
+the same runner and pinned CoW profile on llm-60. Independent replay of all
+18 action sequences reproduced the grader checks. These are disposable
+Linux fixtures, with no model training or adapter changes.
+[Final actions and checks](../validation/linux-control/qwen38-27b-branchwrite-contract.jsonl)
