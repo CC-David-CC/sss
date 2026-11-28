@@ -27,3 +27,9 @@ With four different port values and identical action rules, base Inkling passed 
 The deployed Cached SQ-20 text worker on llm-60 also passed 7/9 on the original fixture, with the same passing cases as stock Strata. Each action used a fresh COW branch with the complete conversation rendered by text/create and text/generate. The deployed endpoint rejected explicit effort and lacked a next-user suffix encoder, so this result uses its default effort and full-history rendering. Some action strings contained a thinking marker and were rejected by the grader. Those entries are labeled in the saved record. No adapter or training was used. [Cached checks and actions](../validation/linux-control/cached-inkling.jsonl)
 
 Cached passed 6/9 on the alternate values and 13/18 across both fixtures, using full conversation rendering on the same deployed endpoint. [Alternate Cached results](../validation/linux-control/cached-inkling-alternate.jsonl)
+
+### Qwen3.8-Flash-Next
+
+On llm-79, the base UD-IQ3_XXS GGUF served by the existing Avalon llama.cpp build passed 8/9 on each fixture (16/18). It completed deploy and rollback and correctly reported the port read from the request file both times. On both worker-inspection tasks it called status then answered `done ok` instead of reporting the observed active port. The temporary server used 4,096 context, one slot and no speculative drafter. No adapters or training were used. These scores apply to short bounded tasks on this runtime and quantization.
+
+[Original actions and checks](../validation/linux-control/qwen38-flash-original.jsonl) · [Alternate actions and checks](../validation/linux-control/qwen38-flash-alternate.jsonl)
