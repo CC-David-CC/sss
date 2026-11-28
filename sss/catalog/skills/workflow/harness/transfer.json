@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "workflow.harness.transfer",
+    "title": "Replay a selected controller on unseen tasks",
+    "domains": [
+      "workflow"
+    ],
+    "requires": [
+      "workflow.harness.compare"
+    ],
+    "bands": [
+      "unmeasured"
+    ],
+    "checker": null,
+    "status": "planned"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Keep selection tasks disjoint from transfer tasks and check recovery after interruption."
+}

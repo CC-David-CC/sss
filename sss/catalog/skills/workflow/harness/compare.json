@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "workflow.harness.compare",
+    "title": "Compare controller variants on pinned local tasks",
+    "domains": [
+      "workflow"
+    ],
+    "requires": [
+      "workflow.recovery"
+    ],
+    "bands": [
+      "unmeasured"
+    ],
+    "checker": null,
+    "status": "planned"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Hold model, tools, checkout and budget fixed and record verifier outcomes and generation costs."
+}

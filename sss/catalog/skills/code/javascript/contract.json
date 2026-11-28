@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "code.javascript.contract",
+    "title": "Express JavaScript boundary behavior as executable assertions",
+    "domains": [
+      "code"
+    ],
+    "requires": [
+      "code.python.tests"
+    ],
+    "bands": [
+      "unmeasured"
+    ],
+    "checker": null,
+    "status": "planned"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Check inputs at, below and above a boundary with an independent oracle."
+}

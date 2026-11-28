@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "code.javascript.repair",
+    "title": "Repair a JavaScript implementation and retain prior behavior",
+    "domains": [
+      "code"
+    ],
+    "requires": [
+      "code.javascript.contract"
+    ],
+    "bands": [
+      "unmeasured"
+    ],
+    "checker": null,
+    "status": "planned"
+  },
+  "exercise": null,
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Evaluate the selected patch on fresh inputs and record gains and regressions."
+}
