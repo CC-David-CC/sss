@@ -48,3 +48,21 @@ python3 "$suite/compare_cases.py" --recovery-receipts "$receipts/outcome-only.js
 ```
 
 The journal-path run gained the journal diagnosis and retained the correct configuration repair. The comparison checks that both runs used the same case IDs and expected answers. Deployment and TCP probe observations remain in each receipt's context.
+
+### Run a fresh Linux recovery attempt
+
+Use a live BranchWrite-compatible inference endpoint that supports the registered tool grammar. Set `connection` to the absolute path of its BranchWrite connection JSON and supply its credential through your BranchWrite environment. Put the BranchWrite CLI and its Python environment on PATH. Run from the S³ repository root in a Linux user systemd session.
+
+```bash
+set -e
+fixture=examples/coding-linux/branchwrite-systemd-repair
+work=$(mktemp -d)
+git archive HEAD "$fixture" | tar -x -C "$work"
+cd "$work"
+git apply "$fixture/timeout/fixture.patch"
+git apply "$fixture/timeout/transfer-1375.patch"
+evidence="$work/sss-1375-$(basename "$work")"
+bash "$fixture/replay.sh" --live "$connection" "$evidence" >"$work/live.log" 2>&1
+```
+
+The 1,375 ms task gives the model a recovery objective. The host provides read access to the journal and worker source, edit access to the configuration, and the project check. After the model finishes, the harness checks the ledger, exports the candidate, deploys it to a temporary service, probes it three times and checks duplicate application. The evidence directory retains the ledger, model result, repaired workspace and exported archive. The harness stops its temporary service on exit. Each candidate needs a fresh evidence directory.
