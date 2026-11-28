@@ -12,7 +12,10 @@ def grade(directory, action):
 
     final = json.loads((directory / 'model.log').read_text().splitlines()[-1])
     request = read('state/world/workspace/request.json')
-    receipt = read('start-receipt.json' if action == 'start' else 'stop.json')
+    receipt_name = 'service-receipt.json'
+    if not (directory / receipt_name).exists():
+        receipt_name = 'start-receipt.json' if action == 'start' else 'stop.json'
+    receipt = read(receipt_name)
     mapping = read('service-map.json')
     before, after = receipt['before'], receipt['after']
     start = action == 'start'
