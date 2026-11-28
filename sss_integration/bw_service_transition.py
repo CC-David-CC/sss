@@ -1,0 +1,50 @@
+"""Grade a recorded BranchWrite request against a systemd controller receipt."""
+import argparse
+import json
+from pathlib import Path
+
+from sss.records import digest
+
+
+def grade(directory, action):
+    def read(name):
+        return json.loads((directory / name).read_text())
+
+    final = json.loads((directory / 'model.log').read_text().splitlines()[-1])
+    request = read('state/world/workspace/request.json')
+    receipt = read('start-receipt.json' if action == 'start' else 'stop.json')
+    mapping = read('service-map.json')
+    before, after = receipt['before'], receipt['after']
+    start = action == 'start'
+    invocation = after if start else before
+    checks = {
+        'branchwrite_verified': final.get('status') == 'complete' and final.get('verified') is True,
+        'request_matches_receipt': request == {'service': receipt['alias'], 'action': action}
+        and receipt['action'] == action and mapping.get(receipt['alias']) == receipt['unit'],
+        'controller_success': receipt.get('exit_code') == 0 and receipt.get('verified') is True,
+        'state_transition': (before['ActiveState'], after['ActiveState']) ==
+        (('inactive', 'active') if start else ('active', 'inactive')),
+        'process_transition': bool(invocation['InvocationID']) and int(invocation['MainPID']) > 0
+        and (before if start else after)['MainPID'] == '0',
+    }
+    if not start:
+        checks['observed_invocation_matches'] = read('before.json')['after'] == before
+    report = {
+        'action': action, 'checks': checks, 'passed': all(checks.values()),
+        'result_artifact': final.get('result_artifact'), 'receipt_sha256': digest(receipt),
+    }
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('action', choices=('start', 'stop'))
+    args = parser.parse_args()
+    report = grade(args.directory, args.action)
+    print(json.dumps(report, indent=2))
+    return 0 if report['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
