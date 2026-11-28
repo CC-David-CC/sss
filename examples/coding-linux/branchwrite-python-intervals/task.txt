@@ -1,0 +1,1 @@
+Fix merge for unordered closed intervals. Combine overlaps and shared endpoints, retain disjoint intervals and preserve the caller input. Inputs are valid integer endpoint pairs. Keep the public function signature in intervals.py and run python3 check.py.

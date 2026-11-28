@@ -12,3 +12,23 @@ Run `bash examples/coding-linux/replay.sh` from a committed S³ checkout on Linu
 Each coding directory contains the broken source, a project check, an independent grader and a recorded repair. To evaluate another model, give it the broken source and project check, then run the independent grader against its exported candidate. Keep the grader and recorded fix outside its workspace. For example, use `python3 -B examples/coding-linux/branchwrite-python-intervals/grade.py /path/to/candidate`. A successful saved replay verifies the known repair. Fresh model evaluation requires a separate run and result.
 
 These fixtures and baseline receipts were imported from Cached Inkling revision `5a3099522ff90c4c855eea9a9bb44602742b9c92`.
+
+### Fresh coding attempts
+
+Each coding fixture has a model-facing `task.txt`. Use the same card and source snapshot for each candidate. These cards standardize future attempts; historical model runs have their own recorded prompts and settings.
+
+```bash
+suite="$PWD/examples/coding-linux"
+task="$suite/branchwrite-python-intervals"
+project=$(mktemp -d)
+cp "$task"/source/* "$project/"
+cat "$task/task.txt"
+```
+
+Give the model the printed task and the temporary project as its workspace. After it finishes, grade the candidate from outside that workspace. The Python graders take the candidate directory. The JavaScript grader takes the absolute path to its module.
+
+| Fixture | Independent grading command |
+|---|---|
+| Python batching | `python3 -B "$suite/branchwrite-python-batches/grade.py" "$project"` |
+| Python intervals | `python3 -B "$suite/branchwrite-python-intervals/grade.py" "$project"` |
+| JavaScript retry delays | `node "$suite/branchwrite-js-retry/independent.cjs" "$project/retry.js"` |

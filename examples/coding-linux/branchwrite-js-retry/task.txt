@@ -1,0 +1,1 @@
+Fix retryDelay(attempt, baseMs, capMs) in retry.js. For nonnegative integers, the delay starts at baseMs on attempt zero and doubles on each successive attempt, up to capMs. Apply the cap on every attempt, including the first. Preserve the module export and run node check.js.

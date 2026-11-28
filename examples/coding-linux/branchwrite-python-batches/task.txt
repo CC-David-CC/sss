@@ -1,0 +1,1 @@
+Fix batches(items, size) in batches.py. For a list and a positive integer size, return consecutive nonempty lists of at most size elements in the original order. Include the final partial batch. An empty input yields an empty list. A nonpositive size must raise ValueError. Keep the public function signature and run python3 check.py.
