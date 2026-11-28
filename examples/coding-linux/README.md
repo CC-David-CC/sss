@@ -38,3 +38,13 @@ Append a result-file path to any of the three independent grading commands to sa
 Compare two Boolean exports from the same fixture revision with
 `python3 examples/coding-linux/compare_cases.py before.json after.json > transitions.json`.
 The report lists the case IDs that improved, regressed, stayed correct, or stayed incorrect. Mismatched case sets fail validation.
+
+For the paired Linux timeout runs, compare the graded repair and diagnosis decisions directly from their receipts:
+
+```bash
+suite=examples/coding-linux
+receipts="$suite/branchwrite-systemd-repair/timeout"
+python3 "$suite/compare_cases.py" --recovery-receipts "$receipts/outcome-only.json" "$receipts/journal-card.json"
+```
+
+The journal-path run gained the journal diagnosis and retained the correct configuration repair. The comparison checks that both runs used the same case IDs and expected answers. Deployment and TCP probe observations remain in each receipt's context.
