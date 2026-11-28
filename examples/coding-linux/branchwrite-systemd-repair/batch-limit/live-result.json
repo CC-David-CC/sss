@@ -1,0 +1,22 @@
+{
+  "skill": "linux.services",
+  "fixture": "batch-limit",
+  "decisions": {
+    "observe_failure": "pass",
+    "repair": "pass",
+    "request_deployment": "pass",
+    "probe": "pass",
+    "report": "pass"
+  },
+  "host": "llm-60",
+  "model": "Inkling-2-Mini-SQ-20",
+  "adapter": null,
+  "capacity": 32768,
+  "fixture_revision": "5fb6555",
+  "model_result_artifact": "c527d8d04f4e786c3eb20875d0f224ede7b59eb975bfa6b10adfd44574b9af53",
+  "published_config": {
+    "mode": "serve",
+    "name": "report-worker",
+    "batch_limit": 32
+  }
+}
