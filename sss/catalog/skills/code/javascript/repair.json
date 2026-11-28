@@ -17,5 +17,5 @@
   },
   "exercise": null,
   "escalation_policy": "independent-axes-v1",
-  "coverage_note": "Evaluate the selected patch on fresh inputs and record gains and regressions."
+  "coverage_note": "The repository fixture examples/coding-linux/branchwrite-js-retry independently grades a capped exponential retry-delay repair across 200 cases and exports per-case outcomes for retention comparisons. Broader JavaScript repair bands remain unmeasured."
 }
