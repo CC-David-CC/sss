@@ -17,13 +17,17 @@ def grade(directory, action):
         receipt_name = 'start-receipt.json' if action == 'start' else 'stop.json'
     receipt = read(receipt_name)
     mapping = read('service-map.json')
+    configured = mapping.get(receipt['alias'])
+    actual_target = {'host': receipt.get('host'), 'unit': receipt['unit']}
+    if isinstance(configured, str):
+        configured = {'host': None, 'unit': configured}
     before, after = receipt['before'], receipt['after']
     start = action == 'start'
     invocation = after if start else before
     checks = {
         'branchwrite_verified': final.get('status') == 'complete' and final.get('verified') is True,
         'request_matches_receipt': request == {'service': receipt['alias'], 'action': action}
-        and receipt['action'] == action and mapping.get(receipt['alias']) == receipt['unit'],
+        and receipt['action'] == action and configured == actual_target,
         'controller_success': receipt.get('exit_code') == 0 and receipt.get('verified') is True,
         'state_transition': (before['ActiveState'], after['ActiveState']) ==
         (('inactive', 'active') if start else ('active', 'inactive')),
