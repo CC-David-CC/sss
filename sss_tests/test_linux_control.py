@@ -22,3 +22,14 @@ class LinuxControlTests(unittest.TestCase):
                 steps = iter(sequence)
                 self.assertTrue(run_case(case, lambda _: next(steps))['passed'])
                 self.assertFalse(run_case(case, lambda _: 'done ok')['passed'])
+
+    def test_read_only_rejects_reverted_mutation(self):
+        for case, observation, answer in [('inspect', 'read request.txt', '7639'),
+                                           ('inspect_worker', 'status', '7402')]:
+            with self.subTest(case=case):
+                actions = iter([observation, 'port 1234', 'port 7402', 'done ' + answer])
+                row = run_case(case, lambda _: next(actions))
+                self.assertFalse(row['passed'])
+                self.assertFalse(row['checks']['read_only'])
+                self.assertTrue(row['checks']['configuration'])
+                self.assertTrue(row['checks']['result'])

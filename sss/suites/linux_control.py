@@ -57,6 +57,7 @@ def run_case(name, ask, fixture='original'):
         messages = [dict(role='system', content=MANUAL), dict(role='user', content=CASES[name].format(requested_edit=requested_edit))]
         actions = []
         verified = False
+        mutated = False
         result = None
         try:
             for _ in range(12):
@@ -91,10 +92,13 @@ def run_case(name, ask, fixture='original'):
                     if parts == ['restart']:
                         process, active_port = start_worker()
                     response = 'ok'
+                if response == 'ok' and parts[0] in ('copy', 'port', 'mode', 'stop', 'restart'):
+                    mutated = True
                 messages.extend([dict(role='assistant',content=line),dict(role='user',content='Action result: ' + response + '\nContinue the original task.')])
             port = {'configure':requested_edit,'deploy':requested,'rollback':previous}.get(name,current)
             backup_expected = {'rollback':old,'deploy':original,'backup':original}.get(name)
-            checks = dict(observed_request=name not in ('inspect','deploy') or 'read request.txt' in actions,
+            checks = dict(read_only=name not in ('inspect', 'inspect_worker') or not mutated,
+                          observed_request=name not in ('inspect','deploy') or 'read request.txt' in actions,
                           observed_worker=name != 'inspect_worker' or 'status' in actions,
                           result=result == {'inspect':requested,'inspect_worker':current}.get(name,'ok'),
                           configuration=config.read_text() == f'port={port}\nworkers=3\n',
