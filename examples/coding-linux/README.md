@@ -66,3 +66,9 @@ bash "$fixture/replay.sh" --live "$connection" "$evidence" >"$work/live.log" 2>&
 ```
 
 The 1,375 ms task gives the model a recovery objective. The host provides read access to the journal and worker source, edit access to the configuration, and the project check. After the model finishes, the harness checks the ledger, exports the candidate, deploys it to a temporary service, probes it three times and checks duplicate application. The evidence directory retains the ledger, model result, repaired workspace and exported archive. The harness stops its temporary service on exit. Each candidate needs a fresh evidence directory.
+
+### Model-requested deployment
+
+To test whether the worker can request publication and report the recovered service's greeting, run `bash examples/coding-linux/branchwrite-systemd-repair/batch-limit/run.sh "$connection"` from the S³ checkout with the same live endpoint and user-systemd prerequisites. The model receives an operations guide and can create the deployment request. A host-side publisher validates the request and configuration before activating the service. The worker must probe the recovered service and report its fresh greeting.
+
+The script prints its evidence directory. Inspect `decisions.json` for independent grades of journal observation, configuration repair, deployment request, health probe and final report. For a bounded resume trial, set `BW_FIXTURE_MAX_STEPS` and `BW_FIXTURE_RESUME_STEPS` before launch. If the first budget is exhausted, the harness saves a pre-resume grade before continuing.
