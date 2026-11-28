@@ -194,3 +194,5 @@ Broader optimizer ablations are stretch goals.
 ### Scoring a local service recovery
 
 Run `python -m sss_integration.bw_service_recovery RUN_DIRECTORY` from the S³ checkout with BranchWrite installed in that interpreter. Use the evidence directory printed by the [Cached batch-limit fixture](https://github.com/CC-David-CC/cached_Inkling-2-Mini/tree/cf18e13/docs/benchmarks/inkling/branchwrite-systemd-repair/batch-limit). The adapter reads the BranchWrite tool ledger, workspace and service journal. It scores five decisions separately and leaves missing observations ungraded. A successful health check requires the worker's independently logged greeting.
+
+[Replayable coding and Linux service-recovery tests](examples/coding-linux/README.md)

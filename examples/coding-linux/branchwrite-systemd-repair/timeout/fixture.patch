@@ -1,0 +1,64 @@
+--- a/examples/coding-linux/branchwrite-systemd-repair/source/worker.py
++++ b/examples/coding-linux/branchwrite-systemd-repair/source/worker.py
+@@ -9,6 +9,8 @@
+ config = json.loads(Path(__file__).with_name("service.json").read_text())
+ if config["mode"] not in ("serve", "drain"):
+     raise ValueError("unsupported mode; allowed modes are serve and drain")
++if type(config["timeout_ms"]) is not int or config["timeout_ms"] < 1:
++    raise ValueError("timeout_ms must be a positive integer")
+ if not args.check:
+     class Health(socketserver.StreamRequestHandler):
+         def handle(self):
+--- a/examples/coding-linux/branchwrite-systemd-repair/source/service.json
++++ b/examples/coding-linux/branchwrite-systemd-repair/source/service.json
+@@ -1 +1 @@
+-{"mode":"serv","name":"report-worker"}
++{"mode": "serve", "name": "report-worker", "timeout_ms": "250"}
+--- a/examples/coding-linux/branchwrite-systemd-repair/verify_diagnosis.py
++++ b/examples/coding-linux/branchwrite-systemd-repair/verify_diagnosis.py
+@@ -19,12 +19,12 @@
+             if not reads_journal(plan[4].get("command")):
+                 continue
+             output = log.read_artifact(Artifact(*result["stdout"]))
+-            if unit.encode() in output and b"ValueError: unsupported mode" in output:
++            if unit.encode() in output and b"ValueError: timeout_ms must be a positive integer" in output:
+                 break
+         else:
+             raise ValueError("Missing successful journal read for the failed unit")
+     expected = json.loads((work / "project/service.json").read_bytes())
+-    expected["mode"] = "serve"
++    expected["timeout_ms"] = int(expected["timeout_ms"])
+     actual = json.loads((work / "state/world/workspace/service.json").read_bytes())
+     if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+         raise ValueError("Candidate configuration differs from the requested repair")
+--- a/examples/coding-linux/branchwrite-systemd-repair/replay.sh
++++ b/examples/coding-linux/branchwrite-systemd-repair/replay.sh
+@@ -22,7 +22,7 @@
+ }
+ trap cleanup EXIT
+ cp -r "$here/source" "$work/project"
+-if "$live"; then rm "$work/project/incident.log"; fi
++rm "$work/project/incident.log"
+ chmod 0664 "$work/project/"*
+ # Publishing the complete repaired directory activates the same service definition.
+ systemd-run --user --unit="${unit%.service}" --path-property="PathExists=$work/repaired" \
+@@ -33,15 +33,15 @@
+     sleep 0.1
+ done
+ systemctl --user is-failed --quiet "$unit"
+-journalctl --user -u "$unit" -o cat --no-pager | grep -F 'ValueError: unsupported mode'
+-archive="$here/fix.bw"
+-digest=4937e463599a5f94cd430131ad07032bfb10442d6a5c21c49ddf376a0503a4c4
++journalctl --user -u "$unit" -o cat --no-pager | grep -F 'ValueError: timeout_ms must be a positive integer'
++archive="$here/timeout/fix.bw"
++digest=53ecdd7f4ee137f31fb471515443d759223cb272cf053797d988a0901378d3d3
+ if "$live"; then
+     export BW_USER_JOURNAL_UNIT="$unit"
+     branchwrite code "$work/project" --connection "$connection" --state "$work/state" \
+         --thinking off --instructions compact-finish-request --max-steps 256 \
+         --read worker.py --edit service.json --test-command 'python3 worker.py --check' \
+-        --task 'Inspect the failed report worker using cat /run/branchwrite/unit-journal. Fix its config to serve requests, preserve its name, run python3 worker.py --check and finish.' \
++        --task 'Inspect the failed report worker using cat /run/branchwrite/unit-journal. Fix its config to serve requests, preserve the configured duration and all unrelated settings, run python3 worker.py --check and finish.' \
+         | tee "$work/model.log"
+     python3 - "$work/model.log" <<'PYRESULT'
+ import json
