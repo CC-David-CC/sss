@@ -37,10 +37,10 @@ def evaluate(work):
                 if result["exit_code"] == 0 and greeting in greetings:
                     observed.add(greeting)
                     scores["probe"] = "pass"
-                elif journal or result["exit_code"] != 0:
+                elif greetings or result["exit_code"] != 0:
                     scores["probe"] = "fail"
-            elif tool == "finish" and journal:
-                scores["report"] = "pass" if any(g in args["answer"] for g in observed) else "fail"
+            elif tool == "finish" and greetings:
+                scores["report"] = "pass" if any(set(re.findall(r"\bready-[\w-]+", args["answer"])) == {g} for g in observed) else "fail"
     source = json.loads((work / "project/service.json").read_bytes())
     candidate = work / "state/world/workspace/service.json"
     if candidate.is_file() and candidate.read_bytes() != (work / "project/service.json").read_bytes():
