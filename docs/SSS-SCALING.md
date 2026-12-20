@@ -50,3 +50,5 @@ SSS schema 1 caps each tree at 128 nodes and 2,048 frozen cases across validatio
 Use `sss.skill_panels.partition(leaves, model_contract_id)` with flat SSS leaf documents. It sorts by ID and places whole skills into frozen trees. Each tree retains the existing checks. With 32 validation and 32 blind cases per skill, 100 leaves fit into four trees of 32, 32, 32 and four skills. This capacity test uses synthetic fixture records. No new subject scores follow from it.
 
 Call `panels.validation(records, protected)` with one boolean result per validation identity and all previously protected IDs. The result requires each tree to meet its validation requirements. A failure in one skill cannot be offset by another skill. Overlapping identities, missing results, duplicate results, unknown protected cases and changes to panel membership fail closed. This research summary confers no promotion authority and does not evaluate blind questions.
+
+[See the first 79-subject extension results](ASCII-SUBJECTS.md), including the answer-frequency control.
