@@ -11,6 +11,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
+from sss.suites.ascii_school import interventions as study
 from sss.records import canonical, digest
 from sss.suites.ascii_school.school import stream, verify
 from sss_integration.ascii_school_cuda import (
@@ -112,13 +113,21 @@ def run(args):
     if args.balanced:
         contract = digest([contract, "uniform-skill-v1"])
     mode = getattr(args, "table_practice", None)
+    update = getattr(args, "update_study", None)
+    if update:
+        if args.balanced or mode or args.profile != "small":
+            raise ValueError("Update studies require the original dense parent")
+        contract = study.contract(contract, update)
+        h.schedule = lambda step, steps, peak: peak * study.multiplier(update, step)
+        if update == "batch64":
+            args.batch = 64
     if mode:
         if not args.balanced or args.profile != "small":
             raise ValueError("Only balanced dense continuations supported")
-        contract = digest([contract, "table-practice-v1", mode])
+        contract = study.contract(contract, mode)
     pointer = root / "head.json"
-    if mode and not pointer.exists():
-        raise ValueError("Prepare a separate round-64 fork first")
+    if (mode or update) and not pointer.exists():
+        raise ValueError("Prepare a separate research fork first")
     if pointer.exists():
         head = json.loads(pointer.read_bytes())
         slot = head["slot"]
@@ -136,6 +145,8 @@ def run(args):
             raise ValueError("Wrong continuation")
         h.net.load_state_dict(state["weights"])
         h.opt.load_state_dict(state["optimizer"])
+        if update == "no-decay":
+            h.opt.param_groups[0]["weight_decay"] = 0.0
         h.step, h.round = meta["step"], meta["round"]
         h.last = meta["candidate"]
         if identity(h.net) != h.last["candidate_sha256"]:
@@ -184,7 +195,7 @@ def run(args):
         # Uniform control retains exactly the same pool order before the first
         # qualifying skill, then isolates the effect of adaptive replay.
         ids = guard._select(
-            pools, sorted(pools) if args.balanced else focus, cursors, []
+            pools, sorted(pools) if args.balanced or update else focus, cursors, []
         )
         pool = lessons
         if mode:
@@ -282,7 +293,7 @@ def run(args):
             meta=meta, weights=h.net.state_dict(), optimizer=h.opt.state_dict()
         )
         save_checkpoint(root, slot, packet, 10 * 2**30)
-        if best and not mode:
+        if best and not (mode or update):
             save_checkpoint(root, "best", packet, 10 * 2**30)
         tmp = root / "next.json"
         tmp.write_bytes(canonical(dict(slot=slot, digest=digest(meta))))
@@ -306,7 +317,8 @@ if __name__ == "__main__":
         "--balanced", action="store_true", help="Uniform skill allocation control"
     )
     p.add_argument("--profile", choices=sorted(PROFILES), default="small")
-    p.add_argument("--table-practice", choices=("reuse", "independent"))
+    p.add_argument("--table-practice", choices=study.TABLES)
+    p.add_argument("--update-study", choices=study.UPDATES)
     p.add_argument("--scratch", type=Path)
     p.add_argument("--moments", type=Path)
     args = p.parse_args()
