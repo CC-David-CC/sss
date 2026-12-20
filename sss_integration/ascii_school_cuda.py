@@ -62,7 +62,36 @@ def materialize(group, device):
     return packed, target
 
 
-def routed(x, idx, score, up, down):
+class RouteUsage:
+    """Count padded expert slots and the distribution including sequence padding."""
+
+    def __init__(self):
+        self.counts = None
+        self.capacity = 0
+
+    def add(self, counts, cap):
+        if self.counts is None:
+            self.counts = torch.zeros_like(counts)
+        self.counts.add_(counts.detach())
+        self.capacity += counts.numel() * cap
+
+    def report(self, useful):
+        counts = self.counts.tolist()
+        assigned = sum(counts)
+        if not 0 < useful <= assigned <= self.capacity:
+            raise ValueError("Invalid route accounting")
+        return dict(
+            assigned=assigned,
+            useful=useful,
+            slots=self.capacity,
+            per_expert=counts,
+            sequence_pad=assigned - useful,
+            expert_pad=self.capacity - assigned,
+            useful_fraction=useful / self.capacity,
+        )
+
+
+def routed(x, idx, score, up, down, usage=None):
     # Each token's K routes appear exactly once. No expert capacity drops.
     e, d, _ = up.shape
     n, k = idx.shape
@@ -71,6 +100,8 @@ def routed(x, idx, score, up, down):
     which = labels[order]
     counts = torch.bincount(labels, minlength=e)
     cap = ((int(counts.max()) + 15) // 16) * 16
+    if usage is not None:
+        usage.add(counts, cap)
     start = counts.cumsum(0) - counts
     position = which * cap + torch.arange(n * k, device=x.device) - start[which]
     slots = torch.empty_like(position).scatter_(0, order, position)
@@ -139,7 +170,14 @@ class Block(nn.Module):
         with torch.autocast("cuda", enabled=False):
             val, idx = self.gate(flat).topk(self.k, dim=-1)
             score = val.softmax(-1)
-        return x + routed(flat.to(x.dtype), idx, score, self.up, self.down).view_as(x)
+        return x + routed(
+            flat.to(x.dtype),
+            idx,
+            score,
+            self.up,
+            self.down,
+            getattr(self, "usage", None),
+        ).view_as(x)
 
 
 class Model(nn.Module):
@@ -334,12 +372,18 @@ class Host:
             raise ValueError("Parent or lesson order mismatch")
         run.mkdir(mode=0o700)
         self.net.train()
+        q4 = getattr(self, "q4", None)
+        tracked = [layer for layer in self.net.layers if isinstance(layer, Block)]
+        for layer in tracked:
+            layer.usage = RouteUsage()
         self.round += 1
         start = time.monotonic()
         before = self.step
         nll = labels = tokens = 0
         size = request["batch_size"]
         for i in range(0, len(examples), size):
+            if q4 is not None:
+                q4.expand()
             selected = examples[i : i + size]
             pairs = [
                 (e["lesson_id"], (e["tokens"] + e["targets"][-1:], b"\0" + e["mask"]))
@@ -368,7 +412,11 @@ class Host:
             nn.utils.clip_grad_norm_(
                 self.net.parameters(), 1.0, foreach=True, error_if_nonfinite=True
             )
+            if q4 is not None:
+                q4.before_step()
             self.opt.step()
+            if q4 is not None:
+                q4.encode()
             self.step += 1
             if self.step % 16 == 0:
                 log(
@@ -379,6 +427,8 @@ class Host:
                     seconds=round(time.monotonic() - start, 2),
                 )
         self.opt.zero_grad(set_to_none=True)
+        if q4 is not None:
+            q4.expand()
         torch.cuda.synchronize()
         seconds = time.monotonic() - start
         if self.step - before != request["steps"]:
@@ -395,6 +445,13 @@ class Host:
             seconds=seconds,
             peak_bytes=torch.cuda.max_memory_allocated(),
         )
+        if tracked:
+            receipt["routing"] = [
+                layer.usage.report((tokens - len(examples)) * layer.k)
+                for layer in tracked
+            ]
+            for layer in tracked:
+                layer.usage = None
         (run / "training.json").write_bytes(canonical(receipt))
         log("trained", round=self.round, **receipt)
         return self.last

@@ -130,6 +130,8 @@ def read_run(folder, limit):
                 k: sum(v for s, v in fresh.values() if s == k) for k in SKILLS
             },
         )
+        if "routing" in training:
+            row["routing"] = training["routing"]
         rows.append(row)
     return base["initial"], rows
 

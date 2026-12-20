@@ -1,0 +1,72 @@
+{
+  "constant": {
+    "1": {
+      "weights": 30474240,
+      "fp32": 30473919,
+      "bf16": 16639131,
+      "q4_recalibrated": 209772,
+      "q4_fixed": 199998,
+      "q4_scale_changed": 952293,
+      "q8_recalibrated": 3807451,
+      "q8_fixed": 3620467,
+      "q8_scale_changed": 952298
+    },
+    "64": {
+      "weights": 30474240,
+      "fp32": 30474224,
+      "bf16": 29866816,
+      "q4_recalibrated": 7236936,
+      "q4_fixed": 6908711,
+      "q4_scale_changed": 952319,
+      "q8_recalibrated": 27286091,
+      "q8_fixed": 27555132,
+      "q8_scale_changed": 952319
+    },
+    "1024": {
+      "weights": 30474240,
+      "fp32": 30474238,
+      "bf16": 30290608,
+      "q4_recalibrated": 18197175,
+      "q4_fixed": 17997350,
+      "q4_scale_changed": 952320,
+      "q8_recalibrated": 29127518,
+      "q8_fixed": 29332144,
+      "q8_scale_changed": 952320
+    }
+  },
+  "quarter": {
+    "1": {
+      "weights": 30474240,
+      "fp32": 30472969,
+      "bf16": 7504471,
+      "q4_recalibrated": 52478,
+      "q4_fixed": 49796,
+      "q4_scale_changed": 952195,
+      "q8_recalibrated": 951735,
+      "q8_fixed": 905175,
+      "q8_scale_changed": 952205
+    },
+    "64": {
+      "weights": 30474240,
+      "fp32": 30474210,
+      "bf16": 28423473,
+      "q4_recalibrated": 2111237,
+      "q4_fixed": 1989858,
+      "q4_scale_changed": 952313,
+      "q8_recalibrated": 21906949,
+      "q8_fixed": 21959631,
+      "q8_scale_changed": 952314
+    },
+    "1024": {
+      "weights": 30474240,
+      "fp32": 30474235,
+      "bf16": 29894609,
+      "q4_recalibrated": 7538567,
+      "q4_fixed": 7214117,
+      "q4_scale_changed": 952319,
+      "q8_recalibrated": 27376043,
+      "q8_fixed": 27727354,
+      "q8_scale_changed": 952320
+    }
+  }
+}

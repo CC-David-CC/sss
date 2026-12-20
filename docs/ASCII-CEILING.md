@@ -181,3 +181,11 @@ done
 These research branches keep two rolling checkpoints. The even-numbered boundaries above use slot0. Resume with the research command alone. The original source stays unchanged. The first seed's two-round rehearsal matched 22,557,811 cumulative tokens in each arm. Neither passed a frozen or fresh lookup at rounds 65 or 66. This checks the experiment setup only. The rehearsal overlapped the first original seed's continuation, so exclude the overlapping timing samples from speed comparisons.
 
 [Repeated-answer stability and update comparisons](ASCII-RELIABILITY.md) track individual frozen questions across training windows.
+
+### Round 256 on the original schedule
+
+[Curves](benchmarks/dense256/curves.svg) · [Round measurements](benchmarks/dense256/rounds.csv) · [Per-skill counts](benchmarks/dense256/skills.csv) · [Decision record](benchmarks/dense256/decisions.json)
+
+The three seeds scored 429, 419 and 378 out of 675. Comparing rounds 129–192 with 193–256, frozen accuracy improved by 4.26 percentage points on average and fresh accuracy by 4.99. Each seed improved on both measures. Neither plateau criterion was met. Brief overlapping diagnostic runs on the same GPU affect elapsed time and throughput. Treat these as operational measurements, not isolated speed benchmarks.
+
+[Weight precision and per-round evaluation](ASCII-PRECISION.md) compares rounded checkpoints and two Q4 training methods.

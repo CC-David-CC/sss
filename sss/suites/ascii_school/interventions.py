@@ -4,7 +4,8 @@ from math import cos, pi
 from sss.records import digest
 
 TABLES = ("reuse", "independent")
-UPDATES = ("constant", "quarter", "cosine", "batch64", "no-decay")
+Q4_MODES = ("q4-master", "q4-direct")
+UPDATES = Q4_MODES + ("constant", "quarter", "cosine", "batch64", "no-decay")
 
 
 def boundary(mode):
@@ -23,7 +24,7 @@ def contract(parent, mode):
 def multiplier(mode, step):
     if mode not in UPDATES or step <= 256 * 64:
         raise ValueError("Expected an update after the parent checkpoint")
-    if mode == "quarter":
+    if mode == "quarter" or mode in Q4_MODES:
         return 0.25
     if mode == "cosine":
         fraction = min((step - 256 * 64) / (32 * 64), 1)

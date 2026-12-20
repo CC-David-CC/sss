@@ -143,7 +143,17 @@ def run(args):
         meta = state["meta"]
         if digest(meta) != head["digest"] or meta["contract"] != contract:
             raise ValueError("Wrong continuation")
-        h.net.load_state_dict(state["weights"])
+        if update in study.Q4_MODES:
+            from sss_integration.ascii_q4 import Q4
+
+            h.q4 = Q4(h.net, update, args.seed)
+        if "q4" in state:
+            missing = h.net.load_state_dict(state["weights"], strict=False)
+            if set(missing.missing_keys) != set(h.q4.params) or missing.unexpected_keys:
+                raise ValueError("Invalid Q4 state")
+            h.q4.restore(state["q4"])
+        else:
+            h.net.load_state_dict(state["weights"])
         h.opt.load_state_dict(state["optimizer"])
         if update == "no-decay":
             h.opt.param_groups[0]["weight_decay"] = 0.0
@@ -154,6 +164,9 @@ def run(args):
         del state
         if score(h.net, validation, args.budget)[0] != meta["passed"]:
             raise ValueError("Validation changed")
+        if update in study.Q4_MODES and h.round == 256:
+            h.q4.encode(initial=True)
+            h.q4.expand()
     else:
         passed, nll = score(h.net, validation, args.budget)
         meta = dict(
@@ -292,6 +305,11 @@ def run(args):
         packet = dict(
             meta=meta, weights=h.net.state_dict(), optimizer=h.opt.state_dict()
         )
+        if update in study.Q4_MODES:
+            packet["q4"] = h.q4.save()
+            packet["weights"] = {
+                k: v for k, v in packet["weights"].items() if k not in h.q4.params
+            }
         save_checkpoint(root, slot, packet, 10 * 2**30)
         if best and not (mode or update):
             save_checkpoint(root, "best", packet, 10 * 2**30)

@@ -43,3 +43,13 @@ Use the original seed's source directory, the archived round-256 checkpoint with
 | 0.0001375 | 456 | 348 | 206 | 121 | 113.00 | 135.06 | 29.13 |
 
 The lower rate kept 93 more questions correct at every checkpoint. It also left 42 more questions unsolved throughout this window. A model that changes less can retain more correct answers while making fewer occasional correct guesses. The next question is whether the additional stable answers persist across seeds and whether hard skills continue to improve. This single seed cannot establish a preferred schedule.
+
+## Seed 4202 results at round 272
+
+[Second matched comparison](benchmarks/updates4202.json). Both arms began at 419/675. At the original rate, 256 questions were correct throughout rounds 257–272, 313 were intermittent and 106 never succeeded. At one quarter of that rate, the counts were 353, 190 and 132 respectively. The last scores were 434 versus 443. Average fresh answers improved from 108.19 to 113.38 of 168. Mean losses per round fell from 47.31 to 24.38.
+
+In both seeds, the number of consistently missed equality and arithmetic questions rose at the lower rate. For seed 4201 the largest change was needle retrieval, with 13 additional consistently missed cases. For 4202 the largest change was equality, with eight. A future skill gate should distinguish consistency from coverage and inspect both on fresh examples. These exploratory counts alone do not identify the mechanism.
+
+## Seed 4203 results at round 272
+
+[Third matched comparison](benchmarks/update4203.json). At the original rate, 197 questions were correct throughout the 16 rounds, 331 intermittent and 147 always wrong. At a quarter rate the counts were 310, 198 and 167. Final exact scores were 379 versus 406. Mean fresh hits improved from 94.875 to 100.875. All three seeds show more stable answers and higher mean fresh scores at the smaller rate. All three also left more questions consistently unsolved. Longer observation is needed before adopting a permanent rate change.
