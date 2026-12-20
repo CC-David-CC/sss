@@ -45,7 +45,7 @@ def main(argv=None):
     p=sub.add_parser('tree',help='Show the broad skill map or a frozen active tree');p.add_argument('--active',type=Path);p.add_argument('--json',action='store_true')
     p=sub.add_parser('verify-tree',help='Require practice and independent validation/blind coverage at every active leaf');p.add_argument('file',type=Path)
     sub.add_parser('ascii-school',help='Prepare private synthetic skill sets or retrieval checks')
-    p=sub.add_parser('suite',help='Describe available original suites');p.add_argument('name',choices=['tool-use','ascii-school'])
+    p=sub.add_parser('suite',help='Describe available original suites');p.add_argument('name',choices=['tool-use','ascii-school','wordcraft'])
     sub.add_parser('init-pcc',help='Prepare owned arithmetic replay in an optional PCC store; see init-pcc --help')
     sub.add_parser('study',help='Study commands; see study harness --help, study ceiling --help or study next-block --help')
     sub.add_parser('workflows',help='Existing BW domain recipes; see workflows --help')
@@ -60,6 +60,8 @@ def main(argv=None):
     else:
         if args.name=='ascii-school':
             from .suites.ascii_school import describe
+        elif args.name=='wordcraft':
+            from .suites.wordcraft import describe
         else:
             from .suites.tool_use import describe
         value=describe()
