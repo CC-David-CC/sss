@@ -133,3 +133,13 @@ All balanced runs used 21,878,567 transcript tokens at round 64. To check whethe
 Across rounds 57–64, fresh copy accuracy rose from 13 to 130 correct out of 192 attempts, weather from 20 to 132, and parallel tool matching from 37 to 150. Repetition fell from 192 to 189 and arithmetic from 6 to 2. Table lookup scored zero in both arms. Each panel is reused across seeds. These are correlated observations, not 192 independent questions. The balanced study is still improving, with a mean gain of 10.15 percentage points frozen and 10.13 fresh between rounds 33–48 and 49–64.
 
 Generate paired.csv with the earlier command using the 64-round reports. Add `--skills 8` to generate trailing.csv. The next balanced continuation adds the same familiar practice diagnostic as the original arm starting at round 65.
+
+### Why table lookup needs its own curriculum
+
+Run `CUBLAS_WORKSPACE_CONFIG=:4096:8 python3 -m sss_integration.ascii_lookup CHECKPOINT...` with the three balanced round-64 checkpoints. The [aggregate diagnostic](benchmarks/uniform64/lookup.json) records counts by size, answer width, tool availability and target position. The first panel has 48 matched tables per condition and the target position cycles evenly. No tool runs. Repeating the first panel produced identical scores.
+
+With six rows and six characters, across three seeds and both tool conditions, 25 of 288 first predictions matched the correct row. Another 149 matched a different row. All values in a table have distinct initial characters. The other 114 predictions matched no row. No full answer was exact, even in the one-row six-character condition. With one row and six characters, offering an unrelated tool elicited the call token on 129 of 144 attempts versus zero without it.
+
+A separate intervention changes only the requested key, asking for every row of each fixed six-row table. In 263 of 288 table runs the first predicted token stayed constant across all six requests. None got all six initial characters right. These are 48 unique tables repeated across three seeds with and without a tool. The model rarely changes its first choice when the requested key changes. This does not establish whether the network internally represents that key.
+
+Test simpler key matching separately from exact copying. Start with distinct one-character answers, contrast different keys on the same table, then vary row order, value length and tool presence. Keep diagnostic tables out of practice. Continue measuring the unchanged lookup benchmark and previously learned skills.
