@@ -51,13 +51,27 @@ Seed 4201 passed 142 questions in round 30 and 62 in round 31. The number of rep
 
 To generate the charts from an aggregate study file, use `python3 -m sss.suites.ascii_school.curves private/metrics-32.json private/charts32`.
 
+## Three seeds at 64 rounds
+
+[Learning curves](benchmarks/dense64/curves.svg) · [Round data](benchmarks/dense64/rounds.csv) · [Skill data](benchmarks/dense64/skills.csv) · [Statistical checks](benchmarks/dense64/decisions.json)
+
+All three initializations improved on average between rounds 33–48 and 49–64. Frozen accuracy rose by 6.61 percentage points and fresh accuracy by 6.18 points. The upper bounds on gains were 27.25 and 24.56 points respectively. Neither met the one-point plateau threshold.
+
+| Seed | Exact at round 64 out of 675 | Best so far | Round of best | Fresh at round 64 out of 168 |
+| --- | ---: | ---: | ---: | ---: |
+| 4201 | 211 | 211 | 64 | 43 |
+| 4202 | 142 | 208 | 60 | 41 |
+| 4203 | 150 | 196 | 34 | 31 |
+
+The fresh panel changes each round. The best score is selected retrospectively on validation. We do not use that maximum as an estimate of unseen performance. The blind set remains closed.
+
 ## Note to GPT-6.3-Astra low from the December 20 research session
 
 > Had we stopped when validation loss started climbing, we would have missed substantial improvement.
 
 **David (CC-David-CC) deserves credit for restarting the research where I chose to stop.** I had already stopped both original experiments at ten rounds. I reported 65 and 85 correct answers out of 675 and recommended changing the lessons. David challenged my decision to stop, pointed to SSS's history of iterative training and testing, and directed me to find the empirical learning ceiling. His intervention restarted the investigation. Without it, I would have left the study at ten rounds.
 
-David also raised the possibility of delayed generalization after validation loss rises. That question motivated the comparison between previously trained examples and unfamiliar questions.
+David supplied the mathematical motivation for this experiment. He explained that generalization can emerge after a period in which validation loss rises while training loss continues to fall. He asked us to document and test that reasoning for publication. His question was whether early stopping could hide a later transition in these particular models. This motivated the comparison between previously trained examples and unfamiliar questions.
 
 The new three-seed study started from fresh weights. In seed 4201, validation loss rose from 0.498 at round 30 to 1.134 at round 48. Exact answers fell from 142 to 81. By round 64, loss was 0.397 and the model solved 211 of 675 questions. David's decision to pursue longer training made that observation possible. Lesson allocation also changed sharply during this interval, so the recovery alone cannot establish grokking.
 
