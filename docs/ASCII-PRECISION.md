@@ -2,6 +2,31 @@
 
 The 30M reference trainer uses FP32 weights with BF16 mixed computation. The larger ASCII MoE host uses the same optimizer precision. These measurements concern the dense model only.
 
+## Q1 through Q8 on the same frozen questions
+
+![Weight storage and exact answers at each width](benchmarks/q4-study/widths256.svg)
+
+[Per-skill results for all three seeds](benchmarks/q4-study/widths256.csv) cover 567 combinations of skill, format and checkpoint. Each converted model started from its original 30.48M dense round 256 checkpoint. The FP32-weight baseline reproduced every recorded answer classification. All formats ran through the same BF16-autocast evaluator. Each of the 675 questions requires an exact answer.
+
+Q4 matched the mean control score of 408.67 but changed 12 correctness decisions per seed on average. Q3 averaged 407 with 29 changed decisions. Q7 scored highest at 410.67. A two-answer difference on three checkpoints does not demonstrate that quantizing improves accuracy. Q1 and Q2 suffered large drops with this conversion recipe. Training at low precision is a separate experiment.
+
+Q1 stores one sign per weight and a mean absolute value per 32 entries. Q2 through Q8 use signed symmetric rounding with an absolute maximum scale per 32 entries, keeping zero explicit. Q2 thus has three representable values. All scales and normalization weights remain FP32. Each scale adds one bit per matrix entry on average. Payload size counts the packed codes, scales and unquantized parameters. No timing claim follows from this reference conversion. The loss column repeats the checkpoint-wide validation loss on each skill row.
+
+Generate the three private width reports next to dense256.json produced by the plateau command. The trusted original checkpoints require matching SHA-256 sidecars. Use NumPy with the PyTorch host.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+for seed in 4201 4202 4203
+do
+  python3 -m sss_integration.ascii_widths "$BANK" "$CHECKPOINTS/dense${seed}r256/checkpoint.pt" > "$OUT/widths$seed.json"
+done
+python3 -m sss.suites.ascii_school.width_report "$OUT" docs/benchmarks/q4-study/widths256.csv
+```
+
+## Packed accumulation experiments
+
+Use the same matched update protocol with q4-both, q4-sum8, q4-sum4, q1-bf16 and q1-sum4. All use BF16 moment storage and full-model expansion. The sums are stored between microbatches. For packed sums the previous sum is unpacked, added to the new contribution in FP32, then rounded and repacked after each microbatch. Global norm clipping and AdamW use expanded values. Q1 uses deterministic sign projection with mean magnitude per 32 weights. Q4 uses the existing direct stochastic projection. Differences across weight formats also include this rounding difference.
+
 ## What changed across three seeds
 
 ![Exact answers and memory for four matched continuations](benchmarks/q4-study/comparison.svg)

@@ -40,13 +40,16 @@ class LowState:
         else:
             self.acc[p] = grad.to(self.dtype)
 
+    def read(self, p, consume=False):
+        return self.acc.pop(p) if consume else self.acc[p]
+
     @torch.no_grad()
     def step(self, stream=None):
         if len(self.acc) != len(self.params):
             raise ValueError("Missing gradients")
         norms = torch.stack(
             [
-                torch.linalg.vector_norm(self.acc[p], dtype=torch.float32)
+                torch.linalg.vector_norm(self.read(p), dtype=torch.float32)
                 for p in self.params
             ]
         )
@@ -60,7 +63,7 @@ class LowState:
                 group["params"] = [p]
                 if stream is not None:
                     stream.open_weight(p)
-                p.grad = self.acc.pop(p).float().mul_(scale)
+                p.grad = self.read(p, True).float().mul_(scale)
                 self.convert(p, torch.float32)
                 self.opt.step()
                 p.grad = None

@@ -134,7 +134,11 @@ def run(args):
     pointer = root / "head.json"
     if (mode or update) and not pointer.exists():
         raise ValueError("Prepare a separate research fork first")
-    if precision in study.Q4_MODES:
+    if precision in study.BINARY:
+        from sss_integration.ascii_packed import Binary
+
+        h.q4 = Binary(h.net, args.seed)
+    elif precision in study.Q4_MODES:
         from sss_integration.ascii_q4 import Q4
 
         h.q4 = Q4(
@@ -142,7 +146,11 @@ def run(args):
         )
 
     def bind_state(fresh):
-        if precision in study.LOW_STATE:
+        if precision in study.PACKED_SUMS:
+            from sss_integration.ascii_packed import PackedSums
+
+            h.low_state = PackedSums(h.opt, study.PACKED_SUMS[precision], fresh=fresh)
+        elif precision in study.LOW_STATE:
             from sss_integration.ascii_low_state import LowState
 
             h.low_state = LowState(h.opt, *study.LOW_STATE[precision], fresh=fresh)

@@ -416,8 +416,8 @@ class Host:
                 nll += float(loss.detach())
                 del loss, out
             if hasattr(self, "low_state"):
-                if q4 is None or q4.mode != "q4-direct":
-                    raise ValueError("Only direct Q4 replay supports low state")
+                if q4 is None or q4.mode not in ("q4-direct", "q1-direct"):
+                    raise ValueError("Expected a directly packed weight representation")
                 self.low_state.step(
                     blocks if blocks is not None and blocks.stream else None
                 )
