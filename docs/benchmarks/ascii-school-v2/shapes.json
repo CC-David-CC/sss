@@ -1,0 +1,608 @@
+[
+  {
+    "tree_id": "27553758edc315102d2452a6893b1bf51f6c796211c5d42b46a17ed93f215fed",
+    "policy_id": "f4abd2e6acf561d9e95251d56efde8eef97e61b35bccfadbdfeabd4b41e03b14",
+    "state": "round_budget_exhausted",
+    "initial": "813bcd45948788c8e1e1099830c2ce40b9fb2442504c1db656f285b830f0773e",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2300,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 9.894,
+        "peak_bytes": 41445653504,
+        "candidate": "65607ca701247149c2245ff7bcdc832253229b2066088a189a2dfe56d78613f1"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "thin14",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        8,
+        1024,
+        4864,
+        16,
+        14,
+        8,
+        2
+      ]
+    },
+    "parameters": 1933853696,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 9.894,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 41445653504
+  },
+  {
+    "tree_id": "810565a50994be775317880153d36dc2d494e535988b596a22ebef6cbd9024f2",
+    "policy_id": "0f61e5c4313c5ffcb5415b179fee26717b8024e70409989eba97dc6fe7248b6f",
+    "state": "round_budget_exhausted",
+    "initial": "2a4b98c3f1a4428b8da17a31c246eed21f9bb1f4df63ded0411fb0c44c56090e",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2912,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 11.462,
+        "peak_bytes": 50197638144,
+        "candidate": "96b826886c5baeb5880580a59926df105f3e3f8e3986cdfc49fced41b6409cf8"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "wide",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        8,
+        1280,
+        4864,
+        16,
+        8,
+        10,
+        2
+      ]
+    },
+    "parameters": 2422560000,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 11.462,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 50197638144
+  },
+  {
+    "tree_id": "d49ffb1170ec1779e205b29f10db47ec9c42484df8f0f60e59d011f6c4632724",
+    "policy_id": "121beb17203dea60fc85f7e7d19846bd43d3c667a7c0fc4a015582475bd48c3b",
+    "state": "round_budget_exhausted",
+    "initial": "2a4b98c3f1a4428b8da17a31c246eed21f9bb1f4df63ded0411fb0c44c56090e",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2431,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 11.723,
+        "peak_bytes": 50565909504,
+        "candidate": "b3017a87eb80db0c9b5df8547fb5ce77f38ca53c375449d1a38212d3fad77533"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "wide14",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        8,
+        1280,
+        4864,
+        16,
+        14,
+        10,
+        2
+      ]
+    },
+    "parameters": 2422560000,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 11.723,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 50565909504
+  },
+  {
+    "tree_id": "7c669e494e656844b75618c948955405a2c793d688ad935a79693338ef5b1c9d",
+    "policy_id": "c9fb461c84c51f78bbdc23cce87af64ed9608e0e678283918449de31650ad4bc",
+    "state": "round_budget_exhausted",
+    "initial": "f537915e275aabf32214565b5f851df1343c50d5d9963393d0d9d5fe5ebb06ea",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2320,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 14.337,
+        "peak_bytes": 61535282176,
+        "candidate": "ae0c2a5521350a7e1271edbaaab8b6d0ef065050417722a132875f784dbcdc93"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "baseline",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        12,
+        1024,
+        4864,
+        16,
+        8,
+        8,
+        2
+      ]
+    },
+    "parameters": 2900714496,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 14.337,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 61535282176
+  },
+  {
+    "tree_id": "602a521cd99753e4d1874b127f1f1e5981815325e58385b4e90b6bc5b533bfbd",
+    "policy_id": "56537226615084bedbd972cfd8bf286e887cb2b22a034b41d759e79e7a8d2dfd",
+    "state": "round_budget_exhausted",
+    "initial": "f537915e275aabf32214565b5f851df1343c50d5d9963393d0d9d5fe5ebb06ea",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2170,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 14.702,
+        "peak_bytes": 61985571840,
+        "candidate": "2cd77e8bdbf4ddd961d9388caaf9a1916c2c346759efc08f6535a3d3ae03c699"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "baseline14",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        12,
+        1024,
+        4864,
+        16,
+        14,
+        8,
+        2
+      ]
+    },
+    "parameters": 2900714496,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 14.702,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 61985571840
+  },
+  {
+    "tree_id": "9286378770122f995f71791fe239a5ae46bdad5f624e58c6291efeedbb842ae7",
+    "policy_id": "fb5b147b7b7502eaa4819d2106e979334bfb69eb8532afa532c9e8864e17ef98",
+    "state": "round_budget_exhausted",
+    "initial": "a1d897117f891bd943c4561efae7f4485dec95ffd8172aec15d70a6e323f3566",
+    "validation_cases": 675,
+    "initial_correct": 0,
+    "lessons": 512,
+    "steps": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "protected_lost": 0,
+        "hits": 2094,
+        "labels": 14121,
+        "practice_digest": "59dcdbb7786cd34fa1f4be43d2db146bac91af2338bf2ea22b0ead9dd8a2e917",
+        "steps": 16,
+        "training_tokens": 84911,
+        "training_targets": 10656,
+        "train_seconds": 17.055,
+        "peak_bytes": 75112313856,
+        "candidate": "6a701eb318f2969c1d4053f3177c58ea81aef0a605943afc7ac94d56f116e7e4"
+      }
+    ],
+    "by_skill": {
+      "ascii.alphabet": 0,
+      "ascii.brackets": 0,
+      "ascii.copy": 0,
+      "ascii.count": 0,
+      "ascii.equal": 0,
+      "ascii.list_item": 0,
+      "ascii.lookup": 0,
+      "ascii.math": 0,
+      "ascii.needle": 0,
+      "ascii.path_check": 0,
+      "ascii.prefix_suffix": 0,
+      "ascii.primer": 0,
+      "ascii.read": 0,
+      "ascii.repeat": 0,
+      "ascii.revision": 0,
+      "ascii.story": 0,
+      "ascii.tool_box": 0,
+      "ascii.tool_pair": 0,
+      "ascii.variable": 0,
+      "ascii.weather": 0,
+      "ascii.wildcard": 0
+    },
+    "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+    "skill_bank": "51dad1aa2b94733335c815e965cb9322c0c70d9a0f970c975ccb19c69a96fc76",
+    "spec": {
+      "batch": 32,
+      "budget": 1024,
+      "codec": "ascii-v2",
+      "examples": 512,
+      "lr": 0.00015,
+      "optimizer": "fused-adamw-v1",
+      "profile": "large",
+      "retention": "measurement_only",
+      "rounds": 1,
+      "seed": 4201,
+      "shape": [
+        12,
+        1280,
+        4864,
+        16,
+        8,
+        10,
+        2
+      ]
+    },
+    "parameters": 3633757440,
+    "final_retrieval": {
+      "path_check_value": [
+        0,
+        16
+      ],
+      "path_check_missing": [
+        0,
+        8
+      ],
+      "path_check_loop": [
+        0,
+        8
+      ],
+      "needle_value": [
+        0,
+        30
+      ],
+      "needle_missing": [
+        0,
+        5
+      ]
+    },
+    "total_train_seconds": 17.055,
+    "training_tokens": 84911,
+    "train_targets": 10656,
+    "max_cuda_allocated": 75112313856
+  }
+]
