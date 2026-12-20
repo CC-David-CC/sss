@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 from sss_integration.ascii_q4 import unpack
+from sss.suites.ascii_school.interventions import LOW_STATE
 from sss_integration.ascii_school_cuda import Small, PROFILES, identity, load_checkpoint
 
 
@@ -33,7 +34,7 @@ def inspect(path, mode, trial):
     master = q.get("master", {})
     if mode.startswith("q4-"):
         if (
-            q.get("mode") != mode
+            q.get("mode") != ("q4-direct" if mode in LOW_STATE else mode)
             or set(codes) != required
             or required.intersection(state)
             or set(master) != (required if mode == "q4-master" else set())

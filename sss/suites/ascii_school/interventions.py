@@ -4,8 +4,19 @@ from math import cos, pi
 from sss.records import digest
 
 TABLES = ("reuse", "independent")
-Q4_MODES = ("q4-master", "q4-direct")
-UPDATES = Q4_MODES + ("constant", "quarter", "cosine", "batch64", "no-decay")
+LOW_STATE = {
+    "q4-recompute": (True, True),
+    "q4-stream": (True, True),
+    "q4-serial": (False, False),
+    "q4-grad": (True, False),
+    "q4-moments": (False, True),
+    "q4-both": (True, True),
+}
+Q4_MODES = ("q4-master", "q4-direct", *LOW_STATE)
+RATES = {"double": 2.0, "half": 0.5, "eighth": 0.125, "sixteenth": 0.0625}
+UPDATES = (
+    Q4_MODES + tuple(RATES) + ("constant", "quarter", "cosine", "batch64", "no-decay")
+)
 
 
 def boundary(mode):
@@ -24,6 +35,8 @@ def contract(parent, mode):
 def multiplier(mode, step):
     if mode not in UPDATES or step <= 256 * 64:
         raise ValueError("Expected an update after the parent checkpoint")
+    if mode in RATES:
+        return RATES[mode]
     if mode == "quarter" or mode in Q4_MODES:
         return 0.25
     if mode == "cosine":

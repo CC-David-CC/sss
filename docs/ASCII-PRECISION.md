@@ -78,3 +78,32 @@ python3 -m sss_integration.ascii_quant_replay "$BANK" "$GGML_LIBRARY" "$OUT/quar
 ```
 
 Here PARENT is the original round-256 checkpoint and OUT contains the paired control branches. Replay requires a matching candidate digest and identical original frozen decisions before writing any round's aggregate scores. Blind questions remain unscored.
+
+## Isolating the cost of expanding weights
+
+[Matched allocation receipts](benchmarks/q4-study/phases258.csv) cover seed 4201 and two updates of 64 optimizer steps each following round 256. All seven branches target direct Q4 at the quarter rate. The last two branches ran in a new process for round 258. Each row uses decimal MB of allocated CUDA tensors, rounded to the nearest MB. Driver memory, allocator reserves, other processes, checkpoint loading and startup are outside this measurement.
+
+| Method | Round 257 training | Round 258 training | Round 257 including scoring |
+| --- | ---: | ---: | ---: |
+| Ordinary direct Q4 | 1128 | 1128 | 1128 |
+| Serial AdamW, FP32 state | 1127 | 1128 | 1127 |
+| BF16 gradient sums | 1063 | 1063 | 1063 |
+| BF16 moments | 995 | 999 | 995 |
+| Both BF16 changes | 932 | 931 | 932 |
+| Both plus activation recomputation | 501 | 500 | 501 |
+| Both plus recomputation and one block expanded | 399 | 399 | 440 |
+
+Serial AdamW updates one parameter tensor at a time after global clipping. The gradient experiment rounds each contribution and accumulated sum to BF16. The moments experiment stores the first and second moments in BF16 between steps. Each tensor update still uses FP32 arithmetic. The recomputation branch repeats each transformer block during backpropagation. The streaming branch also unpacks just the current block's matrices while retaining the tied embedding and small normalization parameters. Evaluation and the final weight digest still use expanded weights. The training receipt includes the final expansion for that digest. Earlier receipts recorded the maximum for the entire round and training alone. Blank evaluation-only peaks indicate unavailable measurements.
+
+The last three branches produced identical SHA-256 candidate digests within each round. Expanding just one block saved 20.3% versus recomputation with all blocks expanded on the first round. Exact scores across the last three were 436 then 445. This short check establishes agreement on this trajectory. Shared GPU timings do not establish a speed advantage.
+
+Use the continuation commands in [the reliability protocol](ASCII-RELIABILITY.md) for each of the seven mode names in the CSV. Stop at 257 and resume to 258 for q4-recompute and q4-stream. Generate the matched report with the commands below. The report requires identical candidate hashes for the three BF16 branches, equal parent histories and matched selections and evaluation panels.
+
+```sh
+python3 -m unittest sss_tests.test_phase_report sss_integration.test_ascii_low_state
+python3 -m sss.suites.ascii_school.phase_report "$ROOT" 4201 258 > phase258.json
+```
+
+## Learning rate follow-up
+
+The dense control warms up for 64 steps to 0.00055. All rate probes branch at round 256 with identical AdamW history and balanced practice. The constant, half, quarter, eighth, sixteenth and double modes use 0.00055, 0.000275, 0.0001375, 0.00006875, 0.000034375 and 0.0011 respectively. These continuation tests cannot tell us which rate is best from initialization. Compare fresh and familiar answers, loss and stable counts alongside endpoint accuracy. A low forgetting rate alone can also indicate a model that rarely changes.

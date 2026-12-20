@@ -28,6 +28,12 @@ class Intervention(unittest.TestCase):
         with self.assertRaises(ValueError):
             multiplier("quarter", start)
         for step in (start + 1, start + 64, start + 32 * 64, start + 64 * 64):
+            for name, factor in zip(
+                ("double", "half", "eighth", "sixteenth"),
+                (2, 0.5, 0.125, 0.0625),
+                strict=True,
+            ):
+                self.assertEqual(multiplier(name, step), factor)
             self.assertEqual(multiplier("constant", step), 1)
             self.assertEqual(multiplier("quarter", step), 0.25)
         self.assertAlmostEqual(multiplier("cosine", start + 16 * 64), 0.625)

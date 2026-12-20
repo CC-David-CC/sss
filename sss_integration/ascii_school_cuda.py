@@ -373,6 +373,10 @@ class Host:
         run.mkdir(mode=0o700)
         self.net.train()
         q4 = getattr(self, "q4", None)
+        blocks = getattr(self, "blocks", None)
+        if blocks is not None and blocks.stream:
+            for p in q4.params.values():
+                p.data = p.new_empty(0)
         tracked = [layer for layer in self.net.layers if isinstance(layer, Block)]
         for layer in tracked:
             layer.usage = RouteUsage()
@@ -382,7 +386,9 @@ class Host:
         nll = labels = tokens = 0
         size = request["batch_size"]
         for i in range(0, len(examples), size):
-            if q4 is not None:
+            if blocks is not None and blocks.stream:
+                blocks.open_weight(self.net.embed.weight)
+            elif q4 is not None:
                 q4.expand()
             selected = examples[i : i + size]
             pairs = [
@@ -399,7 +405,7 @@ class Host:
             for batch in batches(pairs, self.args.budget):
                 x, y = materialize([v for _, v in batch], "cuda")
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    out = self.net(x)
+                    out = self.net(x) if blocks is None else blocks.forward(x)
                     loss = F.cross_entropy(
                         out.flatten(0, 1),
                         y.flatten(),
@@ -409,13 +415,20 @@ class Host:
                 (loss / count).backward()
                 nll += float(loss.detach())
                 del loss, out
-            nn.utils.clip_grad_norm_(
-                self.net.parameters(), 1.0, foreach=True, error_if_nonfinite=True
-            )
-            if q4 is not None:
-                q4.before_step()
-            self.opt.step()
-            if q4 is not None:
+            if hasattr(self, "low_state"):
+                if q4 is None or q4.mode != "q4-direct":
+                    raise ValueError("Only direct Q4 replay supports low state")
+                self.low_state.step(
+                    blocks if blocks is not None and blocks.stream else None
+                )
+            else:
+                nn.utils.clip_grad_norm_(
+                    self.net.parameters(), 1.0, foreach=True, error_if_nonfinite=True
+                )
+                if q4 is not None:
+                    q4.before_step()
+                self.opt.step()
+            if q4 is not None and (blocks is None or not blocks.stream):
                 q4.encode()
             self.step += 1
             if self.step % 16 == 0:

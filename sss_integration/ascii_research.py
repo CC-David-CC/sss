@@ -146,7 +146,9 @@ def run(args):
         if update in study.Q4_MODES:
             from sss_integration.ascii_q4 import Q4
 
-            h.q4 = Q4(h.net, update, args.seed)
+            h.q4 = Q4(
+                h.net, "q4-direct" if update in study.LOW_STATE else update, args.seed
+            )
         if "q4" in state:
             missing = h.net.load_state_dict(state["weights"], strict=False)
             if set(missing.missing_keys) != set(h.q4.params) or missing.unexpected_keys:
@@ -155,6 +157,14 @@ def run(args):
         else:
             h.net.load_state_dict(state["weights"])
         h.opt.load_state_dict(state["optimizer"])
+        if update in study.LOW_STATE:
+            from sss_integration.ascii_low_state import LowState
+
+            h.low_state = LowState(h.opt, *study.LOW_STATE[update])
+            if update in ("q4-recompute", "q4-stream"):
+                from sss_integration.ascii_stream import Blocks
+
+                h.blocks = Blocks(h.net, h.q4, h.low_state, update == "q4-stream")
         if update == "no-decay":
             h.opt.param_groups[0]["weight_decay"] = 0.0
         h.step, h.round = meta["step"], meta["round"]
@@ -232,6 +242,8 @@ def run(args):
             None,
         )
         receipt = json.loads((path / "training.json").read_bytes())
+        training_peak = torch.cuda.max_memory_allocated()
+        torch.cuda.reset_peak_memory_stats()
         hits, nll = score(h.net, validation, args.budget)
         last = assess(set(hits))
         fresh = list(probe(h, h.round, excluded))
@@ -269,7 +281,9 @@ def run(args):
             seconds=meta["seconds"],
             training_tps=receipt["tokens"] / receipt["seconds"],
             decode_tps=decode(h.net),
-            peak=torch.cuda.max_memory_allocated(),
+            training_peak=training_peak,
+            evaluation_peak=torch.cuda.max_memory_allocated(),
+            peak=max(training_peak, torch.cuda.max_memory_allocated()),
             protected_lost=len(last["regressed_ids"]),
             qualified=False,
         )
