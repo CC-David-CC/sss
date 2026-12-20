@@ -40,3 +40,13 @@ done
 Increase the observation boundary to continue. The research controller uses SSS lesson admission, mixed selection and individual validation decisions without calling the promotion pathway. It never scores blind cases. Each checkpoint includes the optimizer, lesson positions, protected passes, previous answers and contract. It alternates two slots and preserves the highest exact score. The research schedule warms up for 64 updates and then holds the learning rate constant.
 
 Each round checks eight bank-excluded examples per skill. The deterministic probe stream is shared across seeds. Random probes can recur across rounds. The loss is mean cross entropy per supervised token. Training seconds include updates only. Decode speed uses 32 greedy, batch-one steps after two warmup tokens, with the full prefix recomputed on each step. This measures the research host without PCC caching.
+
+## First 32 rounds
+
+[Exact scores and losses](benchmarks/dense32/curves.svg) · [Per-round data](benchmarks/dense32/rounds.csv) · [Per-skill results](benchmarks/dense32/skills.csv) · [Statistical check](benchmarks/dense32/decisions.json)
+
+The 30,482,944-parameter dense model reached 70, 86 and 148 exact answers on the 675-question panel for seeds 4201 through 4203. Every parameter participates in the dense forward pass. Mean accuracy rose 3.98 percentage points on the fixed panel and 4.61 points on fresh probes between rounds 17–24 and 25–32. Neither series meets the plateau rule.
+
+Seed 4201 passed 142 questions in round 30 and 62 in round 31. The number of repeat-pattern lessons jumped to 1,024 out of 2,048 when that skill crossed the gate. A separate control uses the same starting seeds and `--balanced` to distribute lessons evenly. Use independent checkpoint directories. Compare candidate hashes before the first changed selection.
+
+To generate the charts from an aggregate study file, use `python3 -m sss.suites.ascii_school.curves private/metrics-32.json private/charts32`.

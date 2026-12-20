@@ -1,0 +1,65 @@
+"""Curve exports require paired, finite, aggregate data."""
+
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree
+from sss.suites.ascii_school.curves import export, points
+
+
+class Curves(unittest.TestCase):
+    def setUp(self):
+        self.study = dict(
+            initial=["a", "b", "c"],
+            looks=[],
+            observations=[
+                [
+                    dict(
+                        round=1,
+                        exact=i,
+                        fresh=i,
+                        skills={"ascii.count": i},
+                        fresh_skills={"count": i},
+                        fresh_panel="same",
+                        tokens=5000,
+                        seconds=1,
+                        peak=1024,
+                        retained=0,
+                        lost=0,
+                        gained=i,
+                        protected_lost=0,
+                        training_tps=5000,
+                        decode_tps=100,
+                        validation_loss=2,
+                        fresh_loss=2,
+                        train_loss=3,
+                        secret="private_fixture",
+                    )
+                ]
+                for i in range(3)
+            ],
+        )
+
+    def test_outputs(self):
+        with TemporaryDirectory() as d:
+            dest = Path(d) / "study"
+            export(self.study, dest)
+            ElementTree.parse(dest / "curves.svg")
+            for p in dest.iterdir():
+                self.assertNotIn("private_fixture", p.read_text())
+            with (dest / "rounds.csv").open() as f:
+                self.assertEqual(len(list(csv.DictReader(f))), 3)
+
+    def test_mismatch(self):
+        for key, value in [
+            ("fresh_panel", "wrong"),
+            ("decode_tps", float("nan")),
+            ("fresh", 10),
+        ]:
+            row = self.study["observations"][1][0]
+            before = row[key]
+            row[key] = value
+            with self.assertRaises(ValueError):
+                list(points(self.study))
+            row[key] = before

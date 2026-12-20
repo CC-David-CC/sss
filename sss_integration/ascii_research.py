@@ -87,6 +87,8 @@ def run(args):
     contract = digest(
         [guard.policy_id, "research-only-v1", h.initial, "constant-warm64"]
     )
+    if args.balanced:
+        contract = digest([contract, "uniform-skill-v1"])
     pointer = root / "head.json"
     if pointer.exists():
         head = json.loads(pointer.read_bytes())
@@ -135,7 +137,11 @@ def run(args):
             raise RuntimeError("Disk reserve")
         torch.cuda.reset_peak_memory_stats()
         focus = sorted(set(last["weak_skills"]) | set(last["regressed_skills"]))
-        ids = guard._select(pools, focus, cursors, [])
+        # Uniform control retains exactly the same pool order before the first
+        # qualifying skill, then isolates the effect of adaptive replay.
+        ids = guard._select(
+            pools, sorted(pools) if args.balanced else focus, cursors, []
+        )
         path = root / f"r{h.round + 1:06d}"
         if path.exists():
             path.rename(root / (path.name + ".partial-" + str(time.time_ns())))
@@ -223,4 +229,7 @@ if __name__ == "__main__":
     torch.use_deterministic_algorithms(True)
     torch.cuda.set_per_process_memory_fraction(0.12)
     torch.set_num_threads(2)
+    p.add_argument(
+        "--balanced", action="store_true", help="Uniform skill allocation control"
+    )
     run(p.parse_args())
