@@ -79,3 +79,27 @@ class Curves(unittest.TestCase):
         self.assertEqual(
             [r["first_changed"] for r in compare(self.study, b)], [1, None, None]
         )
+
+    def test_token_budget_uses_latest_affordable_round(self):
+        from copy import deepcopy
+        from sss.suites.ascii_school.paired import compare
+
+        for rows in self.study["observations"]:
+            rows[0].update(selection="same", candidate="a")
+            rows.append(dict(rows[0], round=2, tokens=10000))
+        b = deepcopy(self.study)
+        for rows in b["observations"]:
+            rows[1].update(selection="changed", tokens=10001)
+        self.assertEqual(
+            [r["under_budget_round"] for r in compare(self.study, b)], [1] * 6
+        )
+
+    def test_paired_window(self):
+        from sss.suites.ascii_school.paired import skill_changes
+
+        for rows in self.study["observations"]:
+            rows[0].update(selection="same", candidate="a")
+        with self.assertRaises(ValueError):
+            skill_changes(self.study, self.study, 2)
+        rows = skill_changes(self.study, self.study, 1)
+        self.assertEqual([r["balanced_fresh"] for r in rows], [0, 1, 2])

@@ -117,3 +117,19 @@ On llm-60, the 902,784-parameter routed fixture matched uninterrupted training t
 For a large run, pass `--profile baseline --scratch PATH --moments PATH` to the research driver. Use private, distinct directories per seed and arm. The other supported MoE profiles are wide, wide14, thin14, baseline14 and large. Use a 1,024 padded token microbatch budget with 32 examples accumulated per optimizer step. The full-weight MoE writes a checkpoint at the requested observation boundary. Intermediate metrics are recorded every round. An interruption between checkpoints requires replay from the last durable checkpoint.
 
 Preserve the entire run directory including head.json, round manifest, both net shards and the Adam shard with sidecars. Verify all three files on durable storage before removing any temporary copies. A RAM-backed moments directory is temporary. Restore shards to their respective directories before continuing with a higher observation boundary and identical arguments. Allow space for a new complete checkpoint alongside the old one or stage it separately after a verified archive. The resume path validates the manifest, per-shard digests, research state, model identity, optimizer coverage and step, and frozen answer IDs. Research checkpoints remain outside promotion.
+
+### Two schedules across three seeds through round 64
+
+[Learning curves](benchmarks/uniform64/curves.svg), [paired scores](benchmarks/uniform64/paired.csv) and [skill comparisons](benchmarks/uniform64/trailing.csv).
+
+| Seed | Original / 675 | Balanced / 675 | Fresh original / 168 | Fresh balanced / 168 | Original tokens | Balanced round within budget | Balanced tokens within budget | Balanced / 675 within budget |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4201 | 211 | 300 | 43 | 81 | 20,085,546 | 58 | 19,827,507 | 289 |
+| 4202 | 142 | 305 | 41 | 80 | 18,071,878 | 52 | 17,776,283 | 286 |
+| 4203 | 150 | 317 | 31 | 79 | 18,693,122 | 54 | 18,459,778 | 298 |
+
+All balanced runs used 21,878,567 transcript tokens at round 64. To check whether longer examples explain the gain, use the last balanced round within each original token budget, regardless of its score. All three still improved. Fresh probes change by round, so only compare paired fresh results at equal rounds.
+
+Across rounds 57–64, fresh copy accuracy rose from 13 to 130 correct out of 192 attempts, weather from 20 to 132, and parallel tool matching from 37 to 150. Repetition fell from 192 to 189 and arithmetic from 6 to 2. Table lookup scored zero in both arms. Each panel is reused across seeds. These are correlated observations, not 192 independent questions. The balanced study is still improving, with a mean gain of 10.15 percentage points frozen and 10.13 fresh between rounds 33–48 and 49–64.
+
+Generate paired.csv with the earlier command using the 64-round reports. Add `--skills 8` to generate trailing.csv. The next balanced continuation adds the same familiar practice diagnostic as the original arm starting at round 65.
