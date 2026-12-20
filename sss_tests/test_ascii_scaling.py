@@ -22,3 +22,21 @@ class Scaling(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 plan(**opts)
+
+    def test_published_figure(self):
+        from pathlib import Path
+        from xml.etree import ElementTree
+        from sss.suites.ascii_school.scaling_chart import chart
+
+        data = chart()
+        ElementTree.fromstring(data)
+        self.assertEqual(
+            data,
+            (
+                Path(__file__).resolve().parents[1] / "docs/benchmarks/scaling.svg"
+            ).read_text(),
+        )
+        for n in (21, 100, 500, 1000):
+            self.assertIn(format(plan(n)["examples_to_match_mean"], ","), data)
+        for n in (10, 50):
+            self.assertIn(format(plan(21, steps=n)["independent_chain"], ".1%"), data)

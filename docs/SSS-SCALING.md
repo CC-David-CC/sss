@@ -1,5 +1,17 @@
 # From ASCII School to larger SSS systems
 
+**At 99% success per step, about one in ten ten-step tasks fails** if every step is required, steps succeed independently and there are no retries. For a WordCraft workflow, opening the correct file, editing it, saving and checking the result all matter. Measure whether the user gets the intended document at the end.
+
+![Projected practice volume for 21 to 1,000 skills and whole-workflow success for 95%, 99% and 99.9% reliable steps](benchmarks/scaling.svg)
+
+| Success per step | 5 steps | 10 steps | 20 steps | 50 steps |
+| ---: | ---: | ---: | ---: | ---: |
+| 95% | 77.4% | 59.9% | 35.8% | 7.7% |
+| 99% | 95.1% | 90.4% | 81.8% | 60.5% |
+| 99.9% | 99.5% | 99.0% | 98.0% | 95.1% |
+
+Compute each row as `per_step_success ** required_steps`. Estimate practice volume as `ceil(skills * 2048 / 21)`. Both are projections. The study has measured 21 skills so far. Regenerate the [figure](benchmarks/scaling.svg) from the repository root with `python3 -m sss.suites.ascii_school.scaling_chart`.
+
 This is a living interpretation of [the learning study](ASCII-CEILING.md). Each entry separates measured behavior, implications for a larger system and a test that could change the recommendation. No parameter count or token budget guarantees mastery.
 
 ## Round 64 and the first round 128 continuation

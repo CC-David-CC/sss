@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980" width="1000" height="980" font-family="DejaVu Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">SSS curriculum size and workflow reliability</title>
+<desc id="desc">At constant average exposure, 100 skills need 9,753 examples per round. Ten independent steps at 99 percent reliability succeed together 90.4 percent of the time.</desc>
+<rect width="1000" height="980" rx="18" fill="#f3f7f8"/>
+<text x="46" y="45" font-size="16" fill="#006e67" font-weight="700" text-anchor="start">SSS   /   ASCII SCHOOL     •     PLANNING ESTIMATES</text>
+<text x="46" y="94" font-size="36" fill="#142e44" font-weight="700" text-anchor="start">How much practice keeps pace?</text>
+<text x="46" y="130" font-size="20" fill="#476276" font-weight="400" text-anchor="start">At 2,048 examples across 21 skills, each skill gets about 98 examples per round.</text>
+<text x="46" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">SKILLS</text>
+<text x="188" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">EXAMPLES PER ROUND AT THE SAME AVERAGE EXPOSURE</text>
+<text x="46" y="225" font-size="22" fill="#142e44" font-weight="700" text-anchor="start">21</text>
+<rect x="188" y="202" width="13.23" height="28" rx="4" fill="#006e67"/>
+<text x="217.22997416020672" y="224" font-size="21" fill="#006e67" font-weight="700" text-anchor="start">2,048</text>
+<text x="46" y="276" font-size="22" fill="#142e44" font-weight="700" text-anchor="start">100</text>
+<rect x="188" y="253" width="63.00" height="28" rx="4" fill="#006e67"/>
+<text x="267.00387596899225" y="275" font-size="21" fill="#006e67" font-weight="700" text-anchor="start">9,753</text>
+<text x="46" y="327" font-size="22" fill="#142e44" font-weight="700" text-anchor="start">500</text>
+<rect x="188" y="304" width="315.00" height="28" rx="4" fill="#006e67"/>
+<text x="519.0" y="326" font-size="21" fill="#006e67" font-weight="700" text-anchor="start">48,762</text>
+<text x="46" y="378" font-size="22" fill="#142e44" font-weight="700" text-anchor="start">1,000</text>
+<rect x="188" y="355" width="630.00" height="28" rx="4" fill="#006e67"/>
+<text x="834.0" y="377" font-size="21" fill="#006e67" font-weight="700" text-anchor="start">97,524</text>
+<text x="46" y="429" font-size="18" fill="#476276" font-weight="400" text-anchor="start">This estimates examples only. Longer lessons and shared skills change the compute cost.</text>
+<path d="M46 460H954" stroke="#bcced3" stroke-width="2"/>
+<text x="46" y="515" font-size="34" fill="#142e44" font-weight="700" text-anchor="start">How often does the whole task succeed?</text>
+<text x="46" y="552" font-size="20" fill="#476276" font-weight="400" text-anchor="start">Each step must succeed. The curves assume independent steps and no retries.</text>
+<path d="M118 852.0H818" stroke="#c5d4da"/>
+<text x="102" y="858.0" font-size="16" fill="#476276" font-weight="400" text-anchor="end">0%</text>
+<path d="M118 788.5H818" stroke="#c5d4da"/>
+<text x="102" y="794.5" font-size="16" fill="#476276" font-weight="400" text-anchor="end">25%</text>
+<path d="M118 725.0H818" stroke="#c5d4da"/>
+<text x="102" y="731.0" font-size="16" fill="#476276" font-weight="400" text-anchor="end">50%</text>
+<path d="M118 661.5H818" stroke="#c5d4da"/>
+<text x="102" y="667.5" font-size="16" fill="#476276" font-weight="400" text-anchor="end">75%</text>
+<path d="M118 598.0H818" stroke="#c5d4da"/>
+<text x="102" y="604.0" font-size="16" fill="#476276" font-weight="400" text-anchor="end">100%</text>
+<text x="118" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">0</text>
+<text x="258" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">10</text>
+<text x="398" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">20</text>
+<text x="538" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">30</text>
+<text x="678" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">40</text>
+<text x="818" y="882" font-size="18" fill="#476276" font-weight="400" text-anchor="middle">50</text>
+<text x="468" y="915" font-size="18" fill="#142e44" font-weight="700" text-anchor="middle">Required steps</text>
+<polyline points="118,598.00 132,598.25 146,598.51 160,598.76 174,599.01 188,599.27 202,599.52 216,599.77 230,600.02 244,600.28 258,600.53 272,600.78 286,601.03 300,601.28 314,601.53 328,601.78 342,602.03 356,602.28 370,602.53 384,602.78 398,603.03 412,603.28 426,603.53 440,603.78 454,604.03 468,604.27 482,604.52 496,604.77 510,605.02 524,605.26 538,605.51 552,605.76 566,606.00 580,606.25 594,606.50 608,606.74 622,606.99 636,607.23 650,607.48 664,607.72 678,607.96 692,608.21 706,608.45 720,608.70 734,608.94 748,609.18 762,609.42 776,609.67 790,609.91 804,610.15 818,610.39" fill="none" stroke="#006e67" stroke-width="4"/>
+<text x="835" y="616.393770437954" font-size="17" fill="#006e67" font-weight="700" text-anchor="start">99.9% step</text>
+<polyline points="118,598.00 132,600.54 146,603.05 160,605.54 174,608.01 188,610.45 202,612.86 216,615.26 230,617.62 244,619.97 258,622.29 272,624.58 286,626.86 300,629.11 314,631.34 328,633.55 342,635.73 356,637.89 370,640.03 384,642.15 398,644.25 412,646.33 426,648.39 440,650.42 454,652.44 468,654.43 482,656.41 496,658.36 510,660.30 524,662.22 538,664.12 552,665.99 566,667.85 580,669.70 594,671.52 608,673.32 622,675.11 636,676.88 650,678.63 664,680.36 678,682.08 692,683.78 706,685.46 720,687.13 734,688.78 748,690.41 762,692.02 776,693.62 790,695.21 804,696.78 818,698.33" fill="none" stroke="#b03c16" stroke-width="4"/>
+<text x="835" y="704.3284589470658" font-size="17" fill="#b03c16" font-weight="700" text-anchor="start">99% step</text>
+<polyline points="118,598.00 132,610.70 146,622.76 160,634.23 174,645.12 188,655.46 202,665.29 216,674.62 230,683.49 244,691.92 258,699.92 272,707.52 286,714.75 300,721.61 314,728.13 328,734.32 342,740.21 356,745.80 370,751.11 384,756.15 398,760.94 412,765.50 426,769.82 440,773.93 454,777.83 468,781.54 482,785.07 496,788.41 510,791.59 524,794.61 538,797.48 552,800.21 566,802.80 580,805.26 594,807.59 608,809.81 622,811.92 636,813.93 650,815.83 664,817.64 678,819.36 692,820.99 706,822.54 720,824.01 734,825.41 748,826.74 762,828.01 776,829.20 790,830.34 804,831.43 818,832.46" fill="none" stroke="#142e44" stroke-width="4"/>
+<text x="835" y="838.4559762797148" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">95% step</text>
+<path d="M258 622.2869529477637V852" stroke="#b03c16" stroke-dasharray="5 5"/><circle cx="258" cy="622.2869529477637" r="7" fill="#b03c16" stroke="white" stroke-width="2"/>
+<text x="271" y="679" font-size="23" fill="#b03c16" font-weight="700" text-anchor="start">90.4%</text>
+<text x="46" y="957" font-size="21" fill="#142e44" font-weight="700" text-anchor="start">At 99% per step, success drops to 90.4% over 10 steps and 60.5% over 50.</text>
+</svg>
