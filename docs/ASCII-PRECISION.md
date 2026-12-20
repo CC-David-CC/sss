@@ -107,3 +107,28 @@ python3 -m sss.suites.ascii_school.phase_report "$ROOT" 4201 258 > phase258.json
 ## Learning rate follow-up
 
 The dense control warms up for 64 steps to 0.00055. All rate probes branch at round 256 with identical AdamW history and balanced practice. The constant, half, quarter, eighth, sixteenth and double modes use 0.00055, 0.000275, 0.0001375, 0.00006875, 0.000034375 and 0.0011 respectively. These continuation tests cannot tell us which rate is best from initialization. Compare fresh and familiar answers, loss and stable counts alongside endpoint accuracy. A low forgetting rate alone can also indicate a model that rarely changes.
+
+## What changes when deploying a trained checkpoint?
+
+[All 576 evaluations with 21 skill columns](benchmarks/q4-study/codecs272.csv) cover six formats on every round from 257 to 272 for three seeds and two rates. Each checkpoint was rebuilt from the original round 256 parent. Each candidate hash, the exact set of correctly answered questions before conversion and the original skill counts had to match. The evaluator uses BF16 autocast for every format. The labels describe the stored weights, with FP32 normalization retained. No blind examples were used.
+
+| Storage | Parameter MB | Mean exact, original rate | Mean exact, quarter rate | Quarter rate gained | Quarter rate lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FP32 | 121.93 | 412.17 | 429.92 | 0 | 0 |
+| BF16 | 60.98 | 412.17 | 429.92 | 0 | 0 |
+| Symmetric 8 | 34.32 | 412.10 | 429.67 | 0.79 | 1.04 |
+| Symmetric 4 | 19.08 | 412.04 | 430.15 | 5.46 | 5.23 |
+| Q4_K | 17.18 | 412.75 | 430.06 | 4.42 | 4.27 |
+| Mixed K | 18.55 | 412.25 | 429.98 | 2.27 | 2.21 |
+
+Here gained and lost count differences from FP32 **at the same checkpoint**. Each mean covers 48 evaluations with substantial dependence between adjacent rounds. Mixed K spent 1.37 MB more than Q4_K to keep more individual answers unchanged. The average net change was small for both. Mixed K uses Q6_K for embeddings and attention projections, Q4_K elsewhere on matrices. It is a custom comparison, with no claim of reproducing any publisher's XL recipe.
+
+Run the replay command above for every seed and both schedules. Store each set of receipts under RESULTS/ARM/SEED. Set LIB_SHA to the SHA-256 digest of the GGML library used by the replay. Run the command for each arm and combine the CSV files with one header.
+
+```sh
+python3 -m sss.suites.ascii_school.codec_report "$ROOT/$ARM" "$RESULTS" "$ARM" 272 "$LIB_SHA"
+```
+
+## Longer block memory check
+
+[All seven methods on seed 4201 through round 272](benchmarks/q4-study/phases272.csv) show identical candidate hashes among the three BF16-state methods at every one of 16 checkpoints. Peak training allocations were 935.7 MB for ordinary BF16 accumulation and moments, 504.9 MB with recomputation, and 399.3 MB with streamed blocks. Scoring raised the streamed peak to 441.8 MB. The three methods finished at 457/675. This agreement concerns the memory optimizations within one precision setting. It does not establish equivalence between BF16 and FP32 training. Regenerate with the phase report above using end round 272. For streaming and recomputation, record separate evaluation peaks from 259 onward.
