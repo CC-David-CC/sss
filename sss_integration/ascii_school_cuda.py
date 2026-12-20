@@ -278,8 +278,8 @@ def batches(pairs, budget):
         yield batch
 
 
-def make_net(profile):
-    torch.manual_seed(SEED)
+def make_net(profile, seed=SEED):
+    torch.manual_seed(seed)
     with torch.device("cuda"):
         return (Small if profile == "small" else Model)(*PROFILES[profile])
 
@@ -298,7 +298,7 @@ class Host:
             profile=args.profile,
             shape=PROFILES[args.profile],
             codec="ascii-v2",
-            seed=SEED,
+            seed=getattr(args, "seed", SEED),
             lr=self.peak,
             optimizer="fused-adamw-v1",
             budget=args.budget,
@@ -313,7 +313,7 @@ class Host:
         self.last = None
         self.step = 0
         self.round = 0
-        self.net = make_net(args.profile)
+        self.net = make_net(args.profile, self.spec["seed"])
         self.opt = make_opt(self.net, self.peak)
         self.initial = identity(self.net)
         log(
@@ -349,7 +349,7 @@ class Host:
             tokens += sum(len(ids) for _, (ids, _) in pairs)
             labels += count
             self.opt.zero_grad(set_to_none=True)
-            self.opt.param_groups[0]["lr"] = lr_for(
+            self.opt.param_groups[0]["lr"] = getattr(self, "schedule", lr_for)(
                 self.step + 1, self.total_steps, self.peak
             )
             for batch in batches(pairs, self.args.budget):

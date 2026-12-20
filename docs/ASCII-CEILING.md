@@ -19,3 +19,24 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 python3 -m sss_integration.ascii_restart private/bank private/restart original
 python3 -m sss_integration.ascii_restart private/bank private/restart replay
 ```
+
+## Repeat the dense study
+
+From a checkout with the optional CUDA environment and the original private bank, run the following commands. Generating a new bank changes the research questions and the policy identity.
+
+```sh
+umask 077
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+for until in 2 32 64
+do
+  for seed in 4201 4202 4203
+  do
+    python3 -m sss_integration.ascii_research private/bank "private/dense/$seed" --seed "$seed" --until "$until"
+  done
+  python3 -m sss.suites.ascii_school.plateau private/dense "$until" > "private/metrics-$until.json"
+done
+```
+
+Increase the observation boundary to continue. The research controller uses SSS lesson admission, mixed selection and individual validation decisions without calling the promotion pathway. It never scores blind cases. Each checkpoint includes the optimizer, lesson positions, protected passes, previous answers and contract. It alternates two slots and preserves the highest exact score. The research schedule warms up for 64 updates and then holds the learning rate constant.
+
+Each round checks eight bank-excluded examples per skill. The deterministic probe stream is shared across seeds. Random probes can recur across rounds. The loss is mean cross entropy per supervised token. Training seconds include updates only. Decode speed uses 32 greedy, batch-one steps after two warmup tokens, with the full prefix recomputed on each step. This measures the research host without PCC caching.
