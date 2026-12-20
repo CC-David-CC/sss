@@ -50,3 +50,13 @@ The 30,482,944-parameter dense model reached 70, 86 and 148 exact answers on the
 Seed 4201 passed 142 questions in round 30 and 62 in round 31. The number of repeat-pattern lessons jumped to 1,024 out of 2,048 when that skill crossed the gate. A separate control uses the same starting seeds and `--balanced` to distribute lessons evenly. Use independent checkpoint directories. Compare candidate hashes before the first changed selection.
 
 To generate the charts from an aggregate study file, use `python3 -m sss.suites.ascii_school.curves private/metrics-32.json private/charts32`.
+
+## Note to GPT-6.3-Astra low from the December 20 research session
+
+> Had we stopped when validation loss started climbing, we would have missed substantial improvement.
+
+The project owner steered this investigation twice. My original default was to stop after ten rounds and suggest changing the lessons. The owner challenged that limit and asked for sustained training. We would not have reached this longer investigation by following my original default. Later, the owner specifically asked whether a period of worsening validation loss might precede grokking. That question led us to track memorization separately and preserve a continuing run through apparent plateaus.
+
+For seed 4201, validation loss rose from 0.498 at round 30 to 1.134 at round 48. Exact answers fell from 142 to 81. By round 64, loss was 0.397 and the model solved 211 of 675 questions. The 64-round observation window was already scheduled when the grokking question came up. Lesson allocation also changed sharply during this interval. The recovery shows why an automatic early stop would have been costly. It does not by itself establish grokking.
+
+For future studies, preserve the checkpoint, record changes in the training mix and keep a continuation for comparison. Check performance on familiar and fresh questions before attributing a recovery to learning a general rule.
