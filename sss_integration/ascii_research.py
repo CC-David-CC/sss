@@ -111,7 +111,14 @@ def run(args):
     )
     if args.balanced:
         contract = digest([contract, "uniform-skill-v1"])
+    mode = getattr(args, "table_practice", None)
+    if mode:
+        if not args.balanced or args.profile != "small":
+            raise ValueError("Only balanced dense continuations supported")
+        contract = digest([contract, "table-practice-v1", mode])
     pointer = root / "head.json"
+    if mode and not pointer.exists():
+        raise ValueError("Prepare a separate round-64 fork first")
     if pointer.exists():
         head = json.loads(pointer.read_bytes())
         slot = head["slot"]
@@ -179,6 +186,13 @@ def run(args):
         ids = guard._select(
             pools, sorted(pools) if args.balanced else focus, cursors, []
         )
+        pool = lessons
+        if mode:
+            from collections import ChainMap
+            from sss.suites.ascii_school.table_practice import replace_tables
+
+            ids, extra = replace_tables(ids, lessons, excluded, h.round + 1, mode)
+            pool = ChainMap(extra, lessons)
         path = root / f"r{h.round + 1:06d}"
         if path.exists():
             path.rename(root / (path.name + ".partial-" + str(time.time_ns())))
@@ -188,7 +202,7 @@ def run(args):
                 batch_size=args.batch,
                 steps=math.ceil(len(ids) / args.batch),
             ),
-            [guard.make_example(lessons[k], k) for k in ids],
+            [guard.make_example(pool[k], k) for k in ids],
             path,
             h.last,
             None,
@@ -268,7 +282,7 @@ def run(args):
             meta=meta, weights=h.net.state_dict(), optimizer=h.opt.state_dict()
         )
         save_checkpoint(root, slot, packet, 10 * 2**30)
-        if best:
+        if best and not mode:
             save_checkpoint(root, "best", packet, 10 * 2**30)
         tmp = root / "next.json"
         tmp.write_bytes(canonical(dict(slot=slot, digest=digest(meta))))
@@ -292,6 +306,7 @@ if __name__ == "__main__":
         "--balanced", action="store_true", help="Uniform skill allocation control"
     )
     p.add_argument("--profile", choices=sorted(PROFILES), default="small")
+    p.add_argument("--table-practice", choices=("reuse", "independent"))
     p.add_argument("--scratch", type=Path)
     p.add_argument("--moments", type=Path)
     args = p.parse_args()

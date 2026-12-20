@@ -157,3 +157,25 @@ See [implications for larger curricula and workflow evaluations](SSS-SCALING.md)
 | 4203 | 150 | 295 | 77 | 78 |
 
 Comparing rounds 65–96 with 97–128, average accuracy increased by 12.19 percentage points on frozen questions and 12.58 points on fresh ones. All three seeds improved on both measures. We continued training. Rounds 144, 160, 192 and 224 are descriptive progress reports. Every round still has an evaluation. The next prespecified statistical check is at 256.
+
+## Matched table practice study
+
+Branch each balanced round-64 model including AdamW state, selection cursors and protected cases. The two variants substitute exactly 96 lookup practice slots per round. They match target key, position, answer, tool presence, token length and every non-lookup lesson. Practice has an explicit marker to separate it from the frozen, fresh and diagnostic prompts. The independent oracle checks every label.
+
+In the reuse variant, ask about each row in the same table. In the independent variant, redraw the distractors each time. Both use two and six rows, one and six answer characters and equal tool availability. The comparison changes table repetition and distractor diversity together. The unchanged balanced arm provides an additional reference. Use equal transcript budgets for the two interventions. Check lookup accuracy and the paired key-swap diagnostic alongside losses of previously correct answers across the entire curriculum.
+
+Run from the repository root using separate private output directories. Supply the verified checkpoint path and its adjacent SHA-256 sidecar. Set `SOURCE` to the original balanced seed directory, `BANK` to the original bank and `OUT` to a new study location. Repeat with each seed's corresponding inputs.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+for MODE in reuse independent; do
+  RUN="$OUT/$MODE/$SEED"
+  python3 -m sss_integration.ascii_fork "$SOURCE" "$CHECKPOINT" "$RUN" "$MODE"
+  for N in 96 128; do
+    python3 -m sss_integration.ascii_research "$BANK" "$RUN" --balanced --seed "$SEED" --until "$N" --table-practice "$MODE"
+    python3 -m sss_integration.ascii_lookup "$RUN/slot0.pt" > "$RUN/lookup-$N.json"
+  done
+done
+```
+
+These research branches keep two rolling checkpoints. The even-numbered boundaries above use slot0. Resume with the research command alone. The original source stays unchanged. The first seed's two-round rehearsal matched 22,557,811 cumulative tokens in each arm. Neither passed a frozen or fresh lookup at rounds 65 or 66. This checks the experiment setup only. The rehearsal overlapped the first original seed's continuation, so exclude the overlapping timing samples from speed comparisons.
