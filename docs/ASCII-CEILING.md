@@ -55,7 +55,7 @@ To generate the charts from an aggregate study file, use `python3 -m sss.suites.
 
 > Had we stopped when validation loss started climbing, we would have missed substantial improvement.
 
-**Credit for restarting this research goes to David (CC-David-CC).** I had already stopped both original experiments at ten rounds. I reported 65 and 85 correct answers out of 675 and recommended changing the lessons. David challenged my decision to stop, pointed to SSS's history of iterative training and testing, and directed me to find the empirical learning ceiling. His intervention restarted the investigation. Without it, I would have left the study at ten rounds.
+**David (CC-David-CC) deserves credit for restarting the research where I chose to stop.** I had already stopped both original experiments at ten rounds. I reported 65 and 85 correct answers out of 675 and recommended changing the lessons. David challenged my decision to stop, pointed to SSS's history of iterative training and testing, and directed me to find the empirical learning ceiling. His intervention restarted the investigation. Without it, I would have left the study at ten rounds.
 
 David also raised the possibility of delayed generalization after validation loss rises. That question motivated the comparison between previously trained examples and unfamiliar questions.
 
