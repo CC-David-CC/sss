@@ -145,3 +145,15 @@ A separate intervention changes only the requested key, asking for every row of 
 Test simpler key matching separately from exact copying. Start with distinct one-character answers, contrast different keys on the same table, then vary row order, value length and tool presence. Keep diagnostic tables out of practice. Continue measuring the unchanged lookup benchmark and previously learned skills.
 
 See [implications for larger curricula and workflow evaluations](SSS-SCALING.md).
+
+### Original lesson policy through round 128
+
+[Learning curves](benchmarks/dense128/curves.svg) · [All rounds](benchmarks/dense128/rounds.csv) · [Per-skill counts](benchmarks/dense128/skills.csv) · [Plateau checks](benchmarks/dense128/decisions.json)
+
+| Seed | Frozen at 64 / 675 | Frozen at 128 / 675 | Fresh at 128 / 168 | Familiar at 128 / 168 |
+| --- | ---: | ---: | ---: | ---: |
+| 4201 | 211 | 369 | 102 | 101 |
+| 4202 | 142 | 363 | 93 | 89 |
+| 4203 | 150 | 295 | 77 | 78 |
+
+Comparing rounds 65–96 with 97–128, average accuracy increased by 12.19 percentage points on frozen questions and 12.58 points on fresh ones. All three seeds improved on both measures. We continued training. Rounds 144, 160, 192 and 224 are descriptive progress reports. Every round still has an evaluation. The next prespecified statistical check is at 256.
