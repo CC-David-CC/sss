@@ -1,3 +1,5 @@
+[ASCII School](docs/ASCII-SCHOOL.md) adds [21 synthetic skills](sss/suites/ascii_school/__init__.py) to the SSS tree, from exact copying and arithmetic to pointer following, retrieval and typed tool calls. Run `python3 -m sss suite ascii-school` to see the list.
+
 [MiniCPM trained quantization results](docs/MINICPM-TRAINED-QUANTIZATION.md):
 all seven formats measured on the same trained checkpoint. FP16/Q8 match its
 476/864 FP32 total, with individual gains and losses recorded.

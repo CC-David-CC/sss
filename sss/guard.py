@@ -176,6 +176,13 @@ class SkillGuardRunner:
             tokens=tuple(self.tokenize(case['prompt']))
             if not tokens:raise ValueError('Protected prompt tokenization is empty')
             check_tokens.setdefault(len(tokens),set()).add(tokens)
+        # Index protected prompts by a common prefix. A prefix hit still
+        # requires exact equality across the entire protected token sequence.
+        width=min(16,min(check_tokens))
+        prefix_sizes=defaultdict(set)
+        for size,group in check_tokens.items():
+            for prompt in group:
+                prefix_sizes[prompt[:width]].add(size)
         for skill,node in self.tree.leaves.items():
             pools[skill]=list(node['practice_lesson_ids'])
             for identity in pools[skill]:
@@ -191,9 +198,9 @@ class SkillGuardRunner:
             # context. A protected prompt cannot hide behind a role prefix.
             example=self.make_example(lesson,identity)
             tokens=tuple(example['tokens'])+(example['targets'][-1],)
-            if any(tokens[start:start+size] in protected
-                   for size,protected in check_tokens.items()
-                   for start in range(len(tokens)-size+1)):
+            if any(tokens[start:start+size] in check_tokens[size]
+                   for start in range(len(tokens)-width+1)
+                   for size in prefix_sizes.get(tokens[start:start+width],())):
                 raise ValueError('Evaluation prompt/token material cannot enter training')
         self.assert_frozen()
         return lessons,pools
@@ -213,12 +220,15 @@ class SkillGuardRunner:
         for skill in sorted(pools):
             if not any(v in used for v in pools[skill]):add(skill)
         target=int(self.round_examples*self.focus_fraction)
+        focus_ids={v for k in focus for v in pools[k]}
+        focused=sum(v in focus_ids for v in picked)
         while len(picked)<self.round_examples:
-            focused=sum(any(v in pools[k] for k in focus) for v in picked)
-            bucket=focus if focused<target or not other else other
+            bucket=focus if focus and (focused<target or not other) else other
             skill=bucket[(len(picked)-len(required))%len(bucket)];add(skill)
+            focused+=picked[-1] in focus_ids
         # Shuffle neither away interleaving nor into skill blocks: cycle skills.
-        grouped={k:[v for v in picked if v in pools[k]] for k in sorted(pools)};ordered=[]
+        membership={k:set(pools[k]) for k in sorted(pools)}
+        grouped={k:[v for v in picked if v in ids] for k,ids in membership.items()};ordered=[]
         while any(grouped.values()):
             for values in grouped.values():
                 if values:ordered.append(values.pop(0))

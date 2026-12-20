@@ -36,6 +36,8 @@ def catalog():
             ('arithmetic.ceil','Signed ceiling division','arithmetic-expression'),
             ('units','Units, memory sizes, rates and capacity estimates','planned'),
             ('instructions','Follow constraints and distinguish instructions from data','planned')])}
+    from .suites.ascii_school import SKILLS
+    groups['ascii']=('ASCII School', [(k,v,'ascii-exact-v2') for k,v in SKILLS.items()])
     nodes=[dict(id='assistant',title='Useful coding and administration assistant',parent=None,model_proficiency='unmeasured')]
     for group,(title,leaves) in groups.items():
         nodes.append(dict(id=group,title=title,parent='assistant',model_proficiency='unmeasured'))

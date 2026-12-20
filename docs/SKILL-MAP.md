@@ -10,10 +10,11 @@ tests, local commands and named remote commands/checks/uploads. Browser, PDF,
 CAD and Blender tools are optional. Grants and host configuration decide which
 tools exist in a task. This is execution support, not a learned skill rating.
 
-The broad S³ catalog organizes that work into four branches:
+The broad S³ catalog includes five branches.
 
 | Branch | Primitives and examples | Current measurement scope |
 | --- | --- | --- |
+| [ASCII School](ASCII-SCHOOL.md) | Reading, arithmetic, matching, pointer following, exact retrieval and typed mock calls | 21 guarded synthetic skills with private validation and blind sets. |
 | Tool use | selection, arguments, outputs, read/write/edit/finish, dependencies, recovery, scope, receipts | Original file-tool trace graders; model proficiency unmeasured. |
 | Linux admin | services/logs/processes, storage/permissions, networking/SSH, config validation, packages, owned GPU jobs | Defined capability map; model test packs not yet implemented here. |
 | Coding | inspect source, patch, script, test, review | BW execution support exists; S³ model proficiency unmeasured. |

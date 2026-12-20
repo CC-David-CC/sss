@@ -7,6 +7,9 @@ from .guard import SkillTree
 def main(argv=None):
     import sys
     argv=sys.argv[1:] if argv is None else argv
+    if argv and argv[0]=='ascii-school':
+        from .suites.ascii_school.school import main as school
+        return school(argv[1:])
     if argv and argv[0]=='machinery':
         from .machinery import main as machinery_main
         return machinery_main(argv[1:])
@@ -41,7 +44,8 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='action',required=True)
     p=sub.add_parser('tree',help='Show the broad skill map or a frozen active tree');p.add_argument('--active',type=Path);p.add_argument('--json',action='store_true')
     p=sub.add_parser('verify-tree',help='Require practice and independent validation/blind coverage at every active leaf');p.add_argument('file',type=Path)
-    p=sub.add_parser('suite',help='Describe available original tool-use scenarios');p.add_argument('name',choices=['tool-use'])
+    sub.add_parser('ascii-school',help='Prepare private synthetic skill sets or retrieval checks')
+    p=sub.add_parser('suite',help='Describe available original suites');p.add_argument('name',choices=['tool-use','ascii-school'])
     sub.add_parser('init-pcc',help='Prepare owned arithmetic replay in an optional PCC store; see init-pcc --help')
     sub.add_parser('study',help='Study commands; see study harness --help, study ceiling --help or study next-block --help')
     sub.add_parser('workflows',help='Existing BW domain recipes; see workflows --help')
@@ -54,7 +58,10 @@ def main(argv=None):
     if args.action=='tree':value=SkillTree(json.loads(args.active.read_bytes())).describe() if args.active else catalog()
     elif args.action=='verify-tree':value=SkillTree(json.loads(args.file.read_bytes())).describe()
     else:
-        from .suites.tool_use import describe
+        if args.name=='ascii-school':
+            from .suites.ascii_school import describe
+        else:
+            from .suites.tool_use import describe
         value=describe()
     print(format_tree(value) if args.action=='tree' and not args.json else json.dumps(value,indent=2,ensure_ascii=False));return 0
 
