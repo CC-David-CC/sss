@@ -63,3 +63,19 @@ class Curves(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(points(self.study))
             row[key] = before
+
+    def test_pre_intervention_weights(self):
+        from copy import deepcopy
+        from sss.suites.ascii_school.paired import compare
+
+        for rows in self.study["observations"]:
+            rows[0].update(selection="same", candidate="a")
+        b = deepcopy(self.study)
+        row = b["observations"][0][0]
+        row["candidate"] = "b"
+        with self.assertRaises(ValueError):
+            compare(self.study, b)
+        row["selection"] = "changed"
+        self.assertEqual(
+            [r["first_changed"] for r in compare(self.study, b)], [1, None, None]
+        )

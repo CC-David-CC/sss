@@ -75,6 +75,27 @@ def decode(net):
         return 32 / (time.monotonic() - start)
 
 
+def familiar_panel(first, lessons, width=8):
+    """A fixed sample of examples actually consumed in the initial round."""
+    by_skill = {}
+    for identity in first:
+        lesson = lessons[identity]
+        if digest(lesson) != identity:
+            raise ValueError("Practice row changed")
+        by_skill.setdefault(lesson["skill_id"], []).append(identity)
+    if (
+        len(set(first)) != len(first)
+        or len(by_skill) != 21
+        or min(map(len, by_skill.values())) < width
+    ):
+        raise ValueError("Incomplete first round")
+    return [
+        (identity, verify(lessons[identity]["row"]))
+        for skill in sorted(by_skill)
+        for identity in sorted(by_skill[skill])[:width]
+    ]
+
+
 def run(args):
     root = args.run
     root.mkdir(mode=0o700, exist_ok=True, parents=True)
@@ -131,6 +152,13 @@ def run(args):
             meta["protected"],
         )
 
+    familiar = None
+    if h.round:
+        first = json.loads((root / "r000001/assessment.json").read_bytes())["selection"]
+        receipt = json.loads((root / "r000001/training.json").read_bytes())
+        if digest(first) != receipt["selection"]:
+            raise ValueError("First selection changed")
+        familiar = familiar_panel(first, lessons)
     last = assess(set(meta["passed"]))
     while h.round < args.until:
         if shutil.disk_usage(root).free < 10 * 2**30:
@@ -161,6 +189,9 @@ def run(args):
         last = assess(set(hits))
         fresh = list(probe(h, h.round, excluded))
         new, fresh_loss = score(h.net, [(k, v) for k, v, _ in fresh], args.budget)
+        if familiar is None:
+            familiar = familiar_panel(ids, lessons)
+        familiar_hits, familiar_loss = score(h.net, familiar, args.budget)
         old = set(meta["passed"])
         protected = set(meta["protected"])
         if not last["regressed_ids"]:
@@ -183,6 +214,8 @@ def run(args):
             gained=len(set(hits) - old),
             fresh=len(new),
             fresh_loss=fresh_loss,
+            familiar=len(familiar_hits),
+            familiar_loss=familiar_loss,
             validation_loss=nll,
             train_loss=receipt["nll"],
             tokens=meta["tokens"],
@@ -197,6 +230,9 @@ def run(args):
             row=row,
             passed=hits,
             scores=last["scores"],
+            familiar={
+                k: [lessons[k]["skill_id"], k in familiar_hits] for k, _ in familiar
+            },
             fresh={k: [s, k in new] for k, _, s in fresh},
             selection=ids,
         )

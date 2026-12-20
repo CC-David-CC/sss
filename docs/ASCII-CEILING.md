@@ -76,3 +76,29 @@ David supplied the mathematical motivation for this experiment. He explained tha
 The new three-seed study started from fresh weights. In seed 4201, validation loss rose from 0.498 at round 30 to 1.134 at round 48. Exact answers fell from 142 to 81. By round 64, loss was 0.397 and the model solved 211 of 675 questions. David's decision to pursue longer training made that observation possible. Lesson allocation also changed sharply during this interval, so the recovery alone cannot establish grokking.
 
 For future studies, preserve the checkpoint, record changes in the training mix and keep a continuation for comparison. Check performance on familiar and fresh questions before attributing a recovery to learning a general rule.
+
+## Matched curriculum intervention
+
+The first intervention changes one setting, adding `--balanced` to the research command in a separate run directory. It passes all skills to the same SSS selector every round. Both arms use the same practice bank, initialization, 2,048 examples per round, batch size, optimizer, learning rate schedule, frozen questions and round-specific fresh probes. The control keeps each skill near one twenty-first of the examples. The original policy allocates half the examples to replay when a skill qualifies. That can concentrate 1,024 examples on just one skill.
+
+Use the same round boundary for both plateau reports. Generate the comparison with
+
+```sh
+python3 -m sss.suites.ascii_school.paired dense32.json uniform32.json > paired32.csv
+```
+
+The comparison checks identical candidate digests, per-skill scores and token counts until the first different training selection. It rejects unmatched fresh probes. A blank first_changed column means both arms have received the same lessons so far. After divergence, the number of update steps stays matched but transcript lengths can differ. Compare token costs as well as rounds. This experiment measures the effect of changing the mix, including changes in example order and length. It cannot independently identify which mechanism caused a difference.
+
+The original schedule gains a familiar practice diagnostic from round 65. Select eight first-round training examples per skill by ascending lesson digest after checking the first training receipt. Hold those 168 examples fixed within each run. The control launched before this diagnostic was added. Empty practice fields mean unmeasured. The practice panel never influences selection, promotion or the plateau calculation. Comparing familiar performance with fresh performance can reveal a widening gap, though similar examples can also share answer templates.
+
+### First matched results
+
+[Round-by-round comparison](benchmarks/uniform32/paired.csv) and [balanced learning curves](benchmarks/uniform32/curves.svg)
+
+| Seed | First changed round | Original at 32 / 675 | Balanced at 32 / 675 | Original fresh / 168 | Balanced fresh / 168 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4201 | 31 | 70 | 155 | 24 | 35 |
+| 4202 | 29 | 86 | 164 | 26 | 33 |
+| 4203 | None through 32 | 148 | 148 | 28 | 28 |
+
+The first changed round improved by 95 frozen and 17 fresh answers for 4201, and by 39 frozen and 6 fresh answers for 4202. At round 32 the balanced runs had consumed about 2% and 4% more tokens respectively. Seed 4203 provides a matched check on reproducibility. Two observed interventions are insufficient to establish a lasting advantage.

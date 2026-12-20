@@ -53,6 +53,20 @@ def points(document):
                 row[key] = r[key]
             if not all(math.isfinite(x) and x >= 0 for x in row.values()):
                 raise ValueError("Invalid measurement")
+            if "familiar" in r:
+                if (
+                    r["familiar"] != sum(r["familiar_skills"].values())
+                    or not math.isfinite(r["familiar_loss"])
+                    or r["familiar_loss"] < 0
+                ):
+                    raise ValueError("Invalid practice score")
+                row.update(
+                    familiar=r["familiar"],
+                    familiar_loss=r["familiar_loss"],
+                    familiar_pct=100 * r["familiar"] / 168,
+                )
+            else:
+                row.update(familiar="", familiar_loss="", familiar_pct="")
             yield row
 
 
@@ -166,6 +180,8 @@ def export(document, folder):
                 "cases",
                 "fresh_correct",
                 "fresh_cases",
+                "practice_correct",
+                "practice_cases",
             ]
         )
         for seed, series in enumerate(document["observations"], 4201):
@@ -180,6 +196,8 @@ def export(document, folder):
                             35 if name == "needle" else 32,
                             count,
                             8,
+                            row.get("familiar_skills", {}).get(name, ""),
+                            8 if "familiar" in row else "",
                         ]
                     )
     (folder / "curves.svg").write_text(svg(rows))

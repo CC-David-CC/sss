@@ -48,6 +48,22 @@ def looks(series):
     return out
 
 
+def familiar_scores(record, first, panel):
+    data = record.get("familiar", {})
+    ids = {k: s for k, (s, v) in data.items()}
+    if (
+        not ids.keys() <= first
+        or (panel is not None and panel != ids)
+        or Counter(ids.values()) != Counter({"ascii." + k: 8 for k in SKILLS})
+        or any(type(v) != bool for s, v in data.values())
+    ):
+        raise ValueError("Invalid practice panel")
+    scores = {k: sum(v for s, v in data.values() if s == "ascii." + k) for k in SKILLS}
+    if sum(scores.values()) != record["row"]["familiar"]:
+        raise ValueError("Practice total mismatch")
+    return ids, scores
+
+
 def read_run(folder, limit):
     def read(name):
         return json.loads((folder / name).read_bytes())
@@ -55,6 +71,7 @@ def read_run(folder, limit):
     base = read("baseline.json")
     previous = set(base["passed"])
     protected = previous.copy()
+    panel = None
     seen_tokens = 0
     rows = []
     for i in range(1, limit + 1):
@@ -69,6 +86,11 @@ def read_run(folder, limit):
             or digest(ids) != training["selection"]
         ):
             raise ValueError("Invalid selection receipt")
+        if i == 1:
+            first = set(ids)
+        if panel is not None or "familiar" in record or "familiar" in row:
+            panel, row["familiar_skills"] = familiar_scores(record, first, panel)
+            row["familiar_panel"] = digest(panel)
         passed = set(record["passed"])
         fresh = record["fresh"]
         if Counter(s for s, v in fresh.values()) != Counter(

@@ -24,3 +24,17 @@ class PlateauTests(unittest.TestCase):
     def test_spending(self):
         rows = [dict(exact=0, fresh=0)] * 2048
         self.assertLess(sum(2 * r["alpha"] for r in looks([rows] * 3)), 0.05)
+
+    def test_fixed_practice(self):
+        from sss.suites.ascii_school.plateau import familiar_scores, SKILLS
+
+        data = {f"{k}-{i}": ["ascii." + k, i == 0] for k in SKILLS for i in range(8)}
+        record = dict(row=dict(familiar=21), familiar=data)
+        first = set(data)
+        panel, scores = familiar_scores(record, first, None)
+        self.assertEqual(set(scores.values()), {1})
+        with self.assertRaises(ValueError):
+            familiar_scores(record, set(), None)
+        data["other"] = data.pop(next(iter(data)))
+        with self.assertRaises(ValueError):
+            familiar_scores(record, first | {"other"}, panel)
