@@ -42,3 +42,11 @@ Even 32 successes out of 32 give a one-sided 95% exact lower confidence bound of
 For ten independent steps each succeeding 99% of the time, the complete task succeeds about 90.4% of the time. Without assuming independence, a union bound gives at least 90% if each step's failure probability in the workflow is at most 1%. For a 99% workflow target, budgeting at most 0.1% failure per step is sufficient. Standalone exercise rates may differ substantially from in-workflow rates. Directly measure complete workflows and failures after earlier mistakes.
 
 [See the separate 125M–160B hardware study](MODEL-SIZE.md) for measured decode rates and the role of active parameters.
+
+## How SSS handles more than one tree
+
+SSS schema 1 caps each tree at 128 nodes and 2,048 frozen cases across validation and blind splits combined. The training controller also caps individual rounds at 4,096 examples. The larger example counts above describe total exposure across multiple batches of lessons. For instance, spreading 9,753 examples over three rounds of 3,251 preserves the average exposure of one 21-skill round at 2,048 examples. Different ordering can still change learning.
+
+Use `sss.skill_panels.partition(leaves, model_contract_id)` with flat SSS leaf documents. It sorts by ID and places whole skills into frozen trees. Each tree retains the existing checks. With 32 validation and 32 blind cases per skill, 100 leaves fit into four trees of 32, 32, 32 and four skills. This capacity test uses synthetic fixture records. No new subject scores follow from it.
+
+Call `panels.validation(records, protected)` with one boolean result per validation identity and all previously protected IDs. The result requires each tree to meet its validation requirements. A failure in one skill cannot be offset by another skill. Overlapping identities, missing results, duplicate results, unknown protected cases and changes to panel membership fail closed. This research summary confers no promotion authority and does not evaluate blind questions.
