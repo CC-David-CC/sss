@@ -2,6 +2,38 @@
 
 The 30M reference trainer uses FP32 weights with BF16 mixed computation. The larger ASCII MoE host uses the same optimizer precision. These measurements concern the dense model only.
 
+## What changed across three seeds
+
+![Exact answers and memory for four matched continuations](benchmarks/q4-study/comparison.svg)
+
+Each seed branched from its own round 256 checkpoint. Every branch used the same balanced practice within a seed for 16 rounds. The original rate was 0.00055. All other branches used 0.0001375. Frozen scores below count exact answers at round 272. Stable counts require a correct answer in every one of the 16 rounds. Fresh scores average independently generated probes over those rounds.
+
+| Training method | Exact by seed 4201, 4202, 4203 | Mean stable of 675 | Mean fresh of 168 | Mean lost per round |
+| --- | --- | ---: | ---: | ---: |
+| Original rate | 431, 434, 379 | 236.0 | 103.4 | 49.9 |
+| Quarter rate | 456, 443, 406 | 337.0 | 109.1 | 26.7 |
+| Q4 with FP32 master | 454, 445, 408 | 337.0 | 108.9 | 27.1 |
+| Direct Q4 | 451, 450, 403 | 333.0 | 108.6 | 27.4 |
+
+Reducing the learning rate improved stability in all three seeds. Direct Q4 ended within seven answers of the quarter-rate control in every seed. This short continuation cannot establish equivalence, performance from scratch, a plateau or qualification.
+
+Direct Q4 saved 84.4% of stored weight and buffer bytes and 28.1% of checkpoint bytes. Peak allocation rose about 2.1%. The reference trainer expands all matrices into FP32 for each update, uses BF16 autocast and retains FP32 gradients and AdamW moments. The optimizer alone used 243,863,752 bytes. The packed format uses 32 weights per FP32 scale and stochastic rounding for direct updates. The master variant keeps an additional FP32 matrix copy. Peak means the highest PyTorch allocation recorded across the 16 rounds for each seed, averaged across seeds. Concurrent GPU jobs can affect throughput.
+
+Download [rounds](benchmarks/q4-study/rounds.csv), [skills](benchmarks/q4-study/skills.csv), [retention](benchmarks/q4-study/summary.csv) and [memory in bytes](benchmarks/q4-study/memory.csv).
+
+From the repository root, with ROOT containing the four mode directories and their seed histories through round 272, BANK pointing to the original curriculum and OUT an empty report directory, regenerate the comparison with the training environment.
+
+```sh
+set -eu
+for seed in 4201 4202 4203
+do
+  python3 -m sss.suites.ascii_school.update_report "$ROOT" "$BANK" "$seed" 272 constant quarter q4-master q4-direct > "$OUT/q4-$seed.json"
+  python3 -m sss_integration.ascii_memory "$ROOT" "$OUT/q4-$seed.json" > "$OUT/mem$seed.json"
+done
+python3 -m sss.suites.ascii_school.precision_report "$OUT" docs/benchmarks/q4-study
+python3 -m sss.suites.ascii_school.precision_chart
+```
+
 ## A small update can accumulate
 
 Replay the first round after checkpoint 256. Record weight-code changes after the first AdamW step, verify the full round's candidate digest, then compare with the saved round-272 endpoint. Count changes relative to the same starting matrix values across 30,474,240 matrix entries. Norms and buffers are excluded.

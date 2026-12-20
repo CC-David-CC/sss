@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" font-family="DejaVu Sans, sans-serif" role="img">
+<title>Training accuracy and memory for four matched ASCII School branches</title>
+<rect width="1080" height="840" fill="#f5f8fa" rx="18"/>
+<text x="40" y="40" font-size="17" fill="#007465" font-weight="700" text-anchor="start">SSS   /   30.48M DENSE   /   THREE SEEDS</text>
+<text x="40" y="88" font-size="36" fill="#102c40" font-weight="700" text-anchor="start">What changes when training targets Q4?</text>
+<text x="40" y="124" font-size="20" fill="#4b6578" font-weight="400" text-anchor="start">Mean exact answers out of 675. All branches use the same batches after round 256.</text>
+<text x="40" y="168" font-size="21" fill="#6a7987" font-weight="700" text-anchor="start">Original rate</text>
+<text x="293" y="168" font-size="21" fill="#8b49aa" font-weight="700" text-anchor="start">Quarter rate</text>
+<text x="546" y="168" font-size="21" fill="#b45016" font-weight="700" text-anchor="start">Q4 master</text>
+<text x="799" y="168" font-size="21" fill="#007465" font-weight="700" text-anchor="start">Q4 direct</text>
+<path d="M100 436H1015" stroke="#c9d7de"/>
+<text x="87" y="442" font-size="16" fill="#4b6578" font-weight="400" text-anchor="end">350</text>
+<path d="M100 376H1015" stroke="#c9d7de"/>
+<text x="87" y="382" font-size="16" fill="#4b6578" font-weight="400" text-anchor="end">380</text>
+<path d="M100 316H1015" stroke="#c9d7de"/>
+<text x="87" y="322" font-size="16" fill="#4b6578" font-weight="400" text-anchor="end">410</text>
+<path d="M100 256H1015" stroke="#c9d7de"/>
+<text x="87" y="262" font-size="16" fill="#4b6578" font-weight="400" text-anchor="end">440</text>
+<path d="M100 196H1015" stroke="#c9d7de"/>
+<text x="87" y="202" font-size="16" fill="#4b6578" font-weight="400" text-anchor="end">470</text>
+<text x="100" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">257</text>
+<text x="161" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">258</text>
+<text x="222" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">259</text>
+<text x="283" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">260</text>
+<text x="344" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">261</text>
+<text x="405" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">262</text>
+<text x="466" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">263</text>
+<text x="527" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">264</text>
+<text x="588" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">265</text>
+<text x="649" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">266</text>
+<text x="710" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">267</text>
+<text x="771" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">268</text>
+<text x="832" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">269</text>
+<text x="893" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">270</text>
+<text x="954" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">271</text>
+<text x="1015" y="465" font-size="15" fill="#4b6578" font-weight="400" text-anchor="middle">272</text>
+<polyline fill="none" stroke="#6a7987" stroke-width="3" points="100,310.00 161,304.67 222,317.33 283,309.33 344,305.33 405,336.67 466,320.00 527,318.67 588,313.33 649,305.33 710,308.00 771,316.67 832,312.67 893,294.00 954,308.00 1015,306.67"/>
+<polyline fill="none" stroke="#8b49aa" stroke-width="3" points="100,298.00 161,283.33 222,284.00 283,274.67 344,272.67 405,279.33 466,286.00 527,280.00 588,272.67 649,268.00 710,274.00 771,276.67 832,268.00 893,269.33 954,266.00 1015,266.00"/>
+<polyline fill="none" stroke="#b45016" stroke-width="3" points="100,296.67 161,290.00 222,283.33 283,274.00 344,270.00 405,285.33 466,286.00 527,281.33 588,275.33 649,273.33 710,264.67 771,273.33 832,270.00 893,270.00 954,265.33 1015,264.67"/>
+<polyline fill="none" stroke="#007465" stroke-width="3" points="100,297.33 161,288.00 222,284.67 283,272.67 344,274.00 405,288.67 466,286.00 527,286.67 588,278.67 649,275.33 710,274.67 771,274.00 832,271.33 893,274.00 954,262.67 1015,266.67"/>
+<text x="40" y="515" font-size="26" fill="#102c40" font-weight="700" text-anchor="start">Memory by training method</text>
+<text x="40" y="548" font-size="18" fill="#4b6578" font-weight="400" text-anchor="start">Mean MiB across seeds. Peak allocation includes temporary expanded weights.</text>
+<text x="221" y="595" font-size="17" fill="#102c40" font-weight="700" text-anchor="start">Weights + buffers</text>
+<text x="40" y="634" font-size="18" fill="#6a7987" font-weight="700" text-anchor="start">Original rate</text>
+<rect x="221" y="618" width="158.15" height="19" fill="#6a7987" rx="3"/>
+<text x="399" y="634" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">116.3</text>
+<text x="40" y="673" font-size="18" fill="#8b49aa" font-weight="700" text-anchor="start">Quarter rate</text>
+<rect x="221" y="657" width="158.15" height="19" fill="#8b49aa" rx="3"/>
+<text x="399" y="673" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">116.3</text>
+<text x="40" y="712" font-size="18" fill="#b45016" font-weight="700" text-anchor="start">Q4 master</text>
+<rect x="221" y="696" width="24.75" height="19" fill="#b45016" rx="3"/>
+<text x="399" y="712" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">18.2</text>
+<text x="40" y="751" font-size="18" fill="#007465" font-weight="700" text-anchor="start">Q4 direct</text>
+<rect x="221" y="735" width="24.75" height="19" fill="#007465" rx="3"/>
+<text x="399" y="751" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">18.2</text>
+<text x="498" y="595" font-size="17" fill="#102c40" font-weight="700" text-anchor="start">Checkpoint</text>
+<rect x="498" y="618" width="156.11" height="19" fill="#6a7987" rx="3"/>
+<text x="676" y="634" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">348.9</text>
+<rect x="498" y="657" width="156.11" height="19" fill="#8b49aa" rx="3"/>
+<text x="676" y="673" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">348.9</text>
+<rect x="498" y="696" width="164.24" height="19" fill="#b45016" rx="3"/>
+<text x="676" y="712" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">367.1</text>
+<rect x="498" y="735" width="112.23" height="19" fill="#007465" rx="3"/>
+<text x="676" y="751" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">250.9</text>
+<text x="775" y="595" font-size="17" fill="#102c40" font-weight="700" text-anchor="start">Peak training VRAM</text>
+<rect x="775" y="618" width="143.51" height="19" fill="#6a7987" rx="3"/>
+<text x="953" y="634" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">1,055.3</text>
+<rect x="775" y="657" width="143.51" height="19" fill="#8b49aa" rx="3"/>
+<text x="953" y="673" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">1,055.3</text>
+<rect x="775" y="696" width="162.74" height="19" fill="#b45016" rx="3"/>
+<text x="953" y="712" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">1,196.6</text>
+<rect x="775" y="735" width="146.56" height="19" fill="#007465" rx="3"/>
+<text x="953" y="751" font-size="16" fill="#102c40" font-weight="400" text-anchor="start">1,077.6</text>
+<text x="40" y="807" font-size="17" fill="#4b6578" font-weight="400" text-anchor="start">Each memory column uses its own scale. The Q4 master checkpoint includes an FP32 matrix copy.</text>
+</svg>
