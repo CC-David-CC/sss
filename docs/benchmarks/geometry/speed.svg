@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1180" width="1050" height="1180" font-family="DejaVu Sans, sans-serif" role="img">
+<title>Measured single-stream decode speed from 125M to 160B</title>
+<rect width="1050" height="1180" rx="18" fill="#f3f7f8"/>
+<text x="40" y="42" font-size="16" fill="#006e67" font-weight="700" text-anchor="start">RTX PRO 6000 BLACKWELL     /     RANDOM WEIGHTS     /     SINGLE STREAM</text>
+<text x="40" y="92" font-size="38" fill="#142e44" font-weight="700" text-anchor="start">Decode speed from 125M to 160B</text>
+<text x="40" y="130" font-size="20" fill="#476276" font-weight="400" text-anchor="start">Fastest passing median in each size group. Each bar represents a different configuration.</text>
+<text x="40" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">SIZE</text>
+<text x="147" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">TOKENS PER SECOND</text>
+<text x="780" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">ACTIVE</text>
+<text x="920" y="180" font-size="16" fill="#476276" font-weight="700" text-anchor="start">TOP K</text>
+<text x="40" y="219" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">125M</text>
+<rect x="147" y="200" width="519.22" height="23" rx="4" fill="#142e44"/>
+<text x="677.22296" y="219" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">2,136.7</text>
+<text x="780" y="219" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.125B</text>
+<text x="920" y="219" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">Dense</text>
+<text x="40" y="257" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">400M</text>
+<rect x="147" y="238" width="258.65" height="23" rx="4" fill="#142e44"/>
+<text x="416.65163" y="257" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">1,064.4</text>
+<text x="780" y="257" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.400B</text>
+<text x="920" y="257" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">Dense</text>
+<text x="40" y="295" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">2B</text>
+<rect x="147" y="276" width="187.05" height="23" rx="4" fill="#006e67"/>
+<text x="345.04682" y="295" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">769.7</text>
+<text x="780" y="295" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.208B</text>
+<text x="920" y="295" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">2</text>
+<text x="40" y="333" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">4B</text>
+<rect x="147" y="314" width="179.59" height="23" rx="4" fill="#006e67"/>
+<text x="337.58915" y="333" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">739.0</text>
+<text x="780" y="333" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.334B</text>
+<text x="920" y="333" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">2</text>
+<text x="40" y="371" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">27B</text>
+<rect x="147" y="352" width="181.64" height="23" rx="4" fill="#006e67"/>
+<text x="339.6425" y="371" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">747.5</text>
+<text x="780" y="371" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.329B</text>
+<text x="920" y="371" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">2</text>
+<text x="40" y="409" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">40B</text>
+<rect x="147" y="390" width="126.86" height="23" rx="4" fill="#006e67"/>
+<text x="284.85572" y="409" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">522.0</text>
+<text x="780" y="409" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.764B</text>
+<text x="920" y="409" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="447" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">48B</text>
+<rect x="147" y="428" width="126.99" height="23" rx="4" fill="#006e67"/>
+<text x="284.99423" y="447" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">522.6</text>
+<text x="780" y="447" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.765B</text>
+<text x="920" y="447" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="485" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">64B</text>
+<rect x="147" y="466" width="126.52" height="23" rx="4" fill="#006e67"/>
+<text x="284.52038" y="485" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">520.7</text>
+<text x="780" y="485" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.766B</text>
+<text x="920" y="485" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="523" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">80B</text>
+<rect x="147" y="504" width="125.43" height="23" rx="4" fill="#006e67"/>
+<text x="283.42931" y="523" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">516.2</text>
+<text x="780" y="523" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.767B</text>
+<text x="920" y="523" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="561" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">96B</text>
+<rect x="147" y="542" width="125.46" height="23" rx="4" fill="#006e67"/>
+<text x="283.45604" y="561" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">516.3</text>
+<text x="780" y="561" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.768B</text>
+<text x="920" y="561" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="599" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">112B</text>
+<rect x="147" y="580" width="123.69" height="23" rx="4" fill="#006e67"/>
+<text x="281.69186" y="599" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">509.0</text>
+<text x="780" y="599" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.769B</text>
+<text x="920" y="599" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="637" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">128B</text>
+<rect x="147" y="618" width="124.21" height="23" rx="4" fill="#006e67"/>
+<text x="282.21431" y="637" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">511.2</text>
+<text x="780" y="637" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.770B</text>
+<text x="920" y="637" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">14</text>
+<text x="40" y="675" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">144B</text>
+<text x="147" y="675" font-size="18" fill="#b03c16" font-weight="700" text-anchor="start">Numerical check failed. No qualifying speed.</text>
+<text x="40" y="713" font-size="19" fill="#142e44" font-weight="700" text-anchor="start">160B</text>
+<rect x="147" y="694" width="189.09" height="23" rx="4" fill="#006e67"/>
+<text x="347.08559" y="713" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">778.1</text>
+<text x="780" y="713" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.219B</text>
+<text x="920" y="713" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1</text>
+<text x="40" y="770" font-size="18" fill="#476276" font-weight="400" text-anchor="start">Active = parameters used per token. Top K = routed experts selected per layer.</text>
+<path d="M40 800H1010" stroke="#bcced3" stroke-width="2"/>
+<text x="40" y="847" font-size="29" fill="#142e44" font-weight="700" text-anchor="start">Same 160B model size, different work per token</text>
+<text x="40" y="895" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 1</text>
+<rect x="147" y="876" width="498.00" height="23" rx="4" fill="#006e67"/>
+<text x="656.0032" y="895" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">778.1</text>
+<text x="780" y="895" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.219B active</text>
+<text x="40" y="931" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 2</text>
+<rect x="147" y="912" width="455.12" height="23" rx="4" fill="#006e67"/>
+<text x="613.1168" y="931" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">711.1</text>
+<text x="780" y="931" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.338B active</text>
+<text x="40" y="967" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 4</text>
+<rect x="147" y="948" width="430.23" height="23" rx="4" fill="#006e67"/>
+<text x="588.2272" y="967" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">672.2</text>
+<text x="780" y="967" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">0.577B active</text>
+<text x="40" y="1003" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 8</text>
+<rect x="147" y="984" width="383.63" height="23" rx="4" fill="#006e67"/>
+<text x="541.6288" y="1003" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">599.4</text>
+<text x="780" y="1003" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.055B active</text>
+<text x="40" y="1039" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 10</text>
+<rect x="147" y="1020" width="363.28" height="23" rx="4" fill="#006e67"/>
+<text x="521.2768000000001" y="1039" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">567.6</text>
+<text x="780" y="1039" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.294B active</text>
+<text x="40" y="1075" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">K = 12</text>
+<rect x="147" y="1056" width="344.28" height="23" rx="4" fill="#006e67"/>
+<text x="502.2752" y="1075" font-size="18" fill="#006e67" font-weight="700" text-anchor="start">537.9</text>
+<text x="780" y="1075" font-size="18" fill="#142e44" font-weight="400" text-anchor="start">1.534B active</text>
+<text x="40" y="1126" font-size="18" fill="#476276" font-weight="400" text-anchor="start">Bar scales differ between panels. The 160B top-14 run failed its numerical check.</text>
+<text x="40" y="1156" font-size="18" fill="#476276" font-weight="400" text-anchor="start">Standalone device timings exclude prefill, application overhead and checkpoint handling.</text>
+</svg>

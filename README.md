@@ -1,3 +1,5 @@
+[Model size and speed from 125M to 160B](docs/MODEL-SIZE.md) charts the measured GPU pilots and the cost of activating more experts.
+
 [How practice volume and workflow reliability scale](docs/SSS-SCALING.md) includes projected lesson counts for 21 to 1,000 skills and success curves for tasks with up to 50 required steps.
 
 [ASCII School](docs/ASCII-SCHOOL.md) adds [21 synthetic skills](sss/suites/ascii_school/__init__.py) to the SSS tree, from exact copying and arithmetic to pointer following, retrieval and typed tool calls. Run `python3 -m sss suite ascii-school` to see the list. [See the first matched training results and six geometry checks](docs/ASCII-SCHOOL-RESULTS.md).
