@@ -19,3 +19,20 @@ The follow-up study retained 11 designs in the 300–700 tokens/s range, six for
 20 December 2026, one RTX PRO 6000 Blackwell Workstation Edition, 540 W limit, PyTorch 2.14.0+cu132. Seed 4201, batch one, resident weights, 2,048 positions of causal prefill and five timed groups of 512 sequential predictions. Each step updated the KV cache, scored 65,536 tokens, selected a token and fed it back. Dense trials used greedy decoding. Routed trials used precomputed Gumbel noise. The smaller tests shared memory with an idle serving process. Larger sweeps had exclusive GPU use.
 
 Timing includes graph launches and on-device selection. It excludes initialization, prefill, user-visible streaming, checkpoints and PCC service transactions. These are standalone device measurements. Rebuild the chart from the recorded medians with `python3 -m sss.suites.ascii_school.geometry_chart` from the repository root.
+
+## Training measurements on the ASCII models
+
+The [training CSV](benchmarks/geometry/training.csv) reconciles the measured model counts with the architecture and records cumulative token count, update time, throughput, peak allocation and exact answers. The six screening runs below each used 84,911 transcript tokens and 16 optimizer updates, including optimizer initialization. They all scored zero exact answers at this short boundary. The longer experiments are needed for learning comparisons.
+
+| Profile | Total B | Active B per token | Training tokens/s |
+| --- | ---: | ---: | ---: |
+| thin14 | 1.934 | 1.695 | 8,582 |
+| wide | 2.423 | 1.227 | 7,408 |
+| wide14 | 2.423 | 2.124 | 7,243 |
+| baseline | 2.901 | 1.466 | 5,923 |
+| baseline14 | 2.901 | 2.542 | 5,775 |
+| large | 3.634 | 1.841 | 4,979 |
+
+The tied 128-symbol embedding counts once. Every layer uses shared attention, normalization and router weights. Three expert projections contribute `3 * width * hidden` parameters per expert. Multiply that by the number selected per token for the active count, or by the full expert count for total parameters. The dense 30,482,944-parameter control uses all its weights. Verify with `python3 -m sss.suites.ascii_school.geometry docs/benchmarks/ascii-school-v2 docs/benchmarks/geometry/training.csv`.
+
+Selecting 14 instead of eight experts raised the baseline active count by about 73%. Training throughput fell by about 2.5% in the short screen. The reference implementation pads per-expert batches to the busiest expert and updates all weights. Active parameter count alone cannot predict its training cost. Repeat with route occupancy and padding measurements before choosing a training geometry.
