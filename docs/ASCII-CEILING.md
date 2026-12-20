@@ -143,3 +143,5 @@ With six rows and six characters, across three seeds and both tool conditions, 2
 A separate intervention changes only the requested key, asking for every row of each fixed six-row table. In 263 of 288 table runs the first predicted token stayed constant across all six requests. None got all six initial characters right. These are 48 unique tables repeated across three seeds with and without a tool. The model rarely changes its first choice when the requested key changes. This does not establish whether the network internally represents that key.
 
 Test simpler key matching separately from exact copying. Start with distinct one-character answers, contrast different keys on the same table, then vary row order, value length and tool presence. Keep diagnostic tables out of practice. Continue measuring the unchanged lookup benchmark and previously learned skills.
+
+See [implications for larger curricula and workflow evaluations](SSS-SCALING.md).
