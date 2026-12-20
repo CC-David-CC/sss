@@ -11,13 +11,13 @@ from sss.records import canonical, file_sha256
 from sss_integration.ascii_school_cuda import PROFILES, Model, identity
 
 
-def inspect(manifest, scratch=None, moments=None):
+def inspect(manifest, scratch=None, moments=None, *, resume=False):
     manifest = Path(manifest)
     meta = json.loads(manifest.read_bytes())
     profile = meta["spec"]["profile"]
     if profile == "small" or tuple(meta["spec"]["shape"]) != PROFILES[profile]:
         raise ValueError("Expected a sharded MoE candidate")
-    if not re.fullmatch("round[0-9]{2}", manifest.stem):
+    if not re.fullmatch("round[0-9]{2,}", manifest.stem):
         raise ValueError("Use the original round manifest filename")
     if set(meta["files"]) != {"adam", "net0", "net1"}:
         raise ValueError("Incomplete shard list")
@@ -32,6 +32,11 @@ def inspect(manifest, scratch=None, moments=None):
             for k in ("spec", "tree_id", "candidate_sha256", "step")
         ):
             raise ValueError("Mismatched candidate metadata for " + key)
+        if resume and (
+            "research" not in meta
+            or canonical(packet.get("research")) != canonical(meta["research"])
+        ):
+            raise ValueError("Research state mismatch")
         return packet
 
     tensors = load("net0", None)["weights"]
@@ -63,6 +68,15 @@ def inspect(manifest, scratch=None, moments=None):
         ):
             raise ValueError("Incomplete optimizer state")
         count += param.numel()
+    if resume:
+        research = meta["research"]
+        if (
+            research["step"] != meta["step"]
+            or research["round"] != int(manifest.stem[5:])
+            or research["candidate"]["candidate_sha256"] != fingerprint
+        ):
+            raise ValueError("Bad continuation metadata")
+        return dict(meta=research, weights=tensors, optimizer=opt)
     return dict(
         parameters=count,
         optimizer_entries=len(state),

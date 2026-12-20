@@ -15,6 +15,7 @@ from sss.records import canonical, digest
 from sss.suites.ascii_school.school import stream, verify
 from sss_integration.ascii_school_cuda import (
     Host,
+    PROFILES,
     batches,
     identity,
     load_checkpoint,
@@ -114,7 +115,15 @@ def run(args):
     if pointer.exists():
         head = json.loads(pointer.read_bytes())
         slot = head["slot"]
-        state = load_checkpoint(root / (slot + ".pt"))
+        if args.profile == "small":
+            state = load_checkpoint(root / (slot + ".pt"))
+        else:
+            from sss_integration.ascii_school_checkpoint import inspect
+
+            manifest = root / (slot + ".json")
+            if digest(json.loads(manifest.read_bytes())) != head["manifest"]:
+                raise ValueError("Checkpoint manifest mismatch")
+            state = inspect(manifest, args.scratch, args.moments, resume=True)
         meta = state["meta"]
         if digest(meta) != head["digest"] or meta["contract"] != contract:
             raise ValueError("Wrong continuation")
@@ -240,6 +249,20 @@ def run(args):
         best = len(hits) > meta["best"]
         if best:
             meta["best"] = len(hits)
+        if args.profile != "small":
+            print("METRIC", json.dumps(row), flush=True)
+            if h.round == args.until:
+                h.checkpoint(research=meta)
+                slot = f"round{h.round:02d}"
+                manifest = json.loads((root / (slot + ".json")).read_bytes())
+                tmp = root / "next.json"
+                tmp.write_bytes(
+                    canonical(
+                        dict(slot=slot, digest=digest(meta), manifest=digest(manifest))
+                    )
+                )
+                tmp.replace(pointer)
+            continue
         slot = "slot" + str(h.round % 2)
         packet = dict(
             meta=meta, weights=h.net.state_dict(), optimizer=h.opt.state_dict()
@@ -263,9 +286,20 @@ if __name__ == "__main__":
         profile="small", examples=2048, batch=32, budget=2048, rounds=32, screen=False
     )
     torch.use_deterministic_algorithms(True)
-    torch.cuda.set_per_process_memory_fraction(0.12)
+
     torch.set_num_threads(2)
     p.add_argument(
         "--balanced", action="store_true", help="Uniform skill allocation control"
     )
-    run(p.parse_args())
+    p.add_argument("--profile", choices=sorted(PROFILES), default="small")
+    p.add_argument("--scratch", type=Path)
+    p.add_argument("--moments", type=Path)
+    args = p.parse_args()
+    if args.profile != "small":
+        if not args.scratch or not args.moments:
+            p.error("Separate scratch and optimizer directories required")
+        args.budget = 1024
+    torch.cuda.set_per_process_memory_fraction(
+        0.12 if args.profile == "small" else 0.92
+    )
+    run(args)

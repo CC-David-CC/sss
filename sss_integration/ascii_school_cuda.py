@@ -459,7 +459,7 @@ class Host:
             log("restored", step=self.step, verified_cases=len(results))
         return results
 
-    def checkpoint(self):
+    def checkpoint(self, research=None):
         stem = f"round{self.round:02d}"
         info = dict(
             spec=self.spec,
@@ -467,6 +467,8 @@ class Host:
             step=self.step,
             **self.last,
         )
+        if research is not None:
+            info["research"] = research
         weights = self.net.state_dict()
         opt = self.opt.state_dict()
         if self.args.profile == "small":

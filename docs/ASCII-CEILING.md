@@ -102,3 +102,18 @@ The original schedule gains a familiar practice diagnostic from round 65. Select
 | 4203 | None through 32 | 148 | 148 | 28 | 28 |
 
 The first changed round improved by 95 frozen and 17 fresh answers for 4201, and by 39 frozen and 6 fresh answers for 4202. At round 32 the balanced runs had consumed about 2% and 4% more tokens respectively. Seed 4203 provides a matched check on reproducibility. Two observed interventions are insufficient to establish a lasting advantage.
+
+## Sharded research continuation
+
+Run these tests with the optional PyTorch host. The second command uses CUDA, three processes in sequence and an unused output directory.
+
+```sh
+python3 -m unittest sss_integration.test_ascii_shards
+python3 -m sss_integration.ascii_moe_restart private/bank private/mini-restart
+```
+
+On llm-60, the 902,784-parameter routed fixture matched uninterrupted training through two rounds, with a new process between rounds in the second arm. Both produced candidate SHA-256 `74cc995aa4f89991d40a4308ff880eeb3e242cb35683b0487b79b07ff0f6b053` after 128 updates. The comparison also checks selection, training loss, frozen exact answers, per-skill scores, familiar practice and fresh probes. A separate CPU test rejects changed practice cursors. The miniature result does not establish restart fidelity at billions of parameters.
+
+For a large run, pass `--profile baseline --scratch PATH --moments PATH` to the research driver. Use private, distinct directories per seed and arm. The other supported MoE profiles are wide, wide14, thin14, baseline14 and large. Use a 1,024 padded token microbatch budget with 32 examples accumulated per optimizer step. The full-weight MoE writes a checkpoint at the requested observation boundary. Intermediate metrics are recorded every round. An interruption between checkpoints requires replay from the last durable checkpoint.
+
+Preserve the entire run directory including head.json, round manifest, both net shards and the Adam shard with sidecars. Verify all three files on durable storage before removing any temporary copies. A RAM-backed moments directory is temporary. Restore shards to their respective directories before continuing with a higher observation boundary and identical arguments. Allow space for a new complete checkpoint alongside the old one or stage it separately after a verified archive. The resume path validates the manifest, per-shard digests, research state, model identity, optimizer coverage and step, and frozen answer IDs. Research checkpoints remain outside promotion.
