@@ -103,6 +103,22 @@ The original schedule gains a familiar practice diagnostic from round 65. Select
 
 The first changed round improved by 95 frozen and 17 fresh answers for 4201, and by 39 frozen and 6 fresh answers for 4202. At round 32 the balanced runs had consumed about 2% and 4% more tokens respectively. Seed 4203 provides a matched check on reproducibility. Two observed interventions are insufficient to establish a lasting advantage.
 
+### At round 128 the final score hides a retention difference
+
+Stable counts require an exact answer on the same frozen question in **all 16 rounds from 113 through 128**. Fresh counts are mean exact answers on 168 newly generated questions per round over the same window. Values in each pair show original then balanced practice.
+
+| Seed | Final of 675 | Stable of 675 | Fresh of 168 | Training tokens in millions |
+| --- | ---: | ---: | ---: | ---: |
+| 4201 | 369 / 372 | 156 / 185 | 87.25 / 96.63 | 45.34 / 43.76 |
+| 4202 | 363 / 362 | 123 / 174 | 81.75 / 96.13 | 39.43 / 43.76 |
+| 4203 | 295 / 363 | 89 / 158 | 75.44 / 89.69 | 40.28 / 43.76 |
+
+Balanced practice gained 29, 51 and 69 stable answers. Seed 4202 actually scored one fewer answer at the endpoint. The balanced schedule used more tokens for two seeds. With 4203, the balanced round 117 already scored 371 with 40.00 million tokens. A single matched-budget score remains sensitive to oscillation. These are exploratory comparisons. The 675 questions are repeatedly observed, and blind assessment remains sealed.
+
+[Curves](benchmarks/uniform128/curves.svg) · [Matched rounds and token budgets](benchmarks/uniform128/paired.csv) · [Last eight rounds by skill](benchmarks/uniform128/trailing.csv) · [Stability by skill](benchmarks/uniform128/stability.csv)
+
+Regenerate the stability counts with `python3 -m sss.suites.ascii_school.stability BANK RUN 64 128` for each original and balanced seed directory. Use the round 128 scores and the overall row once per seed.
+
 ## Sharded research continuation
 
 Run these tests with the optional PyTorch host. The second command uses CUDA, three processes in sequence and an unused output directory.
