@@ -66,3 +66,29 @@ python3 -m sss ascii-school needle private/long.jsonl --context 1048576
 ```
 
 The first command creates 240 questions with four through eight links. The active bank uses one through three. The second creates seven retrieval checks, reserving 32 positions for the answer in the ASCII encoding. Supported totals are 512, 2,048, 8,192, 32,768, 131,072, 524,288 and 1,048,576. These exports verify the fixtures only. They stay outside the active tree, whose 65,536-byte per-question limit still applies. They do not establish a model's usable context window.
+
+## Compare six sparse shapes
+
+Use the same private bank for every run. Each profile gets one round of 512 lessons, 16 optimizer updates and all 675 validation questions before and after training. The optional `--screen` mode records measurement receipts and candidate identities and releases the weights after the check. It requires a single round and separate run directories. Normal training still saves checkpoints.
+
+```sh
+for profile in thin14 wide wide14 baseline baseline14 large
+do
+  python3 -m sss_integration.ascii_school_cuda private/bank "private/screen/$profile" \
+    --profile "$profile" --screen --rounds 1 --examples 512 --batch 32 --budget 1024
+  python3 -m sss ascii-school audit "private/screen/$profile"
+done
+```
+
+Compare `practice_digest`, training tokens and supervised labels first. The selection can differ when SSS sees different weak skills. Training tokens per second include the forward pass, backward pass and optimizer. Wall time for initialization, validation and hashing is separate. This short test is useful for checking memory and update speed. Learning quality needs longer runs and multiple seeds.
+
+## Verify a saved MoE checkpoint
+
+Keep the trusted manifest and both weight shards with the optimizer state. Use the optional host environment. Verification runs on the CPU. If the files are all in one directory, omit the two directory arguments.
+
+```sh
+python3 -m sss_integration.ascii_school_checkpoint private/moe/round10.json \
+  --scratch private/weights-b --moments private/moments
+```
+
+This checks the file hashes, candidate metadata, reconstructed weight identity and coverage of optimizer moments. Only use trusted files with a separately verified manifest. Verification does not grant automatic permission to continue from an unqualified parent.

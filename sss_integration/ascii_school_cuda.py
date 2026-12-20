@@ -306,6 +306,8 @@ class Host:
             batch=args.batch,
             rounds=args.rounds,
         )
+        if args.screen:
+            self.spec["retention"] = "measurement_only"
         self.school = School(args.bank, digest(self.spec))
         self.total_steps = args.rounds * math.ceil(args.examples / args.batch)
         self.last = None
@@ -519,8 +521,20 @@ class Host:
             steps=self.total_steps,
         )
         result = guard(request, [], self.args.run, None, None)
-        if self.args.profile != "small" or self.round != 1:
+        if not self.args.screen and (self.args.profile != "small" or self.round != 1):
             self.checkpoint()
+        (self.args.run / "study.json").write_bytes(
+            canonical(
+                dict(
+                    spec=self.spec,
+                    parameters=sum(p.numel() for p in self.net.parameters()),
+                    bank=digest(self.school.manifest),
+                    initial=self.initial,
+                    checkpoint_saved=not self.args.screen,
+                    candidate=result["candidate_sha256"],
+                )
+            )
+        )
         report = result["skill_guard"]
         log(
             "done",
@@ -544,10 +558,20 @@ def main():
     parser.add_argument("--examples", type=int, default=2048)
     parser.add_argument("--rounds", type=int, default=10)
     parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument(
+        "--screen",
+        action="store_true",
+        help="One MoE round for hardware comparison. Keep receipts without saving a checkpoint.",
+    )
     args = parser.parse_args()
     if args.run.exists() or args.batch <= 0 or args.budget < 1024:
         parser.error("Use a fresh run, positive batch and a budget of at least 1024")
-    if args.profile != "small" and not (args.scratch and args.moments):
+    if args.screen:
+        if args.profile == "small" or args.rounds != 1 or args.scratch or args.moments:
+            parser.error(
+                "Use --screen only with a one-round MoE run and no checkpoint directories"
+            )
+    elif args.profile != "small" and not (args.scratch and args.moments):
         parser.error("MoE checkpoints require --scratch and --moments")
     torch.set_num_threads(2)
     check_routing()
