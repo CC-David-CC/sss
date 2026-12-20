@@ -4,7 +4,7 @@ import torch
 
 
 class LowState:
-    def __init__(self, opt, gradients=False, moments=False):
+    def __init__(self, opt, gradients=False, moments=False, *, fresh=False):
         if len(opt.param_groups) != 1 or not isinstance(opt, torch.optim.AdamW):
             raise ValueError("Expected one AdamW group")
         self.opt = opt
@@ -14,13 +14,17 @@ class LowState:
         self.acc = {}
         self.handles = []
         for p in self.params:
-            if p.dtype != torch.float32 or not opt.state[p]:
-                raise ValueError("Replay requires initialized FP32 AdamW")
+            if p.dtype != torch.float32 or bool(opt.state[p]) == fresh:
+                raise ValueError(
+                    "Expected consistent AdamW initialization and FP32 parameters"
+                )
             self.convert(p, self.store)
             self.handles.append(p.register_post_accumulate_grad_hook(self.collect))
 
     def convert(self, p, dtype):
         state = self.opt.state[p]
+        if not state:
+            return
         for k in ("exp_avg", "exp_avg_sq"):
             state[k] = state[k].to(dtype)
 

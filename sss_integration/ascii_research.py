@@ -114,6 +114,12 @@ def run(args):
         contract = digest([contract, "uniform-skill-v1"])
     mode = getattr(args, "table_practice", None)
     update = getattr(args, "update_study", None)
+    start_q4 = getattr(args, "start_q4", None)
+    if start_q4:
+        if not args.balanced or mode or update or args.profile != "small":
+            raise ValueError("Fresh Q4 requires independent balanced dense practice")
+        contract = digest([contract, "from-start-v1", start_q4])
+    precision = start_q4 or update
     if update:
         if args.balanced or mode or args.profile != "small":
             raise ValueError("Update studies require the original dense parent")
@@ -128,6 +134,23 @@ def run(args):
     pointer = root / "head.json"
     if (mode or update) and not pointer.exists():
         raise ValueError("Prepare a separate research fork first")
+    if precision in study.Q4_MODES:
+        from sss_integration.ascii_q4 import Q4
+
+        h.q4 = Q4(
+            h.net, "q4-direct" if precision in study.LOW_STATE else precision, args.seed
+        )
+
+    def bind_state(fresh):
+        if precision in study.LOW_STATE:
+            from sss_integration.ascii_low_state import LowState
+
+            h.low_state = LowState(h.opt, *study.LOW_STATE[precision], fresh=fresh)
+            if precision in ("q4-recompute", "q4-stream"):
+                from sss_integration.ascii_stream import Blocks
+
+                h.blocks = Blocks(h.net, h.q4, h.low_state, precision == "q4-stream")
+
     if pointer.exists():
         head = json.loads(pointer.read_bytes())
         slot = head["slot"]
@@ -143,12 +166,8 @@ def run(args):
         meta = state["meta"]
         if digest(meta) != head["digest"] or meta["contract"] != contract:
             raise ValueError("Wrong continuation")
-        if update in study.Q4_MODES:
-            from sss_integration.ascii_q4 import Q4
-
-            h.q4 = Q4(
-                h.net, "q4-direct" if update in study.LOW_STATE else update, args.seed
-            )
+        if start_q4 and "q4" not in state:
+            raise ValueError("Missing packed state")
         if "q4" in state:
             missing = h.net.load_state_dict(state["weights"], strict=False)
             if set(missing.missing_keys) != set(h.q4.params) or missing.unexpected_keys:
@@ -157,14 +176,7 @@ def run(args):
         else:
             h.net.load_state_dict(state["weights"])
         h.opt.load_state_dict(state["optimizer"])
-        if update in study.LOW_STATE:
-            from sss_integration.ascii_low_state import LowState
-
-            h.low_state = LowState(h.opt, *study.LOW_STATE[update])
-            if update in ("q4-recompute", "q4-stream"):
-                from sss_integration.ascii_stream import Blocks
-
-                h.blocks = Blocks(h.net, h.q4, h.low_state, update == "q4-stream")
+        bind_state(False)
         if update == "no-decay":
             h.opt.param_groups[0]["weight_decay"] = 0.0
         h.step, h.round = meta["step"], meta["round"]
@@ -178,6 +190,12 @@ def run(args):
             h.q4.encode(initial=True)
             h.q4.expand()
     else:
+        if start_q4:
+            if any(root.iterdir()):
+                raise ValueError("Expected an unused directory")
+            bind_state(True)
+            h.q4.encode(initial=True)
+            h.q4.expand()
         passed, nll = score(h.net, validation, args.budget)
         meta = dict(
             contract=contract,
@@ -192,6 +210,8 @@ def run(args):
             initial=h.initial,
             best=-1,
         )
+        if start_q4:
+            meta["from_start"] = dict(mode=start_q4, packed_initial=identity(h.net))
         (root / "baseline.json").write_bytes(canonical(meta))
     cursors = Counter(meta["cursors"])
 
@@ -319,13 +339,13 @@ def run(args):
         packet = dict(
             meta=meta, weights=h.net.state_dict(), optimizer=h.opt.state_dict()
         )
-        if update in study.Q4_MODES:
+        if precision in study.Q4_MODES:
             packet["q4"] = h.q4.save()
             packet["weights"] = {
                 k: v for k, v in packet["weights"].items() if k not in h.q4.params
             }
         save_checkpoint(root, slot, packet, 10 * 2**30)
-        if best and not (mode or update):
+        if best and not (mode or precision):
             save_checkpoint(root, "best", packet, 10 * 2**30)
         tmp = root / "next.json"
         tmp.write_bytes(canonical(dict(slot=slot, digest=digest(meta))))
@@ -350,6 +370,7 @@ if __name__ == "__main__":
     )
     p.add_argument("--profile", choices=sorted(PROFILES), default="small")
     p.add_argument("--table-practice", choices=study.TABLES)
+    p.add_argument("--start-q4", choices=("q4-direct", "q4-master", "q4-stream"))
     p.add_argument("--update-study", choices=study.UPDATES)
     p.add_argument("--scratch", type=Path)
     p.add_argument("--moments", type=Path)

@@ -32,3 +32,16 @@ class Replay(unittest.TestCase):
             with self.assertRaises(ValueError):
                 state.step()
             state.close()
+
+    def test_fresh(self):
+        net = torch.nn.Linear(8, 16)
+        opt = torch.optim.AdamW(net.parameters(), lr=0.001)
+        state = LowState(opt, True, True, fresh=True)
+        net(torch.ones(4, 8)).sum().backward()
+        state.step()
+        state.close()
+        for p in net.parameters():
+            self.assertEqual(opt.state[p]["step"].item(), 1)
+            self.assertEqual(opt.state[p]["exp_avg"].dtype, torch.bfloat16)
+        with self.assertRaises(ValueError):
+            LowState(opt, fresh=True)

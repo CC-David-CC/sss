@@ -132,3 +132,20 @@ python3 -m sss.suites.ascii_school.codec_report "$ROOT/$ARM" "$RESULTS" "$ARM" 2
 ## Longer block memory check
 
 [All seven methods on seed 4201 through round 272](benchmarks/q4-study/phases272.csv) show identical candidate hashes among the three BF16-state methods at every one of 16 checkpoints. Peak training allocations were 935.7 MB for ordinary BF16 accumulation and moments, 504.9 MB with recomputation, and 399.3 MB with streamed blocks. Scoring raised the streamed peak to 441.8 MB. The three methods finished at 457/675. This agreement concerns the memory optimizations within one precision setting. It does not establish equivalence between BF16 and FP32 training. Regenerate with the phase report above using end round 272. For streaming and recomputation, record separate evaluation peaks from 259 onward.
+
+## Q4 from random initialization
+
+The optional dense trainer can pack the shared random initialization before the first training example. Each mode has an independent continuation contract. The original FP32 initialization digest identifies the common source and the packed initialization digest identifies the actual starting candidate. Both are private checkpoint metadata. Each run uses balanced practice and the original 64-step warmup. Keep the original unquantized balanced run for the same seed as the reference. No promotion criteria change.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+for mode in q4-direct q4-master q4-stream
+do
+  python3 -m sss_integration.ascii_research "$BANK" "$ROOT/$mode/$SEED" \
+    --balanced --start-q4 "$mode" --seed "$SEED" --until "$LOOK"
+done
+```
+
+Use seeds 4201, 4202 and 4203 and increase LOOK to resume each independent directory. Generate the same plateau reports as for dense training. Direct and master use FP32 AdamW. Streaming uses BF16 sums and moment storage, which changes the arithmetic as well as the memory footprint. Direct versus master isolates the two matrix update designs including their different rounding methods. The block replay above isolates memory at fixed arithmetic.
+
+For the restart check on llm-60, seed 4201 ran q4-stream to round 2 continuously and separately to round 1 then round 2 in a fresh process. Both rounds matched on weight hashes, training loss, validation loss, fresh loss, exact scores, fresh scores and familiar scores. Both matched the unquantized balanced baseline on seed initialization, selected practice hashes, cumulative tokens and fresh panels. The first two streaming scores were 20 and 32 of 675. These are restart checks only.
