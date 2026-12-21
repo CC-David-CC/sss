@@ -64,3 +64,7 @@ python -m tools.residual.stage_receipt "$ARCHIVE" 4201 ladder 272 stage-4201-lad
 ```
 
 For each seed, compare the matched_inputs digests at each round before pairing paths. The stable count is the intersection of frozen hits across the last 16 rounds. A single receipt cannot establish a treatment effect.
+
+### Compare sealed stages
+
+Run `python -BS -m tools.residual.stage_pairs 272 new.csv stage-*-272.json` from the checkout with the verified receipts available. Use a new output path for each snapshot. The comparison checks the published configurations, parent, implementation, round inputs and token counts within seed. Each difference subtracts the control (stay at Q1 or jump directly to Q4) from the staged path. Stable counts items correct throughout the stage. Other differences use 16-round averages. Missing pairs have empty measurement cells and the mean requires all three pairs.
