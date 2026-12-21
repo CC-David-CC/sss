@@ -54,3 +54,13 @@ Keep all three seeds of each quarter-rate path. Resume from the original verifie
 The next planned switch at round 273 takes the revised Q2 model to Q3. At 289 it moves to Q4. For the paired controls, Q1 stays at Q1 and direct Q4 stays at Q4. This follow-up uses the refitted Q2 representation, selected after inspecting the first diagnostic. Report it independently of the originally specified maximum-scale path. The later switches and the mean fresh comparison at rounds 289–304 are pending.
 
 For each completed rate path, replace `jump` in the audit and report commands above with `stay` or `ladder` and change the input and output names accordingly. Authenticate every replay against its own reference. The quarter-rate Q2 reference comes from the [refitted screen](TERNARY-SCREEN.md).
+
+### Verify a completed stage
+
+After the last checkpoint commits, make a separate sealed copy of the completed run under `transfer-v2-END/SEED-ARM-quarter-q4` in the archive. Preserve the two-round archive at `transfer-v2-258`. The following CPU check uses the published two-round receipt, decoded candidate, AdamW state and all intervening round records. It emits only aggregate measurements and digests. Choose 272, 288 or 304 for END. Use a fresh output path.
+
+```sh
+python -m tools.residual.stage_receipt "$ARCHIVE" 4201 ladder 272 stage-4201-ladder-272.json
+```
+
+For each seed, compare the matched_inputs digests at each round before pairing paths. The stable count is the intersection of frozen hits across the last 16 rounds. A single receipt cannot establish a treatment effect.
