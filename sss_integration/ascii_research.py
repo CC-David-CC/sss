@@ -164,10 +164,15 @@ def run(args):
         if not args.balanced or args.profile != "small":
             raise ValueError("Only balanced dense continuations supported")
         contract = study.contract(contract, mode)
+    carry = getattr(args, "carry", None)
+    if carry is not None:
+        contract = carry.bind(h, guard.policy_id)
     pointer = root / "head.json"
-    if (mode or update) and not pointer.exists():
+    if (mode or update) and not pointer.exists() and carry is None:
         raise ValueError("Prepare a separate research fork first")
-    if precision in study.HIGH_BIT:
+    if carry is not None:
+        h.q4 = carry.feedback
+    elif precision in study.HIGH_BIT:
         from sss_integration.ascii_packed import HighBit
 
         h.q4 = HighBit(h.net, args.seed, study.HIGH_BIT[precision])
@@ -204,12 +209,15 @@ def run(args):
 
                 h.blocks = Blocks(h.net, h.q4, h.low_state, precision == "q4-stream")
 
-    if pointer.exists():
-        head = json.loads(pointer.read_bytes())
-        slot = head["slot"]
-        if args.profile == "small":
-            state = load_checkpoint(root / (slot + ".pt"))
+    if pointer.exists() or carry is not None:
+        if carry is not None:
+            head, state = carry.load()
         else:
+            head = json.loads(pointer.read_bytes())
+            slot = head["slot"]
+        if carry is None and args.profile == "small":
+            state = load_checkpoint(root / (slot + ".pt"))
+        elif carry is None:
             from sss_integration.ascii_school_checkpoint import inspect
 
             manifest = root / (slot + ".json")
@@ -225,7 +233,10 @@ def run(args):
             missing = h.net.load_state_dict(state["weights"], strict=False)
             if set(missing.missing_keys) != set(h.q4.params) or missing.unexpected_keys:
                 raise ValueError("Invalid Q4 state")
-            h.q4.restore(state["q4"])
+            if carry is None:
+                h.q4.restore(state["q4"])
+            else:
+                h.q4.restore(state["q4"], step=meta["step"])
         else:
             h.net.load_state_dict(state["weights"])
         h.opt.load_state_dict(state["optimizer"])
@@ -237,9 +248,12 @@ def run(args):
         if identity(h.net) != h.last["candidate_sha256"]:
             raise ValueError("Weight mismatch")
         del state
-        if score(h.net, validation, args.budget)[0] != meta["passed"]:
+        replay = score(h.net, validation, args.budget)
+        if carry is not None:
+            carry.baseline(meta, replay, validation, lessons, excluded)
+        elif replay[0] != meta["passed"]:
             raise ValueError("Validation changed")
-        if update in study.Q4_MODES and h.round == 256:
+        if carry is None and update in study.Q4_MODES and h.round == 256:
             h.q4.encode(initial=True)
             h.q4.expand()
     else:
@@ -280,7 +294,9 @@ def run(args):
         )
 
     familiar = None
-    if h.round:
+    if carry is not None:
+        familiar = familiar_panel(carry.first, lessons)
+    elif h.round:
         first = json.loads((root / "r000001/assessment.json").read_bytes())["selection"]
         receipt = json.loads((root / "r000001/training.json").read_bytes())
         if digest(first) != receipt["selection"]:
@@ -288,6 +304,8 @@ def run(args):
         familiar = familiar_panel(first, lessons)
     last = assess(set(meta["passed"]))
     while h.round < args.until:
+        if carry is not None:
+            carry.start()
         if depth is not None:
             args.check_capacity()
         if shutil.disk_usage(root).free < 10 * 2**30:
@@ -309,13 +327,16 @@ def run(args):
         path = root / f"r{h.round + 1:06d}"
         if path.exists():
             path.rename(root / (path.name + ".partial-" + str(time.time_ns())))
+        examples = [guard.make_example(pool[k], k) for k in ids]
+        if carry is not None:
+            carry.observe(examples)
         candidate = h.train(
             dict(
                 lesson_ids=ids,
                 batch_size=args.batch,
                 steps=math.ceil(len(ids) / args.batch),
             ),
-            [guard.make_example(pool[k], k) for k in ids],
+            examples,
             path,
             h.last,
             None,
@@ -376,6 +397,8 @@ def run(args):
             fresh={k: [s, k in new] for k, _, s in fresh},
             selection=ids,
         )
+        if carry is not None:
+            carry.record(details, meta, path, receipt)
         (path / "assessment.json").write_bytes(canonical(details))
         best = len(hits) > meta["best"]
         if best:
@@ -403,11 +426,16 @@ def run(args):
             packet["weights"] = {
                 k: v for k, v in packet["weights"].items() if k not in h.q4.params
             }
+        if carry is not None:
+            carry.seal(packet)
         save_checkpoint(root, slot, packet, 10 * 2**30)
         if best and not (mode or precision or depth):
             save_checkpoint(root, "best", packet, 10 * 2**30)
         tmp = root / "next.json"
-        tmp.write_bytes(canonical(dict(slot=slot, digest=digest(meta))))
+        head = dict(slot=slot, digest=digest(meta))
+        if carry is not None:
+            head.update(carry.receipt(slot, meta))
+        tmp.write_bytes(canonical(head))
         tmp.replace(pointer)
         print("METRIC", json.dumps(row), flush=True)
 
