@@ -40,7 +40,8 @@ function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
     if(f.panel==="Q4 training")return select("panel","Show")+select("sample","Seed");
-    if(f.panel==="Learned loops")return select("panel","Show")+select("loopPanel","Assessment");
+    if(f.panel==="Learned loops")return select("panel","Show")+select("sample","Seed")+select("loopPanel","Assessment");
+    if(f.panel==="Signed scores")return select("panel","Show")+select("sample","Seed")+select("scoreRound","Round")+select("scoreSplit","Panel");
     if(f.panel==="Frozen loops")return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Attention heads")return select("panel","Show")+select("sample","Seed")+select("headArm","Inspect arm")+select("headRound","Round, 0 is parent")+select("headPass","Pass")+select("headView","Matrix");
     return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Row swaps","Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
@@ -66,6 +67,7 @@ document.addEventListener("input",e=>{
 function triage(){
  if(f.panel==="Q4 training")return scratchTraining();
  if(f.panel==="Learned loops")return learnedLoops();
+ if(f.panel==="Signed scores")return signedScores();
  if(f.panel==="Frozen loops")return frozenLoops();
  if(f.panel==="Attention heads")return attentionPilot();
  if(f.panel==="Q4 correction")return carryPilot();
@@ -388,7 +390,7 @@ function frozenLoops(){
 }
 
 function pointerPoint(id){
- const [,arm,n]=id.split("/"), study=data.pilots["learned-loops"];
+ const [,arm,n]=id.split("/"), study=pointerStudy();
  const group=study.arms[arm], round=group?.rows[Number(n)-1];
  if(!round)return;
  const replay=study.audits.find(x=>x.round===Number(n))?.arms[arm];
@@ -400,7 +402,7 @@ function pointerPoint(id){
 
 function learnedLoops(){
  if(f.loopPanel==="Longer paths")return extraHops();
- const lab=data.pilots["learned-loops"], split=f.loopPanel==="New tables"?"new":"fixed";
+ const lab=pointerStudy(), split=f.loopPanel==="New tables"?"new":"fixed";
  const names={base:"Single pass",full3:"All eight",inner3:"Middle four"};
  const colors={base:"#6b5e78",full3:"#a24c1f",inner3:"#006b65"};
  const keys=Object.keys(names), labels=lab.arms.base.rows.map(x=>x.round);
@@ -414,6 +416,8 @@ function learnedLoops(){
       mean_passes:m.passes/m.total,mean_blocks:(a==="inner3"?4+4*m.passes/m.total:8*m.passes/m.total),
       one_hop:m.by_hop[1].exact,two_hop:m.by_hop[2].exact,three_hop:m.by_hop[3].exact,
       retained:m.prior?.retained??null,lost:m.prior?.lost??null,gained:m.prior?.gained??null,
+      unresolved:m.prior?m.total-m.prior.retained-m.prior.lost-m.prior.gained:null,learning_net:m.prior?m.prior.gained-m.prior.lost:null,
+      signed_percentage:100*m.net_points/m.total,accuracy:m.exact/m.total,
       constant_tables:z?.constant??null,changed_on_target_change:z?.different_target_changed??null,both_correct:z?.both_correct??null,
       path_and_answer:z?.path_and_answer??null,tokens:x.tokens,train_seconds:x.train_seconds,
       train_nll:x.train.nll,test_nll:m.nll,peak_training_bytes:x.train.peak_bytes,peak_evaluation_bytes:x.evaluation_peak,
@@ -427,7 +431,7 @@ function learnedLoops(){
  const final=keys.map(k=>slices[k].at(-1));
  const audit=displayed.filter(r=>r.checkpoint).sort((a,b)=>a.round-b.round);
  const cell=n=>n??"—";
- return '<p>Seed 4201 · 30.48M weights · trained from scratch · 216 questions per round. Each question needs one, two or three lookups. Each new panel keeps the same held-out routing diagrams and changes their terminal values.</p>'+
+ return '<p>Seed '+esc(f.sample)+' · 30.48M weights · trained from scratch · 216 questions per round. Each question needs one, two or three lookups. Each new panel keeps the same held-out routing diagrams and changes their terminal values.</p>'+
   '<div class="grid">'+art("Right minus wrong",lines("net_points",[-216,216],keys)+
    '<p>One point for a correct answer, minus one for an error. Repeating one of the two terminal values on every question scores zero. Select a point to inspect the record.</p>')+
   art("Correct answer and timely stop",lines("joint",[0,216],keys.slice(1))+
@@ -440,13 +444,13 @@ function learnedLoops(){
     audit.map(r=>[names[r.arm],point(r),r.constant_tables,r.changed_on_target_change,r.both_correct,cell(r.path_and_answer)]))+
    '<p>On each table there are nine key pairs that need different answers. A change counts even when wrong. The last column requires every predicted intermediate address, the terminal character and the final output. Only independently replayed checkpoints appear here.</p>')+
   art("Round details",'<details><summary>View all '+displayed.length+' records and accuracy by path length</summary>'+
-   table(["Model","Round","One /72","Two /72","Three /72","Exact","Net","Kept","Lost","Gained","Tokens","Training s"],
-   displayed.map(r=>[names[r.arm],point(r),r.one_hop,r.two_hop,r.three_hop,r.exact,r.net_points,cell(r.retained),cell(r.lost),cell(r.gained),r.tokens,fmt(r.train_seconds,1)]))+
-   '</details><p>Retention uses matching questions on fixed tables only. <a href="learned-loops.json">Open aggregate records</a></p>');
+   table(["Model","Round","One /72","Two /72","Three /72","Exact","Net","Kept","Lost","Gained","Unresolved","Learning net","Tokens","Training s"],
+   displayed.map(r=>[names[r.arm],point(r),r.one_hop,r.two_hop,r.three_hop,r.exact,r.net_points,cell(r.retained),cell(r.lost),cell(r.gained),cell(r.unresolved),cell(r.learning_net),r.tokens,fmt(r.train_seconds,1)]))+
+   '</details><p>Retention uses matching questions on fixed tables only. <a href="'+pointerSource()+'">Open aggregate records</a></p>');
 }
 
 function extraHops(){
- const lab=data.pilots["learned-loops"], audit=lab.audits.at(-1);
+ const lab=pointerStudy(), audit=lab.audits.at(-1);
  if(!audit.transfer){
    displayed=[];
    return art("Beyond the training depth","<p>Pending replay for the three matched models.</p>");
@@ -462,7 +466,7 @@ function extraHops(){
   "<p>These models only practiced paths up to three steps. Look at cases that require four or five. A larger allowance lets the model continue if it chooses. A forced exit cannot earn an on-time stop.</p>"+
   table(["Model","Chains","Steps needed","Allowed","Correct /72","Used 4+","On time","Timeouts","On time and correct","Path and answer"],
   displayed.map(x=>[names[x.arm],x.long_chain+" + "+x.short_chain,x.hops,x.limit,x.correct,cell(x.continued),cell(x.on_time),cell(x.timeout),cell(x.joint),cell(x.path_and_answer)]))+
-  '<p>Every row contains 72 questions. Both layouts use six keys and two terminals. The longer chain now occurs more often, so compare within depth and inspect the paths. The balanced training score does not apply here. <a href="learned-loops.json">Inspect all lengths</a></p>');
+  '<p>Every row contains 72 questions. Both layouts use six keys and two terminals. The longer chain now occurs more often, so compare within depth and inspect the paths. The balanced training score does not apply here. <a href="'+pointerSource()+'">Inspect all lengths</a></p>');
 }
 
 const scratchNames={bf16:"BF16 control","q4-master":"Q4 + master","q4-direct":"Direct Q4","q4-stream":"Streamed Q4"};
@@ -500,4 +504,80 @@ function scratchDetails(key){
   table(["Skill","Mean exact","Frozen cases","Mean fresh","Fresh cases"],t)+
   '<p>Through '+r.tokens+' training tokens in '+fmt(r.seconds,1)+' seconds. <a href="'+dir+'/rounds.csv">Every round</a> · <a href="'+dir+'/skills.csv">Per-skill records</a></p><code>'+esc(panel.source)+'</code>');
  $("#evidence").scrollIntoView({block:"nearest"});
+}
+
+function pointerStudy(){
+ return f.sample==="4201"?data.pilots["learned-loops"]:data.pilots["signed-scores"].replicas[f.sample];
+}
+function pointerSource(){
+ return f.sample==="4201"?"learned-loops.json":"signed-scores.json";
+}
+function signedReport(){
+ return data.pilots["signed-scores"].reports[f.sample].find(x=>x.round===Number(f.scoreRound));
+}
+function signedPoint(id){
+ const [,a,k]=id.split("/"), snapshot=signedReport(), split=f.scoreSplit.toLowerCase();
+ const arm=snapshot.arms[a], sample=arm[split], record=sample.policies[k];
+ const detail={formula:data.pilots["signed-scores"].version,source:snapshot.source,checkpoint:arm.checkpoint,panel:sample.panel,
+   config:pointerStudy().arms[a].config,record,from_previous:sample.moves?.find(m=>m.start===Number(k)-1)};
+ $("#evidence").innerHTML=art("Measurement · "+esc(a)+" · "+esc(k),'<pre>'+esc(JSON.stringify(detail,null,2))+'</pre>');
+ $("#evidence").scrollIntoView({block:"nearest"});
+}
+function signedScores(){
+ const doc=signedReport(), split=f.scoreSplit.toLowerCase();
+ if(!doc){displayed=[];return art("Checkpoint unavailable","Only seed 4201 has archived weights for rounds 4 and 12. Select round 24 for a matched comparison across all seeds. The Learned loops view retains each original round.");}
+ const names={base:"Single pass",full3:"All eight",inner3:"Middle four"}, models=Object.keys(names), seq=["1","2","3","4","5"];
+ const interval=x=>fmt(100*x.low,1)+" to "+fmt(100*x.high,1);
+ const ref=(a,k)=>"signed/"+a+"/"+k;
+ const parts=a=>doc.arms[a][split];
+ const row=(a,k)=>{
+  const p=parts(a), x=p.policies[k], y=x.judgment, m=p.moves?.find(c=>c.start===Number(k)-1), j=m?.all;
+  const prior=k==="adaptive"?"adaptive":k==="1"?"one":k==="3"?"max":"";
+  const change=pointerStudy().arms[a].rows[doc.round-1][split][prior]?.prior;
+  return {seed:f.sample,round:doc.round,split,arm:a,policy:k,correct:x.correct,wrong:x.wrong,abstain:x.abstain,failure:x.failure,n:x.n,
+    accuracy:x.accuracy,net:x.net,signed_percent:x.normalized,ci_low:x.interval.low,ci_high:x.interval.high,
+    bits:x.confidence.bits,answer_nats:x.confidence.nll,first_character_ece:x.confidence.ece,symmetric_percent:x.weighted.normalized,preference:x.cost.per_case,
+    ...Object.fromEntries(Object.entries(x.baselines).flatMap(([name,v])=>[[name+"_accuracy",v.reference],[name+"_adjusted",v.score]])),
+    assigned_passes:x.budget?.passes,expected_hits:x.budget?.expected_correct,advantage:x.budget?.effect.mean,advantage_low:x.budget?.effect.low,advantage_high:x.budget?.effect.high,
+    address_error:y?.address_error,terminal_error:y?.terminal_error,readout_error:y?.readout_error,delimiter_error:y?.delimiter_error,
+    early:y?.early,late:y?.late,forced:y?.forced,timely:y?.timely,timely_right:y?.timely_right,timely_wrong:y?.timely_wrong,complete_path:y?.complete_path,path_answer:y?.path_answer,
+    next_right:y?.first_transition,address_right:y?.address_right,address_seen:y?.address_seen,continue_right:y?.continue_right,continue_seen:y?.continue_seen,stop_right:y?.stop_right,stop_seen:y?.stop_seen,missing:y?.missing,extra:y?.extra,
+    recovered:j?.gained,corrupted:j?.lost,preserved:j?.retained,unresolved:j?.unresolved,pass_net:j?.net,pass_gain:j?.gain,pass_low:m?.interval.low,pass_high:m?.interval.high,
+    chose_more_n:m?.continue?.n,chose_more_net:m?.continue?.net,chose_stop_n:m?.stopped?.n,chose_stop_net:m?.stopped?.net,
+    acquired:change?.gained,forgotten:change?.lost,retained:change?.retained,still_wrong:change?x.n-change.gained-change.lost-change.retained:null,
+    learning_net:change?change.gained-change.lost:null,retention:change&&change.retained+change.lost?change.retained/(change.retained+change.lost):null,
+    checkpoint:doc.arms[a].checkpoint,formula:data.pilots["signed-scores"].version};
+ };
+ displayed=models.flatMap(a=>Object.keys(parts(a).policies).map(k=>Object.fromEntries(Object.entries(row(a,k)).map(([n,v])=>[n,v??null]))));
+ // Give every export row identical columns even when the preceding checkpoint is unavailable.
+ const columns=[...new Set(displayed.flatMap(Object.keys))];
+ displayed=displayed.map(r=>Object.fromEntries(columns.map(c=>[c,r[c]??null])));
+ const adaptive=displayed.filter(r=>r.policy==="adaptive"), moves=displayed.filter(r=>r.pass_net!=null);
+ const graph=(key,scale)=>plot(models.slice(1).map((a,i)=>({name:names[a],color:i?"#006b65":"#a24c1f",ids:seq.map(k=>ref(a,k)),ys:seq.map(k=>displayed.find(x=>x.arm===a&&x.policy===k)[key])})),seq,scale);
+ const link=r=>trigger("measure",ref(r.arm,r.policy),r.policy==="adaptive"?"Learned exit":r.policy);
+ const caseNet=(k,n)=>n==null?"—":delta(k)+" / "+n;
+
+ const hist=displayed.filter(r=>r.learning_net!=null);
+ return '<p>Each forced pass answers the same 216 questions. The learned exit can stop after one, two or three passes. Passes four and five are extra tests. Select a point for its checkpoint and measurements.</p>'+
+  '<div class="grid">'+art("Right minus wrong per 100 · by pass",graph("signed_percent",[-100,100]))+
+  art("Information gain · bits per answer",graph("bits",null))+'</div>'+
+  art("Did the model spend its passes on the right questions?",table(["Loop","Passes used","Right /216","Expected if shuffled","Gain in pp","95% interval"],adaptive.map(r=>[
+    names[r.arm],r.assigned_passes,r.correct,fmt(r.expected_hits),delta(r.advantage*100),interval({low:r.advantage_low,high:r.advantage_high})]))+
+  '<p>Reassign the same pass counts among the six questions on each table. The expectation averages all possible assignments. The gain is in percentage points. Each interval resamples whole tables for this seed only.</p>')+
+  art("Does another pass help?",table(["Model","Passes","Recovered","Corrupted","Kept","Still wrong","Net","Gain in pp","95% interval","Asked for more · net / n","Chose stop · net / n"],moves.map(r=>[
+    names[r.arm],(r.policy-1)+" to "+r.policy,r.recovered,r.corrupted,r.preserved,r.unresolved,delta(r.pass_net),delta(100*r.pass_gain),interval({low:r.pass_low,high:r.pass_high}),caseNet(r.chose_more_net,r.chose_more_n),caseNet(r.chose_stop_net,r.chose_stop_n)]))+
+  '<p>Net counts recoveries minus corruptions. Intervals resample 36 whole routing tables, 2,000 times. The final columns group the same replay by the earlier decision. They omit questions that already stopped. A request to continue at pass three hits the cap.</p>')+
+  art("Stopping and path execution",table(["Loop","Early","Late","Forced","Timely right","Timely wrong","Full path","Path and answer","First lookup","Addresses","Continue","Stop","Missed steps","Extra steps"],adaptive.map(r=>[
+    names[r.arm],r.early,r.late,r.forced,r.timely_right,r.timely_wrong,r.complete_path,r.path_answer,r.next_right,r.address_right+" / "+r.address_seen,r.continue_right+" / "+r.continue_seen,r.stop_right+" / "+r.stop_seen,r.missing,r.extra]))+
+  '<p>Addresses and decisions use observed steps through the true endpoint. The first lookup measures the predicted next symbol. Internal key selection is unobserved.</p>')+
+  art("On time but wrong",table(["Loop","Total","Earlier address","Terminal symbol","Answer letter","End marker"],adaptive.map(r=>[
+    names[r.arm],r.timely_wrong,r.address_error,r.terminal_error,r.readout_error,r.delimiter_error]))+
+    '<p>Each failure appears once at its first observable disagreement with the correct path or final output. A correct intermediate prediction alone cannot establish how the model solved the task.</p>')+
+  art("Answer quality and confidence",table(["Model","Pass","Right","Wrong","Accuracy %","95% interval","Net","Signed /100","Bits","Loss in nats","First-token ECE","Weighted /100","Cost utility"],displayed.map(r=>[
+    names[r.arm],link(r),r.correct,r.wrong,fmt(100*r.accuracy),interval({low:r.ci_low,high:r.ci_high}),r.net,delta(r.signed_percent),fmt(r.bits,3),fmt(r.answer_nats,3),fmt(r.first_character_ece,3),fmt(r.symmetric_percent),fmt(r.preference)]))+
+  '<p>Information gain uses the joint likelihood of the correct letter and delimiter against a fair choice of the two visible terminals. ECE measures calibration in ten first-character confidence bins. Symmetric weights are 3, 2, 1 by depth. Cost utility pays one for a hit and charges 3, 2, 1 for mistakes.</p>')+
+  art("Skill above a specified baseline",table(["Model","Pass","Two choices","Most common","Ignore key","Rotate tables","One pass","Training cap","Same budget","Previous round"],displayed.map(r=>[names[r.arm],link(r),...["two_terminals","most_common","ignore_key","rotate_tables","one","training_max","random_depth","previous"].map(n=>fmt(r[n+"_adjusted"]))]))+
+  '<p>Zero matches each baseline. A score of 100 closes its entire error gap. A perfect reference leaves no gap. Ignore key repeats the response to key A. Rotation takes the same key on the next table, changing both routes and possible answers.</p>')+
+  art("Learning since the previous round",hist.length?table(["Model","Pass","Acquired","Forgotten","Retained","Unresolved","Net","Retention %"],hist.map(r=>[names[r.arm],link(r),r.acquired,r.forgotten,r.retained,r.still_wrong,delta(r.learning_net),r.retention==null?"—":fmt(100*r.retention)])):'<p>Use the fixed panel to compare identical questions between checkpoints.</p>')+
+  '<p><a href="signed-scores.json">Aggregate evidence</a> · <a href="learned-loops.json">Original study</a> · '+esc(data.pilots["signed-scores"].version)+'</p>';
 }

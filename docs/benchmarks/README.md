@@ -6,6 +6,7 @@
 
 | Question | Evidence | Scope of this snapshot |
 | --- | --- | --- |
+| Does thinking longer help? | [Extra passes and learned stopping](../residual/SIGNED-SCORES.md) | Three seeds and 15 independently replayed checkpoints |
 | How does Q2 learn from scratch? | [Q1, Q2 and Q4 with Q4 sums](low16/README.md) | Four methods, three seeds, 16 rounds each |
 | What does Q4 retain after longer training? | [Full-weight Q4 from scratch](q4-start256/README.md) | Four methods, three seeds, 256 rounds each |
 | Can we train in four bits from the start? | [Learning curves and memory](q4-start32/README.md) | Four methods, three seeds, 32 rounds each |

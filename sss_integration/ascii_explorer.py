@@ -78,6 +78,10 @@ def build(raw, out):
     )
     for kind, pin in (
         (
+            "signed-scores",
+            "6a1c33bba1172324263329af39964aa759f56b42fde0bc771a6571e6b521cd49",
+        ),
+        (
             "learned-loops",
             "5e71a6c46698678e33e82f0968e6b510421eee04446d151f104042c60d39ccff",
         ),
@@ -220,6 +224,7 @@ def build(raw, out):
             "attention",
             "selectivity",
             "loop-scope",
+            "signed-scores",
             "learned-loops",
         ):
             shutil.copyfile(

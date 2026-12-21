@@ -156,7 +156,7 @@ def examine(net, scope, t, learned, cases, record):
     return result
 
 
-def replay(a, root, hashes):
+def open_snapshot(a, root, hashes):
     gate(a)
     h = read(root / "head.json")
     config = read(root / "config.json")
@@ -186,6 +186,14 @@ def replay(a, root, hashes):
         identity(net) == hist[-1]["training"]["candidate_sha256"], "Weight mismatch"
     )
     net.cuda().eval()
+    return net, config, hist, h
+
+
+def replay(a, root, hashes):
+    net, config, hist, h = open_snapshot(a, root, hashes)
+    arm = config["arm"]
+    scope, t, learned = ARMS[arm]
+    n = h["round"]
     mode = "adaptive" if learned else "max" if t > 1 else "one"
     out = dict(
         config=config, round=n, checkpoint=h["sha"], history=[summary(r) for r in hist]

@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[Does another pass help? Three-seed signed scoring replay](SIGNED-SCORES.md)
+
 [Q4 from scratch through round 256](../benchmarks/q4-start256/README.md)
 
 [Attention supervision](ATTENTION.md) · [30M Q4 correction pilot](CORRECTION.md) · [Which row was copied?](ROW-SWAPS.md)

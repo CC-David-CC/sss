@@ -139,6 +139,50 @@ with sync_playwright() as p:
     else:
         assert "Pending replay" in page.inner_text("body")
     page.select_option("#loopPanel", "New tables")
+    page.select_option("#sample", "4202")
+    assert all(x["seed"] == 4202 for x in measure())
+    page.select_option("#panel", "Signed scores")
+    page.select_option("#scoreRound", "12")
+    assert page.is_disabled("#csv") and "Checkpoint unavailable" in page.inner_text(
+        "body"
+    )
+    page.select_option("#sample", "4201")
+    data = measure()
+    assert len(data) == 13
+    middle = next(r for r in data if r["policy"] == "adaptive" and r["arm"] == "inner3")
+    assert (middle["correct"], middle["timely_wrong"], middle["net"]) == (138, 59, 60)
+    assert all(x["learning_net"] is None for x in data)
+    assert [
+        middle[k + "_error"] for k in ("address", "terminal", "readout", "delimiter")
+    ] == [29, 24, 6, 0]
+    assert abs(middle["expected_hits"] - (111 + 1 / 6)) < 1e-7
+    assert all(
+        abs(x["signed_percent"] - 200 * x["accuracy"] + 100) < 1e-8 for x in data
+    )
+    for arm in ("full3", "inner3"):
+        step = [x for x in data if x["arm"] == arm and x["policy"] != "adaptive"]
+        for old, new in zip(step, step[1:]):
+            assert (
+                new["recovered"] - new["corrupted"] == new["correct"] - old["correct"]
+            )
+    page.locator('circle[data-measure="signed/full3/2"]').first.press("Enter")
+    assert "calibration" in page.inner_text("#evidence")
+    assert len(export("csv")) == 13 and export("manifest")["rows"] == data
+    page.select_option("#scoreRound", "24")
+    page.select_option("#sample", "4203")
+    page.select_option("#scoreSplit", "Fixed")
+    page.reload()
+    assert page.input_value("#sample") == "4203"
+    for x in measure():
+        assert x["split"] == "fixed" and x["seed"] == "4203"
+        if x["policy"] in ("1", "3", "adaptive"):
+            assert x["learning_net"] == x["acquired"] - x["forgotten"]
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1380, "height": 980})
+    page.select_option("#sample", "4201")
+    page.select_option("#scoreSplit", "New")
+    page.screenshot(path=proof / "signed.png", full_page=True)
     page.select_option("#panel", "Frozen loops")
     assert len(measure()) == 10 and len(export("csv")) == 10
     assert {x["correct"] for x in measure() if x["blocks"] == 8} == {519}

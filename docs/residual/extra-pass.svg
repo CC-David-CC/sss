@@ -1,0 +1,151 @@
+<svg viewBox="0 0 1160 646" width="1160" height="646" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg">
+<title id="t">Does another pass help?</title><desc id="d">The bars show how many wrong answers became right and how many right answers became wrong on matched queries at each pair of successive depths.</desc>
+<rect width="1160" height="646" fill="#f3f7f6"/><g fill="#123240" font-family="DejaVu Sans,Arial,sans-serif">
+<text x="30" y="42" font-size="30" fill="#123240" font-weight="700" text-anchor="start">Does another pass help?</text>
+<text x="30" y="73" font-size="18" fill="#123240" font-weight="400" text-anchor="start">30.48M model · round 24 · same 216 questions at every depth · all three seeds</text>
+<text x="30" y="109" font-size="16" fill="#006c64" font-weight="700" text-anchor="start">Recovered</text>
+<text x="140" y="109" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Wrong to right</text>
+<text x="350" y="109" font-size="16" fill="#b4491c" font-weight="700" text-anchor="start">Corrupted</text>
+<text x="460" y="109" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Right to wrong</text>
+<text x="699" y="109" font-size="16" fill="#123240" font-weight="700" text-anchor="start">Net change</text>
+<text x="820" y="109" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Recovered minus corrupted</text>
+<rect x="24" y="137" width="1112" height="217" fill="white" rx="10"/>
+<text x="46" y="171" font-size="19" fill="#123240" font-weight="700" text-anchor="start">All eight</text>
+<text x="202" y="171" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 1 to 2</text>
+<text x="46" y="214" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4201</text>
+<rect x="202" y="195" width="62.5" height="10" rx="3" fill="#006c64"/>
+<text x="268.5" y="206" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">36</text>
+<rect x="202" y="211" width="1.7361111111111112" height="10" rx="3" fill="#b4491c"/>
+<text x="207.73611111111111" y="222" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">1</text>
+<text x="407" y="215" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+35</text>
+<text x="46" y="268" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4202</text>
+<rect x="202" y="249" width="76.38888888888889" height="10" rx="3" fill="#006c64"/>
+<text x="282.3888888888889" y="260" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">44</text>
+<rect x="202" y="265" width="13.88888888888889" height="10" rx="3" fill="#b4491c"/>
+<text x="219.88888888888889" y="276" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">8</text>
+<text x="407" y="269" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+36</text>
+<text x="46" y="322" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4203</text>
+<rect x="202" y="303" width="78.125" height="10" rx="3" fill="#006c64"/>
+<text x="284.125" y="314" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">45</text>
+<rect x="202" y="319" width="0.0" height="10" rx="3" fill="#b4491c"/>
+<text x="206.0" y="330" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">0</text>
+<text x="407" y="323" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+45</text>
+<text x="433" y="171" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 2 to 3</text>
+<rect x="433" y="195" width="79.86111111111111" height="10" rx="3" fill="#006c64"/>
+<text x="516.8611111111111" y="206" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">46</text>
+<rect x="433" y="211" width="6.944444444444445" height="10" rx="3" fill="#b4491c"/>
+<text x="443.94444444444446" y="222" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">4</text>
+<text x="638" y="215" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+42</text>
+<rect x="433" y="249" width="90.27777777777779" height="10" rx="3" fill="#006c64"/>
+<text x="527.2777777777778" y="260" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">52</text>
+<rect x="433" y="265" width="15.625" height="10" rx="3" fill="#b4491c"/>
+<text x="452.625" y="276" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">9</text>
+<text x="638" y="269" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+43</text>
+<rect x="433" y="303" width="72.91666666666667" height="10" rx="3" fill="#006c64"/>
+<text x="509.9166666666667" y="314" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">42</text>
+<rect x="433" y="319" width="13.88888888888889" height="10" rx="3" fill="#b4491c"/>
+<text x="450.8888888888889" y="330" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">8</text>
+<text x="638" y="323" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+34</text>
+<text x="664" y="171" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 3 to 4</text>
+<rect x="664" y="195" width="12.152777777777779" height="10" rx="3" fill="#006c64"/>
+<text x="680.1527777777778" y="206" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">7</text>
+<rect x="664" y="211" width="26.041666666666668" height="10" rx="3" fill="#b4491c"/>
+<text x="694.0416666666666" y="222" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">15</text>
+<text x="869" y="215" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-8</text>
+<rect x="664" y="249" width="15.625" height="10" rx="3" fill="#006c64"/>
+<text x="683.625" y="260" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">9</text>
+<rect x="664" y="265" width="20.833333333333336" height="10" rx="3" fill="#b4491c"/>
+<text x="688.8333333333334" y="276" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">12</text>
+<text x="869" y="269" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-3</text>
+<rect x="664" y="303" width="39.93055555555556" height="10" rx="3" fill="#006c64"/>
+<text x="707.9305555555555" y="314" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">23</text>
+<rect x="664" y="319" width="32.986111111111114" height="10" rx="3" fill="#b4491c"/>
+<text x="700.9861111111111" y="330" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">19</text>
+<text x="869" y="323" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+4</text>
+<text x="895" y="171" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 4 to 5</text>
+<rect x="895" y="195" width="17.36111111111111" height="10" rx="3" fill="#006c64"/>
+<text x="916.3611111111111" y="206" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">10</text>
+<rect x="895" y="211" width="19.09722222222222" height="10" rx="3" fill="#b4491c"/>
+<text x="918.0972222222222" y="222" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">11</text>
+<text x="1100" y="215" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-1</text>
+<rect x="895" y="249" width="5.208333333333334" height="10" rx="3" fill="#006c64"/>
+<text x="904.2083333333334" y="260" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">3</text>
+<rect x="895" y="265" width="12.152777777777779" height="10" rx="3" fill="#b4491c"/>
+<text x="911.1527777777778" y="276" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">7</text>
+<text x="1100" y="269" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-4</text>
+<rect x="895" y="303" width="6.944444444444445" height="10" rx="3" fill="#006c64"/>
+<text x="905.9444444444445" y="314" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">4</text>
+<rect x="895" y="319" width="6.944444444444445" height="10" rx="3" fill="#b4491c"/>
+<text x="905.9444444444445" y="330" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">4</text>
+<text x="1100" y="323" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+0</text>
+<rect x="24" y="363" width="1112" height="217" fill="white" rx="10"/>
+<text x="46" y="397" font-size="19" fill="#123240" font-weight="700" text-anchor="start">Middle four</text>
+<text x="202" y="397" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 1 to 2</text>
+<text x="46" y="440" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4201</text>
+<rect x="202" y="421" width="125.0" height="10" rx="3" fill="#006c64"/>
+<text x="331.0" y="432" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">72</text>
+<rect x="202" y="437" width="1.7361111111111112" height="10" rx="3" fill="#b4491c"/>
+<text x="207.73611111111111" y="448" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">1</text>
+<text x="407" y="441" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+71</text>
+<text x="46" y="494" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4202</text>
+<rect x="202" y="475" width="81.59722222222223" height="10" rx="3" fill="#006c64"/>
+<text x="287.59722222222223" y="486" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">47</text>
+<rect x="202" y="491" width="6.944444444444445" height="10" rx="3" fill="#b4491c"/>
+<text x="212.94444444444446" y="502" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">4</text>
+<text x="407" y="495" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+43</text>
+<text x="46" y="548" font-size="15" fill="#123240" font-weight="400" text-anchor="start">Seed 4203</text>
+<rect x="202" y="529" width="62.5" height="10" rx="3" fill="#006c64"/>
+<text x="268.5" y="540" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">36</text>
+<rect x="202" y="545" width="22.569444444444446" height="10" rx="3" fill="#b4491c"/>
+<text x="228.56944444444446" y="556" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">13</text>
+<text x="407" y="549" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+23</text>
+<text x="433" y="397" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 2 to 3</text>
+<rect x="433" y="421" width="55.55555555555556" height="10" rx="3" fill="#006c64"/>
+<text x="492.55555555555554" y="432" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">32</text>
+<rect x="433" y="437" width="3.4722222222222223" height="10" rx="3" fill="#b4491c"/>
+<text x="440.47222222222223" y="448" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">2</text>
+<text x="638" y="441" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+30</text>
+<rect x="433" y="475" width="65.97222222222223" height="10" rx="3" fill="#006c64"/>
+<text x="502.97222222222223" y="486" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">38</text>
+<rect x="433" y="491" width="3.4722222222222223" height="10" rx="3" fill="#b4491c"/>
+<text x="440.47222222222223" y="502" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">2</text>
+<text x="638" y="495" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+36</text>
+<rect x="433" y="529" width="55.55555555555556" height="10" rx="3" fill="#006c64"/>
+<text x="492.55555555555554" y="540" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">32</text>
+<rect x="433" y="545" width="15.625" height="10" rx="3" fill="#b4491c"/>
+<text x="452.625" y="556" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">9</text>
+<text x="638" y="549" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+23</text>
+<text x="664" y="397" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 3 to 4</text>
+<rect x="664" y="421" width="8.680555555555555" height="10" rx="3" fill="#006c64"/>
+<text x="676.6805555555555" y="432" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">5</text>
+<rect x="664" y="437" width="27.77777777777778" height="10" rx="3" fill="#b4491c"/>
+<text x="695.7777777777778" y="448" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">16</text>
+<text x="869" y="441" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-11</text>
+<rect x="664" y="475" width="6.944444444444445" height="10" rx="3" fill="#006c64"/>
+<text x="674.9444444444445" y="486" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">4</text>
+<rect x="664" y="491" width="10.416666666666668" height="10" rx="3" fill="#b4491c"/>
+<text x="678.4166666666666" y="502" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">6</text>
+<text x="869" y="495" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-2</text>
+<rect x="664" y="529" width="8.680555555555555" height="10" rx="3" fill="#006c64"/>
+<text x="676.6805555555555" y="540" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">5</text>
+<rect x="664" y="545" width="12.152777777777779" height="10" rx="3" fill="#b4491c"/>
+<text x="680.1527777777778" y="556" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">7</text>
+<text x="869" y="549" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-2</text>
+<text x="895" y="397" font-size="17" fill="#123240" font-weight="700" text-anchor="start">Pass 4 to 5</text>
+<rect x="895" y="421" width="20.833333333333336" height="10" rx="3" fill="#006c64"/>
+<text x="919.8333333333334" y="432" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">12</text>
+<rect x="895" y="437" width="5.208333333333334" height="10" rx="3" fill="#b4491c"/>
+<text x="904.2083333333334" y="448" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">3</text>
+<text x="1100" y="441" font-size="18" fill="#006c64" font-weight="700" text-anchor="end">+9</text>
+<rect x="895" y="475" width="6.944444444444445" height="10" rx="3" fill="#006c64"/>
+<text x="905.9444444444445" y="486" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">4</text>
+<rect x="895" y="491" width="8.680555555555555" height="10" rx="3" fill="#b4491c"/>
+<text x="907.6805555555555" y="502" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">5</text>
+<text x="1100" y="495" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-1</text>
+<rect x="895" y="529" width="8.680555555555555" height="10" rx="3" fill="#006c64"/>
+<text x="907.6805555555555" y="540" font-size="13" fill="#006c64" font-weight="700" text-anchor="start">5</text>
+<rect x="895" y="545" width="10.416666666666668" height="10" rx="3" fill="#b4491c"/>
+<text x="909.4166666666666" y="556" font-size="13" fill="#b4491c" font-weight="700" text-anchor="start">6</text>
+<text x="1100" y="549" font-size="18" fill="#b4491c" font-weight="700" text-anchor="end">-1</text>
+<text x="30" y="623" font-size="16" fill="#123240" font-weight="400" text-anchor="start">Forced depths test the same weights. The learned stopping rule was trained for up to three passes.</text>
+</g></svg>
