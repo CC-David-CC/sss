@@ -20,6 +20,7 @@ from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, read, require
 from sss.suites.ascii_school.row_analysis import checked as check_rows
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
+from sss.suites.ascii_school.scratch_windows import LOW
 from sss.suites.ascii_school.scratch_windows import review as scratch_review
 from sss.suites.ascii_school.triage import review
 
@@ -122,16 +123,30 @@ def build(raw, out):
     result["pilots"]["starting_weights"] = {
         r["checkpoint"]: r["candidate"] for r in json.loads(sources.read_bytes())
     }
-    scratch = BASE / "q4-start256"
-    scratch_files = read(scratch / "manifest.json")
-    require(
-        file_sha256(scratch / "manifest.json")
-        == "0dfe69ce328507ad14ad1506e679090ef5fd413bf20f22297ce31cad876e6b68",
-        "Changed scratch inventory",
-    )
-    for name, sig in scratch_files.items():
-        require(file_sha256(scratch / name) == sig, "Changed scratch aggregate")
-    result["pilots"]["scratch"] = scratch_review(scratch)
+    cohorts = {}
+    for label, folder, expected in (
+        (
+            "scratch",
+            "q4-start256",
+            "0dfe69ce328507ad14ad1506e679090ef5fd413bf20f22297ce31cad876e6b68",
+        ),
+        (
+            "low",
+            "low256",
+            "c4169e3f76847b73371cdf6f7caeb4aaf3d043f0b3b58e638d8ffdaf618fb6f2",
+        ),
+    ):
+        source = BASE / folder
+        require(
+            file_sha256(source / "manifest.json") == expected,
+            "Changed scratch inventory",
+        )
+        cohorts[folder] = read(source / "manifest.json")
+        for name, sig in cohorts[folder].items():
+            require(file_sha256(source / name) == sig, "Changed scratch aggregate")
+        result["pilots"][label] = (
+            scratch_review(source, LOW) if label == "low" else scratch_review(source)
+        )
     formats = BASE.parent / "residual/formats256"
     require(
         file_sha256(formats / "summary.csv")
@@ -230,10 +245,11 @@ def build(raw, out):
             shutil.copyfile(
                 BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"
             )
-        for name in (*scratch_files, "manifest.json"):
-            destination = work / "q4-start256" / name
-            destination.parent.mkdir(exist_ok=True, parents=True)
-            shutil.copyfile(scratch / name, destination)
+        for folder, assets in cohorts.items():
+            for name in (*assets, "manifest.json"):
+                destination = work / folder / name
+                destination.parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(BASE / folder / name, destination)
         for name in ("rounds.csv", "skills.csv", "decisions.json", "stability.csv"):
             (work / "uniform256").mkdir(exist_ok=True)
             shutil.copyfile(BASE / "uniform256" / name, work / "uniform256" / name)

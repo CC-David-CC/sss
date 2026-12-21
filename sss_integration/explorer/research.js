@@ -39,7 +39,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    if(f.panel==="Q4 training")return select("panel","Show")+select("sample","Seed");
+    if(["Q4 training","Q1 Q2 Q4"].includes(f.panel))return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Learned loops")return select("panel","Show")+select("sample","Seed")+select("loopPanel","Assessment");
     if(f.panel==="Signed scores")return select("panel","Show")+select("sample","Seed")+select("scoreRound","Round")+select("scoreSplit","Panel");
     if(f.panel==="Frozen loops")return select("panel","Show")+select("sample","Seed");
@@ -65,7 +65,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
- if(f.panel==="Q4 training")return scratchTraining();
+ if(["Q4 training","Q1 Q2 Q4"].includes(f.panel))return scratchTraining();
  if(f.panel==="Learned loops")return learnedLoops();
  if(f.panel==="Signed scores")return signedScores();
  if(f.panel==="Frozen loops")return frozenLoops();
@@ -469,9 +469,12 @@ function extraHops(){
   '<p>Every row contains 72 questions. Both layouts use six keys and two terminals. The longer chain now occurs more often, so compare within depth and inspect the paths. The balanced training score does not apply here. <a href="'+pointerSource()+'">Inspect all lengths</a></p>');
 }
 
-const scratchNames={bf16:"BF16 control","q4-master":"Q4 + master","q4-direct":"Direct Q4","q4-stream":"Streamed Q4"};
+const standardNames={bf16:"BF16 control","q4-master":"Q4 + master","q4-direct":"Direct Q4","q4-stream":"Streamed Q4"};
+const lowNames={bf16:"BF16 control","q1-sum4":"Direct Q1","q2-sum4":"Direct Q2","q4-sum4":"Direct Q4"};
+const lowPilot=()=>f.panel==="Q1 Q2 Q4";
 function scratchTraining(){
- const seed=Number(f.sample), results=data.pilots.scratch, modes=Object.keys(scratchNames);
+ const low=lowPilot(), scratchNames=low?lowNames:standardNames, dir=low?"low256":"q4-start256";
+ const seed=Number(f.sample), results=low?data.pilots.low:data.pilots.scratch, modes=Object.keys(scratchNames);
  const colors=["#244b83","#047067","#9e3c14","#794091"];
  const rows=m=>results[m].rows.filter(r=>r.seed===seed);
  const graph=(metric,range)=>plot(modes.map((mode,i)=>({
@@ -489,16 +492,17 @@ function scratchTraining(){
  art("Fresh answers per round · out of 168",graph("fresh",[0,168]))+'</div>'+
  art("Round 256 · seed "+seed,table(["Method","Exact","Fresh","vs BF16","Stable","vs BF16","Lost","Peak MiB","Train tokens/s","Decode tokens/s"],cells)+
  '<p>Exact counts the last round. Fresh and lost are means over the last 16. Stable counts items correct in every one of those 16 rounds. Training rate uses cumulative training time. Decode is the median of the last 16 uncached measurements. Shared-device timings do not isolate a method’s speed.</p>'+
- '<p>A master preserves full-precision weights and changes rounding. Streaming changes gradient and moment storage too. Treat these as whole methods.</p>'+
- '<a href="q4-start256/summary.csv">All seeds</a> · <a href="q4-start256/stability.csv">Stability by skill</a> · <a href="q4-start256/proofs.json">Checkpoint identities</a>')+
+ (low?"<p>Each direct path uses Q4 gradient sums and BF16 moments. Q2 uses the original maximum scale. The later scale test began from a trained Q1 model.</p>":'<p>A master preserves full-precision weights and changes rounding. Streaming changes gradient and moment storage too. Treat these as whole methods.</p>')+
+ '<a href="'+dir+'/summary.csv">All seeds</a> · <a href="'+dir+'/stability.csv">Stability by skill</a> · <a href="'+dir+'/proofs.json">Checkpoint identities</a>')+
  art("Plateau check across three seeds",table(["Method","Frozen gain","Upper bound","Fresh gain","Upper bound","Investigate"],modes.map(mode=>{
   const d=results[mode].decisions.at(-1);
   return [esc(scratchNames[mode]),fmt(d.exact.gain_pp),fmt(d.exact.upper_pp),fmt(d.fresh.gain_pp),fmt(d.fresh.upper_pp),d.investigate?"Yes":"No"];
  }))+'<p>All values are percentage points. The check compares rounds 193–256 with 129–192. Both upper bounds must be below one point twice in succession to flag a practical plateau.</p>');
 }
 function scratchDetails(key){
- const [,m,s,n]=key.split("/"), panel=data.pilots.scratch[m];
- const r=panel.rows.find(x=>x.seed===Number(s)&&x.end===Number(n)), dir=m==="bf16"?"uniform256":"q4-start256/"+m;
+ const low=lowPilot(),scratchNames=low?lowNames:standardNames;
+ const [,m,s,n]=key.split("/"), panel=(low?data.pilots.low:data.pilots.scratch)[m];
+ const r=panel.rows.find(x=>x.seed===Number(s)&&x.end===Number(n)), dir=m==="bf16"?"uniform256":(low?"low256/":"q4-start256/")+m;
  const t=Object.entries(r.skills).map(([k,[frozen,fresh]])=>[esc(k),fmt(frozen/32),k==="needle"?35:32,fmt(fresh/32),8]);
  $("#evidence").innerHTML=art(scratchNames[m]+" · "+s+" · rounds "+r.first+"–"+n,
   table(["Skill","Mean exact","Frozen cases","Mean fresh","Fresh cases"],t)+

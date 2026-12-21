@@ -9,6 +9,7 @@
 | How much did the longer runs learn? | [Signed curves, heatmaps and matrix](../residual/signed-long/README.md) | Rounds 128–512, all 21 skills and explicit coverage gaps |
 | Does thinking longer help? | [Extra passes and learned stopping](../residual/SIGNED-SCORES.md) | Three seeds and 15 independently replayed checkpoints |
 | How does Q2 learn from scratch? | [Q1, Q2 and Q4 with Q4 sums](low16/README.md) | Four methods, three seeds, 16 rounds each |
+| Does Q1 keep what it learned? | [Q1, Q2 and Q4 through round 256](low256/README.md) · [Rate changes](../residual/TRANSFER-RATES.md) | From scratch and separate Q1 continuations |
 | What does Q4 retain after longer training? | [Full-weight Q4 from scratch](q4-start256/README.md) | Four methods, three seeds, 256 rounds each |
 | Can we train in four bits from the start? | [Learning curves and memory](q4-start32/README.md) | Four methods, three seeds, 32 rounds each |
 | Does the requested key change the model's answer? | [Table lookup](lookup96/README.md) | Two matched practice methods, three seeds, rounds 65–96 |

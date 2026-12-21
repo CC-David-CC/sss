@@ -105,6 +105,20 @@ with sync_playwright() as p:
     assert "needle" in page.inner_text("#evidence")
     page.select_option("#sample", "4201")
     page.screenshot(path=proof / "scratch.png", full_page=True)
+    page.select_option("#panel", "Q1 Q2 Q4")
+    assert len(measure()) == len(export("csv")) == 4
+    assert [r["exact"] for r in measure()] == [434, 336, 4, 321]
+    page.select_option("#sample", "4203")
+    page.reload()
+    assert [r["stable16"] for r in measure()] == [206, 150, 0, 119]
+    page.locator('circle[data-measure="scratch/q1-sum4/4203/256"]').first.press("Enter")
+    assert page.locator("#evidence tbody tr").count() == 21
+    assert (
+        page.locator("#evidence a").first.get_attribute("href")
+        == "low256/q1-sum4/rounds.csv"
+    )
+    page.select_option("#sample", "4201")
+    page.screenshot(path=proof / "low256.png", full_page=True)
     page.select_option("#panel", "Learned loops")
     data = measure()
     assert len(data) >= 36 and all(
