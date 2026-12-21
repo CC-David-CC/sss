@@ -240,3 +240,20 @@ python3 -m sss.suites.ascii_school.results_matrix "$UPDATES" "$UNIFORM" "$SIZES"
 UPDATES holds round-256 forks grouped by update mode and seed, with the constant control complete through 272. UNIFORM holds balanced seeds directly. LOW, Q3 and Q4 hold fresh packed runs grouped by mode then seed. SIZES holds dense8, dense125 and dense400 grouped by shape, mode and seed. The matrix omits unfinished observations, checks common initialization within a shape, and verifies the sequence of lessons, fresh panels and token counts. SSS records the completed intervals separately from the timing experiment.
 
 For the higher-precision continuation study, fork each seed using the same update procedure as the learning-rate trials. The quarter control uses BF16 mixed compute. The fp16-fp32 arm uses FP16 mixed compute and fixed loss scaling by 128 with unscaling before clipping. The fp32-fp32 and fp32-fp64 arms use FP32 computation with full matmul precision. Only fp32-fp64 sums microbatch gradients in FP64, then converts once to FP32 before clipping. All four keep FP32 parameters and optimizer states and use the standard BF16 evaluation path.
+
+## How broad was the learning-rate sweep?
+
+For the 30.48M reference the 64-step linear warmup starts at 0.00000859375 and reaches 0.00055. Converting the round-256 checkpoints to Q1 through Q8 does not involve further training. The direct Q3 starts use the same warmup. The packed continuation trials use 0.0001375 after the fork. The reference 2.90B MoE peak is 0.00015.
+
+The [six-rate experiment](benchmarks/rates/summary.csv) covers a 32-fold range in three matched continuations per rate. The 0.00006875 branches led on frozen endpoint accuracy. Their fresh advantage over 0.0001375 was only about 0.01 percentage point. These experiments concern later training.
+
+Selected published pretraining rates give useful comparison points. They do not establish universal bounds.
+
+| Study | Configuration | Reported rate |
+| --- | --- | ---: |
+| [GPT-3, Table 2.1](https://arxiv.org/pdf/2005.14165#page=8) | 175B and 125M | 0.00006 and 0.0006 |
+| [Pythia, Table 1](https://arxiv.org/pdf/2304.01373#page=2) | 12B and 70M | 0.00012 and 0.001 |
+| [BitNet, Table 5](https://arxiv.org/pdf/2310.11453#page=13) | 30B and 125M | 0.0004 and 0.0024 |
+| [Spectra, TriLM configuration](https://arxiv.org/pdf/2407.12327#page=23) | 99M and 190M, early then later peak | 0.0024 then 0.0015 |
+
+BitNet discusses updates to latent weights. Direct packed SSS training instead rounds the updated matrices back into codes. Differences in optimizer, batch, schedule and representation make 0.0024 a useful experimental comparison point with no assurance of stability or improvement.
