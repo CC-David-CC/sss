@@ -86,3 +86,9 @@ python -BS -m tools.residual.schema_panel replay.json docs/residual/dense1792/sk
 ```
 
 At 1856 all 15 errors persisted under every policy. The two scheduled checkpoints together show four recoveries in 576 repeated transcript assessments, versus 62 in the single selected failure at 1833. The two scheduled checkpoints alone cannot estimate how frequently the model enters a failure state between checkpoints. Across both checks all 18 CPU scores matched their official counterparts. Reproduce the second check by substituting 1856 for 1792 in both commands.
+
+## Round 1890 selected failure
+
+Seed 4201 scored 0/32 paired tools. Each transcript had exactly one supervised error, a premature quote in place of e at byte 68 of the first span. The original key-only rule recovered all 32, as did both broader policies. Weather stayed at 31/32 and box reading at 32/32. CPU raw matched the official scores. Counting the 32 failures as independent evidence for the rule would overstate the result because they share a single output pattern.
+
+Event checkpoint `7a6c91c656db11680293c670646df3de831da9af7b3f4669a67f8c5b1c1b0809`, round 1920 seed 4201 archive manifest `44c7abe9ded89472222ce3755873398471afec8e23b77dcc14f130ff3a398398`.
