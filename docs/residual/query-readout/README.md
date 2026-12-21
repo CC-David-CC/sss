@@ -68,3 +68,18 @@ python -B -m unittest sss_integration.test_row_match sss_integration.test_query_
 ### Round 1600 repeat
 
 Re-running the same procedure with round 1600 checkpoints on the same development tables gave 852/864 for both key positions with reference subtraction (286, 286, 280), 296/864 without subtraction and 1/864 with rotated links after subtraction. Each checkpoint gets its own fitted maps. This checks reproducibility across training time on a shared bank. Independent generalization to new tables remains open. [Measurements](matching1600.csv)
+
+## Six-character retrieval on new tables
+
+A separate learned readout recovered **845/864 complete values (97.8%)** from round 1600 frozen hidden states. It fitted on 36 new practice tables and tested on 48 separately generated tables with six queries each. All three seeds used the same tables. [Results](copy1600.csv)
+
+| Seed | Single query exact | Difference exact | Difference row correct | Decoder exact given right row |
+|---|---:|---:|---:|---:|
+| 4201 | 92 | 288 | 288 | 288 |
+| 4202 | 101 | 279 | 280 | 287 |
+| 4203 | 96 | 278 | 279 | 287 |
+| Total | 289 | 845 | 847 | 862 |
+
+The parser identifies the question mask, key positions and six value slots per row. Both modes use masked table activations. The difference mode subtracts the masked final prompt state from the query state. A separate shared linear character decoder reads the six value activations in the selected row. No test answers enter the fit. This structured reader benefits from knowing the layout and the fixed answer length. An exact string parser could solve this format directly. These results establish recoverability with external structure and leave native generation, retention and speed open. The reader has no role in frozen benchmark scoring.
+
+Run with the archived round 1600 checkpoints using `python -B -m tools.residual.row_copy "$ARCHIVE_ROOT" 1600`.

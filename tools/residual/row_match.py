@@ -39,7 +39,7 @@ def match(query, rows):
 
 
 @torch.no_grad()
-def measure(net, groups, **kwargs):
+def extract(net, groups):
     for group in groups:
         oracle(group)
     prompts = [d[: m.index(1)] for g in groups for d, m in g]
@@ -72,6 +72,11 @@ def measure(net, groups, **kwargs):
     ref = torch.cat(states)
     i = torch.arange(len(groups))[:, None]
     j = torch.tensor(offsets)
+    return query, ref, i, j
+
+
+def measure(net, groups, **kwargs):
+    query, ref, i, j = extract(net, groups)
     for source, rows in [
         ("equal", ref[i, j]),
         ("pair", torch.cat([ref[i, j - 2], ref[i, j - 1]], -1)),
@@ -82,7 +87,7 @@ def measure(net, groups, **kwargs):
                 "layer": 3,
                 "source": source,
                 "mode": mode,
-                "queries": len(prompts),
+                "queries": len(groups) * 6,
                 "hits": sum(map(credit, scores)),
                 "wrong_link": sum(credit(z.roll(1, -1)) for z in scores),
             }
