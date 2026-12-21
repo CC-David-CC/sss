@@ -222,3 +222,57 @@ def analyze(records):
         "contrasts": contrasts,
         "runs": committed,
     }
+
+
+def link_selectivity(report, rows):
+    """Require exact parent, candidate, measured target mass and complete pass coverage."""
+
+    def index(items):
+        return {(r["seed"], r["arm"]) for r in items}
+
+    expected = {(s, a) for s in LATE for a in ARMS}
+    require(
+        index(rows) == expected == index([r["config"] for r in report["runs"]])
+        and len(rows) == len(report["runs"]) == len(expected),
+        "Incomplete head comparison",
+    )
+    by_key = {(r["seed"], r["arm"]): r for r in rows}
+    for run in report["runs"]:
+        cfg = run["config"]
+        arm = cfg["arm"]
+        replay = by_key[cfg["seed"], arm]
+        require(
+            cfg["revision"] == REFERENCE
+            and cfg["parent"] == LATE[cfg["seed"]]
+            and len(run["observations"]) == HORIZON + 1
+            and cfg["depth"] == len(replay["passes"]) == depth(arm),
+            "Wrong head history",
+        )
+        final = run["observations"][-1]
+        require(
+            final["training"]["candidate_sha256"] == replay["candidate"],
+            "Wrong replay weights",
+        )
+        for obs in run["observations"]:
+            check_passes(obs["heads"], depth(arm))
+        for i, p in enumerate(replay["passes"]):
+            for kind in ("key", "value"):
+                v = p[kind]
+                require(
+                    set(v) == {"correct", "all", "advantage", "share", "top"}
+                    and all(len(x) == 8 for x in v.values()),
+                    "Invalid coverage",
+                )
+                for j in range(8):
+                    correct = v["correct"][j]
+                    overall = v["all"][j]
+                    require(
+                        abs(correct - final["heads"][kind + "_mass"][i][j]) < 1e-6
+                        and 0 <= correct <= overall <= 1.00001
+                        and 0 <= v["share"][j] <= 1
+                        and 0 <= v["top"][j] <= 1
+                        and abs(v["advantage"][j] - (correct - (overall - correct) / 5))
+                        < 1e-6,
+                        "Inconsistent mass or selection",
+                    )
+    return True

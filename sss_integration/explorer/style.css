@@ -2,3 +2,7 @@
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:14px}.topic{margin:0;display:flex;flex-direction:column}.topic h2{margin:12px 0 0}.topic small{margin-top:auto}.topic b{font-size:13px}.connections{padding-top:10px;color:var(--mute)}.connections button{padding:2px 9px;color:var(--blue)}#query{font:14px system-ui;padding:8px 10px;width:min(280px,80vw);color:var(--ink);border:1px solid #bacace;border-radius:6px}
 @media print{.topics{display:block}.topic{margin-bottom:12px}.connections button{border:none}}
 .links{display:flex;gap:6px;flex-wrap:wrap}.links button{text-align:left}.lossCell{width:100%;padding:10px 6px;color:var(--ink)}.lossCell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+
+.pairGrid td {padding:3px;text-align:center;}
+.pairShade {display:block;min-width:3.45em;padding:7px 4px;border-radius:4px;font-variant-numeric:tabular-nums;color:#0d2f36;}
+@media print {.pairShade{print-color-adjust:exact}}

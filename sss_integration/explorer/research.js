@@ -9,7 +9,7 @@ function researchMap(){
  const cards=displayed.map(r=>'<article class="topic"><div class="line"><span class="tag">'+esc(r.section)+'</span><span class="pill">'+esc(r.evidence)+'</span></div>'+
  '<h2>'+r.id+' · '+esc(r.category)+'</h2><p>'+esc(r.hypothesis)+'</p><b>First experiment</b><p>'+esc(r.test)+'</p><b>Decision check</b><p>'+esc(r.check)+'</p>'+
  '<small>'+esc(r.origin)+'</small><div class="connections">Related '+r.related.split(",").map(x=>trigger("goto",x,x)).join(" ")+'</div></article>');
- return '<p role="status">'+total+' of '+data.research.length+' categories · Archive, CPU and P4 indicate partial evidence only. Select a related number to follow a connection.</p>'+
+ return '<p role="status">'+total+' of '+data.research.length+' specified categories · IDs 87–91 are reserved. Archive, CPU, P4 and RTX indicate partial evidence only. Select a related number to follow a connection.</p>'+
  (total?'<div class="topics">'+cards.join("")+'</div>':art("No matching categories","Clear the search or reset your filters."));
 }
 function archive(){
@@ -38,6 +38,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    if(f.panel==="Attention heads")return select("panel","Show")+select("sample","Seed")+select("headArm","Inspect arm")+select("headRound","Round, 0 is parent")+select("headPass","Pass")+select("headView","Matrix");
     return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Row swaps","Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
@@ -59,6 +60,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Attention heads")return attentionPilot();
  if(f.panel==="Q4 correction")return carryPilot();
  if(f.panel==="Row swaps")return rowPilot();
  if(f.panel==="Weight formats")return formatPilot();
@@ -306,4 +308,59 @@ function rowPilot(){
  art("All three seeds together",'<p>Mean change in percentage points from round 256 to 512 with 95% intervals over the 48 original tables. Seed variation is outside these intervals.</p>'+
  table(["Characters","Measure","Change","Low","High"],p.intervals.map(r=>[r.width,labels[r.metric],fmt(r.change.mean,3),fmt(r.change.low,3),fmt(r.change.high,3)]))+
  '<a href="displacement.json">All seeds, checkpoint hashes and intervals</a>');
+}
+
+function attentionPilot(){
+ const lab=data.pilots.attention, id=Number(f.sample), round=Number(f.headRound);
+ const cohort=lab.runs.filter(r=>r.config.seed===id);
+ const focus=cohort.find(r=>r.config.arm===f.headArm);
+ const obs=focus.observations[round], d=obs.diagnostic, m=obs.heads;
+ const pass=f.headPass==="Final"?focus.config.depth-1:0;
+ const divergence=f.headView==="Divergence";
+ const relative=round===2?data.pilots.selectivity.find(t=>t.seed===id&&t.arm===f.headArm).passes[pass]:null;
+ const pair=m[divergence?"js":"cross_entropy"][pass];
+ const matrixMax=divergence?Math.log(2):Math.max(...pair.flat(),1e-8);
+ const dark=(n)=>'<span class="pairShade" style="background:rgba(20,108,110,'+fmt(.035+.46*n/matrixMax,4)+')">'+fmt(n,3)+'</span>';
+ const pct=n=>n==null?"pending":fmt(n*100,2)+"%";
+ const base=focus.observations[0], control=cohort.find(r=>r.config.arm===(focus.config.depth===2?"H":"A")).observations[round];
+ const rows=cohort.map(r=>{
+   const a=r.observations[round], b=r.observations[0], q=a.diagnostic;
+   return [r.config.arm===f.headArm?"<b>"+r.config.arm+"</b>":r.config.arm,esc(lab.arms[r.config.arm]),r.config.depth,q.exact,
+      q.first,pct(q.p),fmt(q.advantage*100,3),a.exact,a.fresh,a.retained_other+" / "+b.retained_other, a.training?fmt(a.training.seconds):"—"];
+ });
+ displayed=Array.from({length:8},(_,h)=>{
+   const row={seed:id,arm:f.headArm,round,pass:pass+1,head:h,depth:focus.config.depth,source:focus.config.revision,
+    parent:focus.config.parent,candidate:obs.training?.candidate_sha256??data.pilots.starting_weights[focus.config.parent],complete:d.exact,total:288,
+    first_correct:d.first,first_probability:d.p,first_advantage:d.advantage,frozen:obs.exact,fresh:obs.fresh,
+    kept_other:obs.retained_other,prior_other:base.retained_other,entropy:m.entropy[pass][h],
+    key_mass:m.key_mass[pass][h],value_mass:m.value_mass[pass][h],key_ce:m.key_ce[pass][h],
+    value_ce:m.value_ce[pass][h],key_kl:m.key_kl[pass][h],muted_exact:d.muted[h]??null,
+    key_share:relative?.key.share[h]??null,value_share:relative?.value.share[h]??null};
+   for(let j=0;j<8;j++){row["js_"+j]=m.js[pass][h][j];row["ce_"+j]=m.cross_entropy[pass][h][j]}
+   return row;
+ });
+ const contrasts=Object.entries(lab.contrasts).map(([k,x])=>[k[0]+" minus "+k[1],...x.seed_counts,fmt(x.pp.mean,2),fmt(x.pp.low,2)+" to "+fmt(x.pp.high,2)]);
+ const identity=round===0?"Shared starting model":lab.arms[f.headArm];
+ const muted=[1,2,7].map(h=>[h,d.muted[h],d.muted[h]-d.exact]);
+ const keys=Object.keys(obs.skills).sort();
+ const lines=keys.map(k=>{const v=obs.skills[k];return [esc(k),v.exact+" / "+v.total,v.fresh+" / 8",v.retained,v.lost,v.gained]});
+ return '<div class="metrics">'+tile("Complete answers",d.exact+" / 288","Change from matched token control "+(d.exact-control.diagnostic.exact))+
+  tile("Right first character",d.first+" / 288","Mean probability "+pct(d.p))+
+  tile("Other skills retained",obs.retained_other+" / "+base.retained_other,"Of previously correct frozen answers")+'</div>'+
+  art("Training controls · seed "+id+" · round "+round,'<p>One row per training condition. A is the single-pass control and H is the two-pass control. Initial advantage is the difference in percentage points between asking for the right key and asking for each of the other five keys.</p>'+
+    table(["Arm","Training","Passes","Exact /288","First /288","First probability","Advantage, pp","Frozen /675","Fresh /168","Other 20 kept","Train s"],rows))+
+  (round===2?art("Paired changes across all three seeds",'<p>Each seed column shows the change in complete answers out of 288. The 95% intervals resample 48 tables, keeping the six queries and three seeds together. They do not estimate uncertainty across new training seeds.</p>'+
+    table(["Contrast","4201","4202","4203","Mean, pp","Interval, pp"],contrasts)+
+    '<p>Compare D with G to test the effect of correct row labels. Compare F with I to isolate the loop that received each label. Select round zero for the starting scores.</p>'):"")+
+  art("Block 4 · "+identity+" · pass "+(pass+1),"Original and muted scores use the same 48 tables. Position labels are absent from inference. The key spans two characters. The value target is its first source character."+
+    table(["Head","Entropy","Key CE","Value CE","Key KL","Key mass","Value mass","Key share","Value share"],
+      displayed.map(r=>[r.head,fmt(r.entropy,3),fmt(r.key_ce,3),fmt(r.value_ce,3),fmt(r.key_kl,3),pct(r.key_mass),pct(r.value_mass),pct(r.key_share),pct(r.value_share)]))+
+    '<p>Mass is the fraction of all attention at the target. Share compares that target with the same field in the six rows. Equal attention gives 16.67%. Share is measured in the final round only. Entropy and cross-entropy (CE) use nats.</p>')+
+  '<div class="grid">'+art(divergence?"Jensen–Shannon divergence":"Cross-entropy from row to column",
+    '<p>Each cell is the mean over 288 queries. Darker cells indicate larger values. '+(divergence?"Zero means identical distributions. The maximum is ln(2) nats.":"The diagonal gives entropy. Direction matters. Color scales to this matrix.")+'</p>'+
+    table(["Head",0,1,2,3,4,5,6,7],pair.map((row,h)=>[h,...row.map(dark)]),"pairGrid"))+
+  art("Disable one head",'<p>Zero that head before output projection on every pass. A negative change means fewer exact answers after disabling it.</p>'+
+    table(["Muted head","Exact /288","Change"],muted)+'<p>The model uses eight query heads and two shared key/value groups. A similar attention pattern cannot establish that two heads have the same function.</p>')+'</div>'+
+  art("Skill retention",'<details><summary>See all 21 skills for the selected model</summary><p>Transitions compare with the previous round. Round zero compares the parent with itself.</p>'+table(["Skill","Frozen","Fresh","Kept","Lost","Gained"],lines)+'</details>')+
+  '<p>Exports contain the eight displayed heads, their two matrices and the selected model’s scores. <a href="attention.json">All arms and skills</a> · <a href="selectivity.json">Final source selectivity</a></p>';
 }

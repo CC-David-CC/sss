@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1100" height="724" viewBox="0 0 1100 724" aria-labelledby="title description">
+<title id="title">Do attention labels improve lookup?</title>
+<desc id="description">Three 30M ASCII School models. Exact answers by seed, mass on the right key in head one, and its share among six keys. Single-pass and double-pass conditions have separate controls.</desc>
+<rect width="1100" height="724" fill="#fafbf8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#123344">
+<text x="32" y="38" fill="#156b64" font-size="14" font-weight="700" text-anchor="start">ASCII SCHOOL     /     30.48M DENSE     /     48 UPDATES</text>
+<text x="32" y="84" fill="#123344" font-size="33" font-weight="700" text-anchor="start">Do attention labels improve lookup?</text>
+<text x="32" y="118" fill="#123344" font-size="16" font-weight="400" text-anchor="start">Each seed answered 288 requests across the same 48 tables. Exact answers include the final delimiter.</text>
+<text x="32" y="163" fill="#123344" font-size="15" font-weight="700" text-anchor="start">Training condition</text>
+<text x="378" y="163" fill="#123344" font-size="15" font-weight="700" text-anchor="start">Exact by seed</text>
+<text x="561" y="163" fill="#123344" font-size="15" font-weight="700" text-anchor="start">Exact out of 864</text>
+<text x="808" y="163" fill="#123344" font-size="15" font-weight="700" text-anchor="start">Key mass</text>
+<text x="960" y="163" fill="#123344" font-size="15" font-weight="700" text-anchor="start">Key share</text>
+<text x="378" y="185" fill="#123344" font-size="13" font-weight="400" text-anchor="start">4201 / 4202 / 4203</text>
+<text x="561" y="185" fill="#123344" font-size="13" font-weight="400" text-anchor="start">Bars scaled to 60</text>
+<text x="808" y="185" fill="#123344" font-size="13" font-weight="400" text-anchor="start">All positions</text>
+<text x="960" y="185" fill="#123344" font-size="13" font-weight="400" text-anchor="start">Six keys only</text>
+<text x="32" y="213" fill="#156b64" font-size="13" font-weight="700" text-anchor="start">ONE PASS</text>
+<path d="M32 250H1060" stroke="#dde3de"/>
+<text x="32" y="238" fill="#123344" font-size="16" font-weight="700" text-anchor="start">A</text>
+<text x="65" y="238" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Tokens</text>
+<text x="378" y="238" fill="#123344" font-size="15" font-weight="400" text-anchor="start">21   /   12   /   0</text>
+<rect x="561" y="224" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="224" width="90.75" height="16" rx="4" fill="#315b9a"/>
+<text x="740" y="238" fill="#123344" font-size="15" font-weight="700" text-anchor="start">33</text>
+<text x="808" y="238" fill="#123344" font-size="15" font-weight="400" text-anchor="start">1.63%</text>
+<text x="960" y="238" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.63%</text>
+<path d="M32 294H1060" stroke="#dde3de"/>
+<text x="32" y="282" fill="#123344" font-size="16" font-weight="700" text-anchor="start">B</text>
+<text x="65" y="282" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Key</text>
+<text x="378" y="282" fill="#123344" font-size="15" font-weight="400" text-anchor="start">18   /   12   /   0</text>
+<rect x="561" y="268" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="268" width="82.5" height="16" rx="4" fill="#117169"/>
+<text x="740" y="282" fill="#123344" font-size="15" font-weight="700" text-anchor="start">30</text>
+<text x="808" y="282" fill="#123344" font-size="15" font-weight="400" text-anchor="start">4.56%</text>
+<text x="960" y="282" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.67%</text>
+<path d="M32 338H1060" stroke="#dde3de"/>
+<text x="32" y="326" fill="#123344" font-size="16" font-weight="700" text-anchor="start">C</text>
+<text x="65" y="326" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Value</text>
+<text x="378" y="326" fill="#123344" font-size="15" font-weight="400" text-anchor="start">23   /   19   /   0</text>
+<rect x="561" y="312" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="312" width="115.5" height="16" rx="4" fill="#117169"/>
+<text x="740" y="326" fill="#123344" font-size="15" font-weight="700" text-anchor="start">42</text>
+<text x="808" y="326" fill="#123344" font-size="15" font-weight="400" text-anchor="start">1.58%</text>
+<text x="960" y="326" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.64%</text>
+<path d="M32 382H1060" stroke="#dde3de"/>
+<text x="32" y="370" fill="#123344" font-size="16" font-weight="700" text-anchor="start">D</text>
+<text x="65" y="370" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Key and value</text>
+<text x="378" y="370" fill="#123344" font-size="15" font-weight="400" text-anchor="start">19   /   18   /   0</text>
+<rect x="561" y="356" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="356" width="101.75" height="16" rx="4" fill="#117169"/>
+<text x="740" y="370" fill="#123344" font-size="15" font-weight="700" text-anchor="start">37</text>
+<text x="808" y="370" fill="#123344" font-size="15" font-weight="400" text-anchor="start">3.45%</text>
+<text x="960" y="370" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.66%</text>
+<path d="M32 426H1060" stroke="#dde3de"/>
+<text x="32" y="414" fill="#123344" font-size="16" font-weight="700" text-anchor="start">E</text>
+<text x="65" y="414" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Learned head assignment</text>
+<text x="378" y="414" fill="#123344" font-size="15" font-weight="400" text-anchor="start">17   /   15   /   0</text>
+<rect x="561" y="400" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="400" width="88.0" height="16" rx="4" fill="#117169"/>
+<text x="740" y="414" fill="#123344" font-size="15" font-weight="700" text-anchor="start">32</text>
+<text x="808" y="414" fill="#123344" font-size="15" font-weight="400" text-anchor="start">2.21%</text>
+<text x="960" y="414" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.64%</text>
+<path d="M32 470H1060" stroke="#dde3de"/>
+<text x="32" y="458" fill="#123344" font-size="16" font-weight="700" text-anchor="start">G</text>
+<text x="65" y="458" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Shuffled key and value</text>
+<text x="378" y="458" fill="#123344" font-size="15" font-weight="400" text-anchor="start">19   /   18   /   0</text>
+<rect x="561" y="444" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="444" width="101.75" height="16" rx="4" fill="#a34227"/>
+<text x="740" y="458" fill="#123344" font-size="15" font-weight="700" text-anchor="start">37</text>
+<text x="808" y="458" fill="#123344" font-size="15" font-weight="400" text-anchor="start">3.45%</text>
+<text x="960" y="458" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.66%</text>
+<text x="32" y="510" fill="#156b64" font-size="13" font-weight="700" text-anchor="start">TWO PASSES</text>
+<path d="M32 547H1060" stroke="#dde3de"/>
+<text x="32" y="535" fill="#123344" font-size="16" font-weight="700" text-anchor="start">H</text>
+<text x="65" y="535" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Two loops, tokens</text>
+<text x="378" y="535" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16   /   13   /   0</text>
+<rect x="561" y="521" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="521" width="79.75" height="16" rx="4" fill="#315b9a"/>
+<text x="740" y="535" fill="#123344" font-size="15" font-weight="700" text-anchor="start">29</text>
+<text x="808" y="535" fill="#123344" font-size="15" font-weight="400" text-anchor="start">1.95%</text>
+<text x="960" y="535" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.41%</text>
+<path d="M32 591H1060" stroke="#dde3de"/>
+<text x="32" y="579" fill="#123344" font-size="16" font-weight="700" text-anchor="start">I</text>
+<text x="65" y="579" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Two loops, both on last pass</text>
+<text x="378" y="579" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16   /   14   /   0</text>
+<rect x="561" y="565" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="565" width="82.5" height="16" rx="4" fill="#117169"/>
+<text x="740" y="579" fill="#123344" font-size="15" font-weight="700" text-anchor="start">30</text>
+<text x="808" y="579" fill="#123344" font-size="15" font-weight="400" text-anchor="start">2.55%</text>
+<text x="960" y="579" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.66%</text>
+<path d="M32 635H1060" stroke="#dde3de"/>
+<text x="32" y="623" fill="#123344" font-size="16" font-weight="700" text-anchor="start">F</text>
+<text x="65" y="623" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Key then value across loops</text>
+<text x="378" y="623" fill="#123344" font-size="15" font-weight="400" text-anchor="start">20   /   13   /   0</text>
+<rect x="561" y="609" width="165" height="16" rx="4" fill="#e0e8eb"/><rect x="561" y="609" width="90.75" height="16" rx="4" fill="#117169"/>
+<text x="740" y="623" fill="#123344" font-size="15" font-weight="700" text-anchor="start">33</text>
+<text x="808" y="623" fill="#123344" font-size="15" font-weight="400" text-anchor="start">3.30%</text>
+<text x="960" y="623" fill="#123344" font-size="15" font-weight="400" text-anchor="start">16.65%</text>
+<text x="32" y="658" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Head 1 at the first answer decision. Key mass counts both characters of the requested key.</text>
+<text x="32" y="683" fill="#123344" font-size="15" font-weight="400" text-anchor="start">Key share divides that mass by attention to all six keys. Equal attention gives 16.67%.</text>
+<text x="32" y="708" fill="#46606b" font-size="14" font-weight="400" text-anchor="start">F uses the first pass for the key. Other conditions show the final pass. These are short transfer tests.</text>
+</g></svg>

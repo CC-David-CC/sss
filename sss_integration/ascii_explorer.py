@@ -8,17 +8,17 @@ import tempfile
 import time
 from pathlib import Path
 
-from sss.suites.ascii_school.row_analysis import checked as check_rows
-
 from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.bit_review import check_bits
 from sss.suites.ascii_school.dense_windows import windows
 from sss.suites.ascii_school.depth_review import validate
 from sss.suites.ascii_school.direction_review import directional
+from sss.suites.ascii_school.head_report import link_selectivity
 from sss.suites.ascii_school.lookup_replay import review as lookup_review
 from sss.suites.ascii_school.rate_depth import summary as rate_summary
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
+from sss.suites.ascii_school.row_analysis import checked as check_rows
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
 
@@ -77,10 +77,21 @@ def build(raw, out):
     )
     for kind, pin in (
         (
+            "attention",
+            "da4b0f5a8015125ac16e50d37bf2f837a7eb4034ef9e3c17c1aa740fee788045",
+        ),
+        (
+            "selectivity",
+            "74e4b981d199d8f6e7fa0e8381cb2f73c06b1246ac75238f2c24ac4f50fd875e",
+        ),
+        (
             "correction",
             "761275277e965ddce8f05676a0fc521254ac7e00ec56382ca0759941191a4962",
         ),
-        ("displacement", "6338f7ce65c38faf49d8fa8751317e0283302e0632d8ea3b3bb4f7397f33fe54"),
+        (
+            "displacement",
+            "6338f7ce65c38faf49d8fa8751317e0283302e0632d8ea3b3bb4f7397f33fe54",
+        ),
     ):
         path = BASE.parent / f"residual/fixture-v1/{kind}.json"
         require(file_sha256(path) == pin, "Changed study aggregate")
@@ -88,6 +99,16 @@ def build(raw, out):
         result["pilots"][kind] = (
             check_rows(measurement) if kind == "displacement" else measurement
         )
+    link_selectivity(result["pilots"]["attention"], result["pilots"]["selectivity"])
+    sources = dense / "sources.json"
+    require(
+        file_sha256(sources)
+        == "b5f6cc6cc6e2d18520c8ee0ba1c369be312154d25531bee6b586236af0fccf61",
+        "Changed starting candidates",
+    )
+    result["pilots"]["starting_weights"] = {
+        r["checkpoint"]: r["candidate"] for r in json.loads(sources.read_bytes())
+    }
     formats = BASE.parent / "residual/formats256"
     require(
         file_sha256(formats / "summary.csv")
@@ -174,7 +195,7 @@ def build(raw, out):
         (work / "same-table.json").write_text(
             json.dumps(result["pilots"]["lookup"], indent=2)
         )
-        for kind in ("correction", "displacement"):
+        for kind in ("correction", "displacement", "attention", "selectivity"):
             shutil.copyfile(
                 BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"
             )

@@ -91,6 +91,40 @@ with sync_playwright() as p:
     assert measure()[0]["id"] == 61
     page.click("#reset")
     page.click("[data-view=triage]")
+    page.select_option("#panel", "Attention heads")
+    assert len(measure()) == 8 and len(export("csv")) == 8
+    assert all(
+        x["arm"] == "D" and x["pass"] == 1 and x["key_share"] is not None
+        for x in measure()
+    )
+    assert page.locator(".pairShade").count() == 64
+    assert "D minus G" in page.inner_text("body")
+    page.select_option("#headView", "Cross-entropy")
+    page.select_option("#headArm", "F")
+    assert measure()[0]["pass"] == 2 and export("manifest")["rows"] == measure()
+    page.select_option("#headPass", "First")
+    page.select_option("#sample", "4203")
+    page.reload()
+    assert all(
+        x["pass"] == 1 and x["arm"] == "F" and x["seed"] == 4203 for x in measure()
+    )
+    assert all(abs(x["ce_" + str(x["head"])] - x["entropy"]) < 1e-5 for x in measure())
+    page.screenshot(path=proof / "attention.png", full_page=True)
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=proof / "heads-mobile.png")
+    page.set_viewport_size({"width": 1380, "height": 980})
+    page.select_option("#headRound", "0")
+    assert all(x["key_share"] is None for x in measure())
+    assert "D minus G" not in page.inner_text("body")
+    assert all(
+        x["candidate"]
+        == "ca7c18899ebf1e5195f5346b6417fbf66d9dbe6e6b1188fb63cfb34c8212937b"
+        and x["candidate"] != x["parent"]
+        for x in export("manifest")["rows"]
+    )
+    page.click("#reset")
+    page.click("[data-view=triage]")
     page.select_option("#panel", "Directions")
     page.click("[data-cell='3']")
     assert len(export("csv")) == 25
@@ -217,6 +251,10 @@ with sync_playwright() as p:
     assert export("csv")[1]["constant"] == "255" or measure()[0]["constant"] == 255
     page.click("[data-view=map]")
     assert len(export("csv")) == 95
+    page.fill("#query", "100")
+    assert len(measure()) == 1 and measure()[0]["id"] == 100
+    page.fill("#query", "89")
+    assert not measure()
     page.fill("#query", "61")
     assert len(measure()) == 1 and "Immutable bit-level" in page.inner_text("#screen")
     page.reload()
