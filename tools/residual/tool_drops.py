@@ -52,6 +52,14 @@ def first(pair, pred):
 
 
 def diagnose(bank, root, doc, end):
+    pins = read(doc / "sources.json")
+    require([p["seed"] for p in pins] == list(SEEDS), "Missing seeds")
+    for p in pins:
+        path = root / f"dense-{p['seed']}-{end}-v1" / "slot0.pt"
+        yield from replay(bank, path, p, end)
+
+
+def replay(bank, path, p, end):
     import torch
 
     from sss.suites.ascii_school.attention import validation
@@ -67,38 +75,41 @@ def diagnose(bank, root, doc, end):
     torch.set_num_threads(1)
     require(file_sha256(bank / "manifest.json") == PIN, "Wrong bank")
     panel = validation(bank)
-    pins = read(doc / "sources.json")
-    require([p["seed"] for p in pins] == list(SEEDS), "Missing seeds")
-    for p in pins:
-        seed = p["seed"]
-        path = root / f"dense-{seed}-{end}-v1" / "slot0.pt"
-        require(file_sha256(path) == p["checkpoint"], "Wrong checkpoint")
-        net = new_model(seed).eval().requires_grad_(False)
-        net.eval_dtype = torch.float32
-        net.load_state_dict(load_checkpoint(path)["weights"])
-        require(identity(net) == p["candidate"], "Wrong candidate")
-        for skill in ("weather", "tool_pair", "tool_box"):
-            cases = [v for k, v in panel.values() if k == skill]
-            require(len(cases) == 32, "Bad coverage")
-            counts = Counter()
-            with torch.no_grad():
-                for j in range(0, len(cases), 8):
-                    batch = cases[j : j + 8]
-                    x, y = materialize(batch, "cpu")
-                    logits = net(x)
-                    require(torch.isfinite(logits).all(), "Invalid logits")
-                    pred = logits.argmax(-1)
-                    results = [
-                        first(pair, z)
-                        for pair, z in zip(batch, pred.tolist(), strict=True)
-                    ]
-                    require(
-                        [r == "exact" for r in results]
-                        == ((pred == y) | (y == -100)).all(1).tolist(),
-                        "Score mismatch",
-                    )
-                    counts.update(results)
-            yield {"seed": seed, "end": end, "skill": skill, "outcomes": counts}
+    seed = p["seed"]
+    require(file_sha256(path) == p["checkpoint"], "Wrong checkpoint")
+    net = new_model(seed).eval().requires_grad_(False)
+    net.eval_dtype = torch.float32
+    net.load_state_dict(load_checkpoint(path)["weights"])
+    require(identity(net) == p["candidate"], "Wrong candidate")
+    for skill in ("weather", "tool_pair", "tool_box"):
+        cases = [v for k, v in panel.values() if k == skill]
+        require(len(cases) == 32, "Bad coverage")
+        counts = Counter()
+        errors = Counter()
+        with torch.no_grad():
+            for j in range(0, len(cases), 8):
+                batch = cases[j : j + 8]
+                x, y = materialize(batch, "cpu")
+                logits = net(x)
+                require(torch.isfinite(logits).all(), "Invalid logits")
+                pred = logits.argmax(-1)
+                results = [
+                    first(pair, z) for pair, z in zip(batch, pred.tolist(), strict=True)
+                ]
+                require(
+                    [r == "exact" for r in results]
+                    == ((pred == y) | (y == -100)).all(1).tolist(),
+                    "Score mismatch",
+                )
+                counts.update(results)
+                errors.update(((pred != y) & (y != -100)).sum(1).tolist())
+        yield {
+            "seed": seed,
+            "end": end,
+            "skill": skill,
+            "outcomes": counts,
+            "wrong_tokens_per_item": errors,
+        }
 
 
 if __name__ == "__main__":
