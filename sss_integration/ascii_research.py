@@ -43,13 +43,14 @@ def probe(host, index, excluded):
 
 @torch.no_grad()
 def score(net, pairs, budget):
+    device = next(net.parameters()).device.type
     net.eval()
     passed = []
     loss = 0
     labels = 0
     for b in batches(pairs, budget):
-        x, y = materialize([v for _, v in b], "cuda")
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        x, y = materialize([v for _, v in b], device)
+        with torch.autocast(device, dtype=torch.bfloat16):
             a = net(x)
             loss += float(
                 F.cross_entropy(a.flatten(0, 1), y.flatten(), reduction="sum")

@@ -397,8 +397,17 @@ class Host:
         ):
             raise ValueError("Parent or lesson order mismatch")
         run.mkdir(mode=0o700)
+        device = next(self.net.parameters()).device.type
         self.net.train()
         q4 = getattr(self, "q4", None)
+        feedback = getattr(q4, "optimizer_step", None)
+        if feedback and (
+            hasattr(self, "blocks")
+            or hasattr(self, "low_state")
+            or hasattr(self, "wide_sums")
+            or q4.step_index != self.step
+        ):
+            raise ValueError("Expected a matched direct Q4 optimizer boundary")
         blocks = getattr(self, "blocks", None)
         if blocks is not None and blocks.stream:
             for p in q4.params.values():
@@ -446,9 +455,9 @@ class Host:
                     )
                 )
             for batch in batches(pairs, self.args.budget):
-                x, y = materialize([v for _, v in batch], "cuda")
+                x, y = materialize([v for _, v in batch], device)
                 with torch.autocast(
-                    "cuda", dtype=compute, enabled=compute != torch.float32
+                    device, dtype=compute, enabled=compute != torch.float32
                 ):
                     out = self.net(x) if blocks is None else blocks.forward(x)
                     loss = F.cross_entropy(
@@ -472,7 +481,10 @@ class Host:
                 with torch.no_grad():
                     for p in self.net.parameters():
                         p.grad.mul_(1.0 / loss_scale)
-            if hasattr(self, "low_state"):
+            if feedback:
+                if not feedback(self.net, self.opt):
+                    raise ValueError("Uncommitted update in a scheduled round")
+            elif hasattr(self, "low_state"):
                 if q4 is None or q4.mode not in (
                     "q4-direct",
                     "q1-direct",
@@ -494,7 +506,11 @@ class Host:
                 if q4 is not None:
                     q4.before_step()
                 self.opt.step()
-            if q4 is not None and (blocks is None or not blocks.stream):
+            if (
+                not feedback
+                and q4 is not None
+                and (blocks is None or not blocks.stream)
+            ):
                 q4.encode()
             self.step += 1
             if self.step % 16 == 0:
@@ -508,7 +524,8 @@ class Host:
         self.opt.zero_grad(set_to_none=True)
         if q4 is not None:
             q4.expand()
-        torch.cuda.synchronize()
+        if device == "cuda":
+            torch.cuda.synchronize()
         seconds = time.monotonic() - start
         if self.step - before != request["steps"]:
             raise ValueError("Update budget differs")
@@ -522,7 +539,7 @@ class Host:
             labels=labels,
             nll=nll / labels,
             seconds=seconds,
-            peak_bytes=torch.cuda.max_memory_allocated(),
+            peak_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else None,
         )
         if grouped:
             receipt["batch_plan"] = batches_log
