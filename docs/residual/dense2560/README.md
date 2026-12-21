@@ -35,3 +35,15 @@ All 44 skill events recovered to threshold in one round. They span 36 distinct s
 Rotate weather onset times modulo 512 within each seed while keeping paired calls fixed. For two seeds the real alignment exceeds every shifted alignment. The shifts preserve event spacing but assume circular boundaries and ignore evolving skill levels. This is descriptive evidence of synchronization. It does not establish a shared cause. A useful next test compares the first incorrect token and the CALL versus END_TURN margin for both tasks at the same saved failure.
 
 Reproduce with `python -BS -m tools.residual.zero_runs docs/residual/dense2560 2560`. Pass the resulting list of CSV dictionaries to `tools.residual.zero_runs.shifts(rows, seed)` for the overlap sequence starting at offset zero. The analysis leaves all historical scores unchanged.
+
+## Where more practice is failing to transfer
+
+![Fresh versus familiar accuracy and elapsed learning slopes for all 21 skills](transfer-gap.svg)
+
+[Per-seed slopes and error counts](transfer-gap.csv) · [Source totals](skill-trends.csv)
+
+Lookup, path checking, counting, needle retrieval and equality account for 30,921 of 38,813 fresh misses in rounds 2177–2560. Each has at least 90% familiar accuracy. None has a positive fresh slope in all three seeds. Counting has the steepest decline among the five. A large practice gap is consistent with memorization, though panel difficulty and differences in example construction could contribute.
+
+For the next training contrast, test more distinct training instances at matched skill exposure and update count. Keep the frozen suite unchanged and assess fresh improvement and retention on the other skills separately. These five were chosen after viewing this window. Future replications need independent examples. Their error share is an opportunity estimate, not an expected gain.
+
+Generate the table with `python -BS -m tools.residual.transfer_gap < skill-trends.csv` from the source root with the input path adjusted to this directory. Add the argument `svg` for the chart.
