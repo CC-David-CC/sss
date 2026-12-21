@@ -34,3 +34,11 @@ Give the shortcut the true skill label. Always emit the most frequent complete s
 Across the three Q1 seeds, the higher rate improved 74/2016 to 90/2016. Read contributed seven extra hits and primer four. Equality alone accounted for 50 of the 90 hits, close to the constant's 48 across three repeats. The early rate gain warrants checking on longer runs before using it to choose precision.
 
 Reproduce with `python -BS -m tools.residual.skill_shortcut BANK SEALED_EIGHT_ROUNDS NEW.csv`. The reference panel is seed 4201, Q1 with Q4 sums at 0.00055. No blind data enters this test.
+
+## Acquisition by rate
+
+![Eight-round mean fresh answers by bit width and peak rate](screen.svg)
+
+[Acquisition table](speed.csv) · [Generator](../../../tools/residual/grid_speed.py)
+
+Run `python -BS -m tools.residual.grid_speed NEW_FOLDER` on a copy of rounds.csv in an empty report directory. Each seed contributes a change in mean fresh hits from rounds 1–4 to 5–8 divided by the separation of those windows' mean cumulative training times in minutes. Average the three slopes equally. The seconds column is mean training time through round eight. Exposure and lost are mean counts per seed summed over transitions ending at rounds 5–8. Time excludes separate evaluations and checkpoint writes. Rotating questions, startup cost and a short horizon limit interpretation. Pending cells are missing one or more seeds.
