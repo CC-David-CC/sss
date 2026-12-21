@@ -56,9 +56,30 @@ PIN = "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7"
 PARENTS = Path(__file__).parents[1] / "docs/residual/dense512/sources.json"
 
 
+def reserve(args):
+    if not args.ram_trials:
+        return 44 * 2**30
+    shm = Path("/dev/shm")
+    dest = args.out.resolve()
+    require(
+        dest.parent == shm
+        and dest.stat().st_dev == shm.stat().st_dev
+        and dest.stat().st_uid == os.getuid()
+        and dest.stat().st_mode & 0o077 == 0
+        and set(args.arms) <= set(equal_practice.ARMS)
+        and any(
+            line.split()[4] == str(shm) and " - tmpfs " in line
+            for line in Path("/proc/self/mountinfo").read_text().splitlines()
+        ),
+        "Private tmpfs equality output required",
+    )
+    require(shutil.disk_usage("/").free > 44 * 2**30, "Disk pressure")
+    return 17 * 2**30
+
+
 def check(args):
     require(time.time() + 90 < args.reserved_until, "Near allocation boundary")
-    require(shutil.disk_usage(args.out).free > 44 * 2**30, "Keep 44 GiB for other work")
+    require(shutil.disk_usage(args.out).free > reserve(args), "Output reserve")
     require(
         int(Path("/proc/meminfo").read_text().split("MemAvailable:")[1].split()[0])
         > 20 * 1024**2,
@@ -444,7 +465,7 @@ def run(args, seed, arm, bank):
         }
         if h.assignment is not None:
             payload["assignment"] = h.assignment.detach()
-        save_checkpoint(d, "state", payload, 44 * 2**30)
+        save_checkpoint(d, "state", payload, reserve(args))
         sha = file_sha256(d / "state.pt")
         require(
             (d / "state.sha256").read_text().split() == [sha, "state.pt"],
@@ -471,6 +492,7 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("bank", "parents", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--ram-trials", action="store_true")
     p.add_argument("--arms", required=True)
     p.add_argument("--seed", type=int, choices=LATE, required=True)
     p.add_argument("--until", type=int, choices=range(1, HORIZON + 1), required=True)
