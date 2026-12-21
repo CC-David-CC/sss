@@ -46,3 +46,17 @@ The [expanded replay](dense576/needle.csv) reproduces the original round-512 exp
 Meanwhile, absent-key hits fell from 70 to 55 per 192 attempts across seeds. The aggregate needle score fell even though the present-key total increased. Treat retrieval and absence detection as separate diagnostics alongside the unchanged exact-answer score.
 
 Run `python -BS -m tools.residual.needle_split BANK ARCHIVES NEW.csv --end 576 --report docs/residual/dense576`. The optional end and report arguments select verified later checkpoints without modifying the historical evaluator.
+
+## Does changing one key digit change the prediction?
+
+At round 640, replay the early-position cases from 32 new deterministic tables. Exclude two with identical target and distractor initials before inference. Each remaining table has two adjacent keys differing by one digit. Ask for each key on the original table and again after swapping their values. The SSS oracle checks all targets. Each seed gets 120 prompts on 30 shared tables, with 60 paired comparisons per intervention. These are clustered observations.
+
+| Seed | Correct initial /120 | Correct first four /120 | Exact /120 | First prediction changed with key /60 | Both initials correct with key switch /60 | First prediction changed with swap /60 |
+|---|---:|---:|---:|---:|---:|---:|
+| 4201 | 63 | 59 | 50 | 57 | 16 | 41 |
+| 4202 | 20 | 17 | 10 | 0 | 0 | 22 |
+| 4203 | 18 | 3 | 0 | 1 | 0 | 32 |
+
+Seed 4203 predicted the distractor initial as often as the correct initial (18 each). No prediction matched the first eight bytes. Seed 4202 sometimes copied the right value despite an unchanged first prediction across every key switch. Only seed 4201 ever got both initials correct when the requested key changed. This suggests testing matched query changes in practice as a separate intervention from position coverage. First-byte decisions alone cannot establish whether the key changes later probabilities.
+
+[Aggregate replay](dense640/query.jsonl) · [Probe code](../../tools/residual/needle_query.py). Run `python -B -m tools.residual.needle_query ARCHIVES 640` on CPU. Verify decoded weight identity and check first-position logits against prefix-only execution. Use the true preceding bytes to measure consecutive correct predictions until the first mistake. Exact answers include termination. No training, blind items or historical score changes.
