@@ -27,3 +27,11 @@ Seed 4203 answered 17 of 64 absent probes correctly. Pooling those with present 
 Each slope divides the difference between adjacent 64-round means on rotating panels of 168 by the current window's recorded training seconds. Evaluation and restart overhead are outside this timer. Use wall time for operational comparisons. Counts of gained and lost answers include repeated transitions. Seed 4202 improved the most on fresh questions this window and finished below its previous frozen endpoint even as its frozen window average rose.
 
 Reproduce from repository root with `python -BS -m tools.residual.dense_speed docs/residual/dense704/rounds.csv`. Use verified histories from one protocol only. A partial window, discontinuous clock, invalid counts or inconsistent transition fails the export.
+
+## Elapsed time including evaluation and saves
+
+[Matched runner intervals](elapsed.csv) · [Log reconciliation](../../../tools/residual/dense_elapsed.py)
+
+Round 641–704 intervals took 202, 200 and 211 seconds. About 214 of the combined 613 seconds (35%) fell outside the training timer. The log does not isolate evaluation, startup and checkpoint costs individually. Measured fresh gains per elapsed second were +0.00232, +0.00516 and +0.00118 in seed order. The lower rates quantify the cost of running the experiment with all measurements enabled.
+
+Pipe the three private completed logs for 576, 640 and 704 in order to `python -BS -m tools.residual.dense_elapsed docs/residual/dense704/rounds.csv`. Timing starts at the runner fresh event, after process launch, and ends at DONE after checkpoint verification. UTC timestamps have one-second resolution. Exclude queue delays, archive transfer and external reporting. All 576 round records matched the archived series on tokens, training time, counts, training loss and validation loss.
