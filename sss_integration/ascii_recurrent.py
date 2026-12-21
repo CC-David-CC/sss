@@ -19,7 +19,16 @@ from .ascii_residual_fixture import panels
 from .ascii_school_cuda import PROFILES, Small, identity, make_opt, materialize
 
 
-def repeated(net, tokens, loops, backward, trace=None):
+def segments(net, scope):
+    stack = tuple(net.layers)
+    if scope == "full":
+        return (), stack, ()
+    if scope != "inner" or len(stack) != 8:
+        raise ValueError("Inner recurrence requires an eight-block model")
+    return stack[:2], stack[2:6], stack[6:]
+
+
+def repeated(net, tokens, loops, backward, trace=None, *, scope="full"):
     """Revisit the original input on each pass. Keep only the final K graphs."""
     if (
         type(loops) is not int
@@ -30,7 +39,12 @@ def repeated(net, tokens, loops, backward, trace=None):
     angle = torch.arange(tokens.shape[1], device=tokens.device)[:, None] * net.omega
     dtype = net.training_dtype if net.training else getattr(net, "eval_dtype", torch.bfloat16)
     c, s = angle.cos().to(dtype), angle.sin().to(dtype)
+    prefix, core, suffix = segments(net, scope)
     x = net.embed(tokens).to(dtype)
+    # The fixed input to the repeated part is produced once. Reinject it on
+    # each traversal, including the first retained traversal after truncation.
+    for layer in prefix:
+        x = layer(x, c, s)
     h = None
     track = torch.is_grad_enabled()
     for i in range(loops):
@@ -38,7 +52,7 @@ def repeated(net, tokens, loops, backward, trace=None):
         with torch.set_grad_enabled(keep):
             prev = h
             h = x if h is None else h + x
-            for layer in net.layers:
+            for layer in core:
                 h = layer(h, c, s)
         if trace is not None:
             with torch.no_grad():
@@ -49,6 +63,8 @@ def repeated(net, tokens, loops, backward, trace=None):
                         "delta": None if prev is None else float((h - prev).norm()),
                     }
                 )
+    for layer in suffix:
+        h = layer(h, c, s)
     return F.linear(net.final(h.float()), net.embed.weight)
 
 

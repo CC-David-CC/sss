@@ -48,7 +48,10 @@ def bind_depth(host, args, contract):
     if len(net.layers) != 8 or sum(p.numel() for p in net.parameters()) != 30482944:
         raise ValueError("Wrong physical shape")
     net.training_dtype = net.eval_dtype = torch.float32
-    net.forward = partial(repeated, net, loops=t, backward=k)
+    scope = treatment.get("scope", "full")
+    if scope not in ("full", "inner"):
+        raise ValueError("Invalid repeated block selection")
+    net.forward = partial(repeated, net, loops=t, backward=k, scope=scope)
     return digest(
         [contract, "depth-screen-fp32-v1", treatment, host.spec, str(torch.__version__)]
     )
@@ -63,6 +66,7 @@ def main():
     p.add_argument("--until", required=True, type=int)
     p.add_argument("--forward", required=True, type=int)
     p.add_argument("--backward", required=True, type=int)
+    p.add_argument("--scope", choices=("full", "inner"), default="full")
     p.add_argument("--reserved-until", type=int, required=True)
     p.set_defaults(
         profile="small",
@@ -124,6 +128,9 @@ def main():
         "input": "add at every pass",
         "device": torch.cuda.get_device_name(0),
     }
+    # Preserve legacy full-stack contract digests and checkpoint compatibility.
+    if args.scope == "inner":
+        args.depth_screen.update(scope="inner", input="add block 2 output at every pass")
     if args.start_rate is not None:
         args.depth_screen["peak_lr"] = args.start_rate
     check()
