@@ -1,8 +1,8 @@
-# SSS research map · 86 categories
+# SSS research map through ID 100
 
 **How little information and computation can a model use to acquire, retain and generalize a skill?** Run a low-cost treatment beside a more informative reference. Charge both for all work, including search, preprocessing, rejected proposals, memory traffic and recovery. Use the same task, item order and paired starting state.
 
-The numbers are stable identifiers. They are neither a ranking nor 86 consecutive jobs. These are proposed tests, including the rows that have some evidence. A category qualifies for integration only after configuration validation, a reproducible fixture or import, a working explorer view and its acceptance checks. No row below claims full integration.
+The numbers are stable identifiers. They are neither a ranking nor consecutive jobs. These are proposed tests, including the rows that have some evidence. A category qualifies for integration only after configuration validation, a reproducible fixture or import, a working explorer view and its acceptance checks. No row below claims full integration.
 
 [Study order and gates](#study-order-and-gates) · [Residual evidence](README.md) · [30M bit protection](PROTECTION.md) · [Source boundaries](ISOLATION.md)
 
@@ -143,6 +143,23 @@ Evidence labels link to the [CPU study](README.md), the [archived tables](../ben
 | 84 | Dynamics | Recurrent stability and convergence | Stable recurrent dynamics can generalize across depth. | Log state changes, norms, oscillations and perturbation recovery across a long unroll. | Separate fixed points, cycles, divergence and stalled wrong answers. Require finite logits and gradients. | 20,81 | CPU |
 | 85 | Knowledge | Learned iterative algorithms | Additional passes extend reliable pointer following. | Train on chain lengths 1–4. Probe 5–128 with shuffled edges, renamed symbols and matched distractors. | Plot exact by length and depth, including failures. Distinguish oracle hops from a proven computational lower bound. | 16,75 | CPU |
 | 86 | Agency | Reusable protected neural circuits | One immutable primitive can participate repeatedly in a learned algorithm. | Compare shared protected, mutable and bypassed circuits on longer compositions. | Verify bit invariants and interfaces every pass. Separate invocation, correct transition and final answer rates. | 61,66,71 | Planned |
+
+## Attention supervision proposed for ASCII School
+
+IDs 87 through 91 are reserved. The previous published list ends at 86 and the new proposals begin at 92. This leaves 95 specified categories through ID 100. See [the registered attention pilot](ATTENTION.md) for the arms and controls. An initial pilot can support only part of each hypothesis.
+
+| ID | Section | Category | Hypothesis | First comparison | Acceptance check | Related | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 92 | Dynamics | Attention-head cross-entropy supervision | Training against source positions helps generalize to unseen tables. | Compare token-only loss with key, value and combined targets and a shuffled control. | Recover source offsets from prefixes only. Score complete answers and other-skill retention with labels removed. | 16,93,95 | Planned |
+| 93 | Knowledge | Attention entropy and concentration | Confident attention can point to the wrong row. | Measure entropy, source mass, target cross-entropy and KL divergence together. | Verify known categorical distributions, causal normalization and low entropy with wrong targets. | 9,92 | Planned |
+| 94 | Knowledge | Inter-head divergence and redundancy | Heads with similar probabilities can transmit different information. | Compute directed cross-entropy and symmetric Jensen–Shannon divergence by head pair. | Check diagonal identities and bounds. Compare near and distant pairs with separate and joint ablations. | 93,97 | Planned |
+| 95 | Geometry | Attention-head specialization | Assigned roles improve retrieval compared with roles learned from scratch. | Compare fixed and learned head assignment, unrestricted heads and shuffled roles. | Measure transfer on new keys, operands and operators. Track role changes and held-out effect by seed. | 92,100 | Planned |
+| 96 | Dynamics | Independent QK and VO supervision | Locating a source and transmitting its contents can fail independently. | Cross a query-key retrieval loss with value-output reconstruction at matched budget. | Verify direct gradient paths, indirect paths through shared layers and interference from shared KV groups. | 55,92,97 | Planned |
+| 97 | Knowledge | Attention-head causal intervention | A targeted head materially changes the decoded answer. | Disable one output before projection with matched unrestricted head controls. | Verify restoration, compare successes lost and gained, and test redundant pairs. | 35,94 | Planned |
+| 98 | Dynamics | Loop-specific attention supervision | Looking for a key before extracting a value helps a recurrent core. | At two passes, compare token loss, both targets on pass two and one target on each pass. | Control forward and gradient depth. Check attention and gradients per pass including any detached prefix. | 72,82,92 | Planned |
+| 99 | Geometry | Attention-specific LoRA composition | Low-rank updates can teach retrieval separately from extraction. | Train QK and VO adapters separately and jointly with shared base and rank controls. | Check frozen base and merge equivalence, incremental bytes, order effects and task retention. | 59,96 | Planned |
+| 100 | Dynamics | Learned attention credit assignment | Learned credit distributions can discover useful heads. | Compare a learned distribution over ordered head pairs with fixed assignments. | Track gradients, concentration and causal transfer. Compare to a fixed uniform distribution before attributing gains to learning. | 58,95 | Planned |
+
 
 ## Scope checks before adding another category
 

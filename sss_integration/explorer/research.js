@@ -96,7 +96,7 @@ function triage(){
  displayed=data.research.filter(r=>f.wave==="All"||f.wave===r.wave);
  const names=[...new Set(displayed.map(r=>r.group))];
  const chosen=lab.steps[f.gate];
- return '<div class="metrics">'+tile("Categories",displayed.length,"Of 86 in the register")+tile("Shared experiment groups",names.length,"Reuse data and computation")+tile("Scope requested",f.gate+"%","A planning target, independent of accuracy")+'</div>'+art("Evidence required at this scope",'<p>'+esc(chosen)+'. Coverage of one group never certifies all related categories.</p>')+
+ return '<div class="metrics">'+tile("Categories",displayed.length,"Of "+data.research.length+" in the register")+tile("Shared experiment groups",names.length,"Reuse data and computation")+tile("Scope requested",f.gate+"%","A planning target, independent of accuracy")+'</div>'+art("Evidence required at this scope",'<p>'+esc(chosen)+'. Coverage of one group never certifies all related categories.</p>')+
  names.map(n=>{
   const rs=displayed.filter(x=>x.group===n);
   return art(n,'<span class="pill">'+esc(rs[0].wave)+'</span><p>'+esc(rs[0].probe)+'</p><div class="links">'+rs.map(r=>trigger("goto",r.id,r.id+" · "+r.category)).join(" ")+'</div>');

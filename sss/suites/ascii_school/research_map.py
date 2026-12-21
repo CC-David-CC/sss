@@ -33,7 +33,7 @@ def parse(source):
         if row["section"] not in SECTIONS or row["evidence"] not in EVIDENCE:
             raise ValueError("Unknown section or evidence class")
         rows.append(row)
-    if [r["id"] for r in rows] != list(range(1, 87)):
+    if [r["id"] for r in rows] != [*range(1, 87), *range(92, 101)]:
         raise ValueError("Expected one ordered entry per research category")
     names = Counter(r["category"].casefold() for r in rows)
     if max(names.values()) != 1 or {r["section"] for r in rows} != set(SECTIONS):
@@ -43,7 +43,7 @@ def parse(source):
         if (
             r["id"] in links
             or len(set(links)) != len(links)
-            or not set(links) <= set(range(1, len(rows) + 1))
+            or not set(links) <= {entry["id"] for entry in rows}
         ):
             raise ValueError("Invalid link between research categories")
     return rows

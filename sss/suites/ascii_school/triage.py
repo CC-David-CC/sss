@@ -88,6 +88,11 @@ WAVES = (
         "Use a short paired continuation or scratch run",
         (
             (
+                "Attention supervision",
+                (92, 93, 94, 95, 96, 97, 98, 100),
+                "Compare key, value and per-loop source supervision with token-only and shuffled-target controls.",
+            ),
+            (
                 "Depth transfer",
                 (74, 75, 76, 82),
                 "Hold tasks fixed. Vary depth with and without local supervision and a hard halt bound.",
@@ -113,6 +118,11 @@ WAVES = (
         "Build",
         "A new mechanism is required",
         (
+            (
+                "Attention adapters",
+                (99,),
+                "Train retrieval and extraction adapters separately and check the original weights after each merge.",
+            ),
             (
                 "Alternative operators",
                 (17, 18, 19, 21, 27),

@@ -81,7 +81,7 @@ with sync_playwright() as p:
     assert len(export("csv")) == 18
     assert all(r["status"] == "pending" for r in measure())
     page.click("[data-view=triage]")
-    assert len(export("csv")) == 86
+    assert len(export("csv")) == 95
     page.select_option("#wave", "CPU")
     assert len(measure()) == 20
     page.select_option("#gate", "80")
@@ -216,7 +216,7 @@ with sync_playwright() as p:
     page.select_option("#archivePanel", "Lookup")
     assert export("csv")[1]["constant"] == "255" or measure()[0]["constant"] == 255
     page.click("[data-view=map]")
-    assert len(export("csv")) == 86
+    assert len(export("csv")) == 95
     page.fill("#query", "61")
     assert len(measure()) == 1 and "Immutable bit-level" in page.inner_text("#screen")
     page.reload()
