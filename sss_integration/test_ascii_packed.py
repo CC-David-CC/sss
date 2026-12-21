@@ -85,3 +85,32 @@ class Packed(unittest.TestCase):
         self.assertTrue(
             torch.equal(model.weight, expand_ternary(saved["codes"]["weight"]))
         )
+
+    def test_three_bit(self):
+        from .ascii_packed import ThreeBit, three_bit, expand_three_bit
+        from .ascii_widths import convert
+
+        x = torch.randn(4, 8, 64)
+        x[0] = 0
+        x[1] = torch.arange(64) % 7 - 3
+        packet = three_bit(x)
+        self.assertEqual(packet["data"].numel() * 8, 3 * x.numel())
+        self.assertEqual(packet["scale"].numel() * 32, x.numel())
+        self.assertTrue(torch.equal(expand_three_bit(packet), convert(x, 3)[0]))
+        with self.assertRaises(ValueError):
+            three_bit(x[..., :31])
+        model = torch.nn.Linear(64, 32, bias=False)
+        state = ThreeBit(model, 11)
+        state.encode(True)
+        from copy import deepcopy
+
+        saved = deepcopy(state.save())
+        self.assertFalse(saved["master"])
+        state.expand()
+        model.weight.data.add_(0.002)
+        state.encode()
+        expected = state.codes["weight"]["data"].clone()
+        state.restore(saved)
+        model.weight.data.add_(0.002)
+        state.encode()
+        self.assertTrue(torch.equal(expected, state.codes["weight"]["data"]))

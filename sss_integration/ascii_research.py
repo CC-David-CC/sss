@@ -130,6 +130,15 @@ def run(args):
             raise ValueError("Update studies require the original dense parent")
         contract = study.contract(contract, update)
         h.schedule = lambda step, steps, peak: peak * study.multiplier(update, step)
+        if update in study.ARITHMETIC:
+            torch.set_float32_matmul_precision("highest")
+            h.net.training_dtype = (
+                torch.float16 if update == "fp16-fp32" else torch.float32
+            )
+            if update == "fp32-fp64":
+                from sss_integration.ascii_low_state import WideSums
+
+                h.wide_sums = WideSums(h.net)
         if update == "batch64":
             args.batch = 64
     if mode:
@@ -139,7 +148,11 @@ def run(args):
     pointer = root / "head.json"
     if (mode or update) and not pointer.exists():
         raise ValueError("Prepare a separate research fork first")
-    if precision in study.TERNARY:
+    if precision in study.THREE_BIT:
+        from sss_integration.ascii_packed import ThreeBit
+
+        h.q4 = ThreeBit(h.net, args.seed)
+    elif precision in study.TERNARY:
         from sss_integration.ascii_packed import Ternary
 
         h.q4 = Ternary(h.net, args.seed)
@@ -396,6 +409,7 @@ if __name__ == "__main__":
             "q4-master",
             "q4-stream",
             *study.TERNARY,
+            *study.THREE_BIT,
             "q4-sum8",
             "q1-sum4",
             "q1-bf16",

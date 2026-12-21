@@ -193,8 +193,13 @@ class Model(nn.Module):
     def forward(self, tok):
         pos = torch.arange(tok.shape[1], device=tok.device)
         angle = pos[:, None] * self.omega
-        c, s = angle.cos().bfloat16(), angle.sin().bfloat16()
-        x = self.embed(tok).bfloat16()
+        dtype = (
+            getattr(self, "training_dtype", torch.bfloat16)
+            if self.training
+            else torch.bfloat16
+        )
+        c, s = angle.cos().to(dtype), angle.sin().to(dtype)
+        x = self.embed(tok).to(dtype)
         for layer in self.layers:
             x = layer(x, c, s)
         return F.linear(self.final(x.float()), self.embed.weight)
@@ -399,6 +404,8 @@ class Host:
         before = self.step
         nll = labels = tokens = 0
         size = request["batch_size"]
+        compute = getattr(self.net, "training_dtype", torch.bfloat16)
+        loss_scale = 128.0 if compute == torch.float16 else 1.0
         for i in range(0, len(examples), size):
             if blocks is not None and blocks.stream:
                 blocks.open_weight(self.net.embed.weight)
@@ -418,7 +425,9 @@ class Host:
             )
             for batch in batches(pairs, self.args.budget):
                 x, y = materialize([v for _, v in batch], "cuda")
-                with torch.autocast("cuda", dtype=torch.bfloat16):
+                with torch.autocast(
+                    "cuda", dtype=compute, enabled=compute != torch.float32
+                ):
                     out = self.net(x) if blocks is None else blocks.forward(x)
                     loss = F.cross_entropy(
                         out.flatten(0, 1),
@@ -426,11 +435,28 @@ class Host:
                         ignore_index=-100,
                         reduction="sum",
                     )
-                (loss / count).backward()
+                objective = loss / count
+                if loss_scale != 1:
+                    objective = objective * loss_scale
+                objective.backward()
+                del objective
+                if hasattr(self, "wide_sums"):
+                    self.wide_sums.collect()
                 nll += float(loss.detach())
                 del loss, out
+            if hasattr(self, "wide_sums"):
+                self.wide_sums.finish()
+            if loss_scale != 1:
+                with torch.no_grad():
+                    for p in self.net.parameters():
+                        p.grad.mul_(1.0 / loss_scale)
             if hasattr(self, "low_state"):
-                if q4 is None or q4.mode not in ("q4-direct", "q1-direct", "q2-direct"):
+                if q4 is None or q4.mode not in (
+                    "q4-direct",
+                    "q1-direct",
+                    "q2-direct",
+                    "q3-direct",
+                ):
                     raise ValueError("Expected a directly packed weight representation")
                 self.low_state.step(
                     blocks if blocks is not None and blocks.stream else None

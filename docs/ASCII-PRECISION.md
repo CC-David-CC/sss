@@ -1,5 +1,7 @@
 # Which updates survive four-bit rounding?
 
+[Overall results matrix](benchmarks/matrix/README.md) · [Round metrics](benchmarks/matrix/rounds.csv) · [All 21 skills](benchmarks/matrix/skills.csv)
+
 The 30M reference trainer uses FP32 weights with BF16 mixed computation. The larger ASCII MoE host uses the same optimizer precision. These measurements concern the dense model only.
 
 ## Q1 through Q8 on the same frozen questions
@@ -198,3 +200,43 @@ python3 -m sss_integration.ascii_atlas
 Converting the 429-answer checkpoint directly to Q1 yielded 26 correct. After 16 rounds using Q4 gradient sums, only 70 out of 30,474,240 signs differed, while all 952,320 group magnitudes and 8,704 normalization weights differed. Swapping only the updated signs into the original conversion yielded 27 correct. Swapping only the updated magnitudes yielded 347. Updated magnitudes and normalization weights restored 422 with either set of signs. With BF16 sums the corresponding result was 418. Equal totals can mask different answers. This test uses a single seed and the known evaluation panel. It does not establish that a binary model learns well from scratch.
 
 For each terminal Q1 checkpoint use `python3 -m sss_integration.ascii_binary_split BANK PARENT TRIAL`. Each input checkpoint requires its SHA-256 sidecar. For Q2 runs, use the update modes q2-sum4, q2-sum8 and q2-bf16. Each uses the symmetric three-level projection and retains the same BF16 optimizer storage. Additional balanced research shapes are selected with `--dense-shape dense8`, `dense125` or `dense400`. The option `--start-packed` accepts the supported packed weight and gradient combinations.
+
+## Direct Q3 and matched arithmetic
+
+[Overall results matrix](benchmarks/matrix/README.md) with downloadable per-round and per-skill measurements. Each row names the seeds that finished its observation interval. Compare the same seeds and training history. The scratch and continuation scores answer different questions.
+
+The direct Q3 experiment starts with the same random 30.48M weights for each accumulator within a seed. The initial projection rounds to the nearest of seven signed levels, including zero. After each update, stochastic rounding chooses between adjacent levels and the new packed matrix replaces the previous one. The checkpoint saves the rounding generator and codes. There is no FP32 master for these matrices. Each group of 32 entries uses 12 code bytes and four scale bytes. The effective storage for these matrices is four bits per entry. The implementation expands weights during training, keeps the normalization weights in FP32 and stores both AdamW moments in BF16 between steps. Arithmetic uses BF16 mixed compute and temporary FP32 buffers.
+
+| Mode | Persistent gradient sum | Bits per entry including scales |
+| --- | --- | ---: |
+| q3-sum4 | Q4 with FP32 scale per 32 entries | 5 |
+| q3-sum8 | Q8 with FP32 scale per 32 entries | 9 |
+| q3-bf16 | BF16 | 16 |
+| q3-fp32 | FP32 | 32 |
+
+The packed accumulators expand and round after each microbatch. BF16 rounds the incoming gradient before adding it. These settings affect cumulative gradient storage. They do not specify the tensor core multiply precision. Measured peak allocation also includes expanded weights, activations and optimizer work buffers.
+
+Run from the repository root with the sealed ASCII School bank. Give each mode and seed an independent directory. The first two calls verify restoration. Increase the observation boundary as the study continues. Keep promotion disabled for these research runs.
+
+```sh
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+mkdir -p "$TIMES"
+for seed in 4201 4202 4203
+do
+  python3 -m sss_integration.ascii_pair_time "$BANK" "$TIMES/time$seed.json" --seed "$seed"
+  for mode in q3-sum4 q3-sum8 q3-bf16 q3-fp32
+  do
+    for target in 1 2 16
+    do
+      python3 -m sss_integration.ascii_research "$BANK" "$Q3/$mode/$seed" \
+        --seed "$seed" --balanced --start-packed "$mode" --until "$target"
+    done
+  done
+done
+python3 -m sss.suites.ascii_school.results_matrix "$UPDATES" "$UNIFORM" "$SIZES" \
+  "$LOW" "$Q3" "$Q4" --until 1 --times "$TIMES" --output "$OUT/matrix"
+```
+
+UPDATES holds round-256 forks grouped by update mode and seed, with the constant control complete through 272. UNIFORM holds balanced seeds directly. LOW, Q3 and Q4 hold fresh packed runs grouped by mode then seed. SIZES holds dense8, dense125 and dense400 grouped by shape, mode and seed. The matrix omits unfinished observations, checks common initialization within a shape, and verifies the sequence of lessons, fresh panels and token counts. SSS records the completed intervals separately from the timing experiment.
+
+For the higher-precision continuation study, fork each seed using the same update procedure as the learning-rate trials. The quarter control uses BF16 mixed compute. The fp16-fp32 arm uses FP16 mixed compute and fixed loss scaling by 128 with unscaling before clipping. The fp32-fp32 and fp32-fp64 arms use FP32 computation with full matmul precision. Only fp32-fp64 sums microbatch gradients in FP64, then converts once to FP32 before clipping. All four keep FP32 parameters and optimizer states and use the standard BF16 evaluation path.

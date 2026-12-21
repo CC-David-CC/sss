@@ -45,3 +45,15 @@ class Replay(unittest.TestCase):
             self.assertEqual(opt.state[p]["exp_avg"].dtype, torch.bfloat16)
         with self.assertRaises(ValueError):
             LowState(opt, fresh=True)
+
+    def test_wide(self):
+        from .ascii_low_state import WideSums
+
+        model = torch.nn.Linear(1, 1, bias=False)
+        sums = WideSums(model)
+        for value in (2**25, 1, -(2**25)):
+            model.weight.grad = torch.full_like(model.weight, value)
+            sums.collect()
+        sums.finish()
+        self.assertEqual(model.weight.grad.item(), 1)
+        self.assertFalse(sums.acc)

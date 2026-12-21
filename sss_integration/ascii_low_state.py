@@ -76,3 +76,27 @@ class LowState:
     def close(self):
         for h in self.handles:
             h.remove()
+
+
+class WideSums:
+    """Only sum FP32 microbatch gradients in double. Clip and optimize in FP32."""
+
+    def __init__(self, net):
+        self.params = list(net.parameters())
+        self.acc = {}
+
+    @torch.no_grad()
+    def collect(self):
+        for p in self.params:
+            if p.grad is None or p.grad.dtype != torch.float32:
+                raise ValueError("Expected all FP32 gradients")
+            if p in self.acc:
+                self.acc[p].add_(p.grad)
+            else:
+                self.acc[p] = p.grad.double()
+            p.grad = None
+
+    @torch.no_grad()
+    def finish(self):
+        for p in self.params:
+            p.grad = self.acc.pop(p).float()
