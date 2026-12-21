@@ -1,5 +1,7 @@
 # Q1 continuation versus direct and gradual precision changes
 
+![Fresh answers and lost frozen answers by precision path](precision.svg)
+
 All nine 30.48M continuations finished. Compare rounds 289–304 after forking each seed’s own Q1 round 256. Rate 0.0001375, Q4 gradient sums, BF16 moments and paired lessons. The gradual path spent 16 rounds each at Q2, Q3 and Q4. Direct Q4 had 48 rounds at its final precision.
 
 | Path | Mean fresh /168 by seed | Equal-seed mean | Frozen mean /675 | Lost per round | Always correct /675 by seed |
