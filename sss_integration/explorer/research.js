@@ -38,7 +38,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
+    return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Row swaps","Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,8 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Q4 correction")return carryPilot();
+ if(f.panel==="Row swaps")return rowPilot();
  if(f.panel==="Weight formats")return formatPilot();
  if(f.panel==="Lookup keys")return lookupPilot();
  if(f.panel==="Dense learning")return densePilot();
@@ -274,4 +276,34 @@ function formatPilot(){
  '<p>Lost and gained compare each conversion with FP32 at the same checkpoint. A changed checkpoint has at least one different successful answer. Mixed K uses six bits for attention and embeddings. All formats share the BF16 autocast scorer.</p>')+
  art("Mean change in correct answers by seed",table(["Format","4201","4202","4203"],displayed.map(r=>[names[r.format],delta(r.delta_4201),delta(r.delta_4202),delta(r.delta_4203)]))+
  '<p>These payloads exclude the optimizer and runtime buffers. Timing and training memory require a separate experiment.</p><a href="formats.csv">All 4,608 measurements and 21 skill counts per row</a>');
+}
+
+function carryPilot(){
+ const p=data.pilots.correction;
+ displayed=p.arms;
+ const ref=displayed[0],mib=n=>fmt(n/1048576,2);
+ const range=(v,top)=>'<meter min="0" max="'+top+'" value="'+v+'" aria-label="Discarded error norm"></meter> '+fmt(v,5);
+ return '<p class="warn">One calibration round on RTX 3070, seed 4201. The parent replay gained one answer and lost one versus Blackwell. This separate run cannot establish a preferred correction format.</p>'+
+ art("What did a correction buffer buy?",'<p>After the same conversion each arm saw 2,048 practice examples and 64 AdamW updates. Gains and losses use the 168 fresh questions scored immediately after conversion as the reference.</p>'+
+ table(["Carry","Extra MiB","Error lost at step 1","Fresh / 168","Gained","Lost","Frozen / 675","Round seconds","Peak MiB"],
+ displayed.map(r=>[arms[r.arm],mib(r.carry_codes+r.carry_scales),range(r.lost_norm,ref.lost_norm),r.fresh,r.fresh_gained,r.fresh_lost,r.exact,fmt(r.inclusive_seconds),mib(r.peak)]))+
+ '<p>The meter measures the L2 norm of discarded weight corrections over 33 matrices at the first update. Extra memory includes carry scales. Round time covers training, evaluation and checkpoint verification.</p>')+
+ art("Which answers changed?",'<p>'+p.correct_in_all+' fresh answers were correct in every arm. '+p.correct_in_any+' were correct in at least one.</p>'+
+ table(["Carry","Fresh gained vs direct","Fresh lost vs direct","Frozen lost vs local parent","Training tokens/s","Slot MiB"],displayed.map(r=>[arms[r.arm],r.fresh_gained_vs_D,r.fresh_lost_vs_D,r.lost_since_local_parent,fmt(r.training_tps,0),mib(r.slot_bytes)]))+
+ '<p>Peak figures are PyTorch allocations. They exclude desktop graphics and other processes. Memory, throughput and timing apply only to this pilot.</p><a href="correction.json">Measured rows, provenance and resource estimate</a>');
+}
+
+function rowPilot(){
+ const p=data.pilots.displacement;
+ displayed=p.counts.filter(r=>r.seed===Number(f.sample));
+ const counts=displayed.map(r=>[r.round,r.width,r.exact,r.wrong,r.outside,r.constant,fmt(r.exact_advantage_pp,3)]);
+ const labels={exact:"Exact",wrong:"Copied another row",exact_advantage_pp:"Key advantage",initial_advantage_pp:"Initial probability advantage"};
+ return '<p>Ask for all six keys in each table, then swap the top and bottom halves and ask again. Each selected seed has 576 queries per round and value length. No tool schema is shown.</p>'+
+ art("Did it copy the requested value?",table(["Round","Characters","Right row","Other row","No full match","Constant initial / 96","Key advantage (pp)"],counts)+
+ '<p>Key advantage compares the exact rate with the mean rate under the five wrong key assignments. Always copying a single row gives zero advantage. A full match requires the final delimiter too.</p>')+
+ art("What survived the move?",table(["Round","Characters","Right both times","Same initial value","Same row position","Both in table"],displayed.map(r=>[r.round,r.width,r.copied_right_both,r.same_value,r.same_row,r.both_in_table]))+
+ '<p>Right both times counts complete answers out of 288 paired questions. The last three counts use only the initial character, which identifies a unique value in the table.</p>')+
+ art("All three seeds together",'<p>Mean change in percentage points from round 256 to 512 with 95% intervals over the 48 original tables. Seed variation is outside these intervals.</p>'+
+ table(["Characters","Measure","Change","Low","High"],p.intervals.map(r=>[r.width,labels[r.metric],fmt(r.change.mean,3),fmt(r.change.low,3),fmt(r.change.high,3)]))+
+ '<a href="displacement.json">All seeds, checkpoint hashes and intervals</a>');
 }

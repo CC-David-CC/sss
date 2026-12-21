@@ -138,6 +138,29 @@ with sync_playwright() as p:
     assert [int(r["models"]) for r in export("csv")] == [3] * 6
     assert measure()[3]["mean_lost"] == measure()[3]["mean_gained"] == 6
     page.reload()
+    page.select_option("#panel", "Q4 correction")
+    page.reload()
+    correction = json.loads((root / "correction.json").read_bytes())
+    assert measure() == correction["arms"] == export("manifest")["rows"]
+    assert [int(r["fresh"]) for r in export("csv")] == [r["fresh"] for r in measure()]
+    assert len(measure()) == page.locator("meter").count() == 6
+    assert [
+        float(x)
+        for x in page.locator("meter").evaluate_all("els => els.map(e=>e.value)")
+    ] == [r["lost_norm"] for r in measure()]
+    assert "one answer" in page.inner_text("#screen")
+    page.screenshot(path=proof / "correction.png")
+    page.select_option("#panel", "Row swaps")
+    swaps = json.loads((root / "displacement.json").read_bytes())
+    for seed in ("4201", "4202", "4203"):
+        page.select_option("#sample", seed)
+        page.reload()
+        rows = [r for r in swaps["counts"] if r["seed"] == int(seed)]
+        assert len(rows) == 4 and measure() == rows == export("manifest")["rows"]
+        assert [int(r["wrong"]) for r in export("csv")] == [r["wrong"] for r in rows]
+        assert all(r["exact"] + r["wrong"] + r["outside"] == 576 for r in rows)
+    page.select_option("#sample", "4201")
+    page.screenshot(path=proof / "swaps.png")
     page.select_option("#panel", "Lookup keys")
     assert len(export("csv")) == 10 and measure()[0]["constant"] == 36
     assert "No round-32 checkpoint" in page.inner_text("#screen")

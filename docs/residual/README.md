@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[30M Q4 correction pilot](CORRECTION.md) · [Which row was copied?](ROW-SWAPS.md)
+
 [86-category research map](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md) · [Rule controls](RULES.md) · [Bit sensitivity](BIT-SCREEN.md) · [Recurrent sensitivity](SENSITIVITY.md) · [Rate and depth on RTX 3070](RATE-DEPTH.md) · [512-round dense study](DENSE512.md) · [Lookup key replay](LOOKUP.md) · [Six weight formats](formats256/README.md)
 
 [Source and isolation](ISOLATION.md) · [Numerical contract](CODEC.md) · [Fixture outcomes](fixture-v1/cpu.csv) · [Observer timing](fixture-v1/cpu-timing.csv) · [Unsubmitted 30M plan](fixture-v1/r4-plan.json)
@@ -42,7 +44,7 @@ Open preview-v1/index.html directly. The offline companion uses the original HTM
 
 ## Independent capacity gate
 
-The 30.48M proposal covers 18 continuations and 288 arm-rounds. Each has 64 steps over 2,048 presentations, giving 18,432 updates and 589,824 presentations in total. The two checkpoint slots across all 18 runs would require at least 10,951,630,848 bytes before metadata, logs, parents and staging. This excludes RAM and workspace. Estimate time only after timing a dedicated smoke round including evaluation and checkpointing. R4 has no queue submission or allocated capacity. No raw history or live pointer is an acceptable input. Select sealed independent parent copies and validate the manifests first.
+The 30.48M proposal covers 18 continuations and 288 arm-rounds. Each has 64 steps over 2,048 presentations, giving 18,432 updates and 589,824 presentations in total. The two checkpoint slots across all 18 runs would require at least 10,951,630,848 bytes before metadata, logs, parents and staging. This excludes RAM and workspace. The separate [RTX 3070 calibration](CORRECTION.md) measures one round per arm. Its cross-device parent replay differed on two answers. R4 has no queue submission or allocated capacity. No raw history or live pointer is an acceptable input. Select sealed independent parent copies and validate the manifests first.
 
 ## Research map and historical evidence
 

@@ -8,6 +8,8 @@ import tempfile
 import time
 from pathlib import Path
 
+from sss.suites.ascii_school.row_analysis import checked as check_rows
+
 from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.bit_review import check_bits
 from sss.suites.ascii_school.dense_windows import windows
@@ -73,6 +75,19 @@ def build(raw, out):
     result["pilots"]["lookup"] = lookup_review(
         json.loads((BASE.parent / "residual/fixture-v1/same-table.json").read_bytes())
     )
+    for kind, pin in (
+        (
+            "correction",
+            "761275277e965ddce8f05676a0fc521254ac7e00ec56382ca0759941191a4962",
+        ),
+        ("displacement", "6338f7ce65c38faf49d8fa8751317e0283302e0632d8ea3b3bb4f7397f33fe54"),
+    ):
+        path = BASE.parent / f"residual/fixture-v1/{kind}.json"
+        require(file_sha256(path) == pin, "Changed study aggregate")
+        measurement = json.loads(path.read_bytes())
+        result["pilots"][kind] = (
+            check_rows(measurement) if kind == "displacement" else measurement
+        )
     formats = BASE.parent / "residual/formats256"
     require(
         file_sha256(formats / "summary.csv")
@@ -159,6 +174,10 @@ def build(raw, out):
         (work / "same-table.json").write_text(
             json.dumps(result["pilots"]["lookup"], indent=2)
         )
+        for kind in ("correction", "displacement"):
+            shutil.copyfile(
+                BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"
+            )
         shutil.copyfile(formats / "formats.csv", work / "formats.csv")
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {
