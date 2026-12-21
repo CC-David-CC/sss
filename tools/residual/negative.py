@@ -19,6 +19,10 @@ assert "<" not in embedded({"label": "</script>=1+1"})
 with tempfile.TemporaryDirectory() as tmp:
     base = Path(tmp) / "copy"
     shutil.copytree(src, base)
+    # Only the disposable copy is writable, even when the input tree is sealed.
+    base.chmod(0o700)
+    for child in base.rglob("*"):
+        child.chmod(0o700 if child.is_dir() else 0o600)
     (base / "4201-D/complete.json").unlink()
     (base / "4202-F/r000004/assessment.json").write_text('{"bogus":1}')
     (base / "4203-H/complete.json").unlink()
