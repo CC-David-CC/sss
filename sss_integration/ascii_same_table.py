@@ -34,7 +34,7 @@ def oracle(group):
         body = data[:offset].split(b"Read the value next to ")[-1]
         query, lines = body.split(b". Give it exactly.\n")
         table = lines[:-2]
-        pairs = dict(x.split(b"=") for x in table.splitlines())
+        pairs = dict(x.split(b"=", 1) for x in table.splitlines())
         if (
             len(pairs) != 6
             or query not in pairs

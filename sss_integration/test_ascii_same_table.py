@@ -8,6 +8,15 @@ from .test_ascii_recurrent import tiny
 
 
 class SameTable(unittest.TestCase):
+    def test_delimiters_in_values(self):
+        rows = []
+        for (_, _, pos), pair in key_swaps():
+            rows.append(pair)
+            if pos == 5:
+                self.assertTrue(oracle(rows))
+                rows = []
+        self.assertFalse(rows)
+
     def test_same_table(self):
         group = [pair for (i, tool, k), pair in key_swaps(1) if not tool]
         self.assertTrue(oracle(group))
