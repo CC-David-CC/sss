@@ -39,6 +39,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    if(f.panel==="Learned loops")return select("panel","Show")+select("loopPanel","Assessment");
     if(f.panel==="Frozen loops")return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Attention heads")return select("panel","Show")+select("sample","Seed")+select("headArm","Inspect arm")+select("headRound","Round, 0 is parent")+select("headPass","Pass")+select("headView","Matrix");
     return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Row swaps","Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
@@ -62,6 +63,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Learned loops")return learnedLoops();
  if(f.panel==="Frozen loops")return frozenLoops();
  if(f.panel==="Attention heads")return attentionPilot();
  if(f.panel==="Q4 correction")return carryPilot();
@@ -381,4 +383,82 @@ function frozenLoops(){
    displayed.map(x=>[esc(x.condition),x.blocks,x.correct,x.gained,x.lost,x.fresh,x.lookup,fmt(x.tps,1)])))+
    art("Which blocks ran?",table(["Mode","Invocation order"],displayed.map(x=>[esc(x.condition),esc(x.order)]))+
    '<p>Speed is the median of four single-stream, uncached measurements on one RTX 3070. Compare the trained loop study separately. <a href="loop-scope.json">Open all aggregate measurements</a></p>');
+}
+
+function pointerPoint(id){
+ const [,arm,n]=id.split("/"), study=data.pilots["learned-loops"];
+ const group=study.arms[arm], round=group?.rows[Number(n)-1];
+ if(!round)return;
+ const replay=study.audits.find(x=>x.round===Number(n))?.arms[arm];
+ $("#evidence").innerHTML=art("Loop measurement · "+arm+" · round "+n,
+   '<p>Seed '+group.config.seed+' · candidate <code>'+esc(round.train.candidate_sha256)+'</code></p>'+
+   '<pre>'+esc(JSON.stringify({config:group.config,round,replay},null,2))+'</pre>');
+ $("#evidence").scrollIntoView({block:"nearest"});
+}
+
+function learnedLoops(){
+ if(f.loopPanel==="Longer paths")return extraHops();
+ const lab=data.pilots["learned-loops"], split=f.loopPanel==="New tables"?"new":"fixed";
+ const names={base:"Single pass",full3:"All eight",inner3:"Middle four"};
+ const colors={base:"#6b5e78",full3:"#a24c1f",inner3:"#006b65"};
+ const keys=Object.keys(names), labels=lab.arms.base.rows.map(x=>x.round);
+ const slices={};
+ for(const a of keys){
+  const run=lab.arms[a];
+  slices[a]=run.rows.map(x=>{
+    const p=x[split], m=p.adaptive||p.one, snap=lab.audits.find(s=>s.round===x.round)?.arms[a], z=snap?.[split];
+    return {arm:a,seed:run.config.seed,round:x.round,split,exact:m.exact,wrong:m.total-m.exact,net_points:m.net_points,total:m.total,
+      one:p.one.exact,maximum:(p.max||p.one).exact,on_time:m.on_time??null,joint:m.joint??null,timeout:m.timeout??null,
+      mean_passes:m.passes/m.total,mean_blocks:(a==="inner3"?4+4*m.passes/m.total:8*m.passes/m.total),
+      one_hop:m.by_hop[1].exact,two_hop:m.by_hop[2].exact,three_hop:m.by_hop[3].exact,
+      retained:m.prior?.retained??null,lost:m.prior?.lost??null,gained:m.prior?.gained??null,
+      constant_tables:z?.constant??null,changed_on_target_change:z?.different_target_changed??null,both_correct:z?.both_correct??null,
+      path_and_answer:z?.path_and_answer??null,tokens:x.tokens,train_seconds:x.train_seconds,
+      train_nll:x.train.nll,test_nll:m.nll,peak_training_bytes:x.train.peak_bytes,peak_evaluation_bytes:x.evaluation_peak,
+      source:run.config.revision,candidate:x.train.candidate_sha256,checkpoint:snap?.checkpoint??null};
+  });
+ }
+ displayed=keys.flatMap(k=>slices[k]);
+ const key=r=>"pointer/"+r.arm+"/"+r.round;
+ const lines=(field,range,subset)=>plot(subset.map(k=>({name:names[k],color:colors[k],ys:slices[k].map(r=>r[field]),ids:slices[k].map(key)})),labels,range,0);
+ const point=r=>trigger("measure",key(r),r.round);
+ const final=keys.map(k=>slices[k].at(-1));
+ const audit=displayed.filter(r=>r.checkpoint).sort((a,b)=>a.round-b.round);
+ const cell=n=>n??"—";
+ return '<p>Seed 4201 · 30.48M weights · trained from scratch · 216 questions per round. Each question needs one, two or three lookups. Each new panel keeps the same held-out routing diagrams and changes their terminal values.</p>'+
+  '<div class="grid">'+art("Right minus wrong",lines("net_points",[-216,216],keys)+
+   '<p>One point for a correct answer, minus one for an error. Repeating one of the two terminal values on every question scores zero. Select a point to inspect the record.</p>')+
+  art("Correct answer and timely stop",lines("joint",[0,216],keys.slice(1))+
+   '<p>Timeouts never earn a timely stop. The single-pass control has no learned stopping rule. The horizontal axis counts training rounds.</p>')+'</div>'+
+  art("Latest matched round",table(["Blocks repeated","Round","Right","Wrong","Net","Forced one","Forced max","On time","Both","Timeouts","Mean passes","Mean block calls"],
+   final.map(r=>[names[r.arm],point(r),r.exact,r.wrong,delta(r.net_points),r.one,r.maximum,cell(r.on_time),cell(r.joint),cell(r.timeout),fmt(r.mean_passes),fmt(r.mean_blocks)]))+
+   '<p>The two repeated models learn to predict the next address or the final value. A final value triggers a stop. One and maximum force the same trained weights to run a fixed number of passes.</p>')+
+  art("Does the requested key change the answer?",
+   table(["Model","Round","Constant /36 tables","Changed /324 pairs","Both right /324","Path and answer /216"],
+    audit.map(r=>[names[r.arm],point(r),r.constant_tables,r.changed_on_target_change,r.both_correct,cell(r.path_and_answer)]))+
+   '<p>On each table there are nine key pairs that need different answers. A change counts even when wrong. The last column requires every predicted intermediate address, the terminal character and the final output. Only independently replayed checkpoints appear here.</p>')+
+  art("Round details",'<details><summary>View all '+displayed.length+' records and accuracy by path length</summary>'+
+   table(["Model","Round","One /72","Two /72","Three /72","Exact","Net","Kept","Lost","Gained","Tokens","Training s"],
+   displayed.map(r=>[names[r.arm],point(r),r.one_hop,r.two_hop,r.three_hop,r.exact,r.net_points,cell(r.retained),cell(r.lost),cell(r.gained),r.tokens,fmt(r.train_seconds,1)]))+
+   '</details><p>Retention uses matching questions on fixed tables only. <a href="learned-loops.json">Open aggregate records</a></p>');
+}
+
+function extraHops(){
+ const lab=data.pilots["learned-loops"], audit=lab.audits.at(-1);
+ if(!audit.transfer){
+   displayed=[];
+   return art("Beyond the training depth","<p>Pending replay for the three matched models.</p>");
+ }
+ const names={base:"Single pass",full3:"All eight",inner3:"Middle four"};
+ displayed=audit.transfer.filter(t=>t.hops>3).map(t=>({
+   seed:lab.arms[t.arm].config.seed,round:audit.round,arm:t.arm,long_chain:t.layout,short_chain:6-t.layout,hops:t.hops,limit:t.limit,
+   correct:t.exact,total:t.total,continued:t.continued_beyond_three??null,on_time:t.on_time??null,timeout:t.timeout??null,
+   joint:t.joint??null,path_and_answer:t.path_and_answer??null,panel:t.panel,checkpoint:audit.arms[t.arm].checkpoint
+ }));
+ const cell=x=>x??"—";
+ return art("Does the model know to keep going?",
+  "<p>These models only practiced paths up to three steps. Look at cases that require four or five. A larger allowance lets the model continue if it chooses. A forced exit cannot earn an on-time stop.</p>"+
+  table(["Model","Chains","Steps needed","Allowed","Correct /72","Used 4+","On time","Timeouts","On time and correct","Path and answer"],
+  displayed.map(x=>[names[x.arm],x.long_chain+" + "+x.short_chain,x.hops,x.limit,x.correct,cell(x.continued),cell(x.on_time),cell(x.timeout),cell(x.joint),cell(x.path_and_answer)]))+
+  '<p>Every row contains 72 questions. Both layouts use six keys and two terminals. The longer chain now occurs more often, so compare within depth and inspect the paths. The balanced training score does not apply here. <a href="learned-loops.json">Inspect all lengths</a></p>');
 }

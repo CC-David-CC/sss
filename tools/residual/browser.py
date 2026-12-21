@@ -91,6 +91,40 @@ with sync_playwright() as p:
     assert measure()[0]["id"] == 61
     page.click("#reset")
     page.click("[data-view=triage]")
+    page.select_option("#panel", "Learned loops")
+    data = measure()
+    assert len(data) >= 36 and all(
+        x["net_points"] == x["exact"] - x["wrong"] for x in data
+    )
+    assert all(x["constant_tables"] == 36 for x in data if x["round"] == 4)
+    assert (
+        next(x["net_points"] for x in data if x["arm"] == "full3" and x["round"] == 12)
+        == -4
+    )
+    assert [int(x["net_points"]) for x in export("csv")] == [
+        x["net_points"] for x in data
+    ]
+    page.locator('circle[data-measure="pointer/inner3/12"]').first.press("Enter")
+    assert "candidate" in page.inner_text("#evidence")
+    page.select_option("#loopPanel", "Fixed tables")
+    page.reload()
+    assert all(
+        x["split"] == "fixed" and (x["round"] == 1 or x["lost"] is not None)
+        for x in measure()
+    )
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1380, "height": 980})
+    page.select_option("#loopPanel", "New tables")
+    page.screenshot(path=proof / "learned-loops.png", full_page=True)
+    page.select_option("#loopPanel", "Longer paths")
+    if page.evaluate("'transfer' in data.pilots['learned-loops'].audits.at(-1)"):
+        assert len(measure()) == len(export("csv")) == 15
+        assert all(x["total"] == 72 for x in measure())
+        assert all(x["continued"] == 0 for x in measure() if x["limit"] == 3)
+    else:
+        assert "Pending replay" in page.inner_text("body")
+    page.select_option("#loopPanel", "New tables")
     page.select_option("#panel", "Frozen loops")
     assert len(measure()) == 10 and len(export("csv")) == 10
     assert {x["correct"] for x in measure() if x["blocks"] == 8} == {519}

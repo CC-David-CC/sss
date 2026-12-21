@@ -77,6 +77,10 @@ def build(raw, out):
     )
     for kind, pin in (
         (
+            "learned-loops",
+            "5e71a6c46698678e33e82f0968e6b510421eee04446d151f104042c60d39ccff",
+        ),
+        (
             "loop-scope",
             "9ad984a7407c8ba0fff336f3139180afeae98b8a25f43306943f67d60f44e7c1",
         ),
@@ -205,6 +209,7 @@ def build(raw, out):
             "attention",
             "selectivity",
             "loop-scope",
+            "learned-loops",
         ):
             shutil.copyfile(
                 BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" viewBox="0 0 1040 532">
+<title id="t">Training progress by loop placement</title>
+<desc id="d">New tables. The left panel shows correct answers minus wrong answers. The right panel requires correct answers and timely stops. One training seed.</desc>
+<rect width="1040" height="532" rx="18" fill="#f6f8f9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#142b39">
+<text x="34" y="44" text-anchor="start" font-size="29" font-weight="700">Learning when to continue</text>
+<text x="34" y="75" text-anchor="start" font-size="16" font-weight="400">30.48M weights   /   seed 4201   /   216 questions per round   /   new terminal values</text>
+<rect x="34" y="96" width="20" height="6" rx="3" fill="#007365"/>
+<text x="62" y="105" text-anchor="start" font-size="15" font-weight="600">Middle four</text>
+<rect x="213" y="96" width="20" height="6" rx="3" fill="#ba4c20"/>
+<text x="241" y="105" text-anchor="start" font-size="15" font-weight="600">All eight</text>
+<rect x="392" y="96" width="20" height="6" rx="3" fill="#70627f"/>
+<text x="420" y="105" text-anchor="start" font-size="15" font-weight="600">Single pass</text>
+<text x="85" y="151" text-anchor="start" font-size="20" font-weight="700">Correct minus wrong</text>
+<path d="M85 404.0 h398" stroke="#d4dfe3"/>
+<text x="75" y="409.0" text-anchor="end" font-size="14" font-weight="400">-216</text>
+<path d="M85 348.0 h398" stroke="#d4dfe3"/>
+<text x="75" y="353.0" text-anchor="end" font-size="14" font-weight="400">-108</text>
+<path d="M85 292.0 h398" stroke="#758893"/>
+<text x="75" y="297.0" text-anchor="end" font-size="14" font-weight="400">0</text>
+<path d="M85 236.0 h398" stroke="#d4dfe3"/>
+<text x="75" y="241.0" text-anchor="end" font-size="14" font-weight="400">108</text>
+<path d="M85 180.0 h398" stroke="#d4dfe3"/>
+<text x="75" y="185.0" text-anchor="end" font-size="14" font-weight="400">216</text>
+<text x="85.0" y="429" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<text x="136.91" y="429" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<text x="206.13" y="429" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="275.35" y="429" text-anchor="middle" font-size="14" font-weight="400">12</text>
+<text x="344.57" y="429" text-anchor="middle" font-size="14" font-weight="400">16</text>
+<text x="413.78" y="429" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<text x="483.0" y="429" text-anchor="middle" font-size="14" font-weight="400">24</text>
+<text x="283" y="456" text-anchor="middle" font-size="14" font-weight="600">Training round</text>
+<circle cx="85.0" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 1 · 0</title></circle>
+<circle cx="102.3" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 2 · 0</title></circle>
+<circle cx="119.61" cy="294.07" r="3.1" fill="#70627f"><title>Single pass · round 3 · -4</title></circle>
+<circle cx="136.91" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 4 · 0</title></circle>
+<circle cx="154.22" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 5 · 0</title></circle>
+<circle cx="171.52" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 6 · 0</title></circle>
+<circle cx="188.83" cy="290.96" r="3.1" fill="#70627f"><title>Single pass · round 7 · 2</title></circle>
+<circle cx="206.13" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 8 · 0</title></circle>
+<circle cx="223.43" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 9 · 0</title></circle>
+<circle cx="240.74" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 10 · 0</title></circle>
+<circle cx="258.04" cy="294.07" r="3.1" fill="#70627f"><title>Single pass · round 11 · -4</title></circle>
+<circle cx="275.35" cy="293.04" r="3.1" fill="#70627f"><title>Single pass · round 12 · -2</title></circle>
+<circle cx="292.65" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 13 · 0</title></circle>
+<circle cx="309.96" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 14 · 0</title></circle>
+<circle cx="327.26" cy="293.04" r="3.1" fill="#70627f"><title>Single pass · round 15 · -2</title></circle>
+<circle cx="344.57" cy="290.96" r="3.1" fill="#70627f"><title>Single pass · round 16 · 2</title></circle>
+<circle cx="361.87" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 17 · 0</title></circle>
+<circle cx="379.17" cy="290.96" r="3.1" fill="#70627f"><title>Single pass · round 18 · 2</title></circle>
+<circle cx="396.48" cy="289.93" r="3.1" fill="#70627f"><title>Single pass · round 19 · 4</title></circle>
+<circle cx="413.78" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 20 · 0</title></circle>
+<circle cx="431.09" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 21 · 0</title></circle>
+<circle cx="448.39" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 22 · 0</title></circle>
+<circle cx="465.7" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 23 · 0</title></circle>
+<circle cx="483.0" cy="292.0" r="3.1" fill="#70627f"><title>Single pass · round 24 · 0</title></circle>
+<polyline points="85.0,292.0 102.3,292.0 119.61,294.07 136.91,292.0 154.22,292.0 171.52,292.0 188.83,290.96 206.13,292.0 223.43,292.0 240.74,292.0 258.04,294.07 275.35,293.04 292.65,292.0 309.96,292.0 327.26,293.04 344.57,290.96 361.87,292.0 379.17,290.96 396.48,289.93 413.78,292.0 431.09,292.0 448.39,292.0 465.7,292.0 483.0,292.0" fill="none" stroke="#70627f" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="85.0" cy="292.0" r="3.1" fill="#ba4c20"><title>All eight · round 1 · 0</title></circle>
+<circle cx="102.3" cy="363.56" r="3.1" fill="#ba4c20"><title>All eight · round 2 · -138</title></circle>
+<circle cx="119.61" cy="292.0" r="3.1" fill="#ba4c20"><title>All eight · round 3 · 0</title></circle>
+<circle cx="136.91" cy="292.0" r="3.1" fill="#ba4c20"><title>All eight · round 4 · 0</title></circle>
+<circle cx="154.22" cy="298.22" r="3.1" fill="#ba4c20"><title>All eight · round 5 · -12</title></circle>
+<circle cx="171.52" cy="297.19" r="3.1" fill="#ba4c20"><title>All eight · round 6 · -10</title></circle>
+<circle cx="188.83" cy="293.04" r="3.1" fill="#ba4c20"><title>All eight · round 7 · -2</title></circle>
+<circle cx="206.13" cy="295.11" r="3.1" fill="#ba4c20"><title>All eight · round 8 · -6</title></circle>
+<circle cx="223.43" cy="288.89" r="3.1" fill="#ba4c20"><title>All eight · round 9 · 6</title></circle>
+<circle cx="240.74" cy="293.04" r="3.1" fill="#ba4c20"><title>All eight · round 10 · -2</title></circle>
+<circle cx="258.04" cy="289.93" r="3.1" fill="#ba4c20"><title>All eight · round 11 · 4</title></circle>
+<circle cx="275.35" cy="294.07" r="3.1" fill="#ba4c20"><title>All eight · round 12 · -4</title></circle>
+<circle cx="292.65" cy="289.93" r="3.1" fill="#ba4c20"><title>All eight · round 13 · 4</title></circle>
+<circle cx="309.96" cy="292.0" r="3.1" fill="#ba4c20"><title>All eight · round 14 · 0</title></circle>
+<circle cx="327.26" cy="279.56" r="3.1" fill="#ba4c20"><title>All eight · round 15 · 24</title></circle>
+<circle cx="344.57" cy="287.85" r="3.1" fill="#ba4c20"><title>All eight · round 16 · 8</title></circle>
+<circle cx="361.87" cy="282.67" r="3.1" fill="#ba4c20"><title>All eight · round 17 · 18</title></circle>
+<circle cx="379.17" cy="276.44" r="3.1" fill="#ba4c20"><title>All eight · round 18 · 30</title></circle>
+<circle cx="396.48" cy="275.41" r="3.1" fill="#ba4c20"><title>All eight · round 19 · 32</title></circle>
+<circle cx="413.78" cy="269.19" r="3.1" fill="#ba4c20"><title>All eight · round 20 · 44</title></circle>
+<circle cx="431.09" cy="272.3" r="3.1" fill="#ba4c20"><title>All eight · round 21 · 38</title></circle>
+<circle cx="448.39" cy="272.3" r="3.1" fill="#ba4c20"><title>All eight · round 22 · 38</title></circle>
+<circle cx="465.7" cy="279.56" r="3.1" fill="#ba4c20"><title>All eight · round 23 · 24</title></circle>
+<circle cx="483.0" cy="257.78" r="3.1" fill="#ba4c20"><title>All eight · round 24 · 66</title></circle>
+<polyline points="85.0,292.0 102.3,363.56 119.61,292.0 136.91,292.0 154.22,298.22 171.52,297.19 188.83,293.04 206.13,295.11 223.43,288.89 240.74,293.04 258.04,289.93 275.35,294.07 292.65,289.93 309.96,292.0 327.26,279.56 344.57,287.85 361.87,282.67 379.17,276.44 396.48,275.41 413.78,269.19 431.09,272.3 448.39,272.3 465.7,279.56 483.0,257.78" fill="none" stroke="#ba4c20" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="85.0" cy="299.26" r="3.1" fill="#007365"><title>Middle four · round 1 · -14</title></circle>
+<circle cx="102.3" cy="295.11" r="3.1" fill="#007365"><title>Middle four · round 2 · -6</title></circle>
+<circle cx="119.61" cy="292.0" r="3.1" fill="#007365"><title>Middle four · round 3 · 0</title></circle>
+<circle cx="136.91" cy="292.0" r="3.1" fill="#007365"><title>Middle four · round 4 · 0</title></circle>
+<circle cx="154.22" cy="285.78" r="3.1" fill="#007365"><title>Middle four · round 5 · 12</title></circle>
+<circle cx="171.52" cy="296.15" r="3.1" fill="#007365"><title>Middle four · round 6 · -8</title></circle>
+<circle cx="188.83" cy="286.81" r="3.1" fill="#007365"><title>Middle four · round 7 · 10</title></circle>
+<circle cx="206.13" cy="289.93" r="3.1" fill="#007365"><title>Middle four · round 8 · 4</title></circle>
+<circle cx="223.43" cy="297.19" r="3.1" fill="#007365"><title>Middle four · round 9 · -10</title></circle>
+<circle cx="240.74" cy="272.3" r="3.1" fill="#007365"><title>Middle four · round 10 · 38</title></circle>
+<circle cx="258.04" cy="269.19" r="3.1" fill="#007365"><title>Middle four · round 11 · 44</title></circle>
+<circle cx="275.35" cy="260.89" r="3.1" fill="#007365"><title>Middle four · round 12 · 60</title></circle>
+<circle cx="292.65" cy="261.93" r="3.1" fill="#007365"><title>Middle four · round 13 · 58</title></circle>
+<circle cx="309.96" cy="265.04" r="3.1" fill="#007365"><title>Middle four · round 14 · 52</title></circle>
+<circle cx="327.26" cy="255.7" r="3.1" fill="#007365"><title>Middle four · round 15 · 70</title></circle>
+<circle cx="344.57" cy="272.3" r="3.1" fill="#007365"><title>Middle four · round 16 · 38</title></circle>
+<circle cx="361.87" cy="264.0" r="3.1" fill="#007365"><title>Middle four · round 17 · 54</title></circle>
+<circle cx="379.17" cy="232.89" r="3.1" fill="#007365"><title>Middle four · round 18 · 114</title></circle>
+<circle cx="396.48" cy="240.15" r="3.1" fill="#007365"><title>Middle four · round 19 · 100</title></circle>
+<circle cx="413.78" cy="256.74" r="3.1" fill="#007365"><title>Middle four · round 20 · 68</title></circle>
+<circle cx="431.09" cy="253.63" r="3.1" fill="#007365"><title>Middle four · round 21 · 74</title></circle>
+<circle cx="448.39" cy="244.3" r="3.1" fill="#007365"><title>Middle four · round 22 · 92</title></circle>
+<circle cx="465.7" cy="253.63" r="3.1" fill="#007365"><title>Middle four · round 23 · 74</title></circle>
+<circle cx="483.0" cy="227.7" r="3.1" fill="#007365"><title>Middle four · round 24 · 124</title></circle>
+<polyline points="85.0,299.26 102.3,295.11 119.61,292.0 136.91,292.0 154.22,285.78 171.52,296.15 188.83,286.81 206.13,289.93 223.43,297.19 240.74,272.3 258.04,269.19 275.35,260.89 292.65,261.93 309.96,265.04 327.26,255.7 344.57,272.3 361.87,264.0 379.17,232.89 396.48,240.15 413.78,256.74 431.09,253.63 448.39,244.3 465.7,253.63 483.0,227.7" fill="none" stroke="#007365" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="589" y="151" text-anchor="start" font-size="20" font-weight="700">Correct and stopped on time</text>
+<path d="M589 404.0 h398" stroke="#758893"/>
+<text x="579" y="409.0" text-anchor="end" font-size="14" font-weight="400">0</text>
+<path d="M589 348.0 h398" stroke="#d4dfe3"/>
+<text x="579" y="353.0" text-anchor="end" font-size="14" font-weight="400">54</text>
+<path d="M589 292.0 h398" stroke="#d4dfe3"/>
+<text x="579" y="297.0" text-anchor="end" font-size="14" font-weight="400">108</text>
+<path d="M589 236.0 h398" stroke="#d4dfe3"/>
+<text x="579" y="241.0" text-anchor="end" font-size="14" font-weight="400">162</text>
+<path d="M589 180.0 h398" stroke="#d4dfe3"/>
+<text x="579" y="185.0" text-anchor="end" font-size="14" font-weight="400">216</text>
+<text x="589.0" y="429" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<text x="640.91" y="429" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<text x="710.13" y="429" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="779.35" y="429" text-anchor="middle" font-size="14" font-weight="400">12</text>
+<text x="848.57" y="429" text-anchor="middle" font-size="14" font-weight="400">16</text>
+<text x="917.78" y="429" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<text x="987.0" y="429" text-anchor="middle" font-size="14" font-weight="400">24</text>
+<text x="787" y="456" text-anchor="middle" font-size="14" font-weight="600">Training round</text>
+<circle cx="589.0" cy="367.7" r="3.1" fill="#ba4c20"><title>All eight · round 1 · 35</title></circle>
+<circle cx="606.3" cy="390.52" r="3.1" fill="#ba4c20"><title>All eight · round 2 · 13</title></circle>
+<circle cx="623.61" cy="366.67" r="3.1" fill="#ba4c20"><title>All eight · round 3 · 36</title></circle>
+<circle cx="640.91" cy="366.67" r="3.1" fill="#ba4c20"><title>All eight · round 4 · 36</title></circle>
+<circle cx="658.22" cy="368.74" r="3.1" fill="#ba4c20"><title>All eight · round 5 · 34</title></circle>
+<circle cx="675.52" cy="365.63" r="3.1" fill="#ba4c20"><title>All eight · round 6 · 37</title></circle>
+<circle cx="692.83" cy="352.15" r="3.1" fill="#ba4c20"><title>All eight · round 7 · 50</title></circle>
+<circle cx="710.13" cy="345.93" r="3.1" fill="#ba4c20"><title>All eight · round 8 · 56</title></circle>
+<circle cx="727.43" cy="332.44" r="3.1" fill="#ba4c20"><title>All eight · round 9 · 69</title></circle>
+<circle cx="744.74" cy="331.41" r="3.1" fill="#ba4c20"><title>All eight · round 10 · 70</title></circle>
+<circle cx="762.04" cy="325.19" r="3.1" fill="#ba4c20"><title>All eight · round 11 · 76</title></circle>
+<circle cx="779.35" cy="325.19" r="3.1" fill="#ba4c20"><title>All eight · round 12 · 76</title></circle>
+<circle cx="796.65" cy="335.56" r="3.1" fill="#ba4c20"><title>All eight · round 13 · 66</title></circle>
+<circle cx="813.96" cy="326.22" r="3.1" fill="#ba4c20"><title>All eight · round 14 · 75</title></circle>
+<circle cx="831.26" cy="311.7" r="3.1" fill="#ba4c20"><title>All eight · round 15 · 89</title></circle>
+<circle cx="848.57" cy="315.85" r="3.1" fill="#ba4c20"><title>All eight · round 16 · 85</title></circle>
+<circle cx="865.87" cy="305.48" r="3.1" fill="#ba4c20"><title>All eight · round 17 · 95</title></circle>
+<circle cx="883.17" cy="297.19" r="3.1" fill="#ba4c20"><title>All eight · round 18 · 103</title></circle>
+<circle cx="900.48" cy="289.93" r="3.1" fill="#ba4c20"><title>All eight · round 19 · 110</title></circle>
+<circle cx="917.78" cy="298.22" r="3.1" fill="#ba4c20"><title>All eight · round 20 · 102</title></circle>
+<circle cx="935.09" cy="283.7" r="3.1" fill="#ba4c20"><title>All eight · round 21 · 116</title></circle>
+<circle cx="952.39" cy="286.81" r="3.1" fill="#ba4c20"><title>All eight · round 22 · 113</title></circle>
+<circle cx="969.7" cy="307.56" r="3.1" fill="#ba4c20"><title>All eight · round 23 · 93</title></circle>
+<circle cx="987.0" cy="268.15" r="3.1" fill="#ba4c20"><title>All eight · round 24 · 131</title></circle>
+<polyline points="589.0,367.7 606.3,390.52 623.61,366.67 640.91,366.67 658.22,368.74 675.52,365.63 692.83,352.15 710.13,345.93 727.43,332.44 744.74,331.41 762.04,325.19 779.35,325.19 796.65,335.56 813.96,326.22 831.26,311.7 848.57,315.85 865.87,305.48 883.17,297.19 900.48,289.93 917.78,298.22 935.09,283.7 952.39,286.81 969.7,307.56 987.0,268.15" fill="none" stroke="#ba4c20" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="589.0" cy="369.78" r="3.1" fill="#007365"><title>Middle four · round 1 · 33</title></circle>
+<circle cx="606.3" cy="366.67" r="3.1" fill="#007365"><title>Middle four · round 2 · 36</title></circle>
+<circle cx="623.61" cy="366.67" r="3.1" fill="#007365"><title>Middle four · round 3 · 36</title></circle>
+<circle cx="640.91" cy="366.67" r="3.1" fill="#007365"><title>Middle four · round 4 · 36</title></circle>
+<circle cx="658.22" cy="361.48" r="3.1" fill="#007365"><title>Middle four · round 5 · 41</title></circle>
+<circle cx="675.52" cy="342.81" r="3.1" fill="#007365"><title>Middle four · round 6 · 59</title></circle>
+<circle cx="692.83" cy="349.04" r="3.1" fill="#007365"><title>Middle four · round 7 · 53</title></circle>
+<circle cx="710.13" cy="325.19" r="3.1" fill="#007365"><title>Middle four · round 8 · 76</title></circle>
+<circle cx="727.43" cy="323.11" r="3.1" fill="#007365"><title>Middle four · round 9 · 78</title></circle>
+<circle cx="744.74" cy="306.52" r="3.1" fill="#007365"><title>Middle four · round 10 · 94</title></circle>
+<circle cx="762.04" cy="288.89" r="3.1" fill="#007365"><title>Middle four · round 11 · 111</title></circle>
+<circle cx="779.35" cy="298.22" r="3.1" fill="#007365"><title>Middle four · round 12 · 102</title></circle>
+<circle cx="796.65" cy="279.56" r="3.1" fill="#007365"><title>Middle four · round 13 · 120</title></circle>
+<circle cx="813.96" cy="283.7" r="3.1" fill="#007365"><title>Middle four · round 14 · 116</title></circle>
+<circle cx="831.26" cy="270.22" r="3.1" fill="#007365"><title>Middle four · round 15 · 129</title></circle>
+<circle cx="848.57" cy="277.48" r="3.1" fill="#007365"><title>Middle four · round 16 · 122</title></circle>
+<circle cx="865.87" cy="275.41" r="3.1" fill="#007365"><title>Middle four · round 17 · 124</title></circle>
+<circle cx="883.17" cy="247.41" r="3.1" fill="#007365"><title>Middle four · round 18 · 151</title></circle>
+<circle cx="900.48" cy="248.44" r="3.1" fill="#007365"><title>Middle four · round 19 · 150</title></circle>
+<circle cx="917.78" cy="271.26" r="3.1" fill="#007365"><title>Middle four · round 20 · 128</title></circle>
+<circle cx="935.09" cy="268.15" r="3.1" fill="#007365"><title>Middle four · round 21 · 131</title></circle>
+<circle cx="952.39" cy="254.67" r="3.1" fill="#007365"><title>Middle four · round 22 · 144</title></circle>
+<circle cx="969.7" cy="265.04" r="3.1" fill="#007365"><title>Middle four · round 23 · 134</title></circle>
+<circle cx="987.0" cy="229.78" r="3.1" fill="#007365"><title>Middle four · round 24 · 168</title></circle>
+<polyline points="589.0,369.78 606.3,366.67 623.61,366.67 640.91,366.67 658.22,361.48 675.52,342.81 692.83,349.04 710.13,325.19 727.43,323.11 744.74,306.52 762.04,288.89 779.35,298.22 796.65,279.56 813.96,283.7 831.26,270.22 848.57,277.48 865.87,275.41 883.17,247.41 900.48,248.44 917.78,271.26 935.09,268.15 952.39,254.67 969.7,265.04 987.0,229.78" fill="none" stroke="#007365" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="34" y="497" text-anchor="start" font-size="16" font-weight="400">Zero net points means half right. The single-pass control has no stop decision.</text>
+</g></svg>
