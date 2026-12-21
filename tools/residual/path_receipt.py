@@ -261,12 +261,20 @@ def same_training(a, b):
     )
 
 
-def collect(root, screen=False, rates=False):
+def collect(root, screen=False, rates=False, rate_path=None):
     require(not (screen and rates), "Separate matched studies")
+    require(
+        rate_path is None or (rates and rate_path in ("jump", "stay", "ladder")),
+        "Invalid rate subset",
+    )
     dirs = root / "ladder-v1-258"
     data = []
     controls = []
     labels = TRANSFERS if rates else RULES if screen else ARMS
+    if rate_path:
+        labels = tuple(
+            label for label in TRANSFERS if label.startswith(rate_path + "-")
+        )
     for seed in SEEDS:
         p = root / f"q1-sum4-{seed}-256-v1"
         proof = root_proof(p, seed)
@@ -333,9 +341,10 @@ if __name__ == "__main__":
     args.add_argument("output", type=Path)
     args.add_argument("--screen", action="store_true")
     args.add_argument("--rates", action="store_true")
+    args.add_argument("--rate-path", choices=("jump", "stay", "ladder"))
     a = args.parse_args()
     torch.set_num_threads(1)
-    results = collect(a.archive, a.screen, a.rates)
+    results = collect(a.archive, a.screen, a.rates, a.rate_path)
     with a.output.open("x") as f:
         json.dump(results, f, sort_keys=True, allow_nan=False, indent=2)
         f.write("\n")

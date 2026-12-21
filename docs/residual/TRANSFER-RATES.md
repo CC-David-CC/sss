@@ -1,8 +1,25 @@
 # Learning rate at a precision transition
 
-Does reducing the step size help a trained Q1 model switch formats? The [first comparison](switch-258/README.md) changed the rate once, after round 256, even on the Q1 control. Every path then used 0.0001375. That isolates training paths at one rate. A separate test is needed to measure the effect of the rate change.
+Does reducing the step size help a trained Q1 model switch formats? The [first comparison](switch-258/README.md) changed the rate once, after round 256, even on the Q1 control. Every path then used 0.0001375. That isolates training paths at one rate. The paired study below measures the effect of the rate change.
 
-## First comparison
+## Direct Q1 to Q4 at 128 updates
+
+[Graph and paired differences](rate-jump-258/README.md) · [Retention and signed scores](rate-jump-258/matrix.csv) · [Aggregate receipts](fixture-v1/rate-jump-v1.json)
+
+![Original and quarter rates after switching from Q1 to Q4](rate-jump-258/scores.svg)
+
+All six runs started from the same three Q1 models. Q4 conversion gave both groups 963 correct answers. **The first optimizer step opened a gap of 590 answers.** The original rate produced 305 correct and the quarter rate produced 895. By step 128, the gap had narrowed to 306.
+
+The lower rate preserved 394 originally correct answers, lost 566 and gained 92. The original rate preserved 104, lost 856 and gained 76. On fresh questions the lower rate gained 18, 27 and 22 answers across the three seed pairs, a mean advantage of **13.29 percentage points**. Both rates remained well below the Q1 quarter-rate control after two rounds. The comparison here is specific to direct Q4 with stochastic rounding and maximum-based scales.
+
+The training source is [086b134](https://github.com/CC-David-CC/sss/tree/086b1348e9e90eec35cf591a1b4681e242479d8c). Audit sealed copies under transfer-v2-258/SEED-jump-RATE-q4 beside the earlier control archive. The last command only uses the published aggregate.
+
+```sh
+python -m tools.residual.path_receipt "$ARCHIVE" rate-jump-v1.json --rates --rate-path jump
+python -BS -m tools.residual.rate_chart docs/residual/fixture-v1/rate-jump-v1.json jump new-report
+```
+
+## Study protocol
 
 Use all three sealed parent seeds, with no selection on score. Fork each parent separately at its original rate of 0.00055 and the quarter rate of 0.0001375. Repeat for the direct jump to Q4, staying at Q1, and Q2 with nearest rounding and a refitted scale. The last treatment is exploratory, chosen after inspecting initial scale results. Match lessons, token masks, steps, hardware, AdamW moments, Q4 gradient sums and the starting weights within each pair. No re-warmup. These are separate runs from the original scale study.
 
