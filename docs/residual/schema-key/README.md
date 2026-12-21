@@ -92,3 +92,9 @@ At 1856 all 15 errors persisted under every policy. The two scheduled checkpoint
 Seed 4201 scored 0/32 paired tools. Each transcript had exactly one supervised error, a premature quote in place of e at byte 68 of the first span. The original key-only rule recovered all 32, as did both broader policies. Weather stayed at 31/32 and box reading at 32/32. CPU raw matched the official scores. Counting the 32 failures as independent evidence for the rule would overstate the result because they share a single output pattern.
 
 Event checkpoint `7a6c91c656db11680293c670646df3de831da9af7b3f4669a67f8c5b1c1b0809`, round 1920 seed 4201 archive manifest `44c7abe9ded89472222ce3755873398471afec8e23b77dcc14f130ff3a398398`.
+
+## Round 1943 selected Weather failure
+
+For seed 4201 all 32 Weather transcripts initially missed a quote in the first span. In 22 cases the first error occurred at byte 47–50 and in ten cases at byte 67–68. Key and opening constraints each recovered zero. The envelope recovered 28/32. Both paired calls and box reading remained 32/32. The unconstrained CPU scores matched the official counts. This checkpoint was selected because of a collapse. Its recovery rate cannot be extrapolated to scheduled checkpoints.
+
+Event checkpoint `376faf4b8388d2f93381dad20cf2a45a44d55b1995d3761e8c8a4c455b94e906`, round 1984 seed 4201 archive manifest `10bd4449c7cd2fc97dded71df5b6bab5df9ed77b37a4ae564773a009772dbfb8`.
