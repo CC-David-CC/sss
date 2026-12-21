@@ -116,6 +116,17 @@ def run(args):
     mode = getattr(args, "table_practice", None)
     update = getattr(args, "update_study", None)
     start_q4 = getattr(args, "start_q4", None)
+    initial_rate = getattr(args, "start_rate", None)
+    if initial_rate is not None:
+        if (
+            initial_rate not in study.START_RATES
+            or mode
+            or update
+            or not args.balanced
+            or args.profile != "small"
+        ):
+            raise ValueError("Start rates require separate balanced dense runs")
+        contract = digest([contract, "rate-from-start-v1", initial_rate])
     if getattr(args, "dense_shape", None):
         if args.profile != "small" or mode or update or not args.balanced:
             raise ValueError("Separate balanced runs required")
@@ -130,6 +141,8 @@ def run(args):
             raise ValueError("Update studies require the original dense parent")
         contract = study.contract(contract, update)
         h.schedule = lambda step, steps, peak: peak * study.multiplier(update, step)
+        if update in study.PAIRED_BATCH:
+            h.grouping = study.paired_groups
         if update in study.ARITHMETIC:
             torch.set_float32_matmul_precision("highest")
             h.net.training_dtype = (
@@ -148,7 +161,11 @@ def run(args):
     pointer = root / "head.json"
     if (mode or update) and not pointer.exists():
         raise ValueError("Prepare a separate research fork first")
-    if precision in study.THREE_BIT:
+    if precision in study.HIGH_BIT:
+        from sss_integration.ascii_packed import HighBit
+
+        h.q4 = HighBit(h.net, args.seed, study.HIGH_BIT[precision])
+    elif precision in study.THREE_BIT:
         from sss_integration.ascii_packed import ThreeBit
 
         h.q4 = ThreeBit(h.net, args.seed)
@@ -240,6 +257,8 @@ def run(args):
             initial=h.initial,
             best=-1,
         )
+        if initial_rate is not None:
+            meta["start_rate"] = initial_rate
         if start_q4:
             meta["from_start"] = dict(mode=start_q4, packed_initial=identity(h.net))
         (root / "baseline.json").write_bytes(canonical(meta))
@@ -398,6 +417,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--balanced", action="store_true", help="Uniform skill allocation control"
     )
+    p.add_argument("--start-rate", type=float, choices=study.START_RATES)
     p.add_argument("--dense-shape", choices=sorted(DENSE_SHAPES))
     p.add_argument("--profile", choices=sorted(PROFILES), default="small")
     p.add_argument("--table-practice", choices=study.TABLES)
@@ -410,6 +430,7 @@ if __name__ == "__main__":
             "q4-stream",
             *study.TERNARY,
             *study.THREE_BIT,
+            *study.HIGH_BIT,
             "q4-sum8",
             "q1-sum4",
             "q1-bf16",

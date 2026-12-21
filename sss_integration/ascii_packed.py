@@ -167,3 +167,74 @@ class ThreeBit(Q4):
     def expand(self):
         for key, p in self.params.items():
             p.data = expand_three_bit(self.codes[key])
+
+
+def high_bit(t, bits, gen=None):
+    """Q5 through Q8. Two low nibbles per byte and optional bit planes."""
+    if t.dtype != torch.float32 or t.shape[-1] % 32 or bits not in (5, 6, 7, 8):
+        raise ValueError("Expected FP32 groups of 32 and Q5-Q8")
+    x = t.detach().reshape(-1, 32)
+    bound = (1 << (bits - 1)) - 1
+    scale = x.abs().amax(1, keepdim=True).clamp_min(1e-20) / bound
+    z = (x / scale).clamp(-bound, bound)
+    if gen is None:
+        z = z.round()
+    else:
+        lo = z.floor()
+        z = lo + (torch.rand(z.shape, device=z.device, generator=gen) < z - lo)
+    u = (z + bound).byte()
+    if bits < 8:
+        low = (u[:, ::2] & 15) | (u[:, 1::2] << 4)
+        planes = [low]
+        for b in range(4, bits):
+            v = (u >> b) & 1
+            for shift in (1, 2, 4):
+                v = v[:, ::2] | (v[:, 1::2] << shift)
+            planes.append(v)
+        u = torch.cat(planes, dim=1)
+    return dict(data=u, scale=scale, shape=list(t.shape))
+
+
+def expand_high_bit(packet, bits):
+    data = packet["data"]
+    if (
+        bits not in (5, 6, 7, 8)
+        or data.dtype != torch.uint8
+        or data.ndim != 2
+        or data.shape[1] != bits * 4
+    ):
+        raise ValueError("Wrong packed Q5-Q8 group")
+    u = data
+    if bits < 8:
+        low = data[:, :16]
+        u = torch.stack((low & 15, low >> 4), -1).reshape(-1, 32)
+        for b in range(4, bits):
+            v = data[:, b * 4 : b * 4 + 4]
+            for shift in (4, 2, 1):
+                v = torch.stack((v & ((1 << shift) - 1), v >> shift), -1).reshape(
+                    len(data), -1
+                )
+            u = u | (v << b)
+    return ((u.float() - ((1 << (bits - 1)) - 1)) * packet["scale"]).view(
+        packet["shape"]
+    )
+
+
+class HighBit(Q4):
+    def __init__(self, net, seed, bits):
+        if bits not in (5, 6, 7, 8):
+            raise ValueError("Expected Q5-Q8")
+        super().__init__(net, "q4-direct", seed)
+        self.bits = bits
+        self.mode = f"q{bits}-direct"
+
+    @torch.no_grad()
+    def encode(self, initial=False):
+        for key, p in self.params.items():
+            self.codes[key] = high_bit(p, self.bits, None if initial else self.gen)
+            p.data = p.new_empty(0)
+
+    @torch.no_grad()
+    def expand(self):
+        for key, p in self.params.items():
+            p.data = expand_high_bit(self.codes[key], self.bits)

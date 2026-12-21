@@ -13,6 +13,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from sss.suites.ascii_school.shapes import SHAPES
 from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.school import School, grade
 
@@ -246,7 +247,10 @@ class Small(Model):
         nn.Module.__init__(self)
         self.embed = nn.Embedding(128, d)
         nn.init.normal_(self.embed.weight, std=0.02)
-        self.layers = nn.ModuleList([Dense(d, f, q, g, n) for _ in range(n)])
+        widths = (f,) * n if isinstance(f, int) else f
+        if len(widths) != n:
+            raise ValueError("One feed-forward width per layer required")
+        self.layers = nn.ModuleList([Dense(d, width, q, g, n) for width in widths])
         self.final = nn.RMSNorm(d, eps=1e-5)
         self.register_buffer(
             "omega", 10000.0 ** (-torch.arange(0, d // q, 2).float() / (d // q))
@@ -322,6 +326,7 @@ def batches(pairs, budget):
 
 
 DENSE_SHAPES = {
+    **SHAPES,
     "dense8": (8, 256, 1024, 1, 1, 4, 2),
     "dense125": (12, 768, 3904, 1, 1, 12, 2),
     "dense400": (24, 1024, 4672, 1, 1, 16, 2),
@@ -345,7 +350,9 @@ def make_opt(net, peak):
 class Host:
     def __init__(self, args):
         self.args = args
-        self.peak = 0.00055 if args.profile == "small" else 0.00015
+        self.peak = getattr(args, "start_rate", None) or (
+            0.00055 if args.profile == "small" else 0.00015
+        )
         profile = getattr(args, "dense_shape", None) or args.profile
         if profile in DENSE_SHAPES and args.profile != "small":
             raise ValueError("Independent dense shapes require the dense trainer")
@@ -406,12 +413,19 @@ class Host:
         size = request["batch_size"]
         compute = getattr(self.net, "training_dtype", torch.bfloat16)
         loss_scale = 128.0 if compute == torch.float16 else 1.0
-        for i in range(0, len(examples), size):
+        grouped = hasattr(self, "grouping")
+        batches_log = []
+        plan = (
+            self.grouping(len(examples), size)
+            if grouped
+            else ((i, size) for i in range(0, len(examples), size))
+        )
+        for i, width in plan:
             if blocks is not None and blocks.stream:
                 blocks.open_weight(self.net.embed.weight)
             elif q4 is not None:
                 q4.expand()
-            selected = examples[i : i + size]
+            selected = examples[i : i + width]
             pairs = [
                 (e["lesson_id"], (e["tokens"] + e["targets"][-1:], b"\0" + e["mask"]))
                 for e in selected
@@ -423,6 +437,14 @@ class Host:
             self.opt.param_groups[0]["lr"] = getattr(self, "schedule", lr_for)(
                 self.step + 1, self.total_steps, self.peak
             )
+            if grouped:
+                batches_log.append(
+                    dict(
+                        examples=len(selected),
+                        labels=count,
+                        lr=self.opt.param_groups[0]["lr"],
+                    )
+                )
             for batch in batches(pairs, self.args.budget):
                 x, y = materialize([v for _, v in batch], "cuda")
                 with torch.autocast(
@@ -456,6 +478,10 @@ class Host:
                     "q1-direct",
                     "q2-direct",
                     "q3-direct",
+                    "q5-direct",
+                    "q6-direct",
+                    "q7-direct",
+                    "q8-direct",
                 ):
                     raise ValueError("Expected a directly packed weight representation")
                 self.low_state.step(
@@ -498,6 +524,8 @@ class Host:
             seconds=seconds,
             peak_bytes=torch.cuda.max_memory_allocated(),
         )
+        if grouped:
+            receipt["batch_plan"] = batches_log
         if tracked:
             receipt["routing"] = [
                 layer.usage.report((tokens - len(examples)) * layer.k)

@@ -1,6 +1,6 @@
 # Which updates survive four-bit rounding?
 
-[Overall results matrix](benchmarks/matrix/README.md) · [Round metrics](benchmarks/matrix/rounds.csv) · [All 21 skills](benchmarks/matrix/skills.csv)
+[Overall results matrix](benchmarks/matrix/README.md) · [Round metrics](benchmarks/matrix/rounds.csv) · [All 21 skills](benchmarks/matrix/skills.csv) · [Small-model screens](benchmarks/dense-screen/README.md) · [Alternating rates and batch sizes](benchmarks/cycles/README.md)
 
 The 30M reference trainer uses FP32 weights with BF16 mixed computation. The larger ASCII MoE host uses the same optimizer precision. These measurements concern the dense model only.
 
@@ -234,7 +234,7 @@ do
   done
 done
 python3 -m sss.suites.ascii_school.results_matrix "$UPDATES" "$UNIFORM" "$SIZES" \
-  "$LOW" "$Q3" "$Q4" --until 1 --times "$TIMES" --output "$OUT/matrix"
+  "$LOW" "$Q3" "$Q4" --until 2 --times "$TIMES" --output "$OUT/matrix"
 ```
 
 UPDATES holds round-256 forks grouped by update mode and seed, with the constant control complete through 272. UNIFORM holds balanced seeds directly. LOW, Q3 and Q4 hold fresh packed runs grouped by mode then seed. SIZES holds dense8, dense125 and dense400 grouped by shape, mode and seed. The matrix omits unfinished observations, checks common initialization within a shape, and verifies the sequence of lessons, fresh panels and token counts. SSS records the completed intervals separately from the timing experiment.

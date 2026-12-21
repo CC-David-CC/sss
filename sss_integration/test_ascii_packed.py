@@ -114,3 +114,33 @@ class Packed(unittest.TestCase):
         model.weight.data.add_(0.002)
         state.encode()
         self.assertTrue(torch.equal(expected, state.codes["weight"]["data"]))
+
+    def test_high_bit(self):
+        from copy import deepcopy
+        from .ascii_packed import HighBit, high_bit, expand_high_bit
+        from .ascii_widths import convert
+
+        for bits in range(5, 9):
+            x = torch.randn(2, 32, 128)
+            x[0, 0] = 0
+            x[0, 1, :32] = torch.linspace(-3, 3, 32)
+            packet = high_bit(x, bits)
+            self.assertEqual(packet["data"].numel() * 8, bits * x.numel())
+            self.assertTrue(
+                torch.equal(expand_high_bit(packet, bits), convert(x, bits)[0])
+            )
+            model = torch.nn.Linear(64, 32, bias=False)
+            codec = HighBit(model, 42, bits)
+            codec.encode(True)
+            saved = deepcopy(codec.save())
+            self.assertFalse(saved["master"])
+            codec.expand()
+            model.weight.data.add_(0.0005)
+            codec.encode()
+            expected = codec.codes["weight"]["data"].clone()
+            codec.restore(saved)
+            model.weight.data.add_(0.0005)
+            codec.encode()
+            self.assertTrue(torch.equal(expected, codec.codes["weight"]["data"]))
+            with self.assertRaises(ValueError):
+                expand_high_bit(packet, 5 if bits == 8 else bits + 1)

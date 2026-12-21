@@ -51,3 +51,63 @@ class Intervention(unittest.TestCase):
                 verify(parent + [row], parent + [dict(row, **{k: 2})])
         with self.assertRaises(ValueError):
             verify(parent, parent)
+
+    def test_alternating(self):
+        from sss.suites.ascii_school.interventions import ALTERNATING
+        from math import fsum
+
+        start = 256 * 64
+        for mode in ALTERNATING:
+            width = 1 if mode.startswith("step") else 64
+            first = 0.1 if "low-first" in mode else 0.15
+            sequence = [multiplier(mode, start + i + 1) for i in range(16 * 64)]
+            self.assertEqual(sequence[:width], [first] * width)
+            self.assertNotEqual(sequence[width], first)
+            self.assertEqual(sequence[width * 2], first)
+            self.assertEqual(sequence.count(0.1), 512)
+            self.assertEqual(sequence.count(0.15), 512)
+            self.assertEqual(fsum(sequence), 0.125 * 1024)
+            self.assertEqual(sequence[64], multiplier(mode, start + 65))
+
+    def test_average_batch(self):
+        from sss.suites.ascii_school.interventions import paired_groups, PAIRED_BATCH
+        from math import fsum
+
+        steps = list(paired_groups(2048, 32))
+        self.assertEqual(len(steps), 64)
+        self.assertEqual(
+            [k for i, n in steps for k in range(i, i + n)], list(range(2048))
+        )
+        for mode, pair in PAIRED_BATCH.items():
+            rates = [multiplier(mode, 256 * 64 + j + 1) for j in range(64)]
+            self.assertEqual(rates, list(pair) * 32)
+            self.assertEqual(fsum(rates), 8)
+            self.assertTrue(
+                all(
+                    n == 48 if j % 2 == 0 else n == 16 for j, (i, n) in enumerate(steps)
+                )
+            )
+        self.assertGreater(multiplier("big-high", 16385), multiplier("big-high", 16386))
+        with self.assertRaises(ValueError):
+            list(paired_groups(127, 32))
+
+    def test_actual_batch_receipt(self):
+        from sss.suites.ascii_school.cycle import validate_plan
+        from sss.suites.ascii_school.interventions import PAIRED_BATCH
+
+        base = dict(tokens=50, labels=640, selection="a", steps=64, examples=2048)
+        for mode, rates in PAIRED_BATCH.items():
+            steps = [
+                dict(lr=0.00055 * rates[i % 2], examples=(48, 16)[i % 2], labels=10)
+                for i in range(64)
+            ]
+            trial = dict(base, batch_plan=steps)
+            validate_plan(mode, 257, trial, base)
+            for field in ("lr", "examples", "labels"):
+                original = steps[-1][field]
+                steps[-1][field] = 0
+                with self.assertRaises(ValueError):
+                    validate_plan(mode, 257, trial, base)
+                steps[-1][field] = original
+            with self.assertRaises(ValueError):
+                validate_plan(mode, 257, trial, dict(base, tokens=100))

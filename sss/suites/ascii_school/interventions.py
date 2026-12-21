@@ -6,7 +6,10 @@ from sss.records import digest
 TABLES = ("reuse", "independent")
 TERNARY = ("q2-bf16", "q2-sum4", "q2-sum8")
 THREE_BIT = ("q3-sum4", "q3-sum8", "q3-bf16", "q3-fp32")
+HIGH_BIT = {f"q{bits}-sum4": bits for bits in (5, 6, 7, 8)}
+START_RATES = tuple(sorted({0.00055 * 2**power for power in range(-6, 4)} | {0.0024}))
 PACKED_SUMS = {
+    **dict.fromkeys(HIGH_BIT, 4),
     "q3-sum4": 4,
     "q3-sum8": 8,
     "q2-sum8": 8,
@@ -32,8 +35,31 @@ LOW_STATE = {
 Q4_MODES = ("q4-master", "q4-direct", *LOW_STATE)
 RATES = {"double": 2.0, "half": 0.5, "eighth": 0.125, "sixteenth": 0.0625}
 ARITHMETIC = ("fp16-fp32", "fp32-fp32", "fp32-fp64")
+ALTERNATING = {
+    "step-low-first": (1, 0),
+    "step-high-first": (1, 1),
+    "round-low-first": (64, 0),
+    "round-high-first": (64, 1),
+}
+PAIRED_BATCH = {
+    "big-high": (0.15, 0.1),
+    "big-low": (0.1, 0.15),
+    "big-fixed": (0.125, 0.125),
+}
+
+
+def paired_groups(count, nominal):
+    if nominal != 32 or count <= 0 or count % 64:
+        raise ValueError("Need complete 64-example pairs")
+    for start in range(0, count, 64):
+        yield start, 48
+        yield start + 48, 16
+
+
 UPDATES = (
-    ARITHMETIC
+    tuple(PAIRED_BATCH)
+    + tuple(ALTERNATING)
+    + ARITHMETIC
     + Q4_MODES
     + tuple(RATES)
     + ("constant", "quarter", "cosine", "batch64", "no-decay")
@@ -56,6 +82,12 @@ def contract(parent, mode):
 def multiplier(mode, step):
     if mode not in UPDATES or step <= 256 * 64:
         raise ValueError("Expected an update after the parent checkpoint")
+    if mode in PAIRED_BATCH:
+        return PAIRED_BATCH[mode][(step - 1) % 2]
+    if mode in ALTERNATING:
+        interval, offset = ALTERNATING[mode]
+        phase = ((step - 256 * 64 - 1) // interval + offset) % 2
+        return (0.1, 0.15)[phase]
     if mode in RATES:
         return RATES[mode]
     if mode == "quarter" or mode in Q4_MODES or mode in ARITHMETIC:
