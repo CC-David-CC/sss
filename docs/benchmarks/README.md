@@ -7,6 +7,7 @@
 | Question | Evidence | Scope of this snapshot |
 | --- | --- | --- |
 | How does Q2 learn from scratch? | [Q1, Q2 and Q4 with Q4 sums](low16/README.md) | Four methods, three seeds, 16 rounds each |
+| What does Q4 retain after longer training? | [Full-weight Q4 from scratch](q4-start256/README.md) | Four methods, three seeds, 256 rounds each |
 | Can we train in four bits from the start? | [Learning curves and memory](q4-start32/README.md) | Four methods, three seeds, 32 rounds each |
 | Does the requested key change the model's answer? | [Table lookup](lookup96/README.md) | Two matched practice methods, three seeds, rounds 65–96 |
 | Do alternating steps and batches help? | [Design](cycles/README.md) and [completed comparisons](cycles/summary.csv) | Eight matched schedules, two complete seeds and a partial third, rounds 257–272 |

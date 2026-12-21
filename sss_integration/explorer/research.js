@@ -39,6 +39,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    if(f.panel==="Q4 training")return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Learned loops")return select("panel","Show")+select("loopPanel","Assessment");
     if(f.panel==="Frozen loops")return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Attention heads")return select("panel","Show")+select("sample","Seed")+select("headArm","Inspect arm")+select("headRound","Round, 0 is parent")+select("headPass","Pass")+select("headView","Matrix");
@@ -63,6 +64,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Q4 training")return scratchTraining();
  if(f.panel==="Learned loops")return learnedLoops();
  if(f.panel==="Frozen loops")return frozenLoops();
  if(f.panel==="Attention heads")return attentionPilot();
@@ -461,4 +463,41 @@ function extraHops(){
   table(["Model","Chains","Steps needed","Allowed","Correct /72","Used 4+","On time","Timeouts","On time and correct","Path and answer"],
   displayed.map(x=>[names[x.arm],x.long_chain+" + "+x.short_chain,x.hops,x.limit,x.correct,cell(x.continued),cell(x.on_time),cell(x.timeout),cell(x.joint),cell(x.path_and_answer)]))+
   '<p>Every row contains 72 questions. Both layouts use six keys and two terminals. The longer chain now occurs more often, so compare within depth and inspect the paths. The balanced training score does not apply here. <a href="learned-loops.json">Inspect all lengths</a></p>');
+}
+
+const scratchNames={bf16:"BF16 control","q4-master":"Q4 + master","q4-direct":"Direct Q4","q4-stream":"Streamed Q4"};
+function scratchTraining(){
+ const seed=Number(f.sample), results=data.pilots.scratch, modes=Object.keys(scratchNames);
+ const colors=["#244b83","#047067","#9e3c14","#794091"];
+ const rows=m=>results[m].rows.filter(r=>r.seed===seed);
+ const graph=(metric,range)=>plot(modes.map((mode,i)=>({
+   name:scratchNames[mode],color:colors[i],
+   ids:rows(mode).map(r=>"scratch/"+mode+"/"+seed+"/"+r.end),ys:rows(mode).map(r=>r[metric])
+ })),rows("bf16").map(x=>x.end),range,1);
+ displayed=modes.map(m=>{
+   const x=results[m].endpoints.find(r=>r.seed===seed), c=results.bf16.endpoints.find(r=>r.seed===seed);
+   return {...x,fresh_difference:x.fresh_mean16-c.fresh_mean16,stable_difference:x.stable16-c.stable16};
+ });
+ const cells=displayed.map(r=>[esc(scratchNames[r.mode]),r.exact,fmt(r.fresh_mean16),delta(r.fresh_difference),r.stable16,r.stable_difference,
+    fmt(r.lost_mean16),fmt(r.peak_bytes/2**20,1),fmt(r.training_tps,0),fmt(r.decode_median,1)]);
+ return '<p>30.48M parameters · full updates from scratch · 21 skills. Each point averages 32 rounds ending at the displayed round. Inspect a point to see every skill. Each method sees the same lessons and fresh probes at matching rounds.</p>'+
+ '<div class="grid">'+art("Frozen answers per round · out of 675",graph("exact",[0,675]))+
+ art("Fresh answers per round · out of 168",graph("fresh",[0,168]))+'</div>'+
+ art("Round 256 · seed "+seed,table(["Method","Exact","Fresh","vs BF16","Stable","vs BF16","Lost","Peak MiB","Train tokens/s","Decode tokens/s"],cells)+
+ '<p>Exact counts the last round. Fresh and lost are means over the last 16. Stable counts items correct in every one of those 16 rounds. Training rate uses cumulative training time. Decode is the median of the last 16 uncached measurements. Shared-device timings do not isolate a method’s speed.</p>'+
+ '<p>A master preserves full-precision weights and changes rounding. Streaming changes gradient and moment storage too. Treat these as whole methods.</p>'+
+ '<a href="q4-start256/summary.csv">All seeds</a> · <a href="q4-start256/stability.csv">Stability by skill</a> · <a href="q4-start256/proofs.json">Checkpoint identities</a>')+
+ art("Plateau check across three seeds",table(["Method","Frozen gain","Upper bound","Fresh gain","Upper bound","Investigate"],modes.map(mode=>{
+  const d=results[mode].decisions.at(-1);
+  return [esc(scratchNames[mode]),fmt(d.exact.gain_pp),fmt(d.exact.upper_pp),fmt(d.fresh.gain_pp),fmt(d.fresh.upper_pp),d.investigate?"Yes":"No"];
+ }))+'<p>All values are percentage points. The check compares rounds 193–256 with 129–192. Both upper bounds must be below one point twice in succession to flag a practical plateau.</p>');
+}
+function scratchDetails(key){
+ const [,m,s,n]=key.split("/"), panel=data.pilots.scratch[m];
+ const r=panel.rows.find(x=>x.seed===Number(s)&&x.end===Number(n)), dir=m==="bf16"?"uniform256":"q4-start256/"+m;
+ const t=Object.entries(r.skills).map(([k,[frozen,fresh]])=>[esc(k),fmt(frozen/32),k==="needle"?35:32,fmt(fresh/32),8]);
+ $("#evidence").innerHTML=art(scratchNames[m]+" · "+s+" · rounds "+r.first+"–"+n,
+  table(["Skill","Mean exact","Frozen cases","Mean fresh","Fresh cases"],t)+
+  '<p>Through '+r.tokens+' training tokens in '+fmt(r.seconds,1)+' seconds. <a href="'+dir+'/rounds.csv">Every round</a> · <a href="'+dir+'/skills.csv">Per-skill records</a></p><code>'+esc(panel.source)+'</code>');
+ $("#evidence").scrollIntoView({block:"nearest"});
 }

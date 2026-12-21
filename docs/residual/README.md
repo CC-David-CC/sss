@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[Q4 from scratch through round 256](../benchmarks/q4-start256/README.md)
+
 [Attention supervision](ATTENTION.md) · [30M Q4 correction pilot](CORRECTION.md) · [Which row was copied?](ROW-SWAPS.md)
 
 [Learning when to continue](LEARNED-LOOPS.md) · [Which blocks should repeat?](LOOP-SCOPE.md) · [Research map through ID 115](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md) · [Rule controls](RULES.md) · [Bit sensitivity](BIT-SCREEN.md) · [Recurrent sensitivity](SENSITIVITY.md) · [Rate and depth on RTX 3070](RATE-DEPTH.md) · [512-round dense study](DENSE512.md) · [Lookup key replay](LOOKUP.md) · [Six weight formats](formats256/README.md)

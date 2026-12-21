@@ -91,6 +91,20 @@ with sync_playwright() as p:
     assert measure()[0]["id"] == 61
     page.click("#reset")
     page.click("[data-view=triage]")
+    page.select_option("#panel", "Q4 training")
+    assert len(measure()) == len(export("csv")) == 4
+    assert next(x for x in measure() if x["mode"] == "q4-direct")["stable16"] == 108
+    assert measure()[0]["train_peak"] is None
+    page.select_option("#sample", "4202")
+    page.reload()
+    assert all(x["seed"] == 4202 for x in measure())
+    page.locator('circle[data-measure="scratch/q4-stream/4202/256"]').first.press(
+        "Enter"
+    )
+    assert page.locator("#evidence tbody tr").count() == 21
+    assert "needle" in page.inner_text("#evidence")
+    page.select_option("#sample", "4201")
+    page.screenshot(path=proof / "scratch.png", full_page=True)
     page.select_option("#panel", "Learned loops")
     data = measure()
     assert len(data) >= 36 and all(

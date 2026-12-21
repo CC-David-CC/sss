@@ -17,9 +17,10 @@ from sss.suites.ascii_school.head_report import link_selectivity
 from sss.suites.ascii_school.lookup_replay import review as lookup_review
 from sss.suites.ascii_school.rate_depth import summary as rate_summary
 from sss.suites.ascii_school.residual_history import import_history
-from sss.suites.ascii_school.residual_report import collect, require
+from sss.suites.ascii_school.residual_report import collect, read, require
 from sss.suites.ascii_school.row_analysis import checked as check_rows
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
+from sss.suites.ascii_school.scratch_windows import review as scratch_review
 from sss.suites.ascii_school.triage import review
 
 HERE = Path(__file__).parent
@@ -117,6 +118,16 @@ def build(raw, out):
     result["pilots"]["starting_weights"] = {
         r["checkpoint"]: r["candidate"] for r in json.loads(sources.read_bytes())
     }
+    scratch = BASE / "q4-start256"
+    scratch_files = read(scratch / "manifest.json")
+    require(
+        file_sha256(scratch / "manifest.json")
+        == "0dfe69ce328507ad14ad1506e679090ef5fd413bf20f22297ce31cad876e6b68",
+        "Changed scratch inventory",
+    )
+    for name, sig in scratch_files.items():
+        require(file_sha256(scratch / name) == sig, "Changed scratch aggregate")
+    result["pilots"]["scratch"] = scratch_review(scratch)
     formats = BASE.parent / "residual/formats256"
     require(
         file_sha256(formats / "summary.csv")
@@ -214,6 +225,13 @@ def build(raw, out):
             shutil.copyfile(
                 BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"
             )
+        for name in (*scratch_files, "manifest.json"):
+            destination = work / "q4-start256" / name
+            destination.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(scratch / name, destination)
+        for name in ("rounds.csv", "skills.csv", "decisions.json", "stability.csv"):
+            (work / "uniform256").mkdir(exist_ok=True)
+            shutil.copyfile(BASE / "uniform256" / name, work / "uniform256" / name)
         shutil.copyfile(formats / "formats.csv", work / "formats.csv")
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {
