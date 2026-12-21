@@ -35,3 +35,21 @@ Reproduce from repository root with `python -BS -m tools.residual.dense_speed do
 Round 641–704 intervals took 202, 200 and 211 seconds. About 214 of the combined 613 seconds (35%) fell outside the training timer. The log does not isolate evaluation, startup and checkpoint costs individually. Measured fresh gains per elapsed second were +0.00232, +0.00516 and +0.00118 in seed order. The lower rates quantify the cost of running the experiment with all measurements enabled.
 
 Pipe the three private completed logs for 576, 640 and 704 in order to `python -BS -m tools.residual.dense_elapsed docs/residual/dense704/rounds.csv`. Timing starts at the runner fresh event, after process launch, and ends at DONE after checkpoint verification. UTC timestamps have one-second resolution. Exclude queue delays, archive transfer and external reporting. All 576 round records matched the archived series on tokens, training time, counts, training loss and validation loss.
+
+## Which skills contribute useful learning?
+
+[Per-seed contributions](skill-speed.csv) · [Collector](../../../tools/residual/skill_speed.py)
+
+Four skills account for 4,927 of 8,815 fresh misses (55.9%) across the three seeds in rounds 641–704. Each skill has 1,536 attempts. The change compares with the preceding 64 rounds.
+
+| Skill | Misses | Change in correct answers | Mean contribution per 1,000 elapsed seconds |
+|---|---:|---:|---:|
+| Lookup | 1,465 | −5 | −0.129 |
+| Path check | 1,200 | −14 | −0.344 |
+| Needle retrieval | 1,137 | +30 | +0.771 |
+| Counting | 1,125 | −8 | −0.207 |
+| Arithmetic | 570 | +72 | +1.823 |
+
+Arithmetic supplied 72 of 112 net additional hits. Use this window to identify diagnostics, then check persistence in the next window. Panel difficulty varies. Each skill contributes its change in mean hits per panel divided by the **same** seed's elapsed seconds. Summing the 21 contributions recovers that seed's observed rate. These are descriptive contributions, not estimates of time spent teaching a particular skill.
+
+Run `python -BS -m tools.residual.skill_speed docs/residual/dense704 704 new.csv`. The collector checks both window totals against the elapsed report, requires complete paired seed coverage and rejects duplicates.
