@@ -50,7 +50,7 @@ def score(net, pairs, budget):
     labels = 0
     for b in batches(pairs, budget):
         x, y = materialize([v for _, v in b], device)
-        with torch.autocast(device, dtype=torch.bfloat16):
+        with torch.autocast(device, dtype=torch.bfloat16, enabled=getattr(net, "eval_dtype", None) != torch.float32):
             a = net(x)
             loss += float(
                 F.cross_entropy(a.flatten(0, 1), y.flatten(), reduction="sum")
@@ -66,7 +66,7 @@ def score(net, pairs, budget):
 @torch.no_grad()
 def decode(net):
     # Single-stream greedy decode, fixed prefix, recomputing full context.
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.autocast("cuda", dtype=torch.bfloat16, enabled=getattr(net, "eval_dtype", None) != torch.float32):
         x = torch.tensor(
             [[1, 4, *b"Copy this line exactly.\nHello\n", 2, 5]], device="cuda"
         )
@@ -112,6 +112,11 @@ def run(args):
     contract = digest(
         [guard.policy_id, "research-only-v1", h.initial, "constant-warm64"]
     )
+    depth = getattr(args, "depth_screen", None)
+    if depth is not None:
+        from .ascii_depth_screen import bind_depth
+
+        contract = bind_depth(h, args, contract)
     if args.balanced:
         contract = digest([contract, "uniform-skill-v1"])
     mode = getattr(args, "table_practice", None)
@@ -258,6 +263,8 @@ def run(args):
             initial=h.initial,
             best=-1,
         )
+        if depth is not None:
+            meta["depth_screen"] = depth
         if initial_rate is not None:
             meta["start_rate"] = initial_rate
         if start_q4:
@@ -281,6 +288,8 @@ def run(args):
         familiar = familiar_panel(first, lessons)
     last = assess(set(meta["passed"]))
     while h.round < args.until:
+        if depth is not None:
+            args.check_capacity()
         if shutil.disk_usage(root).free < 10 * 2**30:
             raise RuntimeError("Disk reserve")
         torch.cuda.reset_peak_memory_stats()
@@ -395,7 +404,7 @@ def run(args):
                 k: v for k, v in packet["weights"].items() if k not in h.q4.params
             }
         save_checkpoint(root, slot, packet, 10 * 2**30)
-        if best and not (mode or precision):
+        if best and not (mode or precision or depth):
             save_checkpoint(root, "best", packet, 10 * 2**30)
         tmp = root / "next.json"
         tmp.write_bytes(canonical(dict(slot=slot, digest=digest(meta))))

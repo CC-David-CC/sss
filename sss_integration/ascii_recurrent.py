@@ -28,7 +28,7 @@ def repeated(net, tokens, loops, backward, trace=None):
     ):
         raise ValueError("Expected integer 1 <= K <= T")
     angle = torch.arange(tokens.shape[1], device=tokens.device)[:, None] * net.omega
-    dtype = net.training_dtype if net.training else torch.bfloat16
+    dtype = net.training_dtype if net.training else getattr(net, "eval_dtype", torch.bfloat16)
     c, s = angle.cos().to(dtype), angle.sin().to(dtype)
     x = net.embed(tokens).to(dtype)
     h = None
