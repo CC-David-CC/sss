@@ -1,6 +1,6 @@
 import unittest
 
-from tools.residual.dense_turnover import equality_rows, transitions
+from tools.residual.dense_turnover import equality_rows, survival, transitions
 
 
 class Turnover(unittest.TestCase):
@@ -33,3 +33,15 @@ class Turnover(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             list(equality_rows(4201, 1024, labels | {0: "unknown"}, history))
+
+    def test_survival(self):
+        hits = [set()] + [{1}] * 31 + [{1, 2}] + [{2}] + [{1, 2}] * 31
+        r = survival({1, 2}, hits)
+        self.assertEqual((r["gain"], r["gain_at_32"], r["gain_through_32"]), (2, 1, 1))
+        self.assertEqual(r["loss"], 0)
+        hits[4] = set()
+        r = survival({1, 2}, hits)
+        self.assertEqual((r["gain"], r["gain_at_8"], r["gain_through_8"]), (3, 3, 2))
+        self.assertEqual((r["loss"], r["loss_at_1"]), (1, 0))
+        with self.assertRaises(ValueError):
+            survival({1, 2}, hits[:-1])

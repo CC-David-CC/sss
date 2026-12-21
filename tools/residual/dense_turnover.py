@@ -14,6 +14,24 @@ from tools.residual.dense_history import HORIZONS
 from tools.residual.stage_pairs import SEEDS
 
 
+def survival(panel, hits):
+    """Use the first 32 transitions and observe all events for 32 more rounds."""
+    require(len(hits) == 65 and all(h <= panel for h in hits), "Incomplete history")
+    out = {}
+    for kind, series in (("gain", hits), ("loss", [panel - h for h in hits])):
+        events = [series[i] - series[i - 1] for i in range(1, 33)]
+        out[kind] = sum(map(len, events))
+        for lag in (1, 8, 32):
+            out[f"{kind}_at_{lag}"] = sum(
+                len(event & series[i + lag]) for i, event in enumerate(events, 1)
+            )
+            out[f"{kind}_through_{lag}"] = sum(
+                len(event.intersection(*series[i + 1 : i + lag + 1]))
+                for i, event in enumerate(events, 1)
+            )
+    return out
+
+
 def transitions(panel, hits):
     require(
         len(hits) >= 2 and all(h <= panel for h in hits),
@@ -34,7 +52,7 @@ def transitions(panel, hits):
     }
 
 
-def report(bank, archive, doc, end, *, equality=False):
+def report(bank, archive, doc, end, *, equality=False, persistence=False):
     require(end in HORIZONS, "Invalid end")
     require(
         file_sha256(bank / "manifest.json")
@@ -95,7 +113,9 @@ def report(bank, archive, doc, end, *, equality=False):
                 seed=seed,
                 end=end,
                 skill=skill,
-                **transitions(panel, [h & panel for h in history]),
+                **(survival if persistence else transitions)(
+                    panel, [h & panel for h in history]
+                ),
             )
 
 
@@ -121,9 +141,16 @@ def equality_rows(seed, end, labels, history):
 
 if __name__ == "__main__":
     bank, archive, doc, end, *opts = sys.argv[1:]
-    require(opts in ([], ["--equality"]), "Invalid mode")
+    require(opts in ([], ["--equality"], ["--persistence"]), "Invalid mode")
     rows = list(
-        report(Path(bank), Path(archive), Path(doc), int(end), equality=bool(opts))
+        report(
+            Path(bank),
+            Path(archive),
+            Path(doc),
+            int(end),
+            equality="--equality" in opts,
+            persistence="--persistence" in opts,
+        )
     )
     writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
