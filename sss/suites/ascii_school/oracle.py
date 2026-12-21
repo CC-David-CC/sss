@@ -110,7 +110,7 @@ def expected(row):
                     return str(res["c"]) + " C"
         names = [json.loads(c["arguments"])["label"] for c in calls]
         exclusion = re.fullmatch(
-            r"Read box ([A-Z][0-9]) not ([A-Z][0-9])\. +Return the text\.", q
+            r"Read box(?:es)? ([A-Z][0-9]) not ([A-Z][0-9])\. +Return the text\.", q
         )
         if exclusion:
             selected, ignored = exclusion.groups()

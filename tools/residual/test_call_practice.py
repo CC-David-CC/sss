@@ -15,9 +15,13 @@ class TestPractice(unittest.TestCase):
             self.assertEqual(sum(v for (n, k), v in counts.items() if n == 52), 128)
             self.assertEqual(
                 counts[52, "tool_pair"],
-                {"balanced": 64, "correlated": 128, "reversed": 0, "explicit": 64}[
-                    name
-                ],
+                {
+                    "balanced": 64,
+                    "correlated": 128,
+                    "reversed": 0,
+                    "explicit": 64,
+                    "noun": 64,
+                }[name],
             )
             self.assertEqual(
                 [r["items"][1:] for r in items],
@@ -56,3 +60,21 @@ class TestPractice(unittest.TestCase):
             x["items"][1]["arguments"] = json.dumps({"label": prompt.split()[4][:2]})
             with self.assertRaises(AssertionError):
                 verify(x)
+
+    def test_noun(self):
+        for seed in (4201, 4202, 4203):
+            plans = lessons(seed, 48, set())
+            for a, b in zip(plans["explicit"], plans["noun"], strict=True):
+                self.assertEqual(a["mask"], b["mask"])
+                self.assertEqual(
+                    [x for x, m in zip(a["targets"], a["mask"]) if m],
+                    [x for x, m in zip(b["targets"], b["mask"]) if m],
+                )
+            rows = list(panel(seed, 48, "noun"))
+            for i in range(0, len(rows), 16):
+                cells = Counter()
+                for r in rows[i : i + 16]:
+                    q = text(r["items"][0])
+                    cells[q.split()[1], q.split()[3], len(q)] += 1
+                self.assertEqual(len(cells), 8)
+                self.assertEqual(set(cells.values()), {2})

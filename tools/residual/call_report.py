@@ -12,26 +12,28 @@ from sss.suites.ascii_school.call_practice import POLICIES, mix
 from .head_receipt import LATE, corpus, require, verify_run
 
 
-def summarize(bank, root, extra=None, revision=None):
+def summarize(bank, root, extra=None, revision=None, noun=False):
     plans, groups, key, frozen, panels = bank
     for seed in LATE:
         reference = None
-        for arm in "XYZ" if extra is None else "YV":
+        arms = "VW" if noun else ("XYZ" if extra is None else "YV")
+        control = (
+            "c5754a777ce716645dbd98692303d5a5f88f7b3d"
+            if noun
+            else "80ba84116cdc72a1784b2f01a068749052d85fec"
+        )
+        for arm in arms:
             require(arm in POLICIES, "Invalid arm")
             planned = mix(plans, arm, seed, set(frozen).union(*panels))
             cfg, hist, pin = verify_run(
-                extra if arm == "V" else root,
+                extra if arm == arms[-1] and extra is not None else root,
                 seed,
                 arm,
                 (planned, groups, key, frozen, panels),
             )
             require(
                 cfg["revision"]
-                == (
-                    revision
-                    if arm == "V"
-                    else "80ba84116cdc72a1784b2f01a068749052d85fec"
-                )
+                == (revision if arm == arms[-1] and extra is not None else control)
                 and cfg["parent"] == LATE[seed]
                 and cfg["seed"] == seed
                 and cfg["arm"] == arm
@@ -83,9 +85,15 @@ def summarize(bank, root, extra=None, revision=None):
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
+    use_noun = sys.argv[-1] == "--noun"
+    if use_noun:
+        sys.argv.pop()
+        require(len(sys.argv) == 5, "Need two roots")
     require(len(sys.argv) in (3, 5), "Expected BANK ROOT [EXTRA REVISION]")
     extra = (Path(sys.argv[3]), sys.argv[4]) if len(sys.argv) == 5 else ()
-    rows = list(summarize(corpus(Path(sys.argv[1])), Path(sys.argv[2]), *extra))
+    rows = list(
+        summarize(corpus(Path(sys.argv[1])), Path(sys.argv[2]), *extra, noun=use_noun)
+    )
     require(len(rows) == (18 if extra else 27), "Missing comparison")
     w = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     w.writeheader()

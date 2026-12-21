@@ -62,3 +62,9 @@ Explicit practice passed the narrow decision screen in all three seeds at update
 For exclusion prompts V predicted zero unwanted calls in 96 singular examples but 61 in 96 plural examples. On positive prompts V continued 34/96 singular and 86/96 plural. Always stopping gets all exclusions right. The joint score prevents that shortcut. Both noun forms reuse the same label pairs. Next test should balance noun form independently of the connective and preserve ordinary replay. This is insufficient evidence to promote V.
 
 The resource guard stopped seed 4203 after its first trial while inactive staging copies were being compressed on the same host. After pressure subsided, replay verified the saved state and completed the second trial. No trial was counted twice. Rebuild the CSV with `python -B -m tools.residual.call_report BANK ORIGINAL_ROOT EXPLICIT_ROOT c5754a777ce716645dbd98692303d5a5f88f7b3d`. The original control report predates the extra noun columns.
+
+## Noun balance protocol
+
+W compares with V on the same three round-512 parents. Each group of four updates crosses singular and plural wording with inclusion and exclusion, 40 and 52 characters, and both result orders for parallel calls. Keep first and second labels, answers, target positions, optimizer, training seed and ordinary replay unchanged. Adding es reduces the padding before the answer instruction by two spaces. This tests noun and spacing together. The templates are synthetic and sometimes unidiomatic.
+
+At update 48 require more joint successes than V in every seed for a positive screen. Report false second calls on plural exclusions, missed calls on inclusions, fresh answers, frozen answers and losses. A drop in false calls alone can arise from always stopping. Use the same three-seed procedure with W, 144 updates and six new checkpoints. No promotion.
