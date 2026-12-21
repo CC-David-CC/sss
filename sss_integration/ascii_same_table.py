@@ -178,6 +178,12 @@ def main():
         tmp.rename(out)
         print(name, digest(result), result["seconds"], flush=True)
 
+    from sss.suites.ascii_school.lookup_replay import aggregate
+
+    result = aggregate(args.output, PINS)
+    with (args.output / "aggregate.json").open("x") as f:
+        f.write(json.dumps(result, allow_nan=False, indent=2) + "\n")
+
 
 if __name__ == "__main__":
     main()
