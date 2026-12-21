@@ -14,8 +14,18 @@ from .ascii_recurrent import repeated
 from .ascii_research import run
 
 
+def verify_rate(spec, rate):
+    if rate is None:
+        if "peak_lr" in spec:
+            raise ValueError("Explicit peak needs an explicit start rate")
+    elif rate not in (0.00055, 0.0001375) or spec.get("peak_lr") != rate:
+        raise ValueError("Unmatched depth rate")
+
+
 def bind_depth(host, args, contract):
     treatment = args.depth_screen
+    rate = getattr(args, "start_rate", None)
+    verify_rate(treatment, rate)
     if (
         args.profile != "small"
         or not args.balanced
@@ -27,7 +37,6 @@ def bind_depth(host, args, contract):
                 "update_study",
                 "table_practice",
                 "dense_shape",
-                "start_rate",
             )
         )
     ):
@@ -50,6 +59,7 @@ def main():
     p.add_argument("bank", type=Path)
     p.add_argument("run", type=Path)
     p.add_argument("--seed", required=True, type=int)
+    p.add_argument("--start-rate", type=float, choices=(0.00055, 0.0001375))
     p.add_argument("--until", required=True, type=int)
     p.add_argument("--forward", required=True, type=int)
     p.add_argument("--backward", required=True, type=int)
@@ -86,6 +96,25 @@ def main():
         if int(mem) < 12 * 1024**2:
             raise RuntimeError("Memory reserve reached")
 
+        if args.start_rate is not None:
+            if (
+                int(mem) < 20 * 1024**2
+                or shutil.disk_usage(args.run.parent).free < 80 * 2**30
+            ):
+                raise RuntimeError("Workstation reserve reached")
+            free, _ = torch.cuda.mem_get_info()
+            if free + torch.cuda.memory_reserved() < 6 * 2**30:
+                raise RuntimeError("GPU capacity changed")
+            for resource in ("io", "memory"):
+                avg10 = float(
+                    Path("/proc/pressure/" + resource)
+                    .read_text()
+                    .split()[1]
+                    .split("=")[1]
+                )
+                if avg10 > 8:
+                    raise RuntimeError("Workstation under pressure")
+
     args.check_capacity = check
     args.depth_screen = {
         "forward": args.forward,
@@ -95,6 +124,8 @@ def main():
         "input": "add at every pass",
         "device": torch.cuda.get_device_name(0),
     }
+    if args.start_rate is not None:
+        args.depth_screen["peak_lr"] = args.start_rate
     check()
     run(args)
 

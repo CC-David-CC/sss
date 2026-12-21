@@ -9,11 +9,11 @@ from sss.suites.ascii_school.residual_report import require
 from sss_integration.ascii_school_cuda import load_checkpoint
 
 
-def report(root, seed, end):
+def report(root, seed, end, *, prefix="p4", arms=((1, 1), (2, 1), (2, 2)), peak=None):
     pair = {}
     records = []
-    for t, k in ((1, 1), (2, 1), (2, 2)):
-        folder = root / f"p4-{seed}-{t}-{k}"
+    for t, k in arms:
+        folder = root / f"{prefix}-{seed}-{t}-{k}"
 
         def read(key, folder=folder):
             return json.loads((folder / key).read_bytes())
@@ -32,6 +32,13 @@ def report(root, seed, end):
             "Checkpoint mismatch",
         )
         spec = meta["depth_screen"]
+        require(
+            spec.get("peak_lr")
+            == meta.get("start_rate")
+            == boot.get("start_rate")
+            == peak,
+            "Mismatched peak rate",
+        )
         require(
             (spec["forward"], spec["backward"]) == (t, k)
             and spec["precision"] == "fp32",

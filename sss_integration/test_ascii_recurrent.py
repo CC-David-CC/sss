@@ -3,6 +3,7 @@ import unittest
 
 import torch
 
+from .ascii_depth_screen import verify_rate
 from .ascii_protection import Projection, bounded, codes
 from .ascii_recurrent import repeated
 from .ascii_school_cuda import Small
@@ -152,6 +153,23 @@ class TransferTests(unittest.TestCase):
         logits = torch.zeros(*y.shape, 128)
         for i, (tokens, mask) in enumerate(pairs):
             logits[i, mask.index(1) - 1, tokens[mask.index(1)]] = 1
-        with patch("sss_integration.ascii_transfer_screen.repeated", return_value=logits):
+        with patch(
+            "sss_integration.ascii_transfer_screen.repeated", return_value=logits
+        ):
             r = check(None, 1, pairs)
         self.assertEqual((r["first"], r["changed"], r["exact"]), (6, 5, 0))
+
+
+class RateBoundary(unittest.TestCase):
+    def test_rate_contract(self):
+        verify_rate({}, None)
+        for peak in (0.00055, 0.0001375):
+            verify_rate({"peak_lr": peak}, peak)
+        for spec, rate in [
+            ({}, 0.00055),
+            ({"peak_lr": 0.00055}, None),
+            ({"peak_lr": 0.00055}, 0.0001375),
+            ({"peak_lr": 0.04}, 0.04),
+        ]:
+            with self.assertRaises(ValueError):
+                verify_rate(spec, rate)
