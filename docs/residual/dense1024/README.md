@@ -57,6 +57,9 @@ When equal pairs improved, unequal pairs tended to get worse. The direction of t
 
 ## Which skills contributed to the gain?
 
+![Fresh and familiar contribution to overall change by skill](transfer.svg)
+
+
 Reading (+0.589 percentage points), math (+0.435) and needle retrieval (+0.369) accounted for about 55% of the overall +2.547 percentage-point fresh improvement. Path checking improved much more on familiar questions (+0.549 points of the overall familiar score) than on fresh questions (+0.029 points of the overall fresh score). Counting showed a similar gap (+0.191 versus −0.004). This is consistent with uneven transfer across skills. Different item difficulty could also contribute.
 
 The [63 seed and skill records](attribution.csv) cover rounds 513–768 and 769–1024. Each gain column divides by the skill denominator. Each contribution column divides by the entire split denominator. Contributions sum to the published gain for each seed on both frozen and fresh measures. Familiar results are descriptive only. No change to the stopping rule.
