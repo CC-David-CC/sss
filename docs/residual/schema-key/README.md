@@ -68,3 +68,18 @@ The next captured incident used the existing rules without adjustment. CPU FP32 
 All 31 Weather misses first diverged at byte 21 in the first supervised span. In paired calls 31 missed a quote at byte 46 and one missed a quote at byte 30. The fixed envelope recovered all 32. The remaining two box failures began in the second span. The combined rule still required the model to emit the calls and supply their values. These are conditional replay results from a failure-selected checkpoint. They cannot establish a typical 62-answer gain or improved training speed.
 
 Use the seed 4201 round 1856 archive manifest `0c5833a124142f466fa62b523da4aa684cb8b23ee728d340b15aa2567c0ef579` and event checkpoint `aa56c1bda10793523aa68b731618752c2f9250d11dda40cb9df8c53a05e5dc30`.
+
+## Scheduled envelope checks
+
+Use round 1792 as a retrospective reference and round 1856 as the next scheduled repeat. Both include every frozen Weather, paired-tool and box transcript across all three seeds, with no selection by task score. Keep the policy unchanged. Each checkpoint repeats the same 96 questions per seed. Report per-seed effects and separate official GPU results from FP32 CPU differences. This is a protocol diagnostic, separate from training speed and fresh generalization.
+
+| Round | Official | CPU | Key | Opening | Envelope | CPU gains by seed |
+|---|---:|---:|---:|---:|---:|---|
+| [1792](panel1792.csv) | 276 | 276 | 276 | 276 | 280 | 0, 3, 1 |
+
+At 1792 all four recoveries came from the closing fields. Seed 4202 recovered three paired calls and 4203 recovered one box transcript. No Weather grades changed.
+
+```sh
+python -B -m tools.residual.tool_drops "$BANK" "$ARCHIVE_ROOT" docs/residual/dense1792 1792 > replay.json
+python -BS -m tools.residual.schema_panel replay.json docs/residual/dense1792/skills.csv 1792
+```
