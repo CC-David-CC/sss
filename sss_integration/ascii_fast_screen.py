@@ -98,8 +98,10 @@ def run(out, seed):
     opt.step()
     adam = flat(params) - base
     del opt
-    sgd = -g * (adam.norm() / g.norm())
+    sgd = -g * (adam.norm(dtype=torch.float64) / g.norm(dtype=torch.float64))
     axes = gram(adam, sgd)
+    if abs(axes["bb"] / axes["aa"] - 1) > 1e-6:
+        raise ValueError("Unmatched displacement lengths")
     if abs(axes["cosine"]) >= 0.99999:
         raise ValueError("Loss plane has insufficient rank")
 
@@ -141,7 +143,7 @@ def run(out, seed):
     if identity(m) != parent or origin["loss"] != float(total(losses).detach()):
         raise ValueError("Origin mismatch")
     report = {
-        "version": "sss-fast-1",
+        "version": "sss-fast-2",
         "seed": seed,
         "parent": parent,
         "batch": digest([[e["lesson_id"], e["mask"].hex()] for e in batch]),
