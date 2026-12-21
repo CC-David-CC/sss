@@ -26,7 +26,8 @@ from sss.suites.ascii_school.residual_report import read, require
 
 from .ascii_carry_study import CarryStudy, check_capacity
 from .ascii_head_screen import PIN, atomic
-from .ascii_packed import Binary, Ternary, ThreeBit
+from .ascii_low_state import LowState
+from .ascii_packed import Binary, PackedSums, Ternary, ThreeBit
 from .ascii_q4 import Q4
 from .ascii_research import probe, run, score
 from .ascii_school_cuda import identity, load_checkpoint
@@ -70,10 +71,44 @@ def create(net, seed, width):
     return {1: Binary, 2: Ternary, 3: ThreeBit}[width](net, seed)
 
 
-def check_state(h):
+RATES = {"full": 0.00055, "quarter": RATE, "sixteenth": 0.00055 / 16}
+SUMS = ("Q4", "Q8", "BF16", "FP32")
+
+
+def transfer_plan(a):
+    """Store phase, rate and sum precision independently. Never infer a rate from bits."""
+    require(a.rate in RATES and a.sums in SUMS, "Invalid rate or sum precision")
+    require(
+        a.q2_rule is None or (a.q2_rule in RULES and 2 in PATHS[a.arm]),
+        "Unused Q2 treatment",
+    )
+    base = plan(a.seed, a.arm)
+    if a.transfer:
+        base.update(
+            version="q1-transfer-v2",
+            q2_rule=a.q2_rule,
+            rate=RATES[a.rate],
+            sums=a.sums,
+            diagnostic="paired fresh whole answers at round 258",
+        )
+    else:
+        require(
+            a.rate == "quarter" and a.sums == "Q4", "Choose a separate transfer study"
+        )
+        if a.q2_rule:
+            require(a.arm == "ladder" and a.until <= 258, "Q2 screen only")
+            base.update(
+                version="q2-screen-v1",
+                q2_rule=a.q2_rule,
+                outcome="paired fresh whole answers at round 258",
+            )
+    return base
+
+
+def check_state(h, rate):
     (group,) = h.opt.param_groups
     require(
-        group["lr"] == (0.00055 if h.round == START else RATE)
+        group["lr"] == (0.00055 if h.round == START else rate)
         and group["betas"] == (0.9, 0.95)
         and group["weight_decay"] == 0.1
         and group["eps"] == 1e-8
@@ -202,6 +237,14 @@ class RecordingCodec:
 class PrecisionPath(CarryStudy):
     """Reuse SSS input signatures, RNG serialization and checkpoint receipts."""
 
+    def bind_sums(self, opt, *, fresh):
+        require(not fresh, "Expected inherited AdamW state")
+        storage = self.config["sums"]
+        require(storage in SUMS, "Unknown gradient storage")
+        if storage in ("Q4", "Q8"):
+            return PackedSums(opt, int(storage[1]))
+        return LowState(opt, storage == "BF16", True)
+
     def bind(self, h, policy):
         a = self.args
         require(
@@ -214,9 +257,11 @@ class PrecisionPath(CarryStudy):
         )
         self.h = h
         self.proof = root_proof(a.parent, a.seed)
-        h.schedule = lambda step, steps, peak: RATE
+        treatment = transfer_plan(a)
+        self.rate = treatment["rate"]
+        h.schedule = lambda step, steps, peak: self.rate
         self.config = {
-            **plan(a.seed, a.arm),
+            **treatment,
             "parent": self.proof["checkpoint"],
             "source": self.proof["records"],
             "policy": policy,
@@ -231,12 +276,6 @@ class PrecisionPath(CarryStudy):
                 }
             ),
         }
-        if a.q2_rule:
-            self.config.update(
-                version="q2-screen-v1",
-                q2_rule=a.q2_rule,
-                outcome="paired fresh whole answers at round 258",
-            )
         self.contract = digest(self.config)
         self.feedback = RecordingCodec(self)
         return self.contract
@@ -281,7 +320,7 @@ class PrecisionPath(CarryStudy):
     def baseline(self, meta, replay, validation, lessons, excluded):
         self.validation, self.excluded = validation, excluded
         h = self.h
-        check_state(h)
+        check_state(h, self.rate)
         if h.round == START:
             # Keep the original evaluator's hit IDs separate from the new GPU replay.
             record = {
@@ -352,7 +391,7 @@ class PrecisionPath(CarryStudy):
 
     def record(self, details, meta, path, receipt):
         h = self.h
-        check_state(h)
+        check_state(h, self.rate)
         require(
             h.round == self.number
             and h.step == 64 * h.round
@@ -400,6 +439,9 @@ def main():
     p.add_argument("--seed", type=int, choices=SEEDS, required=True)
     p.add_argument("--arm", choices=PATHS, required=True)
     p.add_argument("--q2-rule", choices=RULES)
+    p.add_argument("--transfer", action="store_true")
+    p.add_argument("--sums", choices=SUMS, default="Q4")
+    p.add_argument("--rate", choices=RATES, default="quarter")
     p.add_argument("--until", type=int, required=True)
     p.add_argument("--reserved-until", type=int, required=True)
     p.set_defaults(
@@ -413,7 +455,7 @@ def main():
         start_q4="q1-sum4",
     )
     a = p.parse_args()
-    require(not a.q2_rule or (a.arm == "ladder" and a.until <= 258), "Q2 screen only")
+    transfer_plan(a)
     require(
         a.run.parent.is_dir()
         and not a.run.is_symlink()

@@ -196,7 +196,9 @@ def run(args):
         )
 
     def bind_state(fresh):
-        if precision in study.PACKED_SUMS:
+        if carry is not None and hasattr(carry, "bind_sums"):
+            h.low_state = carry.bind_sums(h.opt, fresh=fresh)
+        elif precision in study.PACKED_SUMS:
             from sss_integration.ascii_packed import PackedSums
 
             h.low_state = PackedSums(h.opt, study.PACKED_SUMS[precision], fresh=fresh)
