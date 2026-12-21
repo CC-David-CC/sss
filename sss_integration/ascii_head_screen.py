@@ -56,6 +56,18 @@ PIN = "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7"
 PARENTS = Path(__file__).parents[1] / "docs/residual/dense512/sources.json"
 
 
+def ram_only(mounts):
+    """Require a read-only root and reject writable aliases of its device."""
+    entries = [line.split() for line in mounts.splitlines()]
+    root = [r for r in entries if r[4] == "/"]
+    if len(root) != 1:
+        return False
+    disk = root[0][2]
+    return all("ro" in r[5].split(",") for r in entries if r[2] == disk) and any(
+        r[4] == "/tmp" and r[r.index("-") + 1] == "tmpfs" for r in entries
+    )
+
+
 def reserve(args):
     if not args.ram_trials:
         return 44 * 2**30
@@ -73,7 +85,8 @@ def reserve(args):
         ),
         "Private tmpfs equality output required",
     )
-    require(shutil.disk_usage("/").free > 44 * 2**30, "Disk pressure")
+    if not ram_only(Path("/proc/self/mountinfo").read_text()):
+        require(shutil.disk_usage("/").free > 44 * 2**30, "Disk pressure")
     return 17 * 2**30
 
 

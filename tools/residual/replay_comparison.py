@@ -20,9 +20,9 @@ def index(path):
     return cells
 
 
-def compare(root):
-    x = index(root / "trials.csv")
-    y = index(root / "replay.csv")
+def compare(root, blocked=False):
+    x = index(root / ("replay.csv" if blocked else "trials.csv"))
+    y = index(root / ("blocked.csv" if blocked else "replay.csv"))
     for arm in "PS":
         for seed in range(4201, 4204):
             base = x[seed, arm, 0]
@@ -31,7 +31,8 @@ def compare(root):
             row = {"seed": seed, "arm": arm}
             for key in ("groups", "exact", "fresh", "other_fresh", "frozen", "lost"):
                 row[key + "_change"] = int(b[key]) - int(a[key])
-            for name, r in (("focused", a), ("replay", b)):
+            names = ("replay", "blocked") if blocked else ("focused", "replay")
+            for name, r in zip(names, (a, b), strict=True):
                 t = float(r["elapsed"])
                 require(0 < t < float("inf"), "Bad elapsed time")
                 net = int(r["frozen"]) - int(base["frozen"])
@@ -41,7 +42,8 @@ def compare(root):
 
 
 if __name__ == "__main__":
-    data = list(compare(Path(sys.argv[1])))
+    require(sys.argv[2:] in ([], ["--blocked"]), "Unknown option")
+    data = list(compare(Path(sys.argv[1]), bool(sys.argv[2:])))
     writer = csv.DictWriter(sys.stdout, list(data[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(data)
