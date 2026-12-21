@@ -1,5 +1,7 @@
 # Enforcing a declared argument name during decoding
 
+Precision correction. The historical CPU tool replays using Model.forward rounded input embeddings and rotary sine and cosine values to BF16 in evaluation. Setting eval_dtype alone did not override that path. The dense projections used FP32. All original counts are retained. See the round 2002 precision audit below.
+
 A paired-tool failure at [round 1355](../dense1408/README.md) motivated a narrow rule. Apply it only when the supplied declaration is exactly the single SSS read_box or Weather tool, the model already chose CALL and emitted the JSON opening through the first argument's opening quote. Restrict the next characters to the declared name, label or city. Leave values, call counts, task decisions, tool names and all other outputs to the model.
 
 The [rule](../../../tools/residual/schema_key.py) takes the preceding prefix and unconstrained next choice. The scorer uses causal argmax on the fixture transcript, comparing tokens in order and stopping at the first disagreement. It never credits a later repair after a wrong prefix. Results are exact-match diagnostics conditional on the SSS fixture environment. No tool executes. The official frozen grade remains unchanged.
@@ -33,7 +35,7 @@ Use `python -m tools.residual.replay_drop BANK CAPTURE ARCHIVE MANIFEST_SHA CHEC
 
 After an emitted CALL and an exact single-tool declaration, the opening policy supplies the fixed JSON prefix through the opening quote of the argument value. It leaves the actual value, closing syntax, subsequent calls and prose to the model. The replay uses the same sequential first-error test as the key policy.
 
-| Seed 4201 round | Skill | Official | CPU FP32 | Key only | Fixed opening |
+| Seed 4201 round | Skill | Official | CPU mixed precision | Key only | Fixed opening |
 |---|---|---:|---:|---:|---:|
 | 1613 | Weather | 23 | 23 | 23 | 23 |
 | 1613 | Paired tools | 0 | 0 | 0 | 0 |
@@ -56,7 +58,7 @@ Event checkpoint SHA-256 `ac798fc364d7db215d4bac3e93b6c02a6dc782c06c89209e7c4de1
 
 ## Round 1833 paired-tool collapse
 
-The next captured incident used the existing rules without adjustment. CPU FP32 exact matched the official scores in all three skills for seed 4201.
+The next captured incident used the existing rules without adjustment. CPU mixed precision exact matched the official scores in all three skills for seed 4201.
 
 | Skill | Official | Key only | Opening | Full envelope |
 |---|---:|---:|---:|---:|
@@ -71,7 +73,7 @@ Use the seed 4201 round 1856 archive manifest `0c5833a124142f466fa62b523da4aa684
 
 ## Scheduled envelope checks
 
-Use round 1792 as a retrospective reference and round 1856 as the next scheduled repeat. Both include every frozen Weather, paired-tool and box transcript across all three seeds, with no selection by task score. Keep the policy unchanged. Each checkpoint repeats the same 96 questions per seed. Report per-seed effects and separate official GPU results from FP32 CPU differences. This is a protocol diagnostic, separate from training speed and fresh generalization.
+Use round 1792 as a retrospective reference and round 1856 as the next scheduled repeat. Both include every frozen Weather, paired-tool and box transcript across all three seeds, with no selection by task score. Keep the policy unchanged. Each checkpoint repeats the same 96 questions per seed. Report per-seed effects and separate official GPU results from mixed precision CPU differences. This is a protocol diagnostic, separate from training speed and fresh generalization.
 
 | Round | Official | CPU | Key | Opening | Envelope | CPU gains by seed |
 |---|---:|---:|---:|---:|---:|---|
@@ -115,7 +117,7 @@ Event checkpoint `9bc7ae0e475243c7687b19e6d07a1e4678e1566948230b3649265717f4b801
 
 ## Does the instruction control the second call?
 
-Seed 4201, CPU FP32, same 32 frozen pairs across checkpoints. Given the correct first call through END_CALL, score the next unrestricted token. The original requests two boxes. Two diagnostic instructions use the same labels and differ only by one equal-length word, as in `Read box A0 and B1.` versus `Read box A0 not B1.`. Expected actions are CALL and END_TURN respectively. The input ends before the choice. No tools execute.
+Seed 4201, CPU mixed precision, same 32 frozen pairs across checkpoints. Given the correct first call through END_CALL, score the next unrestricted token. The original requests two boxes. Two diagnostic instructions use the same labels and differ only by one equal-length word, as in `Read box A0 and B1.` versus `Read box A0 not B1.`. Expected actions are CALL and END_TURN respectively. The input ends before the choice. No tools execute.
 
 | Round | Original continue /32 | Short and continue /32 | Short not stop /32 | Both short choices correct /32 | Mean CALL minus END_TURN logits, original / and / not |
 |---|---:|---:|---:|---:|---|
@@ -130,3 +132,9 @@ Run `python -B -m tools.residual.call_choice BANK SLOT SHA256` per checkpoint wi
 - 2048 `a593a8cd8f69a2b748def1653700d336204b2be7a1de4bbc8c3e27a4545d2041`
 - 2050 `9bc7ae0e475243c7687b19e6d07a1e4678e1566948230b3649265717f4b80189`
 - 2112 `e03a389b35a42d125e970b071253148c54352af07e13f045796f1ee6b0f9de49`
+
+## Round 2002 precision audit
+
+[First-error counts](precision2002.csv) use span / position / target ID / predicted ID. Reproduce with `python -B -m tools.residual.replay_precision BANK ARCHIVE_ROOT` using the two sealed directories for seed 4202 and the hashes above. The runner checks actual embedding and rotary dtypes entering the first block and verifies FP32 logits exactly against a one-pass training-mode forward with gradients disabled.
+
+Both CPU modes returned identical first-error histograms. A quote (34) became s (115) on 31/32 Weather, 32/32 paired and 24/32 box examples. Box stayed 8/32 in both modes versus the official 9/32. The input rounding difference alone therefore fails to explain this disagreement. This selected earlier event does not establish the cause of the later eight joint failures. No blind items, tool executions or score changes.
