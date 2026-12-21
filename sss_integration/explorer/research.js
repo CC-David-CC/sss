@@ -37,8 +37,8 @@ function archive(){
 }
 function extraView(v){
  if(v==="triage"){
-    $("#intro").innerHTML=badge("30M research · CPU checks and P4 training","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
+    $("#intro").innerHTML=badge("30M research · CPU, Tesla P4 and RTX 3070","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Rate and depth")return ratePilot();
  if(f.panel==="Recurrent sensitivity")return sensitivityPilot();
  if(f.panel==="P4 training")return depthPilot();
  if(f.panel==="Rule evidence")return rulePilot();
@@ -120,11 +121,11 @@ function depthPilot(){
  art("Do extra passes help on new queries?",'<p>Diagnostic only. There are two queries at each of nine sampled distances from 1 through 128 hops. Each table has six distinct target initials. Constant counts how often all initial predictions were identical.</p>'+table(["Train T","Train K","Test T","Constant","First right","Lookup exact","Chain exact"],tests))+
  '<a href="depth-study.json">All measurements, per-skill details and diagnostic probabilities</a>';
 }
-function pilotEvidence(hash){
- const run=data.pilots.p4.find(r=>r.rounds.some(x=>x.candidate===hash));
+function pilotEvidence(hash,runs=data.pilots.p4){
+ const run=runs.find(r=>r.rounds.some(x=>x.candidate===hash));
  if(!run)return;
  const row=run.rounds.find(x=>x.candidate===hash);
- $("#evidence").innerHTML=art("Seed "+run.seed+" · round "+row.round+" · T"+run.depth.forward+" K"+run.depth.backward,
+ $("#evidence").innerHTML=art("Seed "+run.seed+" · round "+row.round+" · T"+run.depth.forward+" K"+run.depth.backward+(run.depth.peak_lr?" · peak rate "+run.depth.peak_lr:""),
  '<p>Parent <code>'+esc(run.initial)+'</code></p><p>Candidate <code>'+esc(hash)+'</code></p>'+
  table(["Skill","Frozen","Fresh"],Object.entries(row.skills).map(([k,v])=>[esc(k),v.exact+" / "+v.frozen,v.fresh+" / "+v.total])));
  $("#evidence").scrollIntoView({block:"nearest"});
@@ -188,4 +189,26 @@ function sensitivityEvidence(key){
  '<p>Checkpoint <code>'+esc(row.source)+'</code></p><p>Practice panel <code>'+esc(row.items)+'</code></p><p>Matrix '+esc(row.matrix)+' · step length '+fmt(row.radius,7)+' · starting loss '+fmt(row.initial_loss,6)+'</p>'+
  (row.fit_fraction==null?'':'<p>'+fmt(100*row.fit_fraction,3)+'% of variation in the fit examples and '+fmt(100*row.recovered,3)+'% of missing squared error on separate examples.</p>'));
  $("#evidence").scrollIntoView({block:"nearest"});
+}
+
+function ratePilot(){
+ const {runs,by_seed,mean:overall}=data.pilots.rates;
+ const sample=runs.filter(r=>r.seed===Number(f.sample)).sort((a,b)=>a.depth.backward-b.depth.backward||b.depth.peak_lr-a.depth.peak_lr);
+ const colors=["#8e421b","#cc7b00","#25548c","#037968"];
+ const chart=(field,title,minimum)=>art(title,plot(sample.map((r,i)=>({
+  name:"K"+r.depth.backward+" "+(r.depth.peak_lr===0.00055?"original":"quarter"),color:colors[i],
+  ys:r.rounds.map(x=>x[field]),ids:r.rounds.map(x=>"rate/"+x.candidate)
+ })),["Round 1","Round 2","Round 3"],[0,Math.max(minimum,...displayed.map(x=>x[field]))],1));
+ displayed=sample.flatMap(r=>r.rounds.map(({skills,...row})=>({
+  seed:r.seed,peak_lr:r.depth.peak_lr,T:r.depth.forward,K:r.depth.backward,...row
+ })));
+ const effect=({seed,k1_change,k2_change,interaction})=>[seed??"Equal mean",delta(k1_change),delta(k2_change),delta(interaction)];
+ const cells=displayed.map(x=>[x.K,x.peak_lr,trigger("measure","rate/"+x.candidate,x.round),x.fresh,x.exact,x.retained,x.lost,x.gained,fmt(x.train_loss,3),fmt(x.validation_loss,3),fmt(x.training_tps,0),fmt(x.peak/2**20,1)]);
+ return '<p>Two forward passes through eight blocks. K1 learns through the final pass. K2 learns through both. The peak rate drops from 0.00055 to 0.0001375. All four models start from the same weights within each seed.</p>'+
+ '<div class="grid">'+chart("Fresh answers · out of 168",12)+chart("Frozen answers · out of 675",40)+'</div>'+
+ art("Does the lower rate help more with K1?",'<p>Average fresh answers per round at quarter rate minus the original rate. The difference is the K1 change minus the K2 change. Each seed contributes three dependent rounds. Exploratory scratch training on one RTX 3070.</p>'+
+ table(["Seed","K1 change","K2 change","Difference"],[...by_seed.map(effect),effect(overall)]))+
+ art("All twelve rounds · seed "+f.sample,'<p>Choose a round to see all skills. Item transitions refer to the frozen panel. The export contains the selected seed.</p>'+
+ table(["K","Peak rate","Round","Fresh","Frozen","Kept","Lost","Gained","Train loss","Val. loss","Tokens/s","Peak MiB"],cells))+
+ '<a href="rate-study.json">All rounds, per-skill measurements and paired effects</a>';
 }

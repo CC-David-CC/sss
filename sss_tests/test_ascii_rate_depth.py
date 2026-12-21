@@ -56,3 +56,14 @@ class TestDepthPairs(unittest.TestCase):
             rows[1]["rounds"][0][field] = bad
             with self.subTest(field=field), self.assertRaises(ValueError):
                 summary(rows)
+
+    def test_published_matched_closures(self):
+        path = Path(__file__).parents[1] / "docs/residual/fixture-v1/rate-study.json"
+        runs = json.loads(path.read_bytes())
+        result = summary(runs)
+        self.assertAlmostEqual(result["mean"]["interaction"], 17 / 3)
+        self.assertEqual([r["seed"] for r in result["by_seed"]], [4201, 4202, 4203])
+        self.assertTrue(all(r["k1_change"] > 0 for r in result["by_seed"]))
+        self.assertEqual(len({x["candidate"] for r in runs for x in r["rounds"]}), 36)
+        for r in runs:
+            self.assertEqual(r["rounds"][-1]["tokens"], 1025702)

@@ -6,7 +6,7 @@ const fmt=(x,d=2)=>x==null?"—":Number(x).toFixed(d), delta=x=>x==null?"—":(x
 const arms={D:"None",F:"FP32",H:"FP16",P8:"Q8",P4:"Q4",P2:"Q2"};
 const views=all('nav button').map(b=>b.dataset.view);
 const defaults={panel:"Queue",sample:"4201",cell:"6",gate:"20",wave:"All",query:"",section:"All",evidenceClass:"All",archivePanel:"fresh",view:"compare",arm:"P4",seed:"All",horizon:"4",status:"Complete",point:"1",slot:"0",split:"Frozen",active:"All",hardware:"All",stage:"All",model:"All",schedule:"All",study:"All",params:"All"};
-const options={panel:["Queue","P4 training","Recurrent sensitivity","Bit sensitivity","Rule evidence","Directions","Depth","Protection"],sample:["4201","4202","4203"],cell:Array.from({length:25},(_,i)=>String(i)),gate:["20","40","60","80"],wave:["All","Replay","CPU","Probe","Paired","Build"],section:["All","Matter","Geometry","Dynamics","Knowledge","Agency"],evidenceClass:["All","Planned","Archive","CPU","P4"],archivePanel:["fresh","exact","lost","final","Matrix","Lookup"],arm:Object.keys(arms),seed:["All","4201","4202","4203"],horizon:["1","2","3","4"],status:["Complete","Partial","All"],point:["1","2","3","4"],slot:Array.from({length:32},(_,i)=>String(i)),split:["Frozen","Fresh","Familiar"],stage:["All","Synthetic continuation","30M continuation"],hardware:["All","CPU","GPU"],model:["All","Tiny ASCII","30M dense"],active:["All","13408","30482944"],params:["All","13408","30482944"],schedule:["All","quarter"],study:["All","Residual precision"]};
+const options={panel:["Queue","P4 training","Rate and depth","Recurrent sensitivity","Bit sensitivity","Rule evidence","Directions","Depth","Protection"],sample:["4201","4202","4203"],cell:Array.from({length:25},(_,i)=>String(i)),gate:["20","40","60","80"],wave:["All","Replay","CPU","Probe","Paired","Build"],section:["All","Matter","Geometry","Dynamics","Knowledge","Agency"],evidenceClass:["All","Planned","Archive","CPU","P4"],archivePanel:["fresh","exact","lost","final","Matrix","Lookup"],arm:Object.keys(arms),seed:["All","4201","4202","4203"],horizon:["1","2","3","4"],status:["Complete","Partial","All"],point:["1","2","3","4"],slot:Array.from({length:32},(_,i)=>String(i)),split:["Frozen","Fresh","Familiar"],stage:["All","Synthetic continuation","30M continuation"],hardware:["All","CPU","GPU"],model:["All","Tiny ASCII","30M dense"],active:["All","13408","30482944"],params:["All","13408","30482944"],schedule:["All","quarter"],study:["All","Residual precision"]};
 const params=new URLSearchParams(location.hash.slice(1));
 let f={...defaults};
 f.query=(params.get("query")||"").slice(0,96);
@@ -50,6 +50,7 @@ function chosen(){
  return data.runs.filter(r=>(f.seed==="All"||r.config.seed==f.seed)&&(f.status==="All"||r.status===f.status.toLowerCase()));
 }
 function evidence(key){
+ if(key.startsWith("rate/"))return pilotEvidence(key.slice(5),data.pilots.rates.runs);
  if(key.startsWith("jvp/"))return sensitivityEvidence(key);
  if(key.startsWith("p4/"))return pilotEvidence(key.slice(3));
  const [id,n]=key.split("/"),r=data.runs.find(x=>x.id===id);

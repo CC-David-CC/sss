@@ -120,6 +120,24 @@ with sync_playwright() as p:
     page.select_option("#sample", "4203")
     assert all(r["seed"] == 4203 for r in measure())
     page.screenshot(path=proof / "sensitivity.png")
+    page.select_option("#panel", "Rate and depth")
+    for seed in ("4201", "4202", "4203"):
+        page.select_option("#sample", seed)
+        rows = measure()
+        assert len(rows) == 12 and {r["seed"] for r in rows} == {int(seed)}
+        assert {(r["K"], r["peak_lr"]) for r in rows} == {
+            (k, lr) for k in (1, 2) for lr in (0.00055, 0.0001375)
+        }
+        assert [int(r["fresh"]) for r in export("csv")] == [r["fresh"] for r in rows]
+        assert export("manifest")["rows"] == rows
+    page.reload()
+    assert page.input_value("#panel") == "Rate and depth"
+    page.screenshot(path=proof / "rates.png")
+    page.locator("circle").first.focus()
+    page.keyboard.press("Enter")
+    assert "peak rate 0.00055" in page.inner_text(
+        "#evidence"
+    ) and "ascii.lookup" in page.inner_text("#evidence")
     page.select_option("#panel", "P4 training")
     assert len(export("csv")) == 9
     page.select_option("#sample", "4203")

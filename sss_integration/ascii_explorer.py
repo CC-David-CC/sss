@@ -10,12 +10,12 @@ from pathlib import Path
 from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.bit_review import check_bits
 from sss.suites.ascii_school.depth_review import validate
+from sss.suites.ascii_school.direction_review import directional
+from sss.suites.ascii_school.rate_depth import summary as rate_summary
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
-
-from sss.suites.ascii_school.direction_review import directional
 
 HERE = Path(__file__).parent
 TEMPLATES = HERE / "explorer"
@@ -61,6 +61,10 @@ def build(raw, out):
         ),
         result["pilots"]["p4"],
     )
+    rates = json.loads(
+        (BASE.parent / "residual/fixture-v1/rate-study.json").read_bytes()
+    )
+    result["pilots"]["rates"] = {"runs": rates, **rate_summary(rates)}
     result["historical"] = import_history(BASE)
     result["snapshot"] = digest(
         [result["snapshot"], result["research"], result["historical"], result["pilots"]]
@@ -119,6 +123,9 @@ def build(raw, out):
         )
         (work / "directions-jvp.json").write_text(
             json.dumps(result["pilots"]["sensitivities"], indent=2)
+        )
+        (work / "rate-study.json").write_text(
+            json.dumps(result["pilots"]["rates"], indent=2)
         )
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {

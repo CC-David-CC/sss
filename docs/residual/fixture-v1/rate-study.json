@@ -1,0 +1,5666 @@
+[
+  {
+    "seed": 4201,
+    "initial": "3368b5359e9e8d567cdacea5047f546e8dad8989a37d4c0e756b2dd7fe0a64cf",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "0c7e359a0cf4ce00c176600d4a095b7aeb6a477d0a668d55a4e48c8bb054d060",
+    "rounds": [
+      {
+        "decode_tps": 74.26068327273542,
+        "evaluation_peak": 578501632,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 2.538125613842278,
+        "fresh": 0,
+        "fresh_loss": 2.563849383072426,
+        "gained": 0,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 20.898433272028342,
+        "tokens": 341822,
+        "train_loss": 2.635315282617107,
+        "training_peak": 1724282880,
+        "training_tps": 16356.34573896571,
+        "validation_loss": 2.5676671866865437,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "33181c39d52047ba0076a369c013cf8d315cda3951ee2ca6470f13ed5078c966",
+        "candidate": "61a499ffff695694afa2c5550076837c927bacca272f8443b09e4637aaee7d68"
+      },
+      {
+        "decode_tps": 53.989453291330534,
+        "evaluation_peak": 581008384,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 2.6787944834062567,
+        "fresh": 0,
+        "fresh_loss": 2.664606763914606,
+        "gained": 0,
+        "lost": 0,
+        "peak": 1725659136,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 2,
+        "seconds": 42.40053068380803,
+        "tokens": 683653,
+        "train_loss": 2.7952791582276126,
+        "training_peak": 1725659136,
+        "training_tps": 15897.565407397497,
+        "validation_loss": 2.6903919408801054,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "ea43ef1b43ae71f97782c4c1e9d7323bf8950add5f635aebbfd559eaf05b6112",
+        "candidate": "98b265c49dbdc38ee44228714e4006ac4d6c1ba4bf5e9bd86c91b5ea5f7dbcf0"
+      },
+      {
+        "decode_tps": 44.37877544195212,
+        "evaluation_peak": 581008384,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 2.786479169994482,
+        "fresh": 0,
+        "fresh_loss": 2.729319801197958,
+        "gained": 0,
+        "lost": 0,
+        "peak": 1725659136,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 3,
+        "seconds": 63.872086830902845,
+        "tokens": 1025702,
+        "train_loss": 2.7132581937667397,
+        "training_peak": 1725659136,
+        "training_tps": 15930.331162619554,
+        "validation_loss": 2.7578791109194087,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "245df7e8616ba721cf17e136c5ec140dae0e7b1147c55ddf173d7add08212d68",
+        "candidate": "fd9d6b9ac41f58161e5ed096da2e7cb8e25fa5521259b03bc0b76ece585e7036"
+      }
+    ]
+  },
+  {
+    "seed": 4201,
+    "initial": "3368b5359e9e8d567cdacea5047f546e8dad8989a37d4c0e756b2dd7fe0a64cf",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "5e87690721411ea658722d44065535f9e8b976679ef835f2847cd144c0c9fc92",
+    "rounds": [
+      {
+        "decode_tps": 47.94270474979395,
+        "evaluation_peak": 578562560,
+        "exact": 24,
+        "familiar": 9,
+        "familiar_loss": 1.5929951350076015,
+        "fresh": 5,
+        "fresh_loss": 1.629339450958951,
+        "gained": 24,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 31.526135807856917,
+        "tokens": 341822,
+        "train_loss": 2.3824367735252228,
+        "training_peak": 2882371584,
+        "training_tps": 10842.495955841547,
+        "validation_loss": 1.6417277581748642,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "33181c39d52047ba0076a369c013cf8d315cda3951ee2ca6470f13ed5078c966",
+        "candidate": "096ffdcd7dbf90c934cb36f0025a40123c28ecdd0d6803cde0f9d540d0cd34ce"
+      },
+      {
+        "decode_tps": 44.52211927655595,
+        "evaluation_peak": 578562560,
+        "exact": 26,
+        "familiar": 3,
+        "familiar_loss": 1.161311676749714,
+        "fresh": 6,
+        "fresh_loss": 1.1746077460449782,
+        "gained": 16,
+        "lost": 14,
+        "peak": 2851108864,
+        "protected_lost": 14,
+        "qualified": false,
+        "retained": 10,
+        "round": 2,
+        "seconds": 63.01508189085871,
+        "tokens": 683653,
+        "train_loss": 1.3246176939227587,
+        "training_peak": 2851108864,
+        "training_tps": 10855.587198725763,
+        "validation_loss": 1.198119523141803,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 18,
+            "frozen": 32,
+            "fresh": 5,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "ea43ef1b43ae71f97782c4c1e9d7323bf8950add5f635aebbfd559eaf05b6112",
+        "candidate": "84f207c947be86bacd093747963dba3d668c5e414f80be955e7d33f0e3e53b4b"
+      },
+      {
+        "decode_tps": 58.93450860752942,
+        "evaluation_peak": 578562560,
+        "exact": 20,
+        "familiar": 4,
+        "familiar_loss": 1.0486072870810303,
+        "fresh": 4,
+        "fresh_loss": 1.037859858118369,
+        "gained": 10,
+        "lost": 16,
+        "peak": 2848258048,
+        "protected_lost": 21,
+        "qualified": false,
+        "retained": 10,
+        "round": 3,
+        "seconds": 94.67234653583728,
+        "tokens": 1025702,
+        "train_loss": 1.1218872722500817,
+        "training_peak": 2848258048,
+        "training_tps": 10804.755364555962,
+        "validation_loss": 1.0740058512080197,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 13,
+            "frozen": 32,
+            "fresh": 3,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "245df7e8616ba721cf17e136c5ec140dae0e7b1147c55ddf173d7add08212d68",
+        "candidate": "25d2a6916dff0e60774c89c7c323c41d41fc1776e379d160078cbec3e6dd5d32"
+      }
+    ]
+  },
+  {
+    "seed": 4201,
+    "initial": "3368b5359e9e8d567cdacea5047f546e8dad8989a37d4c0e756b2dd7fe0a64cf",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "91e27735aa2cd98bc5b7994ce98d200d162f1a8542d93b923e9c03a02530f809",
+    "rounds": [
+      {
+        "decode_tps": 35.77381998341571,
+        "evaluation_peak": 578501632,
+        "exact": 23,
+        "familiar": 7,
+        "familiar_loss": 2.066494547642399,
+        "fresh": 6,
+        "fresh_loss": 2.134723082664359,
+        "gained": 23,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 21.42093383288011,
+        "tokens": 341822,
+        "train_loss": 2.778018255131914,
+        "training_peak": 1724282880,
+        "training_tps": 15957.380881094901,
+        "validation_loss": 2.1390487360773625,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 5,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "33181c39d52047ba0076a369c013cf8d315cda3951ee2ca6470f13ed5078c966",
+        "candidate": "930f624fd19049bfe4278406b22e0580a893c77530abd752f5dd37056a233f6f"
+      },
+      {
+        "decode_tps": 42.35125321951708,
+        "evaluation_peak": 578501632,
+        "exact": 26,
+        "familiar": 7,
+        "familiar_loss": 1.5416586976546303,
+        "fresh": 7,
+        "fresh_loss": 1.5504809152722083,
+        "gained": 9,
+        "lost": 6,
+        "peak": 1724282880,
+        "protected_lost": 6,
+        "qualified": false,
+        "retained": 17,
+        "round": 2,
+        "seconds": 45.6567779679317,
+        "tokens": 683653,
+        "train_loss": 1.8011355272778884,
+        "training_peak": 1724282880,
+        "training_tps": 14104.357087592414,
+        "validation_loss": 1.578276656975904,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 17,
+            "frozen": 32,
+            "fresh": 5,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "ea43ef1b43ae71f97782c4c1e9d7323bf8950add5f635aebbfd559eaf05b6112",
+        "candidate": "2991493a8ab40facd3e7ea16d7cc5010f41ec188a5f19edac8f57bdddeb59c86"
+      },
+      {
+        "decode_tps": 49.602810454853426,
+        "evaluation_peak": 578501632,
+        "exact": 24,
+        "familiar": 4,
+        "familiar_loss": 1.2029831220601197,
+        "fresh": 5,
+        "fresh_loss": 1.1970733540911802,
+        "gained": 23,
+        "lost": 25,
+        "peak": 1724282880,
+        "protected_lost": 21,
+        "qualified": false,
+        "retained": 1,
+        "round": 3,
+        "seconds": 67.5470666338224,
+        "tokens": 1025702,
+        "train_loss": 1.3346240636808795,
+        "training_peak": 1724282880,
+        "training_tps": 15625.604815937331,
+        "validation_loss": 1.2252778463294085,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "245df7e8616ba721cf17e136c5ec140dae0e7b1147c55ddf173d7add08212d68",
+        "candidate": "cd66b0eed8d6e0aacf400e423c12123006162a1206ea37da61cca828eef8b845"
+      }
+    ]
+  },
+  {
+    "seed": 4201,
+    "initial": "3368b5359e9e8d567cdacea5047f546e8dad8989a37d4c0e756b2dd7fe0a64cf",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "47ff8481f2294912914337847ed5dde2498268358e7322852e749483324913f6",
+    "rounds": [
+      {
+        "decode_tps": 42.83764977493836,
+        "evaluation_peak": 578562560,
+        "exact": 22,
+        "familiar": 7,
+        "familiar_loss": 1.867541737784172,
+        "fresh": 4,
+        "fresh_loss": 1.942369712681382,
+        "gained": 22,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 31.87749101105146,
+        "tokens": 341822,
+        "train_loss": 2.639030769026145,
+        "training_peak": 2882371584,
+        "training_tps": 10722.989456149335,
+        "validation_loss": 1.949034083641738,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "33181c39d52047ba0076a369c013cf8d315cda3951ee2ca6470f13ed5078c966",
+        "candidate": "a7bd23a01318b3599cd8574389e0b035cbbb2e6cbbc60d583f1d4fda11ffe5ff"
+      },
+      {
+        "decode_tps": 29.485183356641443,
+        "evaluation_peak": 578562560,
+        "exact": 28,
+        "familiar": 7,
+        "familiar_loss": 1.3340122963586534,
+        "fresh": 8,
+        "fresh_loss": 1.3233387530813592,
+        "gained": 13,
+        "lost": 7,
+        "peak": 2851108864,
+        "protected_lost": 7,
+        "qualified": false,
+        "retained": 15,
+        "round": 2,
+        "seconds": 68.87542065395974,
+        "tokens": 683653,
+        "train_loss": 1.5328158260694922,
+        "training_peak": 2851108864,
+        "training_tps": 9239.192660217457,
+        "validation_loss": 1.3530566067814143,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 5,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "ea43ef1b43ae71f97782c4c1e9d7323bf8950add5f635aebbfd559eaf05b6112",
+        "candidate": "359192650d150a9524caa69876441a1045560bbde3fbab4280cbf1ff1358bdbe"
+      },
+      {
+        "decode_tps": 43.185008435395005,
+        "evaluation_peak": 578562560,
+        "exact": 24,
+        "familiar": 4,
+        "familiar_loss": 1.0920159348358862,
+        "fresh": 5,
+        "fresh_loss": 1.097211985847765,
+        "gained": 16,
+        "lost": 20,
+        "peak": 2848258048,
+        "protected_lost": 22,
+        "qualified": false,
+        "retained": 8,
+        "round": 3,
+        "seconds": 107.37938902596943,
+        "tokens": 1025702,
+        "train_loss": 1.1843179849320953,
+        "training_peak": 2848258048,
+        "training_tps": 8883.473949886453,
+        "validation_loss": 1.1226579765955742,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 15,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "245df7e8616ba721cf17e136c5ec140dae0e7b1147c55ddf173d7add08212d68",
+        "candidate": "aa271cd5173dd65f6c1f763038ddf51004afc4efad16f71ce8852b6041ec5b46"
+      }
+    ]
+  },
+  {
+    "seed": 4202,
+    "initial": "26764d4a36f89055a429cf7cc20402aba75e554dd9ac678bee6bcd0292be2cb6",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "473600a742d0ab3dc825baf6f7004a04f90a9c9f562cbd77acc33777d64056ab",
+    "rounds": [
+      {
+        "decode_tps": 83.54534075605946,
+        "evaluation_peak": 578501632,
+        "exact": 1,
+        "familiar": 0,
+        "familiar_loss": 2.523769698280725,
+        "fresh": 0,
+        "fresh_loss": 2.547452812161643,
+        "gained": 1,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 20.713246612111107,
+        "tokens": 341822,
+        "train_loss": 2.5973552405013764,
+        "training_peak": 1724282880,
+        "training_tps": 16502.57955216617,
+        "validation_loss": 2.551254740889877,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "3ca785fba29a74b4f97c2da7a6867fd734dec2e83695355850726397d6a4047e",
+        "candidate": "c1dedde544819bbf77307128a56daabce1404018beac4575e4dcb4cb5df1c318"
+      },
+      {
+        "decode_tps": 87.62611048937548,
+        "evaluation_peak": 578501632,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 2.4058945404654883,
+        "fresh": 0,
+        "fresh_loss": 2.3734015625563836,
+        "gained": 0,
+        "lost": 1,
+        "peak": 1724282880,
+        "protected_lost": 1,
+        "qualified": false,
+        "retained": 0,
+        "round": 2,
+        "seconds": 41.64064694009721,
+        "tokens": 683653,
+        "train_loss": 2.6552177894051963,
+        "training_peak": 1724282880,
+        "training_tps": 16334.135852644398,
+        "validation_loss": 2.412721795321912,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "75c9a279b7c43463110e490d38482549f3320930a70ed6e26b5a411409a88d3f",
+        "candidate": "d91ddf7a2ddb6fe413eb60492e8f3f07330a659628d8989aed751d2a6d6c34d3"
+      },
+      {
+        "decode_tps": 79.76661385113967,
+        "evaluation_peak": 578501632,
+        "exact": 3,
+        "familiar": 1,
+        "familiar_loss": 1.8019177439828447,
+        "fresh": 0,
+        "fresh_loss": 1.7584869455490024,
+        "gained": 3,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 1,
+        "qualified": false,
+        "retained": 0,
+        "round": 3,
+        "seconds": 62.591964258113876,
+        "tokens": 1025702,
+        "train_loss": 2.044793421459495,
+        "training_peak": 1724282880,
+        "training_tps": 16325.8946828065,
+        "validation_loss": 1.8242293023478924,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "a0ea1403c8b7c96380a8c9dc492ce9feaa60bb2f1652fdaecdac0c71bfe1e283",
+        "candidate": "d065595029d149e27b2dbc75cf7efacdde00dd527f27490a493906b2fb91f93d"
+      }
+    ]
+  },
+  {
+    "seed": 4202,
+    "initial": "26764d4a36f89055a429cf7cc20402aba75e554dd9ac678bee6bcd0292be2cb6",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "54310998916135bfc704e91f78fe0f9e23fcb1d1dc8376bdfe124aeefec68951",
+    "rounds": [
+      {
+        "decode_tps": 75.52683163137098,
+        "evaluation_peak": 578562560,
+        "exact": 20,
+        "familiar": 10,
+        "familiar_loss": 1.5658173597912328,
+        "fresh": 5,
+        "fresh_loss": 1.5896132577844688,
+        "gained": 20,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 30.624660772038624,
+        "tokens": 341822,
+        "train_loss": 2.3590928525974384,
+        "training_peak": 2882371584,
+        "training_tps": 11161.658329684922,
+        "validation_loss": 1.589811401929086,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 13,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "3ca785fba29a74b4f97c2da7a6867fd734dec2e83695355850726397d6a4047e",
+        "candidate": "7bb22b8602b690abd9723093b054628d1cee4a354921ffe70c957f75b3ea2797"
+      },
+      {
+        "decode_tps": 56.4718003150581,
+        "evaluation_peak": 578562560,
+        "exact": 24,
+        "familiar": 6,
+        "familiar_loss": 1.1848366998896656,
+        "fresh": 8,
+        "fresh_loss": 1.1906199400199202,
+        "gained": 13,
+        "lost": 9,
+        "peak": 2851108864,
+        "protected_lost": 9,
+        "qualified": false,
+        "retained": 11,
+        "round": 2,
+        "seconds": 61.677925722207874,
+        "tokens": 683653,
+        "train_loss": 1.3329341454304546,
+        "training_peak": 2851108864,
+        "training_tps": 11007.892424469102,
+        "validation_loss": 1.2175819762206754,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 18,
+            "frozen": 32,
+            "fresh": 5,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "75c9a279b7c43463110e490d38482549f3320930a70ed6e26b5a411409a88d3f",
+        "candidate": "1dfa9d7edaa1bc641592f918bf80f049f98d2b33d313694e228e507aade7f28e"
+      },
+      {
+        "decode_tps": 81.57468969667873,
+        "evaluation_peak": 578562560,
+        "exact": 32,
+        "familiar": 5,
+        "familiar_loss": 1.0895307004741508,
+        "fresh": 7,
+        "fresh_loss": 1.0808138399798237,
+        "gained": 26,
+        "lost": 18,
+        "peak": 2848258048,
+        "protected_lost": 18,
+        "qualified": false,
+        "retained": 6,
+        "round": 3,
+        "seconds": 92.53789258538745,
+        "tokens": 1025702,
+        "train_loss": 1.128199908604616,
+        "training_peak": 2848258048,
+        "training_tps": 11083.906911387974,
+        "validation_loss": 1.0964824094894579,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 5,
+            "frozen": 35,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "a0ea1403c8b7c96380a8c9dc492ce9feaa60bb2f1652fdaecdac0c71bfe1e283",
+        "candidate": "f16406d30c4962b13206a5eb1d0688ecf8d29eaeaa566b69fbe1ae57b04f71ec"
+      }
+    ]
+  },
+  {
+    "seed": 4202,
+    "initial": "26764d4a36f89055a429cf7cc20402aba75e554dd9ac678bee6bcd0292be2cb6",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "aa148f142a7728861e1a6e287bbbf17b959408211f77b08d953a0ffaee615035",
+    "rounds": [
+      {
+        "decode_tps": 59.03316658885288,
+        "evaluation_peak": 578501632,
+        "exact": 23,
+        "familiar": 11,
+        "familiar_loss": 1.9292329565129487,
+        "fresh": 4,
+        "fresh_loss": 1.9960488761532442,
+        "gained": 23,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 21.49508625199087,
+        "tokens": 341822,
+        "train_loss": 2.7467599994226792,
+        "training_peak": 1724282880,
+        "training_tps": 15902.33209547324,
+        "validation_loss": 1.9974595926172816,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 14,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "3ca785fba29a74b4f97c2da7a6867fd734dec2e83695355850726397d6a4047e",
+        "candidate": "de754301e076345ef26787d17e49537ab781d44163b716b6a2b5c70ad3cd0552"
+      },
+      {
+        "decode_tps": 40.9096402155722,
+        "evaluation_peak": 578501632,
+        "exact": 25,
+        "familiar": 4,
+        "familiar_loss": 1.5501965791932986,
+        "fresh": 6,
+        "fresh_loss": 1.545415715312297,
+        "gained": 22,
+        "lost": 20,
+        "peak": 1724282880,
+        "protected_lost": 20,
+        "qualified": false,
+        "retained": 3,
+        "round": 2,
+        "seconds": 42.947797854896635,
+        "tokens": 683653,
+        "train_loss": 1.7238956291486445,
+        "training_peak": 1724282880,
+        "training_tps": 15934.162838123413,
+        "validation_loss": 1.5728693550736057,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 15,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "75c9a279b7c43463110e490d38482549f3320930a70ed6e26b5a411409a88d3f",
+        "candidate": "5332f7b132593414e2632361782dd7893615effd7e9235f8300c89bf9444f1a0"
+      },
+      {
+        "decode_tps": 44.840793532959054,
+        "evaluation_peak": 578501632,
+        "exact": 25,
+        "familiar": 8,
+        "familiar_loss": 1.2393800486214746,
+        "fresh": 5,
+        "fresh_loss": 1.2237571482034022,
+        "gained": 13,
+        "lost": 13,
+        "peak": 1724282880,
+        "protected_lost": 10,
+        "qualified": false,
+        "retained": 12,
+        "round": 3,
+        "seconds": 64.54770425474271,
+        "tokens": 1025702,
+        "train_loss": 1.3526412938005885,
+        "training_peak": 1724282880,
+        "training_tps": 15835.670473203416,
+        "validation_loss": 1.2567731655907777,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 15,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "a0ea1403c8b7c96380a8c9dc492ce9feaa60bb2f1652fdaecdac0c71bfe1e283",
+        "candidate": "96fdddb027330158332dfa818d3c742ca2124f076256450af9c62fcf6f09ede6"
+      }
+    ]
+  },
+  {
+    "seed": 4202,
+    "initial": "26764d4a36f89055a429cf7cc20402aba75e554dd9ac678bee6bcd0292be2cb6",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "b5e465c9a0e88eaffb8841d9a34cb79595e7a4c2f8f83b13787bd184574a4fae",
+    "rounds": [
+      {
+        "decode_tps": 83.4546056810505,
+        "evaluation_peak": 578562560,
+        "exact": 24,
+        "familiar": 8,
+        "familiar_loss": 1.8748202128924403,
+        "fresh": 5,
+        "fresh_loss": 1.9510072225347814,
+        "gained": 24,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 30.110179194947705,
+        "tokens": 341822,
+        "train_loss": 2.6280172978504797,
+        "training_peak": 2882371584,
+        "training_tps": 11352.373487612971,
+        "validation_loss": 1.9506100401409996,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "3ca785fba29a74b4f97c2da7a6867fd734dec2e83695355850726397d6a4047e",
+        "candidate": "b285225d8c8f9fc1dfe4625f785240c3f3300afc0663edb8a7953831ea38a347"
+      },
+      {
+        "decode_tps": 73.35451348885398,
+        "evaluation_peak": 578562560,
+        "exact": 30,
+        "familiar": 3,
+        "familiar_loss": 1.2711106895684583,
+        "fresh": 5,
+        "fresh_loss": 1.2707126608621717,
+        "gained": 27,
+        "lost": 21,
+        "peak": 2851108864,
+        "protected_lost": 21,
+        "qualified": false,
+        "retained": 3,
+        "round": 2,
+        "seconds": 60.7152064780239,
+        "tokens": 683653,
+        "train_loss": 1.5727446455159366,
+        "training_peak": 2851108864,
+        "training_tps": 11169.112735574128,
+        "validation_loss": 1.3036943814815438,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 18,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "75c9a279b7c43463110e490d38482549f3320930a70ed6e26b5a411409a88d3f",
+        "candidate": "c60b432d334914866c27af73def5a81ad77f61e61bb4e6b66bcd70bb3735946e"
+      },
+      {
+        "decode_tps": 77.16959370252151,
+        "evaluation_peak": 578562560,
+        "exact": 27,
+        "familiar": 5,
+        "familiar_loss": 1.1215104170448276,
+        "fresh": 8,
+        "fresh_loss": 1.1189230325462367,
+        "gained": 9,
+        "lost": 12,
+        "peak": 2848258048,
+        "protected_lost": 23,
+        "qualified": false,
+        "retained": 18,
+        "round": 3,
+        "seconds": 91.65301927202381,
+        "tokens": 1025702,
+        "train_loss": 1.1919717274242692,
+        "training_peak": 2848258048,
+        "training_tps": 11056.0175109191,
+        "validation_loss": 1.1434255542840221,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "a0ea1403c8b7c96380a8c9dc492ce9feaa60bb2f1652fdaecdac0c71bfe1e283",
+        "candidate": "95bff9ee5e0d3a4c5620c977891ee2bff12670c774372408334ea4b5385b83de"
+      }
+    ]
+  },
+  {
+    "seed": 4203,
+    "initial": "926eb9692309e45d2fcbe83b362e746f35f9026319898985a7aa80c127f0fbe9",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "2e000ae59aa52194770aace38459539fc48478a570c11dcb5e967624546f871d",
+    "rounds": [
+      {
+        "decode_tps": 42.881308656450734,
+        "evaluation_peak": 578501632,
+        "exact": 4,
+        "familiar": 1,
+        "familiar_loss": 2.288049175904961,
+        "fresh": 0,
+        "fresh_loss": 2.3388557688468916,
+        "gained": 4,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 21.60965454392135,
+        "tokens": 341822,
+        "train_loss": 2.561740480054662,
+        "training_peak": 1724282880,
+        "training_tps": 15818.022417028975,
+        "validation_loss": 2.3533319749218253,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "7738e7dd81361aed23abaf5ee63da1db134fadaf945ac1a346d29eed03953550",
+        "candidate": "a39515a584401b5cb380e79a8576b039c17e60f75b24c5560ca34a614c47fc96"
+      },
+      {
+        "decode_tps": 46.287709433394895,
+        "evaluation_peak": 578501632,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 3.19886339955034,
+        "fresh": 0,
+        "fresh_loss": 3.1886446514526083,
+        "gained": 0,
+        "lost": 4,
+        "peak": 1724282880,
+        "protected_lost": 4,
+        "qualified": false,
+        "retained": 0,
+        "round": 2,
+        "seconds": 43.20617694500834,
+        "tokens": 683653,
+        "train_loss": 2.9359974444140833,
+        "training_peak": 1724282880,
+        "training_tps": 15828.05757573243,
+        "validation_loss": 3.1940274832564586,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "d8047d1ba0d2f159d2304c08d87cf95951a044e15d5b26f92900e455d17e6977",
+        "candidate": "a9749c01739425d2c5b91bbdddc1aa2aadc06e97aa87e24812a30d8820129b4b"
+      },
+      {
+        "decode_tps": 46.0625275735669,
+        "evaluation_peak": 578501632,
+        "exact": 0,
+        "familiar": 0,
+        "familiar_loss": 2.5905218301652533,
+        "fresh": 0,
+        "fresh_loss": 2.5515754938401876,
+        "gained": 0,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 4,
+        "qualified": false,
+        "retained": 0,
+        "round": 3,
+        "seconds": 64.84062924305908,
+        "tokens": 1025702,
+        "train_loss": 3.0059985824615834,
+        "training_peak": 1724282880,
+        "training_tps": 15810.384071096565,
+        "validation_loss": 2.576775659912749,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "69f70c0abc4ce7d6b3d68953b740074ba5a878fdccc50c98749e707eb0c048a3",
+        "candidate": "155a7eb43b5b1df5495e583e9108b8f543b4e25715a0527d49988c9956d13ed1"
+      }
+    ]
+  },
+  {
+    "seed": 4203,
+    "initial": "926eb9692309e45d2fcbe83b362e746f35f9026319898985a7aa80c127f0fbe9",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.00055
+    },
+    "checkpoint": "d8ebe2bd41f1ad074c5c3e203eead7158f466ca3601d3518e47b3ef750a7b0b6",
+    "rounds": [
+      {
+        "decode_tps": 48.48124405315154,
+        "evaluation_peak": 578562560,
+        "exact": 19,
+        "familiar": 5,
+        "familiar_loss": 1.6169995511638324,
+        "fresh": 4,
+        "fresh_loss": 1.6777563496028627,
+        "gained": 19,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 31.03874962287955,
+        "tokens": 341822,
+        "train_loss": 2.3330617526879593,
+        "training_peak": 2882371584,
+        "training_tps": 11012.75032509793,
+        "validation_loss": 1.6878658041012928,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 13,
+            "frozen": 32,
+            "fresh": 3,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "7738e7dd81361aed23abaf5ee63da1db134fadaf945ac1a346d29eed03953550",
+        "candidate": "220aba82643622d321efa09e5d42f50fb5283d7441180c862129f7e2fdd311aa"
+      },
+      {
+        "decode_tps": 76.36439772991432,
+        "evaluation_peak": 578562560,
+        "exact": 27,
+        "familiar": 4,
+        "familiar_loss": 1.1550778701777864,
+        "fresh": 3,
+        "fresh_loss": 1.1718699166736206,
+        "gained": 23,
+        "lost": 15,
+        "peak": 2851108864,
+        "protected_lost": 15,
+        "qualified": false,
+        "retained": 4,
+        "round": 2,
+        "seconds": 62.16839393181726,
+        "tokens": 683653,
+        "train_loss": 1.3411373603202512,
+        "training_peak": 2851108864,
+        "training_tps": 10980.883578610501,
+        "validation_loss": 1.1963887654656975,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 3,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "d8047d1ba0d2f159d2304c08d87cf95951a044e15d5b26f92900e455d17e6977",
+        "candidate": "302d8fe1c1441ac54058665c49a6151538d289e5f04f2b6b3924a737968bc0aa"
+      },
+      {
+        "decode_tps": 47.81267821323088,
+        "evaluation_peak": 578562560,
+        "exact": 32,
+        "familiar": 7,
+        "familiar_loss": 1.0596104295450788,
+        "fresh": 9,
+        "fresh_loss": 1.057361425972206,
+        "gained": 30,
+        "lost": 25,
+        "peak": 2848258048,
+        "protected_lost": 8,
+        "qualified": false,
+        "retained": 2,
+        "round": 3,
+        "seconds": 93.27333169570193,
+        "tokens": 1025702,
+        "train_loss": 1.1266332663537801,
+        "training_peak": 2848258048,
+        "training_tps": 10996.614190212154,
+        "validation_loss": 1.085725200656588,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 3,
+            "frozen": 35,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 4,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "69f70c0abc4ce7d6b3d68953b740074ba5a878fdccc50c98749e707eb0c048a3",
+        "candidate": "d7286be27c20992446c13a093d662fd24cea99cf4e541b7381a51ff55fa6ddc7"
+      }
+    ]
+  },
+  {
+    "seed": 4203,
+    "initial": "926eb9692309e45d2fcbe83b362e746f35f9026319898985a7aa80c127f0fbe9",
+    "depth": {
+      "forward": 2,
+      "backward": 1,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "2f1beca74bd2c8630839a70c18c4744eb9f05e12c8c9b9ef9d80bda4997d0918",
+    "rounds": [
+      {
+        "decode_tps": 53.76487900401352,
+        "evaluation_peak": 578501632,
+        "exact": 24,
+        "familiar": 7,
+        "familiar_loss": 1.8820678126242694,
+        "fresh": 5,
+        "fresh_loss": 1.9466964442960142,
+        "gained": 24,
+        "lost": 0,
+        "peak": 1724282880,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 21.244536818005145,
+        "tokens": 341822,
+        "train_loss": 2.7139566703202758,
+        "training_peak": 1724282880,
+        "training_tps": 16089.877737899158,
+        "validation_loss": 1.9595487994552039,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 6,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "7738e7dd81361aed23abaf5ee63da1db134fadaf945ac1a346d29eed03953550",
+        "candidate": "90c946d1dac55f3353f4d674f9fc9e303134cad13e54cdaca7ebb21b8e5f63d3"
+      },
+      {
+        "decode_tps": 53.61240449228389,
+        "evaluation_peak": 578501632,
+        "exact": 23,
+        "familiar": 7,
+        "familiar_loss": 1.4677693991787883,
+        "fresh": 5,
+        "fresh_loss": 1.4835417683625607,
+        "gained": 16,
+        "lost": 17,
+        "peak": 1724282880,
+        "protected_lost": 17,
+        "qualified": false,
+        "retained": 7,
+        "round": 2,
+        "seconds": 42.587829309981316,
+        "tokens": 683653,
+        "train_loss": 1.720219937577533,
+        "training_peak": 1724282880,
+        "training_tps": 16015.851356041176,
+        "validation_loss": 1.508650483174024,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 14,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "d8047d1ba0d2f159d2304c08d87cf95951a044e15d5b26f92900e455d17e6977",
+        "candidate": "0d5633a2191aaf992f0c06e81e3d95a72cb05525363c5f0daf76e6208f3c7619"
+      },
+      {
+        "decode_tps": 50.454578091280936,
+        "evaluation_peak": 578501632,
+        "exact": 24,
+        "familiar": 7,
+        "familiar_loss": 1.2015336265487606,
+        "fresh": 7,
+        "fresh_loss": 1.1975906875981654,
+        "gained": 16,
+        "lost": 15,
+        "peak": 1724282880,
+        "protected_lost": 10,
+        "qualified": false,
+        "retained": 8,
+        "round": 3,
+        "seconds": 63.884784534806386,
+        "tokens": 1025702,
+        "train_loss": 1.2987300531548884,
+        "training_peak": 1724282880,
+        "training_tps": 16060.934363109624,
+        "validation_loss": 1.2366323650039448,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 2,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 14,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "69f70c0abc4ce7d6b3d68953b740074ba5a878fdccc50c98749e707eb0c048a3",
+        "candidate": "1420d7d7bac35c70e12a15044d883a8320fa0b774f2c27a7d0d5a668dda23e8b"
+      }
+    ]
+  },
+  {
+    "seed": 4203,
+    "initial": "926eb9692309e45d2fcbe83b362e746f35f9026319898985a7aa80c127f0fbe9",
+    "depth": {
+      "forward": 2,
+      "backward": 2,
+      "physical": 8,
+      "precision": "fp32",
+      "input": "add at every pass",
+      "device": "NVIDIA GeForce RTX 3070",
+      "peak_lr": 0.0001375
+    },
+    "checkpoint": "5423bf2c44e8a91eef7ef337d71cd070c06b578cbf9f4b7194750c2df0791845",
+    "rounds": [
+      {
+        "decode_tps": 49.51581401825425,
+        "evaluation_peak": 578562560,
+        "exact": 23,
+        "familiar": 9,
+        "familiar_loss": 1.7866697979546085,
+        "fresh": 4,
+        "fresh_loss": 1.8570914728878616,
+        "gained": 23,
+        "lost": 0,
+        "peak": 2882371584,
+        "protected_lost": 0,
+        "qualified": false,
+        "retained": 0,
+        "round": 1,
+        "seconds": 30.964523969916627,
+        "tokens": 341822,
+        "train_loss": 2.592668928581534,
+        "training_peak": 2882371584,
+        "training_tps": 11039.149199648438,
+        "validation_loss": 1.8717793395166213,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 17,
+            "frozen": 32,
+            "fresh": 3,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "7738e7dd81361aed23abaf5ee63da1db134fadaf945ac1a346d29eed03953550",
+        "candidate": "94d21c0b3e71820842b9a72b56e82d3d437ecd744bd77d4836c03254427fa45f"
+      },
+      {
+        "decode_tps": 47.00912521004673,
+        "evaluation_peak": 578562560,
+        "exact": 27,
+        "familiar": 6,
+        "familiar_loss": 1.2831521518304752,
+        "fresh": 4,
+        "fresh_loss": 1.2974075863598125,
+        "gained": 17,
+        "lost": 13,
+        "peak": 2851108864,
+        "protected_lost": 13,
+        "qualified": false,
+        "retained": 10,
+        "round": 2,
+        "seconds": 62.09598886198364,
+        "tokens": 683653,
+        "train_loss": 1.55568947090809,
+        "training_peak": 2851108864,
+        "training_tps": 10980.241411225916,
+        "validation_loss": 1.3230088096647288,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 5,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 3,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "d8047d1ba0d2f159d2304c08d87cf95951a044e15d5b26f92900e455d17e6977",
+        "candidate": "0a4cfc35138f4693b17e51a22fbb725864c256f56c4454514e171de00071d7fc"
+      },
+      {
+        "decode_tps": 50.0250897616058,
+        "evaluation_peak": 578562560,
+        "exact": 29,
+        "familiar": 4,
+        "familiar_loss": 1.113684584694247,
+        "fresh": 7,
+        "fresh_loss": 1.1076701110097238,
+        "gained": 13,
+        "lost": 11,
+        "peak": 2848258048,
+        "protected_lost": 18,
+        "qualified": false,
+        "retained": 16,
+        "round": 3,
+        "seconds": 93.29347851499915,
+        "tokens": 1025702,
+        "train_loss": 1.2049322937847797,
+        "training_peak": 2848258048,
+        "training_tps": 10963.991135323222,
+        "validation_loss": 1.1407776997300605,
+        "skills": {
+          "ascii.alphabet": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.brackets": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.copy": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.count": {
+            "exact": 7,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.equal": {
+            "exact": 16,
+            "frozen": 32,
+            "fresh": 4,
+            "total": 8
+          },
+          "ascii.list_item": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.lookup": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.math": {
+            "exact": 2,
+            "frozen": 32,
+            "fresh": 1,
+            "total": 8
+          },
+          "ascii.needle": {
+            "exact": 0,
+            "frozen": 35,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.path_check": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.prefix_suffix": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.primer": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.read": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.repeat": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.revision": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.story": {
+            "exact": 1,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_box": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.tool_pair": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.variable": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.weather": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          },
+          "ascii.wildcard": {
+            "exact": 0,
+            "frozen": 32,
+            "fresh": 0,
+            "total": 8
+          }
+        },
+        "paired": "69f70c0abc4ce7d6b3d68953b740074ba5a878fdccc50c98749e707eb0c048a3",
+        "candidate": "7f08ba639d348e7f34a385979c7c08ef8723eb4571a4cb6b9a3e987a5e8b3536"
+      }
+    ]
+  }
+]
