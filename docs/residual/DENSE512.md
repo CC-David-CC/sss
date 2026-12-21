@@ -86,3 +86,9 @@ The verifier checks every optimizer counter at 65,536, the final model identity 
 ## Continuing between scheduled checks
 
 Use `python -B -m tools.residual.dense_history ARCHIVES NEW_REPORT PIN4201 PIN4202 PIN4203 --end 576 --interim` for a sealed three-seed progress report. The input pins are SHA-256 digests of the complete source manifests verified on the training host before transfer. Supported interim endpoints run from 576 through 960 every 64 rounds. All 512 earlier rows per seed, all skill scores and all five prior decisions must reproduce. No interim endpoint adds a plateau decision. At 1024 omit the interim flag. The ordinary scheduled check remains mandatory there.
+
+## Continued assessment
+
+Keep the scheduled looks at 1024 and 2048. At 1024 compare rounds 513–768 against 769–1024. At 2048 compare 1025–1536 against 1537–2048. The decision requires the one-sided upper bounds on both frozen and fresh gains to fall below one percentage point at two consecutive scheduled checks. The 512 result failed this condition, so 1024 alone cannot trigger it. With three seeds the bounds depend strongly on distributional assumptions and between-seed variation. The trigger calls for further investigation and does not establish a theoretical limit.
+
+Reports between scheduled checks use the latest published doubling as the immutable prefix. A new scheduled check uses the previous doubling. The collector rejects a skipped or changed prefix and any extra interim decision. The reporting range is separate from training allocation.

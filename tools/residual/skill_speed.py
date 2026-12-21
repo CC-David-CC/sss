@@ -11,7 +11,7 @@ from .stage_pairs import SEEDS, require, write
 
 
 def contributions(windows, timers, end):
-    require(end in range(576, 1025, 64), "Invalid end")
+    require(end in range(576, 2049, 64), "Invalid end")
     cells = {}
     for r in windows:
         key = int(r["seed"]), r["skill"]

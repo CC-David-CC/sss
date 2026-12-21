@@ -16,8 +16,17 @@ from sss.suites.ascii_school.residual_report import HASH, require
 
 def check_horizon(end, interim):
     require(
-        end in (range(576, 1024, 64) if interim else (512, 1024)), "Unexpected horizon"
+        type(end) is int
+        and type(interim) is bool
+        and end in range(512, 2049, 64)
+        and interim == (end not in (512, 1024, 2048)),
+        "Unexpected horizon",
     )
+
+
+def previous_look(end):
+    """Strict predecessor at a doubling and latest decision between doublings."""
+    return 1 << ((end - 1).bit_length() - 1)
 
 
 def verify_inputs(folder, pin, end=512, *, interim=False):
@@ -56,7 +65,7 @@ def verify_inputs(folder, pin, end=512, *, interim=False):
 
 def compare_prefix(previous, new, end=512, *, interim=False):
     check_horizon(end, interim)
-    cutoff = 512 if interim else end // 2
+    cutoff = previous_look(end)
     for name in ("rounds.csv", "skills.csv"):
         with (
             (previous / name).open(newline="") as a,
@@ -78,12 +87,15 @@ def compare_prefix(previous, new, end=512, *, interim=False):
     updated = json.loads((new / "decisions.json").read_bytes())
     if interim:
         require(
-            len(prior) == 5 and prior == updated and prior[-1]["round"] == 512,
+            len(prior) == cutoff.bit_length() - 5
+            and prior == updated
+            and prior[-1]["round"] == cutoff,
             "Interim decision changed",
         )
         return
     require(
-        len(prior) == (4 if end == 512 else 5)
+        len(prior) == cutoff.bit_length() - 5
+        and prior[-1]["round"] == cutoff
         and prior == updated[:-1]
         and updated[-1]["round"] == end,
         "Prior decision changed",
@@ -128,7 +140,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("manifests", nargs=3)
-    parser.add_argument("--end", type=int, choices=range(512, 1025, 64), default=512)
+    parser.add_argument("--end", type=int, choices=range(512, 2049, 64), default=512)
     parser.add_argument(
         "--interim",
         action="store_true",
@@ -173,7 +185,11 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.dest.parent) as tmp:
         stage = Path(tmp) / "report"
         export(document, stage)
-        prior = "benchmarks/dense256" if end == 512 else "residual/dense512"
+        prior = (
+            "benchmarks/dense256"
+            if end == 512
+            else f"residual/dense{previous_look(end)}"
+        )
         compare_prefix(
             Path(__file__).parents[2] / "docs" / prior, stage, end, interim=args.interim
         )
@@ -182,7 +198,7 @@ def main():
         os.rename(stage, args.dest)
     print(
         json.dumps(
-            {"interim": end, "last_look": 512}
+            {"interim": end, "last_look": previous_look(end)}
             if args.interim
             else document["looks"][-1]
         )

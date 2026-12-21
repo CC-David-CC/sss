@@ -70,3 +70,24 @@ class ArchiveManifest(unittest.TestCase):
             (dest / "decisions.json").write_text(json.dumps(history + [{"round": 576}]))
             with self.assertRaisesRegex(ValueError, "decision"):
                 compare_prefix(prior, dest, 576, interim=True)
+
+    def test_doubling_prefix(self):
+        from tools.residual.dense_history import check_horizon, previous_look
+
+        for n, cut in [
+            (512, 256),
+            (576, 512),
+            (960, 512),
+            (1024, 512),
+            (1088, 1024),
+            (1984, 1024),
+            (2048, 1024),
+        ]:
+            interim = n != 2 * cut
+            check_horizon(n, interim)
+            self.assertEqual(previous_look(n), cut)
+            with self.assertRaises(ValueError):
+                check_horizon(n, not interim)
+        for n in [1025, 2049, 2112, 1024.0]:
+            with self.assertRaises(ValueError):
+                check_horizon(n, True)
