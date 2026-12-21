@@ -5,7 +5,7 @@ Replay,Architecture counts,3,3,0,,"Recount active, shared and stored weights in 
 CPU,Residuals,3,3,0,,"Compare one recorded step with decoded movement, carry, byte count and restart."
 CPU,Protected projection,3,3,0,,"Check writable movement, violations and a corrupted decoder on one 30M layer."
 CPU,Repeated blocks,6,6,0,,Match logits at fixed T. Inspect saved bytes and gradient disagreement.
-CPU,Gradient pair,8,6,2,39 41,"One practice batch, two gradient vectors, five encodings and a small candidate grid."
+CPU,Gradient pair,8,8,0,,"One practice batch, two gradient vectors, five encodings and a small candidate grid."
 Probe,Digit sum,1,1,0,,Exhaust the decimal oracle and both nesting orders.
 Probe,Packed logic,3,1,2,107 114,"Check digits, individual lanes, tails and corrupt gates."
 Probe,Rule evidence,4,4,0,,Give a baseline two ambiguous observations and one distinguishing case. Check on new inputs.
