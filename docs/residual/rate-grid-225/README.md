@@ -24,3 +24,13 @@ For Q1, the fraction of previously correct frozen answers lost increased from 51
 ## Reproduction
 
 Run `python -BS -m tools.residual.grid_screen "$SEALED_GRID" new-report` with the private recovery snapshot. Only completed round-8 directories enter the screen. The importer checks the endpoint receipt, recorded checkpoint sidecar, metadata digest, lesson order, exposure, fresh IDs, initial codes within mode and reconstructed transitions. It does not reload checkpoint tensors. Later snapshots can include additional completed cells. Empty averages require the missing seeds.
+
+## Can a constant answer beat the short runs?
+
+[Practice-only shortcut](shortcut.csv) · [Generator](../../../tools/residual/skill_shortcut.py)
+
+Give the shortcut the true skill label. Always emit the most frequent complete supervised byte sequence for that skill in practice, breaking ties lexicographically. The shortcut ignores the question. On the four fresh panels for rounds 5–8 it scores 48/672, or 12/168 per round. The same panels repeat across seeds. This side information gives the shortcut an advantage. It is a diagnostic for answer frequency.
+
+Across the three Q1 seeds, the higher rate improved 74/2016 to 90/2016. Read contributed seven extra hits and primer four. Equality alone accounted for 50 of the 90 hits, close to the constant's 48 across three repeats. The early rate gain warrants checking on longer runs before using it to choose precision.
+
+Reproduce with `python -BS -m tools.residual.skill_shortcut BANK SEALED_EIGHT_ROUNDS NEW.csv`. The reference panel is seed 4201, Q1 with Q4 sums at 0.00055. No blind data enters this test.
