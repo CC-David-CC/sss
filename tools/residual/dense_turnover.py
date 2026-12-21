@@ -52,8 +52,29 @@ def transitions(panel, hits):
     }
 
 
-def report(bank, archive, doc, end, *, equality=False, persistence=False, metric=None):
-    require(end in HORIZONS, "Invalid end")
+def source_end(end, archive_end):
+    require(type(end) is int and end in HORIZONS, "Invalid end")
+    if archive_end is None:
+        return end
+    require(
+        type(archive_end) is int and archive_end in HORIZONS and archive_end >= end,
+        "Missing archive coverage",
+    )
+    return archive_end
+
+
+def report(
+    bank,
+    archive,
+    doc,
+    end,
+    *,
+    equality=False,
+    persistence=False,
+    metric=None,
+    archive_end=None,
+):
+    latest = source_end(end, archive_end)
     require(
         file_sha256(bank / "manifest.json")
         == "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
@@ -74,7 +95,7 @@ def report(bank, archive, doc, end, *, equality=False, persistence=False, metric
     require([r["seed"] for r in sources] == list(SEEDS), "Incomplete seeds")
     for source in sources:
         seed = source["seed"]
-        base = archive / f"dense-{seed}-{end}-v1"
+        base = archive / f"dense-{seed}-{latest}-v1"
         proof = base / "source.sha256"
         require(file_sha256(proof) == source["manifest"], "Wrong manifest")
         pins = {s[66:]: s[:64] for s in proof.read_text().splitlines()}
@@ -141,6 +162,11 @@ def equality_rows(seed, end, labels, history):
 
 if __name__ == "__main__":
     bank, archive, doc, end, *opts = sys.argv[1:]
+    latest = None
+    if opts[:1] == ["--archive-end"]:
+        require(len(opts) >= 2, "Missing archive end")
+        latest = int(opts[1])
+        opts = opts[2:]
     require(opts in ([], ["--equality"], ["--persistence"]), "Invalid mode")
     rows = list(
         report(
@@ -148,6 +174,7 @@ if __name__ == "__main__":
             Path(archive),
             Path(doc),
             int(end),
+            archive_end=latest,
             equality="--equality" in opts,
             persistence="--persistence" in opts,
         )

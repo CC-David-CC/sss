@@ -45,3 +45,12 @@ class Turnover(unittest.TestCase):
         self.assertEqual((r["loss"], r["loss_at_1"]), (1, 0))
         with self.assertRaises(ValueError):
             survival({1, 2}, hits[:-1])
+
+    def test_archive_coverage(self):
+        from tools.residual.dense_turnover import source_end
+
+        self.assertEqual(source_end(2112, None), 2112)
+        self.assertEqual(source_end(2112, 2304), 2304)
+        for n in (2048, 2305, False, 2304.0):
+            with self.assertRaises(ValueError):
+                source_end(2112, n)
