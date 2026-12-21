@@ -34,7 +34,7 @@ def transitions(panel, hits):
     }
 
 
-def report(bank, archive, doc, end):
+def report(bank, archive, doc, end, *, equality=False):
     require(end in HORIZONS, "Invalid end")
     require(
         file_sha256(bank / "manifest.json")
@@ -47,7 +47,8 @@ def report(bank, archive, doc, end):
         "Wrong panel",
     )
     with gzip.open(src) as f:
-        labels = {r["id"]: r["skill"] for r in map(json.loads, f)}
+        records = list(map(json.loads, f))
+    labels = {r["id"]: r["skill"] for r in records}
     require(
         len(labels) == 675 and set(labels.values()) == set(SKILLS), "Incomplete panel"
     )
@@ -80,6 +81,14 @@ def report(bank, archive, doc, end):
                     "Transition mismatch",
                 )
             history.append(h)
+        if equality:
+            equal = {
+                r["id"]: r["items"][-1]["content"][0]["text"]
+                for r in records
+                if r["skill"] == "equal"
+            }
+            yield from equality_rows(seed, end, equal, history)
+            continue
         for skill in sorted(SKILLS):
             panel = {k for k, v in labels.items() if v == skill}
             yield dict(
@@ -90,9 +99,32 @@ def report(bank, archive, doc, end):
             )
 
 
+def equality_rows(seed, end, labels, history):
+    yes = {k for k, v in labels.items() if v == "yes"}
+    no = {k for k, v in labels.items() if v == "no"}
+    require(
+        len(yes) == len(no) == 16 and len(labels) == 32 and len(history) == 65,
+        "Invalid equality panel",
+    )
+    for n, (old, h) in enumerate(itertools.pairwise(history), end - 63):
+        yield {
+            "seed": seed,
+            "round": n,
+            "yes_exact": len(yes & h),
+            "no_exact": len(no & h),
+            "yes_gain": len(yes & (h - old)),
+            "no_gain": len(no & (h - old)),
+            "yes_loss": len(yes & (old - h)),
+            "no_loss": len(no & (old - h)),
+        }
+
+
 if __name__ == "__main__":
-    bank, archive, doc, end = sys.argv[1:]
-    rows = list(report(Path(bank), Path(archive), Path(doc), int(end)))
+    bank, archive, doc, end, *opts = sys.argv[1:]
+    require(opts in ([], ["--equality"]), "Invalid mode")
+    rows = list(
+        report(Path(bank), Path(archive), Path(doc), int(end), equality=bool(opts))
+    )
     writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)

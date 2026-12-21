@@ -42,3 +42,15 @@ Lookup, path check and needle account for 141 of the 169 persistent misses. Equa
 Reproduce from the private frozen bank and sealed archives with
 `python -BS -m tools.residual.dense_turnover "$BANK" "$ARCHIVE" docs/residual/dense1024 1024`.
 The reducer verifies source digests, IDs and every round's gained, lost and retained counts before emitting aggregates.
+
+## Equality by expected label
+
+[All 192 checkpoints](equality.csv) cover rounds 961–1024. The same 16 equal and 16 unequal pairs recur at each round. The correlation is Pearson's r between the two exact counts over 64 checkpoints within a seed.
+
+| Seed | Equal exact /1024 | Unequal exact /1024 | Correlation |
+|---|---:|---:|---:|
+| 4201 | 574 | 684 | −0.578 |
+| 4202 | 545 | 548 | −0.613 |
+| 4203 | 466 | 422 | −0.730 |
+
+When equal pairs improved, unequal pairs tended to get worse. The direction of the average gap varied by seed. None of the 192 observations showed 16 correct on one side and zero on the other. Stored successes tell us which expected labels were matched. They cannot distinguish a wrong opposite label from malformed text. These dependent observations support a follow-up with paired one-character changes and raw output classification. Append `--equality` to the turnover command to reproduce the split.
