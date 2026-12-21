@@ -132,6 +132,19 @@ with sync_playwright() as p:
     )
     page.screenshot(path=proof / "dense.png")
     page.reload()
+    page.select_option("#panel", "Weight formats")
+    assert len(measure()) == 6 and measure()[4]["changed_rounds"] == 761
+    page.select_option("#period", "Round 256")
+    assert [int(r["models"]) for r in export("csv")] == [3] * 6
+    assert measure()[3]["mean_lost"] == measure()[3]["mean_gained"] == 6
+    page.reload()
+    page.select_option("#panel", "Lookup keys")
+    assert len(export("csv")) == 10 and measure()[0]["constant"] == 36
+    assert "No round-32 checkpoint" in page.inner_text("#screen")
+    page.screenshot(path=proof / "lookup.png")
+    page.select_option("#tableMode", "Paired effects")
+    page.reload()
+    assert len(measure()) == 18 and export("manifest")["rows"] == measure()
     page.select_option("#panel", "Rate and depth")
     for seed in ("4201", "4202", "4203"):
         page.select_option("#sample", seed)

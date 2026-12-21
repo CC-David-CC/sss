@@ -38,7 +38,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
+    return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,8 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Weight formats")return formatPilot();
+ if(f.panel==="Lookup keys")return lookupPilot();
  if(f.panel==="Dense learning")return densePilot();
  if(f.panel==="Rate and depth")return ratePilot();
  if(f.panel==="Recurrent sensitivity")return sensitivityPilot();
@@ -242,4 +244,34 @@ function denseEvidence(key){
  '<p>Each count sums 32 rounds. Frozen questions repeat, and fresh examples vary. Source CSV digest <code>'+esc(panel.source)+'</code></p>'+
  table(["Skill","Frozen","Fresh"],Object.entries(r.skills).map(([s,pair])=>[esc(s),pair[0]+" / "+(32*(s==="needle"?35:32)),pair[1]+" / 256"])));
  $("#evidence").scrollIntoView({block:"nearest"});
+}
+
+function lookupPilot(){
+ const {models,paired}=data.pilots.lookup;
+ const schema=r=>r.tool?"Shown":"Absent";
+ const title='<p>Each of 48 tables has six keys with distinct answer initials. Change only the question. Does the first character change, and is it right? The schema condition offers a tool description. No tool runs.</p>';
+ const warning='<p class="warn">No round-32 checkpoint for seed 4203. Only 4201 and 4202 enter the paired differences. The archived round-96 diagnostic used different treatments.</p>';
+ const link='<a href="same-table.json">All checkpoint hashes, counts and paired intervals</a>';
+ if(f.tableMode==="Paired effects"){
+  displayed=paired;
+  const label={constant:"Constant first character",all_first:"Six initials right",all_exact:"Six whole answers right",distinct:"Distinct initials",changed:"Pairs with different initials",first:"Correct initials",exact:"Whole answers",correct_p:"Correct initial probability",shift:"Target probability advantage"};
+  return title+warning+art("Round 128 minus round 32, per table",'<p>Signs show direction of change. The 95% intervals resample 48 tables with replacement, keeping both seeds together. They describe table variation conditional on these two models per round. Probability differences use the 0 to 1 scale.</p>'+
+    table(["Schema","Measure","Change","Low","High"],displayed.map(r=>[schema(r),esc(label[r.field]),fmt(r.mean,6),fmt(r.low,6),fmt(r.high,6)])))+link;
+ }
+ displayed=models;
+ return title+warning+art("Changing the answer versus getting it right",'<p>Constant counts tables with one prediction across all six requests. Changed counts the 15 possible key pairs per table where the predicted first character differs. Advantage is the probability of the correct initial minus its average probability on the other five queries.</p>'+
+  table(["Seed","Round","Schema","Constant / 48","Changed / 720","Initial / 288","Exact / 288","All six exact / 48","Correct probability","Advantage"],displayed.map(r=>[r.seed,r.round,schema(r),r.constant,r.changed,r.first,r.exact,r.all_exact,fmt(r.correct_p,5),fmt(r.shift,6)])))+link;
+}
+
+function formatPilot(){
+ const first={"All 256 rounds":1,"Final 32 rounds":225,"Round 256":256}[f.period];
+ const names={fp32:"FP32",bf16:"BF16",sym8:"Symmetric 8",sym4:"Symmetric 4",q4_k:"Q4_K",mixed_k:"Mixed K"};
+ displayed=data.pilots.formats.filter(r=>r.first===first);
+ const original=displayed[0].weight_bytes;
+ const cells=displayed.map(r=>[names[r.format],fmt(r.weight_bytes/1e6,2),fmt(100*r.weight_bytes/original,2)+"%",fmt(r.mean_exact),fmt(r.mean_lost),fmt(r.mean_gained),delta(r.mean_delta),r.changed_rounds+" / "+r.models]);
+ return '<p>The same three models are replayed through round 256. Each comparison changes the stored weights used for a single evaluation. The next update still starts from the original weights.</p>'+
+ art("Parameter payload and frozen answers",table(["Format","MB","FP32 share","Exact / 675","Lost","Gained","Change","Checkpoints changed"],cells)+
+ '<p>Lost and gained compare each conversion with FP32 at the same checkpoint. A changed checkpoint has at least one different successful answer. Mixed K uses six bits for attention and embeddings. All formats share the BF16 autocast scorer.</p>')+
+ art("Mean change in correct answers by seed",table(["Format","4201","4202","4203"],displayed.map(r=>[names[r.format],delta(r.delta_4201),delta(r.delta_4202),delta(r.delta_4203)]))+
+ '<p>These payloads exclude the optimizer and runtime buffers. Timing and training memory require a separate experiment.</p><a href="formats.csv">All 4,608 measurements and 21 skill counts per row</a>');
 }

@@ -1,6 +1,7 @@
 """Offline companion to the pinned geometry atlas, no training or web services."""
 
 import argparse
+import csv
 import json
 import shutil
 import tempfile
@@ -9,15 +10,15 @@ from pathlib import Path
 
 from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.bit_review import check_bits
+from sss.suites.ascii_school.dense_windows import windows
 from sss.suites.ascii_school.depth_review import validate
 from sss.suites.ascii_school.direction_review import directional
+from sss.suites.ascii_school.lookup_replay import review as lookup_review
 from sss.suites.ascii_school.rate_depth import summary as rate_summary
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
-
-from sss.suites.ascii_school.dense_windows import windows
 
 HERE = Path(__file__).parent
 TEMPLATES = HERE / "explorer"
@@ -69,6 +70,22 @@ def build(raw, out):
     result["pilots"]["rates"] = {"runs": rates, **rate_summary(rates)}
     dense = BASE.parent / "residual/dense512"
     result["pilots"]["dense"] = windows(dense)
+    result["pilots"]["lookup"] = lookup_review(
+        json.loads((BASE.parent / "residual/fixture-v1/same-table.json").read_bytes())
+    )
+    formats = BASE.parent / "residual/formats256"
+    require(
+        file_sha256(formats / "summary.csv")
+        == "88e9d466548dee82b19dd0b4c133767b8f13b0a5bda91170943eca547250b83c"
+        and file_sha256(formats / "formats.csv")
+        == "5f6a73cb6596477c2f7fb3150b3c95a5b086336ed0adaf6f4bf22adb1efd7d2b",
+        "Unverified formats",
+    )
+    with (formats / "summary.csv").open() as f:
+        result["pilots"]["formats"] = [
+            {k: v if k == "format" else float(v) for k, v in r.items()}
+            for r in csv.DictReader(f)
+        ]
     result["historical"] = import_history(BASE)
     result["snapshot"] = digest(
         [result["snapshot"], result["research"], result["historical"], result["pilots"]]
@@ -139,6 +156,10 @@ def build(raw, out):
             "curves.svg",
         ):
             shutil.copyfile(dense / name, work / ("dense-" + name))
+        (work / "same-table.json").write_text(
+            json.dumps(result["pilots"]["lookup"], indent=2)
+        )
+        shutil.copyfile(formats / "formats.csv", work / "formats.csv")
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {
             str(p.relative_to(work)): file_sha256(p)
