@@ -1,6 +1,6 @@
 # Speed-first triage for the 86 research categories
 
-[Complete test register](RESEARCH.md) · [Executable grouping and evidence checks](../../sss/suites/ascii_school/triage.py) · [CPU direction screens](fixture-v1/directions.json) · [Depth diagnostics](RECURRENCE.md)
+[Complete test register](RESEARCH.md) · [Executable grouping and evidence checks](../../sss/suites/ascii_school/triage.py) · [CPU direction screens](fixture-v1/directions.json) · [Depth diagnostics](RECURRENCE.md) · [Three-seed training on Tesla P4](P4.md)
 
 **Ask the least expensive question that could change our next decision.** The 86 research categories share 19 initial experiment groups. A group can share data or computation. Its members still need their own acceptance checks. No screen qualifies a model, establishes equivalence or demonstrates a plateau.
 
