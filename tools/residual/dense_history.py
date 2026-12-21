@@ -1,4 +1,4 @@
-"""Verify sealed 512-round sources and reproduce earlier dense reports before export."""
+"""Verify sealed dense sources and reproduce earlier dense reports before export."""
 
 import argparse
 import csv
@@ -14,12 +14,13 @@ from sss.suites.ascii_school.plateau import study
 from sss.suites.ascii_school.residual_report import HASH, require
 
 
-def verify_inputs(folder, pin):
+def verify_inputs(folder, pin, end=512):
     """Pin the full archived file manifest and verify every expected relative path."""
+    require(end in (512, 1024), "Unexpected horizon")
     manifest = folder / "source.sha256"
     expected = {"baseline.json", "head.json", "slot0.pt", "slot0.sha256"} | {
         f"r{r:06d}/{name}.json"
-        for r in range(1, 513)
+        for r in range(1, end + 1)
         for name in ("training", "assessment")
     }
 
@@ -47,7 +48,9 @@ def verify_inputs(folder, pin):
     require(not expected and file_sha256(manifest) == pin, "Missing or changed input")
 
 
-def compare_prefix(previous, new):
+def compare_prefix(previous, new, end=512):
+    require(end in (512, 1024), "Unexpected horizon")
+    cutoff = end // 2
     for name in ("rounds.csv", "skills.csv"):
         with (
             (previous / name).open(newline="") as a,
@@ -56,24 +59,26 @@ def compare_prefix(previous, new):
             old = csv.DictReader(a)
             current = csv.DictReader(b)
             require(old.fieldnames == current.fieldnames, "Changed metric names")
-            prefix = (r for r in current if int(r["round"]) <= 256)
+            prefix = (r for r in current if int(r["round"]) <= cutoff)
             count = 0
             for left, right in zip(old, prefix, strict=True):
                 require(left == right, "Prior study has a different history")
                 count += 1
             require(
-                count == 3 * 256 * (21 if name == "skills.csv" else 1),
+                count == 3 * cutoff * (21 if name == "skills.csv" else 1),
                 "Incomplete prefix",
             )
     prior = json.loads((previous / "decisions.json").read_bytes())
     updated = json.loads((new / "decisions.json").read_bytes())
     require(
-        len(prior) == 4 and prior == updated[:-1] and updated[-1]["round"] == 512,
+        len(prior) == (4 if end == 512 else 5)
+        and prior == updated[:-1]
+        and updated[-1]["round"] == end,
         "Prior decision changed",
     )
 
 
-def verify_packet(folder, initial, last):
+def verify_packet(folder, initial, last, end=512):
     from sss_integration.ascii_recurrent import new_model
     from sss_integration.ascii_school_cuda import identity, load_checkpoint
 
@@ -86,8 +91,8 @@ def verify_packet(folder, initial, last):
         and m["initial"] == initial
         and m["contract"]
         == json.loads((folder / "baseline.json").read_bytes())["contract"]
-        and m["round"] == 512
-        and m["step"] == 32768
+        and m["round"] == end
+        and m["step"] == 64 * end
         and m["tokens"] == last["tokens"],
         "Invalid commit boundary",
     )
@@ -100,7 +105,7 @@ def verify_packet(folder, initial, last):
     states = packet["optimizer"]["state"]
     require(
         len(states) == len(list(net.parameters()))
-        and all(float(s["step"]) == 32768 for s in states.values()),
+        and all(float(s["step"]) == 64 * end for s in states.values()),
         "Optimizer state mismatch",
     )
     return {"checkpoint": file_sha256(path), "candidate": last["candidate"]}
@@ -111,7 +116,9 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("manifests", nargs=3)
+    parser.add_argument("--end", type=int, choices=(512, 1024), default=512)
     args = parser.parse_args()
+    end = args.end
     require(
         not args.dest.exists()
         and not args.dest.resolve().is_relative_to(args.root.resolve()),
@@ -125,10 +132,10 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         views = Path(directory)
         for seed, pin in zip(seeds, args.manifests, strict=True):
-            source = args.root / f"dense-{seed}-512-v1"
-            verify_inputs(source, pin)
+            source = args.root / f"dense-{seed}-{end}-v1"
+            verify_inputs(source, pin, end)
             (views / str(seed)).symlink_to(source.resolve(), target_is_directory=True)
-        document = study(views, 512)
+        document = study(views, end)
         for seed, pin, initial, rows in zip(
             seeds,
             args.manifests,
@@ -136,15 +143,16 @@ def main():
             document["observations"],
             strict=True,
         ):
-            src = args.root / f"dense-{seed}-512-v1"
+            src = args.root / f"dense-{seed}-{end}-v1"
             outputs.append(
-                dict(seed=seed, manifest=pin, **verify_packet(src, initial, rows[-1]))
+                dict(seed=seed, manifest=pin, **verify_packet(src, initial, rows[-1], end))
             )
-            verify_inputs(src, pin)
+            verify_inputs(src, pin, end)
     with tempfile.TemporaryDirectory(dir=args.dest.parent) as tmp:
         stage = Path(tmp) / "report"
         export(document, stage)
-        compare_prefix(Path(__file__).parents[2] / "docs/benchmarks/dense256", stage)
+        prior = "benchmarks/dense256" if end == 512 else "residual/dense512"
+        compare_prefix(Path(__file__).parents[2] / "docs" / prior, stage, end)
         (stage / "sources.json").write_text(json.dumps(outputs, indent=2) + "\n")
         require(not args.dest.exists(), "Output already exists")
         os.rename(stage, args.dest)

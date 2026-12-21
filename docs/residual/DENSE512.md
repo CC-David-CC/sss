@@ -69,3 +69,16 @@ python -m tools.residual.dense_history "$ARCHIVE_ROOT" "$REPORT" \
 ```
 
 In **Fast screens → Dense learning**, a point summarizes 32 successive rounds. Click it to inspect the 21 skills. The plateau test has a different window. At round 512 it compares rounds 257–384 with 385–512 within each seed. The last checkpoint is a single observation and can be affected by the lesson mix.
+
+### Next observation at round 1,024
+
+Start each continuation in its own independent writable copy of its verified round-512 archive. Keep the published parents sealed and preserve their manifest separately. Use the same private bank, seed and adaptive command above with observation boundaries every 64 rounds through 1,024. The three seeds together require another 1,536 rounds, 98,304 updates and 3,145,728 presentations. Training and hardware timing remain pending.
+
+At the next look, compare rounds 513–768 with 769–1,024 within each seed. Keep the original uncertainty and consecutive-look rule. Preserve all five earlier decisions. For each completed seed, seal a new independent archive named `dense-SEED-1024-v1` with its own manifest covering 2,052 input files. Supply the independently recorded manifest hashes in seed order.
+
+```sh
+python3 -m tools.residual.dense_history "$ARCHIVES" "$NEW_REPORT" \
+  "$PIN_4201" "$PIN_4202" "$PIN_4203" --end 1024
+```
+
+The verifier checks every optimizer counter at 65,536, the final model identity and the complete published history through 512. Omitting the flag retains the original 512-round verification.

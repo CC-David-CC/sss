@@ -32,3 +32,23 @@ class ArchiveManifest(unittest.TestCase):
             path.chmod(0o600)
             with self.assertRaisesRegex(ValueError, "read-only"):
                 verify_inputs(base, file_sha256(path))
+
+    def test_next_look_requires_full_512_prefix(self):
+        import json
+        from tools.residual.dense_history import compare_prefix
+
+        prior = Path(__file__).resolve().parents[1] / "docs/residual/dense512"
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            for name in ("skills.csv", "rounds.csv"):
+                (dest / name).write_bytes((prior / name).read_bytes())
+            history = json.loads((prior / "decisions.json").read_bytes())
+            decisions = dest / "decisions.json"
+            decisions.write_text(json.dumps(history + [{"round": 1024}]))
+            compare_prefix(prior, dest, 1024)
+            history[-1]["round"] = 511
+            decisions.write_text(json.dumps(history + [{"round": 1024}]))
+            with self.assertRaisesRegex(ValueError, "decision"):
+                compare_prefix(prior, dest, 1024)
+            with self.assertRaisesRegex(ValueError, "horizon"):
+                compare_prefix(prior, dest, 768)
