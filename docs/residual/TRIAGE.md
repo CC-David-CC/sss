@@ -38,11 +38,11 @@ For the original 86 categories, two arms, one seed and three rounds for each of 
 
 | Work type | Categories | Evidence attached | Planned |
 |---|---:|---:|---:|
-| Replay | 11 | 10 | 1 |
+| Replay | 11 | 11 | 0 |
 | CPU | 20 | 20 | 0 |
 | Probe | 23 | 15 | 8 |
 | Paired | 28 | 10 | 18 |
 | Build | 33 | 0 | 33 |
-| Total | 115 | 55 | 60 |
+| Total | 115 | 56 | 59 |
 
-Ten groups have evidence labels for every member, six have partial coverage and twelve have no evidence labels. Prioritize the 18 groups with gaps while validating the other ten. A provisional budget of two to four hours per group with gaps plus eight to sixteen hours for verification gives 44–88 hours of work. This assumes reusable checks and available workers. It is a planning estimate and excludes extended learning curves, full implementations, scale-up and blind qualification. Reforecast after timed pilots.
+Eleven groups have evidence labels for every member, five have partial coverage and twelve have no evidence labels. Prioritize the 17 groups with gaps while validating the other eleven. A provisional budget of two to four hours per group with gaps plus eight to sixteen hours for verification gives 42–84 hours of work. This assumes reusable checks and available workers. It is a planning estimate and excludes extended learning curves, full implementations, scale-up and blind qualification. Reforecast after timed pilots.

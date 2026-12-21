@@ -24,3 +24,9 @@ Run the self-contained reference and the independent checks with Python 3.12 fro
 python -m sss.suites.ascii_school.rule_evidence
 python -m unittest sss_tests.test_ascii_rule_evidence
 ```
+
+## Category 35 · When interpolation hides a shortcut
+
+Run `python -BS -m tools.residual.mechanism` for [paired development episodes](fixture-v1/mechanism.csv). With observations at 0, 1 and 3, a linear shortcut that stores the observations verbatim reproduces and interpolates at 2 in 48/48 cases. It passes each remaining check in only 16/48 cases, exactly the linear subset. The supplied family passes 48/48 at each level.
+
+Checks cover extrapolation through 12, constant third differences, changing the slope with paired predictions, exact rule identification, applying the function twice starting at 3 and a verified 13-state finite difference explanation. The independent recurrence supplies the answers. These synthetic controls validate the scoring distinction. The archived [neural lookup interventions](binding/README.md) lack comparable rule traces and cannot receive a rule recovery score.

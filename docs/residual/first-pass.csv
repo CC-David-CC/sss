@@ -1,6 +1,6 @@
 wave,group,categories,attached,planned,planned_ids,first_check
 Replay,Batch phase,4,4,0,,Reconcile the archived cells and deliberately drop one seed.
-Replay,Skill transitions,4,3,1,35,Audit exposure and paired changes. Flag missing item-level evidence.
+Replay,Skill transitions,4,4,0,,Audit exposure and paired changes. Flag missing item-level evidence.
 Replay,Architecture counts,3,3,0,,"Recount active, shared and stored weights in the pilot. Audit timing conditions."
 CPU,Residuals,3,3,0,,"Compare one recorded step with decoded movement, carry, byte count and restart."
 CPU,Protected projection,3,3,0,,"Check writable movement, violations and a corrupted decoder on one 30M layer."
