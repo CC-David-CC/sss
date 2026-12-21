@@ -8,11 +8,12 @@ from statistics import mean
 
 from sss.suites.ascii_school import SKILLS
 
+from .dense_history import HORIZONS
 from .stage_pairs import SEEDS, require, write
 
 
 def summary(rows, end):
-    require(end in range(512, 2049, 64), "Unknown horizon")
+    require(type(end) is int and end in HORIZONS, "Unknown horizon")
     cells = defaultdict(dict)
     for r in rows:
         n = int(r["round"])

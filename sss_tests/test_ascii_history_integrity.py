@@ -82,12 +82,15 @@ class ArchiveManifest(unittest.TestCase):
             (1088, 1024),
             (1984, 1024),
             (2048, 1024),
+            (2112, 2048),
+            (4032, 2048),
+            (4096, 2048),
         ]:
             interim = n != 2 * cut
             check_horizon(n, interim)
             self.assertEqual(previous_look(n), cut)
             with self.assertRaises(ValueError):
                 check_horizon(n, not interim)
-        for n in [1025, 2049, 2112, 1024.0]:
+        for n in [1025, 2049, 4160, 1024.0]:
             with self.assertRaises(ValueError):
                 check_horizon(n, True)

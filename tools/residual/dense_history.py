@@ -13,7 +13,7 @@ from sss.suites.ascii_school.curves import export
 from sss.suites.ascii_school.plateau import study
 from sss.suites.ascii_school.residual_report import HASH, require
 
-HORIZONS = range(512, 2049, 64)
+HORIZONS = range(512, 4097, 64)
 
 
 def check_horizon(end, interim):
@@ -21,7 +21,7 @@ def check_horizon(end, interim):
         type(end) is int
         and type(interim) is bool
         and end in HORIZONS
-        and interim == (end not in (512, 1024, 2048)),
+        and interim == (end != 2 * previous_look(end)),
         "Unexpected horizon",
     )
 
@@ -142,7 +142,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("manifests", nargs=3)
-    parser.add_argument("--end", type=int, choices=range(512, 2049, 64), default=512)
+    parser.add_argument("--end", type=int, choices=HORIZONS, default=512)
     parser.add_argument(
         "--interim",
         action="store_true",

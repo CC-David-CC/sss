@@ -7,11 +7,12 @@ from pathlib import Path
 
 from sss.suites.ascii_school import SKILLS
 
+from .dense_history import HORIZONS
 from .stage_pairs import SEEDS, require, write
 
 
 def contributions(windows, timers, end):
-    require(end in range(576, 2049, 64), "Invalid end")
+    require(type(end) is int and end in HORIZONS and end > 512, "Invalid end")
     cells = {}
     for r in windows:
         key = int(r["seed"]), r["skill"]
