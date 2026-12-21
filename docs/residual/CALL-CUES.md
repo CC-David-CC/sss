@@ -45,3 +45,20 @@ Fresh panels change across trials and match across arms within trial. Frozen sco
 Arm V repeats Y with both labels visible for singles and pairs. Within a seed and step keep all supervised target bytes, masks, result order and prompt lengths identical to Y. Use the singular box template for both decisions, connecting labels with and or not. The diagnostic changes the answer instruction and also tests plural wording. This tests limited template transfer, with the connective shared between practice and probe. It cannot establish general understanding of negation.
 
 Compare against the verified Y trials after 48 updates. Primary screen requires more matched pairs for every seed. Report ordinary box, paired and overall scores plus parent hits lost separately. Older Y runs took place earlier, so avoid a throughput ranking. Use the same isolated protocol with V and a separate output root, 144 updates and approximately 2.2 GB checkpoint payload.
+
+### Outcome after explicit practice
+
+[Audited observations](call-explicit.csv) · Source `c5754a777ce716645dbd98692303d5a5f88f7b3d`
+
+Explicit practice passed the narrow decision screen in all three seeds at update 48. At update 24 V still scored zero across all seeds. A correct pair requires both next tokens to be right, given the first call. Complete transcript success remains a separate requirement.
+
+| Seed | Matched Y → V /64 | Single noun V /32 | Plural V /32 | Fresh Y → V /168 | Frozen Y → V /675 | Complete parallel transcripts Y → V /32 |
+|---|---:|---:|---:|---:|---:|---:|
+| 4201 | 0 → 40 | 19 | 21 | 123 → 123 | 504 → 504 | 30 → 32 |
+| 4202 | 0 → 16 | 15 | 1 | 122 → 122 | 500 → 500 | 31 → 31 |
+| 4203 | 0 → 3 | 0 | 3 | 99 → 92 | 390 → 371 | 32 → 11 |
+| Total | 0 → 59 | 34 | 25 | 344 → 337 | 1394 → 1375 | 93 → 74 |
+
+For exclusion prompts V predicted zero unwanted calls in 96 singular examples but 61 in 96 plural examples. On positive prompts V continued 34/96 singular and 86/96 plural. Always stopping gets all exclusions right. The joint score prevents that shortcut. Both noun forms reuse the same label pairs. Next test should balance noun form independently of the connective and preserve ordinary replay. This is insufficient evidence to promote V.
+
+The resource guard stopped seed 4203 after its first trial while inactive staging copies were being compressed on the same host. After pressure subsided, replay verified the saved state and completed the second trial. No trial was counted twice. Rebuild the CSV with `python -B -m tools.residual.call_report BANK ORIGINAL_ROOT EXPLICIT_ROOT c5754a777ce716645dbd98692303d5a5f88f7b3d`. The original control report predates the extra noun columns.
