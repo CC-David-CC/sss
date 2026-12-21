@@ -36,3 +36,16 @@ class Readout(unittest.TestCase):
         x[0, 1:] = 99
         b = next(matrices(x, labels, single=True))[0, 0]
         torch.testing.assert_close(a, b, atol=0, rtol=0)
+
+    def test_neutral(self):
+        from tools.residual.query_readout import masked, probes
+
+        group = probes()[0]
+        prompts = [d[: m.index(1)] for d, m in group]
+        refs = {masked(p) for p in prompts}
+        self.assertEqual(len(refs), 1)
+        ref = refs.pop()
+        for p in prompts:
+            self.assertEqual(len(p), len(ref))
+            self.assertEqual(p.splitlines()[1:], ref.splitlines()[1:])
+            self.assertEqual(sum(a != b for a, b in zip(p, ref, strict=True)), 2)

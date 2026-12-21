@@ -31,3 +31,16 @@ Each reader ranks six candidates from the table, with fractional credit for ties
 Run `python -B -m tools.residual.query_readout ARCHIVE 1536` with or without `--single`. Repeat for 512. CPU FP32, frozen checkpoint digests and model identities verified. The CSV files include fractional hits on each fold.
 
 [Single 512](single512.csv) · [Single 1536](single1536.csv) · [Centered 512](512.csv) · [Centered 1536](1536.csv) · [Model behavior](../binding/README.md)
+
+## One masked reference per table
+
+Replace only the two requested key characters with ?? and subtract the resulting last-prompt state at the same layer from the original. Fit and apply the reader as in single mode, including centering differences by their training-fold mean. The masked reference can be reused across requests for an identical table. It adds one forward pass on a cache miss. No inference speedup was measured.
+
+| Layer three | Single | Masked reference | Six-query centering |
+|---|---:|---:|---:|
+| Round 512 | 289/864 | 849/864 | 857/864 |
+| Round 1536 | 324/864 | 848/864 | 862/864 |
+
+At round 1536 the masked key reader scored 284, 286 and 278 of 288 per seed. Direct row and value-initial readers each scored 142/864. The key reader has access to the six candidate keys and uses the reader's learned letter and digit scores to rank them. This experiment tests whether the change in state reveals which key was requested. A parser can read that key directly from the prompt. The open research question is how to use that signal to retrieve the associated value within the network. No lookup answer scores changed.
+
+Run with `--neutral` for [round 512](neutral512.csv) and [round 1536](neutral1536.csv). These measurements reuse the development tables and the previously highlighted layer.

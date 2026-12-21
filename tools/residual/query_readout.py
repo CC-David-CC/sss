@@ -56,13 +56,21 @@ def scores(states, labels):
     return (credit(z) for z in matrices(states, labels))
 
 
+def masked(prompt):
+    marker = b"Read the value next to "
+    require(prompt.count(marker) == 1, "Ambiguous question")
+    start = prompt.index(marker) + len(marker)
+    return prompt[:start] + b"??" + prompt[start + 2 :]
+
+
 @torch.no_grad()
-def measure(net, groups, single=False):
+def measure(net, groups, single=False, neutral=False):
     for g in groups:
         oracle(g)
     pairs = [p for g in groups for p in g]
     prompts = [d[: m.index(1)] for d, m in pairs]
-    x = torch.tensor([list(p) for p in prompts])
+    references = [masked(p) for p in prompts[::6]] if neutral else []
+    x = torch.tensor([list(p) for p in prompts + references])
     keys = [p.split(b"Read the value next to ")[1][:2] for p in prompts]
     targets = {
         "letter": [k[0] for k in keys],
@@ -88,7 +96,10 @@ def measure(net, groups, single=False):
         for h in handles:
             h.remove()
     for layer, blocks in enumerate(layers, 1):
-        states = torch.cat(blocks).reshape(len(groups), 6, -1)
+        all_states = torch.cat(blocks)
+        states = all_states[: len(pairs)].reshape(len(groups), 6, -1)
+        if neutral:
+            states = states - all_states[len(pairs) :, None, :]
         fields = {
             name: list(matrices(states, torch.tensor(t).reshape(-1, 6), single=single))
             for name, t in targets.items()
@@ -107,7 +118,7 @@ def measure(net, groups, single=False):
             )
 
 
-def run(root, end, single=False):
+def run(root, end, single=False, neutral=False):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     groups = probes()
@@ -121,13 +132,20 @@ def run(root, end, single=False):
         net.eval_dtype = torch.float32
         net.load_state_dict(load_checkpoint(path)["weights"])
         require(identity(net) == p["candidate"], "Wrong model")
-        for row in measure(net, groups, single=single):
+        for row in measure(net, groups, single=single, neutral=neutral):
             yield dict(seed=s, end=end, **row)
 
 
 if __name__ == "__main__":
-    require(sys.argv[3:] in ([], ["--single"]), "Unknown mode")
-    rows = list(run(Path(sys.argv[1]), int(sys.argv[2]), bool(sys.argv[3:])))
+    require(sys.argv[3:] in ([], ["--single"], ["--neutral"]), "Unknown mode")
+    rows = list(
+        run(
+            Path(sys.argv[1]),
+            int(sys.argv[2]),
+            bool(sys.argv[3:]),
+            "--neutral" in sys.argv,
+        )
+    )
     w = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
