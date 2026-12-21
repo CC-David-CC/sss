@@ -53,3 +53,18 @@ A separate diagnostic supplies both the opening and the fixed remainder of a sin
 Seed 4201 round 1748 Weather scored 0/32 officially and on raw CPU replay. The key and opening rules both scored zero. Adding the fixed remainder recovered **11/32** complete transcripts. All first errors predicted ASCII a instead of e between positions 62 and 70 of span one. The other 21 transcripts still failed under the combined policy. Paired tools and box reading each scored 32/32 in all modes. This case was selected for failure and cannot estimate typical improvement. No live calls, model changes or grade adjustments.
 
 Event checkpoint SHA-256 `ac798fc364d7db215d4bac3e93b6c02a6dc782c06c89209e7c4de15d7a38b5bd`. Use the round 1792 archive for the same seed with the replay command above. Run `python -BS -m unittest sss_tests.test_schema_key` for boundary checks.
+
+## Round 1833 paired-tool collapse
+
+The next captured incident used the existing rules without adjustment. CPU FP32 exact matched the official scores in all three skills for seed 4201.
+
+| Skill | Official | Key only | Opening | Full envelope |
+|---|---:|---:|---:|---:|
+| Weather | 1 | 1 | 31 | 31 |
+| Paired tools | 0 | 0 | 0 | 32 |
+| Box reading | 30 | 30 | 30 | 30 |
+| Total /96 | 31 | 31 | 61 | 93 |
+
+All 31 Weather misses first diverged at byte 21 in the first supervised span. In paired calls 31 missed a quote at byte 46 and one missed a quote at byte 30. The fixed envelope recovered all 32. The remaining two box failures began in the second span. The combined rule still required the model to emit the calls and supply their values. These are conditional replay results from a failure-selected checkpoint. They cannot establish a typical 62-answer gain or improved training speed.
+
+Use the seed 4201 round 1856 archive manifest `0c5833a124142f466fa62b523da4aa684cb8b23ee728d340b15aa2567c0ef579` and event checkpoint `aa56c1bda10793523aa68b731618752c2f9250d11dda40cb9df8c53a05e5dc30`.
