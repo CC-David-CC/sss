@@ -24,7 +24,7 @@ Fork the three [sealed parents](../dense512/sources.json) separately with inheri
 
 Primary outcome is complete new groups out of 48 at update 48, paired within seed. Also compare change from the on-device baseline per 1,000 measured trial seconds, whole answers, NLL, fresh and frozen equality and remaining 20 skills. Trial time covers training and assessment through the equality score, excluding checkpoint serialization. Keep full elapsed time separate. Advance only if P improves complete groups in all three pairs and average remaining-skill fresh accuracy does not decrease versus S. This is exploratory. Never promote from this probe.
 
-Use `python -B -m sss_integration.ascii_head_screen --bank BANK --parents ARCHIVE --out NEW --seed 4201 --arms P --until 1 --revision SHA --reserved-until UNIX_SECONDS`, then the same command with --until 2 and --arms PS. Use the corresponding order and seed for the remaining pairs. Use one isolated CUDA device and a fresh private output directory for the study. Training pending.
+Use `python -B -m sss_integration.ascii_head_screen --bank BANK --parents ARCHIVE --out NEW --seed 4201 --arms P --until 1 --revision SHA --reserved-until UNIX_SECONDS`, then the same command with --until 2 and --arms PS. Use the corresponding order and seed for the remaining pairs. Use one isolated CUDA device and a fresh private output directory for the study. Training completed in the isolated study below.
 
 ### CPU preflight
 
@@ -36,3 +36,30 @@ SSS whole-answer scoring on read-only copies with FP32 evaluation. Each parent p
 | 4202 | 104 | 1 | 0.38652 |
 | 4203 | 91 | 0 | 0.23528 |
 | Total | 297/576 | 1/144 | |
+
+## GPU results at 48 updates
+
+**Neither grouping strategy demonstrated reliable equality.** P failed the prespecified rule. Keep the main curriculum unchanged. [Per-seed measurements](trials.csv) include baseline, 24 and 48 updates. The RTX 3070 baseline differs by one answer from CPU FP32. All comparisons use the paired GPU baselines.
+
+| Seed | Arm | Whole answers /192 | All four /48 | Other fresh /160 | Frozen /675 | Frozen lost | Trial seconds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 4201 | P | 108 | 0 | 115 | 497 | 29 | 11.36 |
+| 4201 | S | 104 | 0 | 116 | 498 | 28 | 11.22 |
+| 4202 | P | 108 | 0 | 116 | 490 | 28 | 11.24 |
+| 4202 | S | 107 | 1 | 116 | 490 | 29 | 11.35 |
+| 4203 | P | 96 | 0 | 85 | 348 | 96 | 11.22 |
+| 4203 | S | 96 | 0 | 85 | 348 | 95 | 11.22 |
+| Total | GPU parent | 298/576 | 1/144 | 353/480 | 1443/2025 | 0 | |
+| Total | P | 312/576 | 0/144 | 316/480 | 1335/2025 | 153 | 33.82 |
+| Total | S | 307/576 | 1/144 | 317/480 | 1336/2025 | 152 | 33.80 |
+
+Across the three runs per arm, P gained 0.414 individual diagnostic answers per trial second and S gained 0.266. Complete groups changed by −0.030 and 0 per second respectively. Diagnostic NLL fell in all six runs. Fresh questions change between checkpoints and are matched across arms at each checkpoint. Frozen losses count previously correct items missed at the endpoint. The concentrated lookup curriculum is shared by both arms. A matched ordinary-replay control is needed to attribute the common regression.
+
+Training used revision `513821dedd3dbe6d6ba97ed7233f22b52364419e`, PyTorch 2.7.1+cu118 and --ram-trials with private tmpfs staging. The first P trial resumed after its saved frozen predictions replayed exactly. Two service executions together took 137.629 seconds including initialization and saving. Desktop graphics shared the device and archive transfer overlapped later runs. Small timing differences are descriptive.
+
+Reassemble the six arm directories under ROOT and run `python -B -m tools.residual.equal_report ROOT BANK`. The reporter validates all 12 state sidecars, final weights, committed histories, paired baselines and lesson exposures. Host.train records the final target in each sequence, giving 131,360 transcript tokens for 130,208 model inputs per run. The first audit incorrectly compared transcript length with input length. Correcting that accounting reconciled every trial without retraining.
+
+Private archive manifest SHA-256 by seed, verified at source and destination before releasing RAM
+- 4201 `b2ab2afcd95cf7ec85a7df8ea6036deb93e41e30ba5abf8792f6aca3a001a535`
+- 4202 `1c80bfdb914b63054384a488c3315a2079db9c1f79fd8c8c9adc7d18bc80fc61`
+- 4203 `16d9518e380a097c6d64113a9bb0b7fc1f29a3cdba7916ca9a6a4ef6e34f950a`
