@@ -3,7 +3,6 @@ import unittest
 from pathlib import Path
 
 from sss.records import file_sha256
-
 from tools.residual.dense_history import verify_inputs
 
 
@@ -35,6 +34,7 @@ class ArchiveManifest(unittest.TestCase):
 
     def test_next_look_requires_full_512_prefix(self):
         import json
+
         from tools.residual.dense_history import compare_prefix
 
         prior = Path(__file__).resolve().parents[1] / "docs/residual/dense512"
@@ -52,3 +52,21 @@ class ArchiveManifest(unittest.TestCase):
                 compare_prefix(prior, dest, 1024)
             with self.assertRaisesRegex(ValueError, "horizon"):
                 compare_prefix(prior, dest, 768)
+
+    def test_interim_cannot_add_a_look(self):
+        import json
+
+        from tools.residual.dense_history import compare_prefix
+
+        prior = Path(__file__).resolve().parents[1] / "docs/residual/dense512"
+        compare_prefix(prior, prior, 576, interim=True)
+        with self.assertRaisesRegex(ValueError, "horizon"):
+            compare_prefix(prior, prior, 1024, interim=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            for name in ("skills.csv", "rounds.csv"):
+                (dest / name).write_bytes((prior / name).read_bytes())
+            history = json.loads((prior / "decisions.json").read_bytes())
+            (dest / "decisions.json").write_text(json.dumps(history + [{"round": 576}]))
+            with self.assertRaisesRegex(ValueError, "decision"):
+                compare_prefix(prior, dest, 576, interim=True)

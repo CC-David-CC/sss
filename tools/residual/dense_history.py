@@ -14,9 +14,15 @@ from sss.suites.ascii_school.plateau import study
 from sss.suites.ascii_school.residual_report import HASH, require
 
 
-def verify_inputs(folder, pin, end=512):
+def check_horizon(end, interim):
+    require(
+        end in (range(576, 1024, 64) if interim else (512, 1024)), "Unexpected horizon"
+    )
+
+
+def verify_inputs(folder, pin, end=512, *, interim=False):
     """Pin the full archived file manifest and verify every expected relative path."""
-    require(end in (512, 1024), "Unexpected horizon")
+    check_horizon(end, interim)
     manifest = folder / "source.sha256"
     expected = {"baseline.json", "head.json", "slot0.pt", "slot0.sha256"} | {
         f"r{r:06d}/{name}.json"
@@ -48,9 +54,9 @@ def verify_inputs(folder, pin, end=512):
     require(not expected and file_sha256(manifest) == pin, "Missing or changed input")
 
 
-def compare_prefix(previous, new, end=512):
-    require(end in (512, 1024), "Unexpected horizon")
-    cutoff = end // 2
+def compare_prefix(previous, new, end=512, *, interim=False):
+    check_horizon(end, interim)
+    cutoff = 512 if interim else end // 2
     for name in ("rounds.csv", "skills.csv"):
         with (
             (previous / name).open(newline="") as a,
@@ -70,6 +76,12 @@ def compare_prefix(previous, new, end=512):
             )
     prior = json.loads((previous / "decisions.json").read_bytes())
     updated = json.loads((new / "decisions.json").read_bytes())
+    if interim:
+        require(
+            len(prior) == 5 and prior == updated and prior[-1]["round"] == 512,
+            "Interim decision changed",
+        )
+        return
     require(
         len(prior) == (4 if end == 512 else 5)
         and prior == updated[:-1]
@@ -116,8 +128,14 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("manifests", nargs=3)
-    parser.add_argument("--end", type=int, choices=(512, 1024), default=512)
+    parser.add_argument("--end", type=int, choices=range(512, 1025, 64), default=512)
+    parser.add_argument(
+        "--interim",
+        action="store_true",
+        help="Report between scheduled looks without a new decision",
+    )
     args = parser.parse_args()
+    check_horizon(args.end, args.interim)
     end = args.end
     require(
         not args.dest.exists()
@@ -133,7 +151,7 @@ def main():
         views = Path(directory)
         for seed, pin in zip(seeds, args.manifests, strict=True):
             source = args.root / f"dense-{seed}-{end}-v1"
-            verify_inputs(source, pin, end)
+            verify_inputs(source, pin, end, interim=args.interim)
             (views / str(seed)).symlink_to(source.resolve(), target_is_directory=True)
         document = study(views, end)
         for seed, pin, initial, rows in zip(
@@ -145,18 +163,30 @@ def main():
         ):
             src = args.root / f"dense-{seed}-{end}-v1"
             outputs.append(
-                dict(seed=seed, manifest=pin, **verify_packet(src, initial, rows[-1], end))
+                dict(
+                    seed=seed,
+                    manifest=pin,
+                    **verify_packet(src, initial, rows[-1], end),
+                )
             )
-            verify_inputs(src, pin, end)
+            verify_inputs(src, pin, end, interim=args.interim)
     with tempfile.TemporaryDirectory(dir=args.dest.parent) as tmp:
         stage = Path(tmp) / "report"
         export(document, stage)
         prior = "benchmarks/dense256" if end == 512 else "residual/dense512"
-        compare_prefix(Path(__file__).parents[2] / "docs" / prior, stage, end)
+        compare_prefix(
+            Path(__file__).parents[2] / "docs" / prior, stage, end, interim=args.interim
+        )
         (stage / "sources.json").write_text(json.dumps(outputs, indent=2) + "\n")
         require(not args.dest.exists(), "Output already exists")
         os.rename(stage, args.dest)
-    print(json.dumps(document["looks"][-1]))
+    print(
+        json.dumps(
+            {"interim": end, "last_look": 512}
+            if args.interim
+            else document["looks"][-1]
+        )
+    )
 
 
 if __name__ == "__main__":

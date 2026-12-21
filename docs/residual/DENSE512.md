@@ -82,3 +82,7 @@ python3 -m tools.residual.dense_history "$ARCHIVES" "$NEW_REPORT" \
 ```
 
 The verifier checks every optimizer counter at 65,536, the final model identity and the complete published history through 512. Omitting the flag retains the original 512-round verification.
+
+## Continuing between scheduled checks
+
+Use `python -B -m tools.residual.dense_history ARCHIVES NEW_REPORT PIN4201 PIN4202 PIN4203 --end 576 --interim` for a sealed three-seed progress report. The input pins are SHA-256 digests of the complete source manifests verified on the training host before transfer. Supported interim endpoints run from 576 through 960 every 64 rounds. All 512 earlier rows per seed, all skill scores and all five prior decisions must reproduce. No interim endpoint adds a plateau decision. At 1024 omit the interim flag. The ordinary scheduled check remains mandatory there.
