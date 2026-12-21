@@ -44,3 +44,11 @@ Run `python -BS -m unittest sss_tests.test_key_parts` and `python -B -m tools.re
 No model answered all six keys correctly on any table. Seeds 4201 and 4202 completed 78 of 83 responses with correct initials. Seed 4203 completed none of 75. A correct initial may be a guess. The next diagnostic should distinguish copied distractors from early stops, other suffix errors and delimiter failures. A retrieval treatment alone could miss the latter problems.
 
 The CPU run used the existing same-table scorer. The published wrapper also adds a per-table consistency check after scoring. That additional check was tested separately and was absent from the running replay.
+
+## First error on seed 4203
+
+[Counts by schema](dense768/errors4203.jsonl) · [Scorer](../../tools/residual/lookup_errors.py)
+
+Of 576 responses, 364 started with the initial of a different row and 137 started outside the six initials. Among 75 starting correctly, 61 first failed on character two, 10 on character three, three on character four and one on character five. No answer ended prematurely. These counts combine paired schema variants. An initial match alone does not identify which row the model intended to copy.
+
+Run `python -B -m tools.residual.lookup_errors ARCHIVE_ROOT 768 4203`. The CPU replay checks the earlier first-character and whole-answer counts and stops scoring each response at the first divergence. The char field suffix is zero-based.
