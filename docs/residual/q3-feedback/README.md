@@ -9,7 +9,7 @@ In the first matched seed, FP32 correction improved the average by 4.125 fresh a
 | Direct Q3 | 57.375 | 279 | 27 | 1,429 | 266 |
 | Q3 with FP32 correction | 61.500 | 297 | 26 | 1,420 | 269 |
 
-Direct Q3 reproduced all 16 original candidate digests and hit sets. Both paths matched on conversion, first update, lessons and probes. FP32 correction preserved one fewer always-correct item. One seed gives no reliable estimate of the effect across initializations. Seed 4203 is pending. No qualification change.
+Direct Q3 reproduced all 16 original candidate digests and hit sets. Both paths matched on conversion, first update, lessons and probes. FP32 correction preserved one fewer always-correct item. One seed gives no reliable estimate of the effect across initializations. No qualification change.
 
 ## Two-round restart diagnostic
 
@@ -28,3 +28,18 @@ The mean gain was 4.17 fresh answers per panel. All three corrected arms remaine
 [Seed 4202 comparison](compare-4202-288.json) · [Timing](time4202-288.csv)
 
 Over rounds 273–288 direct Q3 averaged 52.6875 fresh hits versus 58 with correction, a gain of 5.3125. Elapsed time was 261 versus 262 seconds. The correction endpoint had 25 more frozen hits and six more always-correct items. It also lost 27 more items across all transitions, with repeated losses counted. Both trajectories remained below the Q2 parent mean of 82. The two-round frozen deficit reversed by the endpoint.
+
+## Three matched seeds
+
+[Seed 4203 comparison](compare-4203-288.json) and [timing](time4203-288.csv). Correction yielded 5.25 extra fresh answers, 19 extra endpoint hits, five extra always-correct items and 39 extra losses. It finished five seconds sooner.
+
+| Measure | Direct Q3 | FP32 carry |
+|---|---:|---:|
+| Mean fresh /168 | 54.73 | 59.63 |
+| Mean prior Q2 /168 | 86.31 | 86.31 |
+| Total wall seconds | 799 | 798 |
+| Net frozen change across seeds | −183 | −121 |
+| Lost transitions | 3996 | 4053 |
+| Always correct across seeds | 63 | 73 |
+
+The paired mean advantage of 4.90 fresh answers came at similar measured time. This is partial recovery. Both arms have negative fresh change from the prior window in every seed. The windows contain different fresh questions. For measuring useful learning per second, report each signed change alongside time and compare against continuing the parent. Dividing a loss by elapsed time alone can reward slower runs. Three seeds are exploratory.
