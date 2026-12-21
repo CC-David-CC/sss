@@ -93,11 +93,16 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--seed", type=int, required=True, choices=PARENTS)
+    p.add_argument("--query-position", action="store_true")
     args = p.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     args.output.mkdir(mode=0o700, exist_ok=False)
-    for n, pins in ((512, LATE), (256, PARENTS)):
+    if args.query_position:
+        from .ascii_query_position import measure_position
+    for n, pins in (
+        ((512, LATE),) if args.query_position else ((512, LATE), (256, PARENTS))
+    ):
         budget()
         start = time.monotonic()
         name = f"{args.seed}-{n}"
@@ -117,7 +122,7 @@ def main():
             or candidate != meta["candidate"]["candidate_sha256"]
         ):
             raise ValueError("Wrong model at observation boundary")
-        rows = measure(net)
+        rows = measure_position(net) if args.query_position else measure(net)
         if identity(net) != candidate:
             raise ValueError("Model changed")
         result = {
