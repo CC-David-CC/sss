@@ -8,17 +8,17 @@ import time
 from pathlib import Path
 
 import torch
-from sss.records import digest
-from sss.suites.ascii_school.retrieval import key_swaps
 
+from sss.records import digest
 from sss.suites.ascii_school.lookup_replay import PINS, aggregate
+from sss.suites.ascii_school.retrieval import key_swaps
 
 from .ascii_recurrent import budget, new_model, repeated
 from .ascii_residual_fixture import immutable_copy
 from .ascii_school_cuda import identity, materialize
 
 
-def oracle(group):
+def oracle(group, width=6, rotation=0):
     """Re-read keys and values independently from the generated ASCII table."""
     queries = []
     tables = set()
@@ -33,7 +33,8 @@ def oracle(group):
             len(pairs) != 6
             or query not in pairs
             or pairs[query] != data[offset:-1]
-            or len(pairs[query]) != 6
+            or len(pairs[query]) != width
+            or list(pairs)[(len(queries) - rotation) % 6] != query
         ):
             raise ValueError("Invalid table or expected value")
         queries.append(query)

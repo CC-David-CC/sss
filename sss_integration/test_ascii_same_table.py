@@ -1,6 +1,7 @@
 import unittest
 
 import torch
+
 from sss.suites.ascii_school.retrieval import key_swaps
 
 from .ascii_same_table import metrics, oracle, screen
@@ -43,3 +44,11 @@ class SameTable(unittest.TestCase):
         self.assertAlmostEqual(b["shift"], -0.2)
         c = metrics(p[:1].repeat(6, 1), target, ~correct)
         self.assertEqual((c["shift"], c["first"], c["changed"]), (0, 1, 0))
+
+    def test_displaced_rows(self):
+        from sss.suites.ascii_school.displacement import tables
+
+        for _, width, offset, group in tables():
+            self.assertTrue(oracle(group, width, offset))
+            with self.assertRaises(ValueError):
+                oracle(group, width, 3 - offset)
