@@ -1,15 +1,16 @@
 function researchMap(){
  const query=f.query.trim().toLowerCase();
  displayed=data.research.filter(r=>
+    (f.family==="All"||f.family===r.family) && (f.milestone==="All"||f.milestone===r.stage) &&
     (f.section==="All"||f.section===r.section) &&
     (f.evidenceClass==="All"||f.evidenceClass===r.evidence) &&
-    (/^[0-9]+$/.test(query)?String(r.id)===query:
+    (/^[0-9]+$/.test(query)?r.id===Number(query):
         Object.values(r).join(" ").toLowerCase().includes(query)));
  const total=displayed.length;
- const cards=displayed.map(r=>'<article class="topic"><div class="line"><span class="tag">'+esc(r.section)+'</span><span class="pill">'+esc(r.evidence)+'</span></div>'+
- '<h2>'+r.id+' · '+esc(r.category)+'</h2><p>'+esc(r.hypothesis)+'</p><b>First experiment</b><p>'+esc(r.test)+'</p><b>Decision check</b><p>'+esc(r.check)+'</p>'+
+ const cards=displayed.map(r=>'<article class="topic"><div class="line"><span class="tag">'+esc(r.family)+" · "+esc(r.stage)+'</span><span class="pill">'+esc(r.evidence)+'</span></div>'+
+ '<h2>'+r.id+' · '+esc(r.category)+'</h2><p>'+esc(r.hypothesis)+'</p><b>First experiment</b><p>'+esc(r.experiment)+'</p><b>Explorer evidence</b><p>'+esc(r.explorer)+'</p><b>Acceptance check</b><p>'+esc(r.acceptance)+'</p><details><summary>Local protocol and related studies</summary><p>'+esc(r.test)+' '+esc(r.check)+'</p><p>'+esc(r.studies||"No dedicated study specified")+'</p></details>'+
  '<small>'+esc(r.origin)+'</small><div class="connections">Related '+r.related.split(",").map(x=>trigger("goto",x,x)).join(" ")+'</div></article>');
- return '<p role="status">'+total+' of '+data.research.length+' specified categories · IDs 87–91 are reserved. Archive, CPU, P4 and RTX indicate partial evidence only. Select a related number to follow a connection.</p>'+
+ return '<p role="status">'+total+' of '+data.research.length+' categories · Nine families. Archive, CPU, P4 and RTX indicate partial evidence only. Select a related number to follow a connection.</p>'+
  (total?'<div class="topics">'+cards.join("")+'</div>':art("No matching categories","Clear the search or reset your filters."));
 }
 function archive(){
@@ -38,12 +39,13 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    if(f.panel==="Frozen loops")return select("panel","Show")+select("sample","Seed");
     if(f.panel==="Attention heads")return select("panel","Show")+select("sample","Seed")+select("headArm","Inspect arm")+select("headRound","Round, 0 is parent")+select("headPass","Pass")+select("headView","Matrix");
     return select("panel","Show")+(f.panel==="Weight formats"?select("period","Window"):f.panel==="Lookup keys"?select("tableMode","Rows"):f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Row swaps","Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
-    $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
-    return '<label>Search by number or text<input type="search" id="query" maxlength="96" value="'+esc(f.query)+'" placeholder="Try 61 or gradient"></label>'+select("section","Section")+select("evidenceClass","Evidence");
+    $("#intro").innerHTML=badge("SSS research program · nine families","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
+    return '<label>Search by number or text<input type="search" id="query" maxlength="96" value="'+esc(f.query)+'" placeholder="Try 61 or gradient"></label>'+select("family","Family")+select("milestone","Stage")+select("section","Theme")+select("evidenceClass","Evidence");
  }
  if(v==="history"){
     $("#intro").innerHTML=badge("Archived results · 94cff2d","Historical evidence","Inspect matched batch and phase effects, the precision matrix and the lookup diagnostic. No new training is included.");
@@ -60,6 +62,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Frozen loops")return frozenLoops();
  if(f.panel==="Attention heads")return attentionPilot();
  if(f.panel==="Q4 correction")return carryPilot();
  if(f.panel==="Row swaps")return rowPilot();
@@ -363,4 +366,19 @@ function attentionPilot(){
     table(["Muted head","Exact /288","Change"],muted)+'<p>The model uses eight query heads and two shared key/value groups. A similar attention pattern cannot establish that two heads have the same function.</p>')+'</div>'+
   art("Skill retention",'<details><summary>See all 21 skills for the selected model</summary><p>Transitions compare with the previous round. Round zero compares the parent with itself.</p>'+table(["Skill","Frozen","Fresh","Kept","Lost","Gained"],lines)+'</details>')+
   '<p>Exports contain the eight displayed heads, their two matrices and the selected model’s scores. <a href="attention.json">All arms and skills</a> · <a href="selectivity.json">Final source selectivity</a></p>';
+}
+
+function frozenLoops(){
+ const a=data.pilots["loop-scope"], run=a.runs.find(x=>x.seed===Number(f.sample));
+ displayed=Object.entries(run.variants).map(([key,v])=>({
+   seed:run.seed,condition:key,blocks:v.sequence.length,order:v.sequence.join(" "),
+   correct:v.answers.frozen.exact,total:675,gained:v.answers.frozen.gained,lost:v.answers.frozen.lost,
+   fresh:v.answers.fresh.exact,lookup:v.answers.lookup.exact,tps:v.tps,checkpoint:run.checkpoint,revision:a.revision
+ })).sort((x,y)=>x.blocks-y.blocks);
+ return art("Repeating a model trained for one pass",
+   '<p>All eight blocks repeat in full mode. In inner mode only blocks 3–6 repeat. Compare equal block counts before interpreting the speed difference. This replay kept every weight fixed.</p>'+
+   table(["Mode","Block calls","Exact /675","Gained","Lost","Fresh /168","Lookup /288","Tokens/s"],
+   displayed.map(x=>[esc(x.condition),x.blocks,x.correct,x.gained,x.lost,x.fresh,x.lookup,fmt(x.tps,1)])))+
+   art("Which blocks ran?",table(["Mode","Invocation order"],displayed.map(x=>[esc(x.condition),esc(x.order)]))+
+   '<p>Speed is the median of four single-stream, uncached measurements on one RTX 3070. Compare the trained loop study separately. <a href="loop-scope.json">Open all aggregate measurements</a></p>');
 }

@@ -1,0 +1,40 @@
+{
+  "schema": "sss.handoff.study.v1",
+  "study": "attention-lookup-v1",
+  "category_ids": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "mode": "dry_run",
+  "arms": {
+    "A": "token_only",
+    "B": "key",
+    "C": "value",
+    "D": "key_and_value_separate_heads",
+    "E": "learned_assignment",
+    "F": "recurrent_roles",
+    "G": "shuffled_valid_key"
+  },
+  "initial": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G"
+  ],
+  "primary_metric": "fresh_exact_whole_value",
+  "query": "predict_first_answer_token",
+  "mask": "causal_before_dropout",
+  "target": "field_mass",
+  "auxiliary_when_missing": false,
+  "lambda_selection": "development_only",
+  "oracle_visible_at_inference": false,
+  "pair_unit": "table"
+}

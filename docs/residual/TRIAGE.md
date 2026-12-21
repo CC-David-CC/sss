@@ -2,15 +2,15 @@
 
 [Complete test register](RESEARCH.md) · [Executable grouping and evidence checks](../../sss/suites/ascii_school/triage.py) · [CPU direction screens](fixture-v1/directions.json) · [Depth diagnostics](RECURRENCE.md) · [Three-seed training on Tesla P4](P4.md)
 
-**Ask the least expensive question that could change our next decision.** The 95 specified categories share 21 initial experiment groups. A group can share data or computation. Its members still need their own acceptance checks. No screen qualifies a model, establishes equivalence or demonstrates a plateau.
+**Ask the least expensive question that could change our next decision.** The 115 specified categories share 28 initial experiment groups. A group can share data or computation. Its members still need their own acceptance checks. No screen qualifies a model, establishes equivalence or demonstrates a plateau.
 
 | Order | Categories | Count | First work |
 | --- | --- | ---: | --- |
 | Replay | 1, 2, 4, 5, 6, 8, 9, 10, 11, 16, 35 | 11 | Reconcile published counts, coverage and contrasts without training. |
 | CPU | 3, 12–14, 37, 39–41, 43, 44, 46, 47, 56, 61, 65, 71–73, 83, 84 | 20 | Use shared numerical checks for gradients, updates, locks and depth. |
-| Probe | 7, 15, 20, 22–26, 30, 48, 49, 51, 52, 64, 68, 69, 77, 80, 85 | 19 | Build small oracle, replay or sensitivity checks. Require verified matches and controls. |
-| Paired | 28, 29, 32, 34, 38, 42, 45, 53, 54, 58, 63, 67, 74–76, 82, 92–98, 100 | 24 | Use short paired runs or one-block comparisons after validating the probes. |
-| Build | 17–19, 21, 27, 31, 33, 36, 50, 55, 57, 59, 60, 62, 66, 70, 78, 79, 81, 86, 99 | 21 | Implement one missing mechanism per group and check it before scaling. |
+| Probe | 7, 15, 20, 22–26, 30, 48, 49, 51, 52, 64, 68, 69, 77, 80, 85, 89, 103, 107, 114 | 23 | Build small oracle, replay or sensitivity checks. Require verified matches and controls. |
+| Paired | 28, 29, 32, 34, 38, 42, 45, 53, 54, 58, 63, 67, 74–76, 82, 87, 88, 90, 91, 92–98, 100 | 28 | Use short paired runs or one-block comparisons after validating the probes. |
+| Build | 17–19, 21, 27, 31, 33, 36, 50, 55, 57, 59, 60, 62, 66, 70, 78, 79, 81, 86, 99, 101, 102, 104–106, 108–113, 115 | 33 | Implement one missing mechanism per group and check it before scaling. |
 
 ## What 20% through 80% mean here
 

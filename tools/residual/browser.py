@@ -81,7 +81,7 @@ with sync_playwright() as p:
     assert len(export("csv")) == 18
     assert all(r["status"] == "pending" for r in measure())
     page.click("[data-view=triage]")
-    assert len(export("csv")) == 95
+    assert len(export("csv")) == 115
     page.select_option("#wave", "CPU")
     assert len(measure()) == 20
     page.select_option("#gate", "80")
@@ -91,6 +91,13 @@ with sync_playwright() as p:
     assert measure()[0]["id"] == 61
     page.click("#reset")
     page.click("[data-view=triage]")
+    page.select_option("#panel", "Frozen loops")
+    assert len(measure()) == 10 and len(export("csv")) == 10
+    assert {x["correct"] for x in measure() if x["blocks"] == 8} == {519}
+    assert (
+        next(x["order"] for x in measure() if x["condition"] == "inner2")
+        == "1 2 3 4 5 6 3 4 5 6 7 8"
+    )
     page.select_option("#panel", "Attention heads")
     assert len(measure()) == 8 and len(export("csv")) == 8
     assert all(
@@ -250,10 +257,23 @@ with sync_playwright() as p:
     page.select_option("#archivePanel", "Lookup")
     assert export("csv")[1]["constant"] == "255" or measure()[0]["constant"] == 255
     page.click("[data-view=map]")
-    assert len(export("csv")) == 95
+    assert len(export("csv")) == 115
     page.fill("#query", "100")
     assert len(measure()) == 1 and measure()[0]["id"] == 100
-    page.fill("#query", "89")
+    page.fill("#query", "089")
+    assert len(measure()) == 1 and measure()[0]["category"] == "Digit sum"
+    page.fill("#query", "")
+    page.select_option("#family", "Compiled neural circuits")
+    assert len(measure()) == 15 and len(export("csv")) == 15
+    page.select_option("#milestone", "I")
+    page.reload()
+    assert len(measure()) == 15 and all(x["stage"] == "I" for x in measure())
+    page.select_option("#milestone", "B")
+    assert not measure()
+    page.click("#reset")
+    page.fill("#query", "115")
+    assert measure()[0]["id"] == 115 and "overlap" in page.inner_text("#screen")
+    page.fill("#query", "116")
     assert not measure()
     page.fill("#query", "61")
     assert len(measure()) == 1 and "Immutable bit-level" in page.inner_text("#screen")
@@ -267,7 +287,7 @@ with sync_playwright() as p:
     assert page.is_disabled("#csv") and not page.locator("img").count()
     page.click("#reset")
     page.select_option("#section", "Agency")
-    assert len(measure()) == 10
+    assert len(measure()) == 12
     page.click("#reset")
     page.fill("#query", "recurrent")
     page.screenshot(path=proof / "map.png")

@@ -77,6 +77,10 @@ def build(raw, out):
     )
     for kind, pin in (
         (
+            "loop-scope",
+            "9ad984a7407c8ba0fff336f3139180afeae98b8a25f43306943f67d60f44e7c1",
+        ),
+        (
             "attention",
             "da4b0f5a8015125ac16e50d37bf2f837a7eb4034ef9e3c17c1aa740fee788045",
         ),
@@ -195,7 +199,13 @@ def build(raw, out):
         (work / "same-table.json").write_text(
             json.dumps(result["pilots"]["lookup"], indent=2)
         )
-        for kind in ("correction", "displacement", "attention", "selectivity"):
+        for kind in (
+            "correction",
+            "displacement",
+            "attention",
+            "selectivity",
+            "loop-scope",
+        ):
             shutil.copyfile(
                 BASE.parent / f"residual/fixture-v1/{kind}.json", work / f"{kind}.json"
             )

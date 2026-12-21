@@ -1,0 +1,52 @@
+{
+  "schema": "sss.handoff.study.v1",
+  "study": "compiled-digit-sum-v1",
+  "category_ids": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "mode": "dry_run",
+  "reference": "reference/sss_lop3.cu",
+  "truth_table_order": "4*a+2*b+c",
+  "immediates": {
+    "sum": "0x96",
+    "carry": "0xE8"
+  },
+  "packed_word_lanes": 32,
+  "input_planes": 16,
+  "output_planes": 6,
+  "domain_inclusive": [
+    0,
+    9999
+  ],
+  "extra_batch_tests": [
+    1,
+    31,
+    32,
+    33
+  ],
+  "targets": [
+    "sm_89",
+    "sm_120"
+  ],
+  "scopes": [
+    "prepacked_kernel",
+    "persistent_chain",
+    "end_to_end"
+  ],
+  "last_test": "owned_isolated_pair_only",
+  "gpu_evidence": "pending"
+}

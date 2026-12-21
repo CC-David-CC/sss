@@ -1,0 +1,1037 @@
+[
+  {
+    "id": 1,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Learning dynamics",
+    "experiment": "Resolve optimizer, clipping, decay, momentum, rate bounds, waveform, phase, period, duty, warmup, cooldown, restarts and feedback.",
+    "explorer": "Replay fixed and alternating schedules. Overlay requested rate, actual rate, update norm and loss.",
+    "acceptance": "Reconstruct all logged steps, scheduled totals and phase across resume."
+  },
+  {
+    "id": 2,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Batch dynamics",
+    "experiment": "Track microbatches, accumulation, variable batch, ordering, composition, gradient agreement, weighting and update frequency.",
+    "explorer": "Complete the 32/32 and 48/16 by fixed, low-first and high-first grid. Show per-step supervised tokens and paired effects.",
+    "acceptance": "Verify sample IDs, token denominators and step counts. Distinguish batch boundaries from phase."
+  },
+  {
+    "id": 3,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Numerical representation",
+    "experiment": "Register weight, compute, backward, gradient, moments, master, residual, scales, groups, rounding and timing by tensor and stage.",
+    "explorer": "R1–R4 residual dashboard, followed by mixed precision.",
+    "acceptance": "Packed bytes, arithmetic and restart tests pass. Flag emulation."
+  },
+  {
+    "id": 4,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Model geometry",
+    "experiment": "Resolve depth, residual and FFN widths, head layout, KV heads, embeddings, vocabulary, sharing, skips, norms and activations.",
+    "explorer": "Compare flat, widening, narrowing, middle-wide, middle-thin, wave, stepped, staggered and periodic profiles. Plot actual widths, counts and compute.",
+    "acceptance": "Begin with FFN widths and a fixed residual stream. Report rounding and budget deviation. Treat residual-width projections as a separate study."
+  },
+  {
+    "id": 5,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Sparsity and MoE",
+    "experiment": "Record expert counts, active/shared widths, routing, noise, temperature, balancing, capacity, depth placement, precision and optimizer policy.",
+    "explorer": "Compare dense and sparse models at declared active-compute or storage budgets. Show layer-by-expert loads, drops and specialization.",
+    "acceptance": "Reconcile routed, shared, rejected and processed assignments against actual tokens."
+  },
+  {
+    "id": 6,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Curriculum and data",
+    "experiment": "Version skill mix, uniqueness, repetition, difficulty, ordering, focus, replay, spacing, interleaving, contrasts, negatives, composition, context, distractors, answer length and representation.",
+    "explorer": "Fixed versus adaptive curriculum with common evaluation. Show exposure and transfer by skill.",
+    "acceptance": "Detect overlap by generated instance and template family. Preserve intentional repetition and label it."
+  },
+  {
+    "id": 7,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Attention and memory",
+    "experiment": "Configure full, local, global, linear, recurrent and hybrid mechanisms, positions, cache sharing, precision and compression.",
+    "explorer": "Sweep retrieval distance at fixed task difficulty. Plot exact accuracy and memory versus distance.",
+    "acceptance": "Test causal masking, reset between examples and cache equivalence where expected."
+  },
+  {
+    "id": 8,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Hardware execution",
+    "experiment": "Track residency, recomputation, fusion, alignment, layout, unpacking, optimizer placement, parallelism, communication, prefetch and inference decoding.",
+    "explorer": "Compare resident, recomputed and streamed execution. Plot peak by device and throughput.",
+    "acceptance": "Match numerical outputs within specified tolerances. Separate training from inference and concurrent from isolated timings."
+  },
+  {
+    "id": 9,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Measurement",
+    "experiment": "Standardize quality, generalization, retention, resource, energy, stability, quantization, routing and reliability metrics.",
+    "explorer": "Common metric dictionary and drill-down to numerator, denominator, units and coverage.",
+    "acceptance": "Reproduce a published matrix row from raw records. Missing energy is unknown, never zero."
+  },
+  {
+    "id": 10,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Experimental design",
+    "experiment": "Generate valid contrasts, blocked factorial studies, sensitivity screens, response surfaces, Pareto sets, replications, scaling and sealed tests.",
+    "explorer": "Display coverage, comparison eligibility and effects by seed.",
+    "acceptance": "Recover a known synthetic interaction, reject confounded single-factor labels and keep blind data closed."
+  },
+  {
+    "id": 11,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Knowledge dynamics",
+    "experiment": "Track acquisition, consolidation, forgetting, recovery, relearning, transfer, interference, calibration and skill inequality.",
+    "explorer": "Item transition timeline, transfer matrix, Lorenz curve and Gini with declared skill weights.",
+    "acceptance": "Reconcile always-correct, retained, lost and gained on common item IDs. Handle never-learned items and zero totals explicitly."
+  },
+  {
+    "id": 12,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Parameter dynamics",
+    "experiment": "Sample displacement, update ratios, gradients, sign changes, activity, concentration, sensitivity, effective rank and noise.",
+    "explorer": "Layer heatmap beside skill outcomes and correction loss.",
+    "acceptance": "Compare sampled summaries with an exact tiny model. Measure observer overhead and avoid full production tensor dumps."
+  },
+  {
+    "id": 13,
+    "family": "Foundations",
+    "stage": "A",
+    "category": "Quantization dynamics",
+    "experiment": "Capture carry, scale drift, code changes, clipping, stochastic rounding, threshold crossings and cancellation.",
+    "explorer": "Link R3 trace to R4 per-layer distributions.",
+    "acceptance": "Distinguish a changed code from a changed decoded weight and verify conservation."
+  },
+  {
+    "id": 14,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Learning topology",
+    "experiment": "Express sequential, repeated, alternating, hierarchical, parallel, skip, conditional, shared and growing graphs.",
+    "explorer": "Compare repeated versus distinct blocks. Show execution graph, unique weights, distinct active weights and repeated applications.",
+    "acceptance": "Verify shared storage identity, layer invocation counts and separate recurrent state where required."
+  },
+  {
+    "id": 15,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Training lifecycle",
+    "experiment": "Represent initialization, acquisition, expansion, composition, consolidation, refinement, maintenance and recovery as recorded stages.",
+    "explorer": "Compare a fixed policy with a predefined stage transition. Align curves by tokens and stage.",
+    "acceptance": "Resume on both sides of a boundary without replaying a transition. No future evaluation leakage."
+  },
+  {
+    "id": 16,
+    "family": "Foundations",
+    "stage": "B",
+    "category": "Mechanistic capability testing",
+    "experiment": "Build controlled key, value, row, distractor, symbol, position, table-size and query-location probes.",
+    "explorer": "Display same-table answers, correct-character probability, exact value and invariance or sensitivity by intervention.",
+    "acceptance": "Validate expected outputs with an oracle. Use unique initials for first-character tests. Distinguish changed output from correct response."
+  },
+  {
+    "id": 17,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Alternative mathematical representations",
+    "experiment": "Compare dense, Boolean, fixed-point, finite-field polynomial and lookup-table models on identical tiny ASCII transformations.",
+    "explorer": "Accuracy, bytes and operation counts per representation.",
+    "acceptance": "Exhaustively check the small arithmetic domain, including overflow and invalid inputs."
+  },
+  {
+    "id": 18,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Frequency-domain neural networks",
+    "experiment": "Compare a causal token baseline with spectral hidden layers on interleaved periodic sequences.",
+    "explorer": "Error by period, gap and frequency band.",
+    "acceptance": "Changing a future token cannot change an earlier prediction."
+  },
+  {
+    "id": 19,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Wave-mechanical neural networks",
+    "experiment": "Compare real, orthogonal and complex unitary recurrence on delayed recall.",
+    "explorer": "Norm drift, phase perturbation and accuracy by delay.",
+    "acceptance": "Count real degrees of freedom. Verify the promised norm behavior numerically."
+  },
+  {
+    "id": 20,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Neural networks as dynamical systems",
+    "experiment": "Compare fixed, learned and input-conditioned state-space updates with and without persistent state.",
+    "explorer": "Impulse response, settling time, gain and state recovery.",
+    "acceptance": "Reproduce an analytic linear reference and detect state leakage across independent windows."
+  },
+  {
+    "id": 21,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Learning without conventional backpropagation",
+    "experiment": "Compare local Hebbian, forward-only and gradient-trained tiny models.",
+    "explorer": "Accuracy by feedback distance, storage and time.",
+    "acceptance": "Instrument update dependencies and fail any local-only arm receiving global gradient information."
+  },
+  {
+    "id": 22,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Analog and physically constrained learning",
+    "experiment": "Inject controlled drift, delay, leakage, noise, saturation and asymmetric writes one at a time.",
+    "explorer": "Error and write count versus perturbation.",
+    "acceptance": "Zero perturbation reproduces the digital control. Label results as simulated."
+  },
+  {
+    "id": 23,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Structure discovery and adaptive recompression",
+    "experiment": "Compare lookup storage with a compact rule plus exceptions when new cases arrive.",
+    "explorer": "Encoded bytes, exception growth, recompression cost and extrapolation.",
+    "acceptance": "Count the decoder and exceptions. Validate on unseen inputs. Label description length as a proxy."
+  },
+  {
+    "id": 24,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Germ equivalence and rare-rule discovery",
+    "experiment": "Present two generators indistinguishable on a small observed set, then a disambiguating example.",
+    "explorer": "Predictions before and after new evidence over the unseen domain.",
+    "acceptance": "Verify initial agreement and later divergence with an independent oracle."
+  },
+  {
+    "id": 25,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Falsified universes and lazy hypothesis elimination",
+    "experiment": "Compare eager and lazy branches over a finite set of candidate rules.",
+    "explorer": "Surviving rules, eliminations, memory shared and work avoided.",
+    "acceptance": "Match exhaustive survivors after every example and preserve the true candidate on a noiseless fixture."
+  },
+  {
+    "id": 26,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Geometry-aware initialization",
+    "experiment": "Compare random, orthogonal, PCA and cluster initialization using training-only normalized activations.",
+    "explorer": "Activation coverage, dead units and time to target including setup.",
+    "acceptance": "Verify fit split, comparable scales and held-out transfer."
+  },
+  {
+    "id": 27,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Nonuniform and self-organizing neural geometry",
+    "experiment": "Compare static, local, rewired, growing and pruned graphs under declared costs.",
+    "explorer": "Topology history, communication distance, active count and transfer.",
+    "acceptance": "Reconstruct each edit and check budgets, connectivity and optimizer state after resume."
+  },
+  {
+    "id": 28,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Reversible computation",
+    "experiment": "Compare saved activations, checkpoint recomputation and reversible blocks at multiple precisions.",
+    "explorer": "Reconstruction error, gradient error, peak bytes and extra work.",
+    "acceptance": "Check inverse and gradient agreement against an ordinary tiny block."
+  },
+  {
+    "id": 29,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Compressed computation",
+    "experiment": "Compare dense, packed, codebook and procedural representations with bounded on-device decoding.",
+    "explorer": "Serialized versus resident bytes, data traffic and latency.",
+    "acceptance": "Detect hidden dense copies and distinguish emulation from a packed kernel."
+  },
+  {
+    "id": 30,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Bayesian and alternative next-token prediction",
+    "experiment": "Fit n-gram, variable-order Markov and Bayesian predictors on the same ASCII stream.",
+    "explorer": "Per-skill loss, calibrated probability and exact answer cost.",
+    "acceptance": "Use identical causal histories and require normalized probabilities and an unseen-context rule."
+  },
+  {
+    "id": 31,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Future-state prediction and bicameral models",
+    "experiment": "Compare next-token prediction with proposed future states and a verifier.",
+    "explorer": "Candidate recall, verification gain, additional passes and cost.",
+    "acceptance": "Prohibit gold futures at inference. Separate supplied goals from predicted goals."
+  },
+  {
+    "id": 32,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Sleep, dreaming and offline consolidation",
+    "experiment": "Compare uninterrupted practice, ordinary replay, failure replay and independently verified generated exercises.",
+    "explorer": "Newly gained and retained answers per matched budget, rejection counts.",
+    "acceptance": "Prevent unverified or held-out generated items from entering training. Charge generation and checking."
+  },
+  {
+    "id": 33,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Observer-dependent and lazily evaluated worlds",
+    "experiment": "Compare eager and demand-driven simulation under the same seeded trace.",
+    "explorer": "Observed state, recomputation, memory and counterfactual consistency.",
+    "acceptance": "Equivalent simulators agree under reordered observations. Mark genuinely different world rules separately."
+  },
+  {
+    "id": 34,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Committor functions and learning trajectories",
+    "experiment": "Fork sealed checkpoints under independent future randomness with predefined success, failure and time limits.",
+    "explorer": "Probability of success before failure by horizon, uncertainty and unresolved runs.",
+    "acceptance": "Distinguish unresolved, failed and censored trials. Never treat correlated siblings as independent training parents."
+  },
+  {
+    "id": 35,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Mechanistic understanding versus correct answers",
+    "experiment": "Probe interpolation, extrapolation, invariants, interventions and equivalent rule execution.",
+    "explorer": "Capability profile beside whole-answer accuracy.",
+    "acceptance": "Require independently executable evidence for each claimed level."
+  },
+  {
+    "id": 36,
+    "family": "Alternative models",
+    "stage": "G",
+    "category": "Goal-directed information processing",
+    "experiment": "Interrupt a symbolic gridworld task and vary goal memory, shared state and planning.",
+    "explorer": "Recovery, calibration, delayed success and resource use.",
+    "acceptance": "Verify intervention effects against controls. Restrict conclusions to measured behavior."
+  },
+  {
+    "id": 37,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Optimizer architecture",
+    "experiment": "Compare AdamW, hybrid Muon and low-state alternatives after R4.",
+    "explorer": "Quality versus time, state bytes, update scale and carry.",
+    "acceptance": "Give equal tuning budgets and identify all fallback parameter groups and state resets."
+  },
+  {
+    "id": 38,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Full-dataset geometric optimization",
+    "experiment": "Compare minibatch and exact aggregate directions over a fixed training population.",
+    "explorer": "Coverage, direction agreement and loss per full pass.",
+    "acceptance": "Match streamed and materialized reductions on a small set including uneven token counts."
+  },
+  {
+    "id": 39,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Gradient conflict and projection",
+    "experiment": "Compare mean gradient, pairwise projection and joint per-skill constraints.",
+    "explorer": "Gradient similarity matrix, feasible directions and observed harm.",
+    "acceptance": "Reproduce analytic opposing and orthogonal examples including the no-common-descent case."
+  },
+  {
+    "id": 40,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Candidate future evaluation",
+    "experiment": "Evaluate distinct signed directions and step lengths from one snapshot.",
+    "explorer": "Predicted and measured loss per candidate including the zero step.",
+    "acceptance": "No rejected candidate alters parameters, moments, carry or random state."
+  },
+  {
+    "id": 41,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Multidimensional subspace optimization",
+    "experiment": "Search within a basis of skill, history and optimizer directions.",
+    "explorer": "Rank, trust radius, predicted versus realized gain per evaluation.",
+    "acceptance": "Check basis orthogonality, remove duplicate vectors and verify the norm constraint."
+  },
+  {
+    "id": 42,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Curvature and second-order learning",
+    "experiment": "Compare exact tiny Hessians, curvature-vector products, projected curvature and a quasi-Newton control.",
+    "explorer": "Spectrum, solve residual, negative curvature and memory.",
+    "acceptance": "Match analytic quadratics and finite differences on a smooth reference."
+  },
+  {
+    "id": 43,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Per-example gradient geometry",
+    "experiment": "Compute a streamed Gram matrix and group examples by agreement.",
+    "explorer": "Example clusters, cross-skill conflicts and correlation with observed losses.",
+    "acceptance": "Verify symmetry, diagonal norms and the aggregate gradient against dense calculation."
+  },
+  {
+    "id": 44,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Loss landscape exploration",
+    "experiment": "Sample a normalized two-direction plane through one checkpoint.",
+    "explorer": "Linked contour and surface views of train loss, protected regressions and selected step.",
+    "acceptance": "Reproduce the center value, axes and orientation. Never optimize against the displayed validation surface."
+  },
+  {
+    "id": 45,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Parallel optimization trajectories",
+    "experiment": "Fork matched parents into independently seeded optimization paths.",
+    "explorer": "Divergence, successes, failures and time to threshold.",
+    "acceptance": "Verify private state and equal budgets. Count unsuccessful runs."
+  },
+  {
+    "id": 46,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Constrained knowledge-preserving updates",
+    "experiment": "Constrain practice replay degradation, then test transfer on independent probes.",
+    "explorer": "Constraint slack, rejected steps and held-out regressions.",
+    "acceptance": "Recheck actual committed precision. Report stalls and distinguish replay guarantees from generalization."
+  },
+  {
+    "id": 47,
+    "family": "Optimization",
+    "stage": "C",
+    "category": "Gradient information compression",
+    "experiment": "Compress per-item gradients or the basis over the same source vectors.",
+    "explorer": "Neighbor agreement, direction error, effective bytes and step quality.",
+    "acceptance": "Include metadata costs and compare a decoded full-precision reference."
+  },
+  {
+    "id": 48,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Principal subspace learning",
+    "experiment": "Fit skill-specific activation and update bases on practice examples.",
+    "explorer": "Eigenspectra, overlap and effect of removal versus random subspaces.",
+    "acceptance": "Check train-only fits and correct vector space for each projector."
+  },
+  {
+    "id": 49,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "PCA-directed JVP",
+    "experiment": "Compare principal, random and coordinate probes with reverse-mode gradients.",
+    "explorer": "Directional accuracy and gain per probe.",
+    "acceptance": "Compare a Jacobian-vector product with central differences and exact directional derivatives."
+  },
+  {
+    "id": 50,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Direct weight synthesis",
+    "experiment": "Hand-write a recurrent controller and the three-output classifier.",
+    "explorer": "Editable rows, state traces and exact output scores.",
+    "acceptance": "Exhaustively match the declared finite input and command set without any optimizer step."
+  },
+  {
+    "id": 51,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Weight observability",
+    "experiment": "Infer which internal parameters or states are distinguishable from chosen probes.",
+    "explorer": "Response signatures, ambiguity classes and sensitivity rank.",
+    "acceptance": "Include distinct weight settings with identical observed behavior. Report unresolved equivalence."
+  },
+  {
+    "id": 52,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Weight controllability",
+    "experiment": "Target a behavioral change under a bounded edit to allowed coordinates.",
+    "explorer": "Predicted versus realized displacement and unintended effects.",
+    "acceptance": "Include an unreachable target and record the residual error."
+  },
+  {
+    "id": 53,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Precision superposition",
+    "experiment": "Evaluate nested 2-, 4- and 8-bit views of one fixed code tensor.",
+    "explorer": "Per-view score and prediction matrix.",
+    "acceptance": "Verify all three animal winners from section 7 without switching the input or storage."
+  },
+  {
+    "id": 54,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Bit-plane specialization",
+    "experiment": "Remove or permute one significance plane at a time under fixed scaling.",
+    "explorer": "Per-skill loss by bit position and layer.",
+    "acceptance": "Compare with matched random removals and restore baseline exactly."
+  },
+  {
+    "id": 55,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Context-directed precision",
+    "experiment": "Compare fixed precision, explicit gates and attention-conditioned refinements.",
+    "explorer": "Gate activity by token, skill, pass and compute.",
+    "acceptance": "Check causal context, closed-gate outputs and actual skipped computation."
+  },
+  {
+    "id": 56,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Protected weight editing",
+    "experiment": "Change writable suffixes or project into permitted edit directions.",
+    "explorer": "Before/after scores and protected differences.",
+    "acceptance": "Exhaust the 16 suffixes in the byte fixture. Test a forbidden edit and exact rollback."
+  },
+  {
+    "id": 57,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Recurrent precision refinement",
+    "experiment": "Compare coarse-first, fine-first and constant precision under matched budgets.",
+    "explorer": "Accuracy and correction by pass with cumulative bit operations.",
+    "acceptance": "Reconstruct the effective weight at each invocation and count any repeated work."
+  },
+  {
+    "id": 58,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Learned credit assignment",
+    "experiment": "Train a gate to select update subspaces against dense and random masks.",
+    "explorer": "Active paths, gradient coverage, skill gains and collateral loss.",
+    "acceptance": "Verify inactive state cannot drift and distinguish routing effects from step magnitude."
+  },
+  {
+    "id": 59,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Compositional weight systems",
+    "experiment": "Connect two independently validated controllers using a defined state representation.",
+    "explorer": "Module traces, interface errors and final answers.",
+    "acceptance": "Check each module and the combined transition table against independent oracles."
+  },
+  {
+    "id": 60,
+    "family": "Weight analysis",
+    "stage": "F",
+    "category": "Direct behavioral compilation",
+    "experiment": "Compile a small declarative truth table or finite-state rule into weights.",
+    "explorer": "Source rule, generated weights, bytes, latency and mismatches.",
+    "acceptance": "Compare every in-domain transition to an independent interpreter. Reject unsupported specifications."
+  },
+  {
+    "id": 61,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Immutable bit-level weight protection",
+    "experiment": "Lock prefixes and metadata through training, saving, repacking and resume.",
+    "explorer": "Bit differences, illegal proposals and committed violations.",
+    "acceptance": "Require zero violations under momentum, decay, overflow, gain changes and restarts."
+  },
+  {
+    "id": 62,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Direct neural circuit compilation",
+    "experiment": "Compile tiny counters, comparators and register operations as protected weights.",
+    "explorer": "Truth tables, state traces and resource cost.",
+    "acceptance": "Verify every legal transition and explicitly define overflow behavior."
+  },
+  {
+    "id": 63,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Progressive knowledge crystallization",
+    "experiment": "Lock bits after verified practice milestones and compare with static and random schedules.",
+    "explorer": "Capacity remaining versus retention and subsequent acquisition.",
+    "acceptance": "Log every irreversible-in-run transition and reproduce its timing across resume."
+  },
+  {
+    "id": 64,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Per-bit causal sensitivity",
+    "experiment": "Screen with derivatives then intervene on selected and randomly sampled bits.",
+    "explorer": "Estimated versus measured damage by skill and bit.",
+    "acceptance": "Restore pristine state before each perturbation and report sampled coverage."
+  },
+  {
+    "id": 65,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Protected computational interfaces",
+    "experiment": "Vary the learned encoder or decoder around a fixed circuit.",
+    "explorer": "Separate input, circuit, output and end-to-end correctness.",
+    "acceptance": "Include a broken-interface control that preserves every locked byte."
+  },
+  {
+    "id": 66,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Learned routing to immutable capabilities",
+    "experiment": "Train a selector over frozen arithmetic and lookup operators.",
+    "explorer": "Route accuracy, missed invocations, oracle-route score and total quality.",
+    "acceptance": "Forced routes isolate circuit failures from selector errors."
+  },
+  {
+    "id": 67,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Dynamic allocation of writable precision",
+    "experiment": "Allocate writable bits using observed sensitivity under a fixed total budget.",
+    "explorer": "Allocation history, actual writable capacity and quality per byte.",
+    "acceptance": "Check budget totals, lawful transitions and no silent unlock of prior commitments."
+  },
+  {
+    "id": 68,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Verified behavior preservation",
+    "experiment": "Replay protected public fixtures before and after edits and after reload.",
+    "explorer": "Changed outputs and protected regression counts by interface and horizon.",
+    "acceptance": "Distinguish exhaustive finite guarantees from sampled evidence. Keep protected evaluation items out of optimization."
+  },
+  {
+    "id": 69,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Bit-level knowledge interference",
+    "experiment": "Compare shared and separate writable fields on sequential tasks.",
+    "explorer": "Cross-skill damage per field and old-skill recovery after rollback.",
+    "acceptance": "Match writable budgets and identify scale changes independently."
+  },
+  {
+    "id": 70,
+    "family": "Protected computation",
+    "stage": "F",
+    "category": "Hybrid programmed and learned intelligence",
+    "experiment": "Compare learned-only, fixed-only and mixed controllers on composed instructions.",
+    "explorer": "Capability by component, storage, time and routing errors.",
+    "acceptance": "Ablate each component and evaluate unseen combinations at declared resource budgets."
+  },
+  {
+    "id": 71,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Recurrent depth",
+    "experiment": "Vary traversals with one shared block stack and fixed inputs.",
+    "explorer": "Unique parameters versus executed applications and quality.",
+    "acceptance": "Check physical identities, invocation order and single-step equivalence."
+  },
+  {
+    "id": 72,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Independent forward and backward depth",
+    "experiment": "Vary K at fixed T, then T at fixed K.",
+    "explorer": "T by K heatmap of accuracy, memory, time and gradient fidelity.",
+    "acceptance": "Verify graph cuts and actual backward calls. Invalid K values fail validation."
+  },
+  {
+    "id": 73,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Single-loop gradient approximation",
+    "experiment": "Compare K=1 with full unrolling from identical states.",
+    "explorer": "Gradient angle, magnitude and post-step changes.",
+    "acceptance": "Recover the signed counterexample in section 7 and check the T=1 identity."
+  },
+  {
+    "id": 74,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Randomized recurrent depth",
+    "experiment": "Sample bounded training depths and compare to matched mean-cost fixed depth.",
+    "explorer": "Requested, sampled and realized depth distributions.",
+    "acceptance": "Reproduce the exact sequence after restart and handle draws below the backward cap."
+  },
+  {
+    "id": 75,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Test-time depth extrapolation",
+    "experiment": "Evaluate a frozen checkpoint below, within and beyond its training depths.",
+    "explorer": "Accuracy, latency and regressions by inference passes.",
+    "acceptance": "Identical inputs, no weight changes and an explicit stopping budget."
+  },
+  {
+    "id": 76,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Adaptive halting",
+    "experiment": "Compare fixed depth with confidence or state-change stopping.",
+    "explorer": "Error versus average and tail passes, premature exits and timeouts.",
+    "acceptance": "Enforce the maximum depth and report every unresolved case."
+  },
+  {
+    "id": 77,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Recurrent state representation",
+    "experiment": "Compare hidden state, scratch registers and input reinjection.",
+    "explorer": "State probes, perturbation recovery and bytes per sequence.",
+    "acceptance": "Reset at sample boundaries and test for accidental cross-example history."
+  },
+  {
+    "id": 78,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Loop-specific KV memory",
+    "experiment": "Compare per-invocation caches, validated sharing and recomputation.",
+    "explorer": "Cache size, hits, logit error and token latency.",
+    "acceptance": "Match the corresponding uncached reference where equivalence is intended. Flag approximations."
+  },
+  {
+    "id": 79,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Precision scheduling across loops",
+    "experiment": "Compare static, scheduled and routed precision at equal depth.",
+    "explorer": "Per-loop bits, conversion time, saturation and gains.",
+    "acceptance": "Log actual precision and distinguish simulated truncation from genuine packed execution."
+  },
+  {
+    "id": 80,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "PCA-directed recurrent sensitivities",
+    "experiment": "Propagate a few forward directional sensitivities through all passes.",
+    "explorer": "Error versus direction count, timing and memory.",
+    "acceptance": "Match full-unroll directional derivatives on a toy recurrent system and compare random probes."
+  },
+  {
+    "id": 81,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Implicit differentiation",
+    "experiment": "Test a convergent fixed-point core against long explicit unrolling.",
+    "explorer": "Fixed-point residual, adjoint residual, iterations and derivative error.",
+    "acceptance": "Exclude failed solves from equivalence claims and include a known nonconvergent control."
+  },
+  {
+    "id": 82,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Intermediate supervision",
+    "experiment": "Add explicit intermediate targets to early passes.",
+    "explorer": "Per-pass correctness, gradient activity and final quality.",
+    "acceptance": "Remove target hints at evaluation and account for extra labels and compute."
+  },
+  {
+    "id": 83,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Gradient truncation error",
+    "experiment": "Measure what K loses by layer, skill and training stage.",
+    "explorer": "Cosine, norm ratio, sign disagreement and actual objective change.",
+    "acceptance": "K=T matches the reference. Mark zero-norm cases rather than assigning similarity."
+  },
+  {
+    "id": 84,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Recurrent stability and convergence",
+    "experiment": "Perturb initial states and track contraction, cycles, drift and divergence.",
+    "explorer": "State-distance and output trajectories over time.",
+    "acceptance": "Recognize a known fixed point, two-cycle and divergent fixture. Report cap hits."
+  },
+  {
+    "id": 85,
+    "family": "Recurrence",
+    "stage": "E",
+    "category": "Learned iterative algorithms",
+    "experiment": "Train short pointer chains, carry and counting problems. Test longer instances.",
+    "explorer": "Accuracy by required operations versus supplied loops.",
+    "acceptance": "Verify chain length and intermediate state with a deterministic interpreter. Exclude shortcuts."
+  },
+  {
+    "id": 86,
+    "family": "Recurrence",
+    "stage": "F",
+    "category": "Reusable protected neural circuits",
+    "experiment": "Invoke a locked counter or adder repeatedly through a learned controller.",
+    "explorer": "Per-invocation routing, state transitions, cumulative error and lock audit.",
+    "acceptance": "Verify bit and interface invariants over the full rollout and after restart."
+  },
+  {
+    "id": 87,
+    "family": "Swappable skills",
+    "stage": "D",
+    "category": "Compositional LoRA training",
+    "experiment": "Run L0–L2 with separate, jointly active and nested losses.",
+    "explorer": "Per-condition gradients, standalone loss, coexistence and transfer.",
+    "acceptance": "Check one weighted update, both adapters on joint rows, only the selected adapter on solo rows and zero base mutations."
+  },
+  {
+    "id": 88,
+    "family": "Swappable skills",
+    "stage": "D",
+    "category": "LoRA subset training",
+    "experiment": "Train and validate all seven nonempty subsets of three adapters, then sample larger libraries.",
+    "explorer": "Exposure and interference by active set and required subset.",
+    "acceptance": "Verify all seven subsets, the base control and held-out co-activation claims. Inactive optimizer state stays unchanged."
+  },
+  {
+    "id": 89,
+    "family": "Swappable skills",
+    "stage": "B",
+    "category": "Digit sum",
+    "experiment": "Register `numbers.digit_sum` in an opt-in extension, including paired composition probes.",
+    "explorer": "Length, carry, order, exact answers and paired successes.",
+    "acceptance": "Check all 10,000 labels and preserve original bank identities and denominators."
+  },
+  {
+    "id": 90,
+    "family": "Swappable skills",
+    "stage": "E",
+    "category": "LoRA composition across recurrent loops",
+    "experiment": "Compare simultaneous activation, both serial orders and learned routing using L4.",
+    "explorer": "Pass-by-pass adapter activity, credit paths and order-sensitive accuracy.",
+    "acceptance": "Detect disconnected early adapters and demonstrate a verified training path for every intended update."
+  },
+  {
+    "id": 91,
+    "family": "Swappable skills",
+    "stage": "D",
+    "category": "Hot-swappable skill libraries",
+    "experiment": "Run the L3 activation, replacement and rollback sequence on a frozen parent.",
+    "explorer": "Cold versus resident quality, latency percentiles, cache rebuilds and compatibility.",
+    "acceptance": "Match cold starts, isolate concurrent requests, refuse incompatible loads and restore the original base."
+  },
+  {
+    "id": 92,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Attention-head cross-entropy supervision",
+    "experiment": "Compare ordinary token loss against an auxiliary loss on the matching key, value or both in separate heads.",
+    "explorer": "Source spans, target mass, cross-entropy and exact answers on paired tables.",
+    "acceptance": "Check the prediction-position shift, mask and target alignment. No oracle at inference."
+  },
+  {
+    "id": 93,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Attention entropy and concentration",
+    "experiment": "Measure entropy under sharp correct, sharp incorrect and diffuse distributions.",
+    "explorer": "Entropy, legal length and correct mass by head, layer and pass.",
+    "acceptance": "Sharp wrong and sharp correct examples can have equal entropy. Treat a single legal position separately."
+  },
+  {
+    "id": 94,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Inter-head divergence and redundancy",
+    "experiment": "Compute pairwise Jensen–Shannon divergence on the same causal support, then ablate similar and dissimilar pairs.",
+    "explorer": "Divergence matrix alongside actual single and joint ablation costs.",
+    "acceptance": "Check symmetry, zero diagonal, disjoint-support bound and exclusion of unmatched query positions."
+  },
+  {
+    "id": 95,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Attention-head specialization",
+    "experiment": "Compare fixed role assignment, unrestricted heads and roles selected on practice data.",
+    "explorer": "Head by relation matrix with selectivity across tasks, permutations and seeds.",
+    "acceptance": "Freeze the assignment before scoring. Show role drift and a matched random assignment."
+  },
+  {
+    "id": 96,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Independent QK and VO supervision",
+    "experiment": "Isolate attention routing and value delivery with QK-only, VO-only and combined training.",
+    "explorer": "Retrieval mass, correct-character logit contribution and exact score versus trainable state.",
+    "acceptance": "Show that changing values can change the payload while the attention map stays fixed. Audit shared keys and gradients."
+  },
+  {
+    "id": 97,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Attention-head causal intervention",
+    "experiment": "On copied states, mask or replace a head output and swap matched key or value evidence.",
+    "explorer": "Per-item answer flips, effect sizes, rescue tests and matched negative controls.",
+    "acceptance": "Identity interventions reproduce baseline. Restore all state and compare with equally sized unrelated interventions."
+  },
+  {
+    "id": 98,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Loop-specific attention supervision",
+    "experiment": "Apply allowed role targets on named recurrent passes with full and truncated differentiation.",
+    "explorer": "Loss and gradient contribution by physical head and invocation, peak bytes and elapsed time.",
+    "acceptance": "Verify which pass receives local versus final gradients and that the shared optimizer commits once."
+  },
+  {
+    "id": 99,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Attention-specific LoRA composition",
+    "experiment": "Train QK retrieval and VO extraction adapters alone and jointly with both active under the L1 protocol.",
+    "explorer": "Active-set matrix, retrieval, delivery, singleton retention and cache rebuilds.",
+    "acceptance": "Only allowed factors update. Removing either adapter and cold reloading the other must reproduce its corresponding reference."
+  },
+  {
+    "id": 100,
+    "family": "Attention supervision",
+    "stage": "H",
+    "category": "Learned attention credit assignment",
+    "experiment": "Compare fixed heads, a learned role selector and matched random routing under the same training budget.",
+    "explorer": "Selection probabilities, load, abstentions, downstream loss and role stability.",
+    "acceptance": "No validation-based role choice. Test forced routes, missing evidence and selector collapse on a controlled fixture."
+  },
+  {
+    "id": 101,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Raw GPU LUT instruction compilation",
+    "experiment": "Compile a fitted three-input truth table to inline PTX and inspect the native kernel separately for each target.",
+    "explorer": "Semantic gate, immediate, generated PTX, emitted SASS and executable size.",
+    "acceptance": "Exhaust all eight input patterns. Record actual instruction counts and any compiler substitutions."
+  },
+  {
+    "id": 102,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Differentiable logic gate training",
+    "experiment": "Compare relaxed truth tables with hardened gates on one fixed graph, then learn routing in a separate arm.",
+    "explorer": "Soft loss, hard accuracy, gate confidence and hardening gap.",
+    "acceptance": "Check differentiable gradients numerically before discretization and enumerate the hard gate truth table."
+  },
+  {
+    "id": 103,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Arithmetic circuit synthesis",
+    "experiment": "Start with the two full-adder LUTs and a fixed four-digit network. Compare learned wiring separately.",
+    "explorer": "Gate graph, depth, carry traces and decimal results.",
+    "acceptance": "Match all 10,000 valid integers, padding lanes and independent oracle. Distinguish learned gates from designed connections."
+  },
+  {
+    "id": 104,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Recurrent compiled neural networks",
+    "experiment": "Reuse a compiled state transition for a counter and repeated digit accumulation.",
+    "explorer": "Executed gate count, state per pass, errors by horizon and loop time.",
+    "acceptance": "Compare every step with the reference, including reset, overflow, long horizons and halt."
+  },
+  {
+    "id": 105,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Immutable compiled knowledge",
+    "experiment": "Freeze a versioned circuit while its surrounding router learns.",
+    "explorer": "Artifact identities, circuit correctness, interface drift and downstream score.",
+    "acceptance": "Unchanged executable and constants plus passing standalone checks. A broken router must remain visible."
+  },
+  {
+    "id": 106,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Attention-head compilation",
+    "experiment": "Distill a bounded discrete lookup or equality component from the attention study and substitute it in a disposable branch.",
+    "explorer": "Teacher, hard circuit and replacement scores by input domain and length.",
+    "acceptance": "Verify valid input bounds and out-of-domain fallback. Measure teacher disagreement separately from oracle errors."
+  },
+  {
+    "id": 107,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Persistent bit-sliced representations",
+    "experiment": "Compare repacking per stage with packing once and retaining planes across multiple stages or passes.",
+    "explorer": "Pack, transfer, compute and unpack times, bytes and break-even depth.",
+    "acceptance": "Match valid outputs and verify lane isolation on partial groups and a nontrivial permutation."
+  },
+  {
+    "id": 108,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Neural circuit minimization",
+    "experiment": "Remove dead nodes, fold constants and share duplicate expressions under a fixed input contract.",
+    "explorer": "Before/after gate counts, critical path, code bytes, latency and mismatches.",
+    "acceptance": "Require equivalence on the stated domain or retain the original. Report evidence limits."
+  },
+  {
+    "id": 109,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Instruction-cache-aware architecture",
+    "experiment": "Sweep graph size, kernel fusion and unrolling while maintaining the same semantics.",
+    "explorer": "Actual kernel text bytes and warm/cold performance, with instruction counters when available.",
+    "acceptance": "Separate code footprint estimates from observed cache behavior. Include an equivalent split-kernel control."
+  },
+  {
+    "id": 110,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Register-pressure-aware architecture",
+    "experiment": "Change scheduling, live ranges and tile sizes at fixed logical computation.",
+    "explorer": "Registers per thread, spills, occupancy, throughput and tail latency.",
+    "acceptance": "Keep compiler diagnostics and disassembly. Verify outputs for every variant before ranking."
+  },
+  {
+    "id": 111,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Neural-to-Boolean distillation",
+    "experiment": "Fit a compact logic student to a bounded teacher using separate teacher and oracle labels.",
+    "explorer": "Fidelity, actual correctness and errors on withheld compositions.",
+    "acceptance": "An incorrect teacher copied exactly must count as a task error. Disclose all label sources."
+  },
+  {
+    "id": 112,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Hot-swappable compiled skill modules",
+    "experiment": "Stage compatible modules and switch between requests. Test failed loads and rollback.",
+    "explorer": "Module versions, load time, cache invalidation and restored output.",
+    "acceptance": "Pin in-flight users to the old module. Refuse incompatible input layouts and test an interrupted swap."
+  },
+  {
+    "id": 113,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Hybrid LUT and Tensor Core execution",
+    "experiment": "Compare all-dense, discrete and hybrid paths at matched quality and batch sizes.",
+    "explorer": "Latency breakdown, conversions, transfers and measured engine utilization.",
+    "acceptance": "Confirm the actual kernels and data path. Charge all boundary costs to the hybrid."
+  },
+  {
+    "id": 114,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "Compiled network equivalence verification",
+    "experiment": "Compare independent oracle, hard graph, packed CPU interpreter, device outputs and integrated model.",
+    "explorer": "First mismatching case, stage, plane, lane, module and pass.",
+    "acceptance": "Deliberately corrupt a gate and a layout, detect both, then restore. Only exhaustive or proven domains receive exact labels."
+  },
+  {
+    "id": 115,
+    "family": "Compiled neural circuits",
+    "stage": "I",
+    "category": "GPU co-residency with large language models",
+    "experiment": "In an isolated allocation compare dedicated LLM and circuit baselines with simultaneous runs of those same test jobs.",
+    "explorer": "Paired prefill rate, decode rate, first-token and inter-token latency, circuit throughput, VRAM and interference.",
+    "acceptance": "No live workloads as test subjects. Require measured overlap and consistent quality. Label a memory-stream proxy separately from a real LLM."
+  }
+]

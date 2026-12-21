@@ -1,0 +1,129 @@
+{
+  "schema": "sss.handoff.study.v1",
+  "study": "lora-composition-v1",
+  "category_ids": [
+    87,
+    88,
+    89,
+    90,
+    91
+  ],
+  "mode": "dry_run",
+  "base": "frozen",
+  "A": "addition",
+  "B": "numbers.digit_sum",
+  "training": [
+    {
+      "active": [
+        "A"
+      ],
+      "gradient_owners": [
+        "A"
+      ],
+      "task": "addition",
+      "weight": 0.2
+    },
+    {
+      "active": [
+        "B"
+      ],
+      "gradient_owners": [
+        "B"
+      ],
+      "task": "digit_sum",
+      "weight": 0.2
+    },
+    {
+      "active": [
+        "A",
+        "B"
+      ],
+      "gradient_owners": [
+        "A",
+        "B"
+      ],
+      "task": "addition",
+      "weight": 0.1
+    },
+    {
+      "active": [
+        "A",
+        "B"
+      ],
+      "gradient_owners": [
+        "A",
+        "B"
+      ],
+      "task": "digit_sum",
+      "weight": 0.1
+    },
+    {
+      "active": [
+        "A",
+        "B"
+      ],
+      "gradient_owners": [
+        "A",
+        "B"
+      ],
+      "task": "digit_sum_after_add",
+      "weight": 0.1
+    },
+    {
+      "active": [
+        "A",
+        "B"
+      ],
+      "gradient_owners": [
+        "A",
+        "B"
+      ],
+      "task": "add_after_digit_sum",
+      "weight": 0.1
+    },
+    {
+      "active": [
+        "A",
+        "B"
+      ],
+      "gradient_owners": [
+        "A",
+        "B"
+      ],
+      "task": "practice_replay",
+      "weight": 0.2
+    }
+  ],
+  "commits_per_cycle": 1,
+  "swap_sequence": [
+    [],
+    [
+      "A"
+    ],
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B"
+    ],
+    [],
+    [
+      "A"
+    ]
+  ],
+  "arms": [
+    "base",
+    "independent",
+    "coexistence",
+    "composition",
+    "without_singletons",
+    "single_matched",
+    "ordered_loops"
+  ],
+  "primary_metric": "both_orders_exact",
+  "include_symmetric_order_pair": [
+    "double",
+    "digit_sum"
+  ]
+}

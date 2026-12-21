@@ -61,6 +61,12 @@ WAVES = (
         "Probe",
         "Build inexpensive tests first",
         (
+            ("Digit sum", (89,), "Exhaust the decimal oracle and both nesting orders."),
+            (
+                "Packed logic",
+                (103, 107, 114),
+                "Check digits, individual lanes, tails and corrupt gates.",
+            ),
             (
                 "Rule evidence",
                 (23, 24, 25, 30),
@@ -87,6 +93,16 @@ WAVES = (
         "Paired",
         "Use a short paired continuation or scratch run",
         (
+            (
+                "Adapter subsets",
+                (87, 88, 91),
+                "Test gradient ownership, inactive state and replacement rollback.",
+            ),
+            (
+                "Adapter loops",
+                (90,),
+                "Measure simultaneous and successive orders on the same frozen core.",
+            ),
             (
                 "Attention supervision",
                 (92, 93, 94, 95, 96, 97, 98, 100),
@@ -139,6 +155,21 @@ WAVES = (
                 "Test one extra pass against recomputation. Verify cache isolation and convergence before an implicit solve.",
             ),
             (
+                "Native instructions",
+                (101, 109, 110),
+                "Reconcile native binaries and verify resources per target.",
+            ),
+            (
+                "Learned circuits",
+                (102, 104, 105, 106, 108, 111, 112),
+                "Verify the digital graph and fallback before replacement.",
+            ),
+            (
+                "Shared device",
+                (113, 115),
+                "Use matched solo measurements before a dedicated overlap test.",
+            ),
+            (
                 "Agent and world",
                 (31, 33, 36, 70),
                 "Build one shared observation trace and evaluate a route ablation and an interrupted goal.",
@@ -170,7 +201,9 @@ def ordered(categories):
 def review(root):
     """Read protected summaries only. No blind scores, models or ingestion by age."""
     base = Path(root) / "docs"
-    rows = ordered(parse((base / "residual/RESEARCH.md").read_text()))
+    rows = ordered(
+        parse((base / "residual/RESEARCH.md").read_text(), base / "residual")
+    )
     history = import_history(base / "benchmarks")
 
     def read(name):

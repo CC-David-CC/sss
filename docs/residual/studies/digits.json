@@ -1,0 +1,80 @@
+{
+  "schema": "sss.handoff.study.v1",
+  "study": "digit-sum-v1",
+  "category_ids": [
+    6,
+    16,
+    89
+  ],
+  "mode": "dry_run",
+  "skill": "numbers.digit_sum",
+  "domain_inclusive": [
+    0,
+    9999
+  ],
+  "format": "canonical nonnegative ASCII decimal",
+  "operation": "sum digits once",
+  "proposed_counts": {
+    "practice": 128,
+    "validation": 32,
+    "blind": 32
+  },
+  "split_unit": "scenario_family",
+  "char_tests": [
+    "",
+    "-1",
+    "+3",
+    "03",
+    "1 2",
+    "3.5",
+    "４"
+  ],
+  "public_examples": [
+    [
+      0,
+      0
+    ],
+    [
+      37,
+      10
+    ],
+    [
+      1024,
+      7
+    ],
+    [
+      999,
+      27
+    ],
+    [
+      9999,
+      36
+    ]
+  ],
+  "public_pairs": [
+    {
+      "operations": [
+        "add",
+        "digit_sum"
+      ],
+      "input": [
+        37,
+        28
+      ],
+      "inner_add": 11,
+      "outer_add": 20
+    },
+    {
+      "operations": [
+        "double",
+        "digit_sum"
+      ],
+      "input": [
+        37
+      ],
+      "inner_double": 11,
+      "outer_double": 20
+    }
+  ],
+  "legacy_bank_writes": false
+}

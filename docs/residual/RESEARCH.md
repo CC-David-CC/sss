@@ -1,4 +1,4 @@
-# SSS research map through ID 100
+# SSS research map through ID 115
 
 **How little information and computation can a model use to acquire, retain and generalize a skill?** Run a low-cost treatment beside a more informative reference. Charge both for all work, including search, preprocessing, rejected proposals, memory traffic and recovery. Use the same task, item order and paired starting state.
 
@@ -8,13 +8,18 @@ The numbers are stable identifiers. They are neither a ranking nor consecutive j
 
 ## Study order and gates
 
-1. **A · Residual precision.** Run R0–R3 with independent CPU fixtures. Require direct replay, conservation, split restart, refusal of damaged state, isolation and offline evidence. R4 needs separate capacity, verified immutable round-256 parents and end-to-end timing. The six arms are D, F, H, P8, P4 and P2. Preserve the AdamW quarter-rate control. No optimizer swap, bit locks or extra objectives in these arms.
-2. **B · Historical evidence.** Import pinned completed matrix and cycle summaries. Reconstruct requested schedules and compare the six phase and batch combinations within seed. Require matching windows. Record missing step logs as unknown.
-3. **C · Learning evidence.** Check overlap, item transitions and same-table interventions. Score verified copies of rounds 32 and 128 against one diagnostic bank if available. Keep the blind bank sealed. Use sensitivity and probability changes beside exact answers.
-4. **D · Architecture.** Validate widths, counts, sharing, attention and state reset before varying shapes. Use a common dense residual width first. Investigate initialization and selective directions with matched random controls.
-5. **E · Sparse and systems.** Reconcile assignments, packing and traffic. Begin bit protection as a separate 30,482,944-parameter study. Verify immutable, consolidated and writable fields and their interfaces before learned routing. A direct numerical check does not qualify a learned capability.
-6. **F · Lifecycle and analysis.** Test stage transitions, held-out configurations and paired effects. Separate optimizer switching from scratch training. Compare the six priorities AdamW, Muon, Adafactor, Lion, SGD and SOAP with equal tuning budgets before a 40-cell optimizer and carry grid. Use full-data decisions to measure the cost of discarding information.
-7. **G · Scale and release.** Replicate survivors at 125M then 400M with new budgets, then evaluate the 2.9B MoE and six priority shapes as resources permit. Publish a new versioned snapshot and keep the old atlas selectable. Larger designs need measured transfer. No 320B feasibility claim follows from 30M.
+Use the [revision 3 schedule and evidence ledger](HANDOFF-115.md). Stable IDs identify questions. Stages describe dependencies. The five themes below and the nine experiment families are complementary filters.
+
+1. **A · Residual precision.** Reconcile the six-arm study and confirm independent capacity before training.
+2. **B · Benchmarks and explorer.** Import frozen history. Verify the 115-ID map and the opt-in digit-sum extension.
+3. **C · Base selection.** Compare optimizers and schedules only under matched budgets. Require explicit quality and retention thresholds before declaring a winner.
+4. **D · Swappable skills.** Check gradient ownership, ordering and restoration with a fixed base.
+5. **E · Loops.** Check credit, state and invocation order before composing across loops.
+6. **F · Editable systems.** Verify protected bits and interfaces on the 30M model.
+7. **G · Alternative models.** Require an independent oracle and cost accounting.
+8. **H · Attention.** Check source routing and value delivery separately.
+9. **I · Compiled skills.** Verify packed CPU outputs before native code. Test overlap last on a dedicated pair.
+10. **J · Transfer and release.** Repeat survivors at 125M and 400M before larger targets. Keep earlier reports available.
 
 At every stage freeze the comparison contract before looking at differences. Log item identity and masks, seed, parent, conversion, projected and realized changes, full resource cost, losses, fresh exact accuracy and retention. Keep familiar, frozen, fresh and blind panels separate. Require at least three independent seeds and a predeclared plateau analysis for any empirical ceiling. Repeated rounds are dependent. Never use evaluation examples for updates, candidate selection or controller training.
 
@@ -24,7 +29,7 @@ Sections are **Matter**, **Geometry**, **Dynamics**, **Knowledge** and **Agency*
 
 The owner supplied the research direction and historical recollections. Categories 1–16 come from the SSS coverage contract, 17–36 from the historical synthesis, 37 from the optimizer proposal, 38–47 from the high-information track, 48–60 from the selective learning proposal 61–70 from the bit protection proposal and 71–86 from the recurrent computation proposal. The comparisons and decision checks below are operational designs for SSS. Historical dates and priority estimates are owner-supplied context. No verification of private conversations or claim of novelty is implied.
 
-Evidence labels link to the [CPU study](README.md), the [archived tables](../benchmarks/) and the [protection protocol](PROTECTION.md). Archive indicates partial historical evidence. CPU indicates a synthetic test at the stated size. P4 marks [three rounds of training on three seeds](P4.md). The [RTX 3070 follow-up](RATE-DEPTH.md) pairs two peak rates with both backward depths for 1, 72 and 73. The CPU checks on 75 and 85 used those checkpoints at 1, 2 and 4 inference passes. The length-specific training experiment is still pending. Planned indicates no qualifying evidence attached here. These labels do not override promotion rules. Categories 23–25 and 30 include a [symbolic rule control](RULES.md). [Single-bit interventions](BIT-SCREEN.md) cover parts of 52 and 64. [Measured directional derivatives](SENSITIVITY.md) cover parts of 48, 49 and 80. [Same-table replay](LOOKUP.md) tests key changes in 16. RTX marks the [attention pilot](ATTENTION.md). Category 96 has a direct gradient check only. Five IDs remain reserved as requested.
+Evidence labels link to the [CPU study](README.md), the [archived tables](../benchmarks/) and the [protection protocol](PROTECTION.md). Archive indicates partial historical evidence. CPU indicates a synthetic test at the stated size. P4 marks [three rounds of training on three seeds](P4.md). The [RTX 3070 follow-up](RATE-DEPTH.md) pairs two peak rates with both backward depths for 1, 72 and 73. The CPU checks on 75 and 85 used those checkpoints at 1, 2 and 4 inference passes. The length-specific training experiment is still pending. Planned indicates no qualifying evidence attached here. These labels do not override promotion rules. Categories 23–25 and 30 include a [symbolic rule control](RULES.md). [Single-bit interventions](BIT-SCREEN.md) cover parts of 52 and 64. [Measured directional derivatives](SENSITIVITY.md) cover parts of 48, 49 and 80. [Same-table replay](LOOKUP.md) tests key changes in 16. RTX marks the [attention pilot](ATTENTION.md). Category 96 has a direct gradient check only. The CPU evidence for 87, 89 and 103 includes the handoff’s scalar, arithmetic and C++ reference checks. No production adapter or native GPU gate is implied. The linked [revision 3 register](categories.json) specifies the full experiment, intended view and acceptance condition for each ID.
 
 ## 1–16 · Original coverage
 
@@ -56,7 +61,7 @@ Evidence labels link to the [CPU study](README.md), the [archived tables](../ben
 | 19 | Geometry | Wave-mechanical neural networks | Phase-preserving evolution supports longer memory. | Match real parameter counts for ordinary, orthogonal and complex unitary recurrence. | Compare norm drift, interference, delayed recall and real compute. Treat waves as a mathematical analogy. | 18,20 | Planned |
 | 20 | Geometry | Neural networks as dynamical systems | Input-dependent dynamics recover faster after perturbation. | Compare fixed, learned and conditioned state matrices with window reconstruction. | Measure stability, overshoot, settling and sensitivity. Check observability and reset. | 7,36 | Planned |
 | 21 | Dynamics | Learning without conventional backpropagation | Local signals can substitute for long backward paths. | Compare backpropagation, feedback alignment, local supervised and Hebbian updates. | Measure useful correction distance, bytes moved and fresh accuracy at matched work. | 37,58 | Planned |
-| 22 | Matter | Analog, noisy and physically constrained learning | Stored corrections counteract a simulated deadband. | Independently vary drift, saturation, asymmetry, leakage and noise against an ideal device. | Require zero-perturbation recovery and report failures by severity. No hardware inference from simulation. | 3,13 | Planned |
+| 22 | Matter | Analog and physically constrained learning | Stored corrections counteract a simulated deadband. | Independently vary drift, saturation, asymmetry, leakage and noise against an ideal device. | Require zero-perturbation recovery and report failures by severity. No hardware inference from simulation. | 3,13 | Planned |
 | 23 | Knowledge | Structure discovery and adaptive recompression | Recompression can expose smaller transferable rules. | Fit an explicit rule plus exceptions and compare with memorizing associations. | Charge rule, exception and revision bytes. Test unseen ranges and predictive cost. | 24,35 | CPU |
 | 24 | Knowledge | Germ equivalence and rare-rule discovery | One distinguishing observation changes predictions outside the local sample. | Present ambiguous examples followed by a disambiguating observation or a matched redundant one. | Score revision on unseen inputs against all surviving rules. Specify the finite equivalence domain. | 23,25 | CPU |
 | 25 | Knowledge | Falsified universes and lazy hypothesis elimination | Sharing work reduces the cost of eliminating candidate rules. | Compare eager enumeration with lazy branching and shared prefixes. | Require identical surviving predictions and count evaluated branches, merges and recoveries. | 24,33 | CPU |
@@ -144,9 +149,19 @@ Evidence labels link to the [CPU study](README.md), the [archived tables](../ben
 | 85 | Knowledge | Learned iterative algorithms | Additional passes extend reliable pointer following. | Train on chain lengths 1–4. Probe 5–128 with shuffled edges, renamed symbols and matched distractors. | Plot exact by length and depth, including failures. Distinguish oracle hops from a proven computational lower bound. | 16,75 | CPU |
 | 86 | Agency | Reusable protected neural circuits | One immutable primitive can participate repeatedly in a learned algorithm. | Compare shared protected, mutable and bypassed circuits on longer compositions. | Verify bit invariants and interfaces every pass. Separate invocation, correct transition and final answer rates. | 61,66,71 | Planned |
 
-## Attention supervision proposed for ASCII School
+## 87–91 · Swappable skills
 
-IDs 87 through 91 are reserved. The previous published list ends at 86 and the new proposals begin at 92. This leaves 95 specified categories through ID 100. See [the registered attention pilot](ATTENTION.md) for the arms and controls. An initial pilot can support only part of each hypothesis.
+| ID | Section | Category | Hypothesis | First comparison | Acceptance check | Related | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 87 | Dynamics | Compositional LoRA training | Joint gradients preserve standalone skills during composition. | Run L0–L2 with separate, jointly active and nested losses. | Check one weighted update, both adapters on joint rows, only the selected adapter on solo rows and zero base mutations. | 88,89,91 | CPU |
+| 88 | Dynamics | LoRA subset training | Training subsets reduces interference on unseen combinations. | Train and validate all seven nonempty subsets of three adapters, then sample larger libraries. | Verify all seven subsets, the base control and held-out co-activation claims. Inactive optimizer state stays unchanged. | 87,91 | Planned |
+| 89 | Knowledge | Digit sum | Success on two primitives transfers to their opposite nesting orders. | Register `numbers.digit_sum` in an opt-in extension, including paired composition probes. | Check all 10,000 labels and preserve original bank identities and denominators. | 6,16,87,103 | CPU |
+| 90 | Geometry | LoRA composition across recurrent loops | Sequential routing improves nesting at equal loop count. | Compare simultaneous activation, both serial orders and learned routing using L4. | Detect disconnected early adapters and demonstrate a verified training path for every intended update. | 71,72,87,98 | Planned |
+| 91 | Agency | Hot-swappable skill libraries | Reloaded adapters reproduce the same cold predictions without stale state. | Run the L3 activation, replacement and rollback sequence on a frozen parent. | Match cold starts, isolate concurrent requests, refuse incompatible loads and restore the original base. | 87,88,112 | Planned |
+
+## 92–100 · Attention supervision
+
+See the [position supervision pilot](ATTENTION.md). Revision 3 requests a different loss and negative control. Keep these cohorts separate.
 
 | ID | Section | Category | Hypothesis | First comparison | Acceptance check | Related | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -160,6 +175,26 @@ IDs 87 through 91 are reserved. The previous published list ends at 86 and the n
 | 99 | Geometry | Attention-specific LoRA composition | Low-rank updates can teach retrieval separately from extraction. | Train QK and VO adapters separately and jointly with shared base and rank controls. | Check frozen base and merge equivalence, incremental bytes, order effects and task retention. | 59,96 | Planned |
 | 100 | Dynamics | Learned attention credit assignment | Learned credit distributions can discover useful heads. | Compare a learned distribution over ordered head pairs with fixed assignments. | Track gradients, concentration and causal transfer. Compare to a fixed uniform distribution before attributing gains to learning. | 58,95 | RTX |
 
+
+## 101–115 · Compiled neural circuits
+
+| ID | Section | Category | Hypothesis | First comparison | Acceptance check | Related | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 101 | Matter | Raw GPU LUT instruction compilation | The compiler retains the intended three-input instructions. | Compile a fitted three-input truth table to inline PTX and inspect the native kernel separately for each target. | Exhaust all eight input patterns. Record actual instruction counts and any compiler substitutions. | 103,109,114 | Planned |
+| 102 | Dynamics | Differentiable logic gate training | Relaxed gates can harden without losing exact matches. | Compare relaxed truth tables with hardened gates on one fixed graph, then learn routing in a separate arm. | Check differentiable gradients numerically before discretization and enumerate the hard gate truth table. | 17,103,111 | Planned |
+| 103 | Knowledge | Arithmetic circuit synthesis | Two fitted gate tables suffice for the bounded digit operation. | Start with the two full-adder LUTs and a fixed four-digit network. Compare learned wiring separately. | Match all 10,000 valid integers, padding lanes and independent oracle. Distinguish learned gates from designed connections. | 89,101,114 | CPU |
+| 104 | Geometry | Recurrent compiled neural networks | A compiled transition can be reused with bounded state. | Reuse a compiled state transition for a counter and repeated digit accumulation. | Compare every step with the reference, including reset, overflow, long horizons and halt. | 71,86,107 | Planned |
+| 105 | Knowledge | Immutable compiled knowledge | Fixed circuits retain their behavior inside a changing route. | Freeze a versioned circuit while its surrounding router learns. | Unchanged executable and constants plus passing standalone checks. A broken router must remain visible. | 61,65,68 | Planned |
+| 106 | Geometry | Attention-head compilation | A bounded replacement can retain the measured retrieval function. | Distill a bounded discrete lookup or equality component from the attention study and substitute it in a disposable branch. | Verify valid input bounds and out-of-domain fallback. Measure teacher disagreement separately from oracle errors. | 92,97,114 | Planned |
+| 107 | Matter | Persistent bit-sliced representations | Keeping bit planes between operators amortizes packing. | Compare repacking per stage with packing once and retaining planes across multiple stages or passes. | Match valid outputs and verify lane isolation on partial groups and a nontrivial permutation. | 29,104,113 | Planned |
+| 108 | Geometry | Neural circuit minimization | Sharing repeated gates reduces work without changing outputs. | Remove dead nodes, fold constants and share duplicate expressions under a fixed input contract. | Require equivalence on the stated domain or retain the original. Report evidence limits. | 23,103,114 | Planned |
+| 109 | Matter | Instruction-cache-aware architecture | A smaller kernel can outperform unrolling at equal semantics. | Sweep graph size, kernel fusion and unrolling while maintaining the same semantics. | Separate code footprint estimates from observed cache behavior. Include an equivalent split-kernel control. | 8,101,110 | Planned |
+| 110 | Matter | Register-pressure-aware architecture | Shorter live ranges improve throughput at fixed arithmetic. | Change scheduling, live ranges and tile sizes at fixed logical computation. | Keep compiler diagnostics and disassembly. Verify outputs for every variant before ranking. | 8,109,113 | Planned |
+| 111 | Knowledge | Neural-to-Boolean distillation | A logic student can transfer beyond examples while avoiding teacher mistakes. | Fit a compact logic student to a bounded teacher using separate teacher and oracle labels. | An incorrect teacher copied exactly must count as a task error. Disclose all label sources. | 35,102,114 | Planned |
+| 112 | Agency | Hot-swappable compiled skill modules | Versioned modules can change between requests without disturbing ongoing work. | Stage compatible modules and switch between requests. Test failed loads and rollback. | Pin in-flight users to the old module. Refuse incompatible input layouts and test an interrupted swap. | 91,105,114 | Planned |
+| 113 | Matter | Hybrid LUT and Tensor Core execution | A mixed circuit and dense path can recover conversion costs. | Compare all-dense, discrete and hybrid paths at matched quality and batch sizes. | Confirm the actual kernels and data path. Charge all boundary costs to the hybrid. | 8,107,110 | Planned |
+| 114 | Knowledge | Compiled network equivalence verification | Independent implementations expose gate and layout errors before deployment. | Compare independent oracle, hard graph, packed CPU interpreter, device outputs and integrated model. | Deliberately corrupt a gate and a layout, detect both, then restore. Only exhaustive or proven domains receive exact labels. | 68,89,103 | Planned |
+| 115 | Matter | GPU co-residency with large language models | A circuit can share a device within predeclared latency bounds. | In an isolated allocation compare dedicated LLM and circuit baselines with simultaneous runs of those same test jobs. | No live workloads as test subjects. Require measured overlap and consistent quality. Label a memory-stream proxy separately from a real LLM. | 8,109,113 | Planned |
 
 ## Scope checks before adding another category
 

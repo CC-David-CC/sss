@@ -1,0 +1,6620 @@
+{
+  "study": "loop-scope-512-v1",
+  "revision": "9ebf179b5cec95a94bac9fb9d3713db802821b0e",
+  "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+  "panel": "b05b9b2d2c050c3105806763341e0ffeba8bf27273aa570b97783242b6935f41",
+  "fresh": "9cf6f0bc12ee20366f21819db7d484f605ad4203eecb52418637136909a19de0",
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "runs": [
+    {
+      "seed": 4201,
+      "checkpoint": "83ef312c96f62978714a3488b02a1a31e949cbb81823e0fdb67aaadfcd784f98",
+      "candidate": "cf220dd59f18b0190303f866e1d3ca2c99605f4e8114c96044d22743c489b350",
+      "variants": {
+        "full1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.05701436499717654,
+            "fresh": 0.04876448148592359,
+            "lookup": 0.812493778410412
+          },
+          "eval_seconds": 2.0912610029336065,
+          "peak_allocated": 469958656,
+          "timings": [
+            157.3514618618528,
+            158.00449548515442,
+            163.13409053006325,
+            157.85295508092963
+          ],
+          "tps": 157.928725283042,
+          "answers": {
+            "frozen": {
+              "exact": 519,
+              "retained": 519,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 131,
+              "retained": 131,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 20,
+              "retained": 20,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 9,
+              "retained": 9,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "inner1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.05701436499717654,
+            "fresh": 0.04876448148592359,
+            "lookup": 0.812493778410412
+          },
+          "eval_seconds": 2.053980828030035,
+          "peak_allocated": 469958656,
+          "timings": [
+            157.09232316866408,
+            158.797176580415,
+            150.78881635069476,
+            159.0158296893712
+          ],
+          "tps": 157.94474987453953,
+          "answers": {
+            "frozen": {
+              "exact": 519,
+              "retained": 519,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 131,
+              "retained": 131,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 20,
+              "retained": 20,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 9,
+              "retained": 9,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "full2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.07177301401004779,
+            "fresh": 0.06464109363712672,
+            "lookup": 0.9567442924257309
+          },
+          "eval_seconds": 4.038146088831127,
+          "peak_allocated": 478781440,
+          "timings": [
+            80.49169784069713,
+            83.09731660886737,
+            84.47678334034143,
+            82.77716089719475
+          ],
+          "tps": 82.93723875303107,
+          "answers": {
+            "frozen": {
+              "exact": 480,
+              "retained": 467,
+              "gained": 13,
+              "lost": 52
+            },
+            "fresh": {
+              "exact": 119,
+              "retained": 116,
+              "gained": 3,
+              "lost": 15
+            },
+            "lookup": {
+              "exact": 20,
+              "retained": 15,
+              "gained": 5,
+              "lost": 5
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 30,
+              "retained": 29,
+              "gained": 1,
+              "lost": 2
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "copy": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 9,
+              "retained": 8,
+              "gained": 1,
+              "lost": 1
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 17,
+              "gained": 1,
+              "lost": 2
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 21,
+              "retained": 20,
+              "gained": 1,
+              "lost": 2
+            },
+            "needle": {
+              "total": 35,
+              "exact": 12,
+              "retained": 11,
+              "gained": 1,
+              "lost": 1
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 1
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 28,
+              "retained": 27,
+              "gained": 1,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 15,
+              "retained": 15,
+              "gained": 0,
+              "lost": 3
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 29,
+              "retained": 28,
+              "gained": 1,
+              "lost": 2
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 32,
+              "retained": 31,
+              "gained": 1,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 31
+            },
+            "variable": {
+              "total": 32,
+              "exact": 30,
+              "retained": 29,
+              "gained": 1,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 4
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "inner2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.08306305662243893,
+            "fresh": 0.07220472958735648,
+            "lookup": 0.8807177240886386
+          },
+          "eval_seconds": 3.050117742968723,
+          "peak_allocated": 478781440,
+          "timings": [
+            107.1764101889362,
+            111.98853197411334,
+            111.28154729638973,
+            106.7669300541591
+          ],
+          "tps": 109.22897874266297,
+          "answers": {
+            "frozen": {
+              "exact": 418,
+              "retained": 405,
+              "gained": 13,
+              "lost": 114
+            },
+            "fresh": {
+              "exact": 108,
+              "retained": 105,
+              "gained": 3,
+              "lost": 26
+            },
+            "lookup": {
+              "exact": 24,
+              "retained": 13,
+              "gained": 11,
+              "lost": 7
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 6
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "copy": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 3
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 7,
+              "gained": 1,
+              "lost": 2
+            },
+            "equal": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 2
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 10
+            },
+            "needle": {
+              "total": 35,
+              "exact": 11,
+              "retained": 8,
+              "gained": 3,
+              "lost": 4
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 5,
+              "gained": 4,
+              "lost": 2
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 3
+            },
+            "primer": {
+              "total": 32,
+              "exact": 24,
+              "retained": 23,
+              "gained": 1,
+              "lost": 4
+            },
+            "read": {
+              "total": 32,
+              "exact": 16,
+              "retained": 15,
+              "gained": 1,
+              "lost": 3
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 26,
+              "gained": 1,
+              "lost": 1
+            },
+            "story": {
+              "total": 32,
+              "exact": 21,
+              "retained": 21,
+              "gained": 0,
+              "lost": 9
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 19
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 26,
+              "retained": 24,
+              "gained": 2,
+              "lost": 5
+            },
+            "weather": {
+              "total": 32,
+              "exact": 24,
+              "retained": 24,
+              "gained": 0,
+              "lost": 7
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "inner3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.2599314915273642,
+            "fresh": 0.24762659789509855,
+            "lookup": 1.530943265036931
+          },
+          "eval_seconds": 4.053536924067885,
+          "peak_allocated": 478781440,
+          "timings": [
+            81.27126504475827,
+            80.55993286014673,
+            79.1308647522097,
+            79.31596762634113
+          ],
+          "tps": 79.93795024324393,
+          "answers": {
+            "frozen": {
+              "exact": 291,
+              "retained": 277,
+              "gained": 14,
+              "lost": 242
+            },
+            "fresh": {
+              "exact": 75,
+              "retained": 70,
+              "gained": 5,
+              "lost": 61
+            },
+            "lookup": {
+              "exact": 3,
+              "retained": 1,
+              "gained": 2,
+              "lost": 19
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 12
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 15
+            },
+            "copy": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 28
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 6
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 3
+            },
+            "math": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 17
+            },
+            "needle": {
+              "total": 35,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 10
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 4,
+              "gained": 4,
+              "lost": 3
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 9
+            },
+            "primer": {
+              "total": 32,
+              "exact": 19,
+              "retained": 18,
+              "gained": 1,
+              "lost": 9
+            },
+            "read": {
+              "total": 32,
+              "exact": 15,
+              "retained": 14,
+              "gained": 1,
+              "lost": 4
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 26,
+              "retained": 24,
+              "gained": 2,
+              "lost": 3
+            },
+            "story": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 12
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 27
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 21,
+              "retained": 19,
+              "gained": 2,
+              "lost": 10
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 6
+            }
+          }
+        },
+        "full3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.12619250598089543,
+            "fresh": 0.11648384467025713,
+            "lookup": 1.1052278866843572
+          },
+          "eval_seconds": 6.057557308115065,
+          "peak_allocated": 478781440,
+          "timings": [
+            53.9880214013886,
+            53.869060148691226,
+            52.75235112761026,
+            54.53062695950847
+          ],
+          "tps": 53.92854077503991,
+          "answers": {
+            "frozen": {
+              "exact": 436,
+              "retained": 422,
+              "gained": 14,
+              "lost": 97
+            },
+            "fresh": {
+              "exact": 112,
+              "retained": 107,
+              "gained": 5,
+              "lost": 24
+            },
+            "lookup": {
+              "exact": 14,
+              "retained": 10,
+              "gained": 4,
+              "lost": 10
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 29,
+              "retained": 28,
+              "gained": 1,
+              "lost": 3
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 17,
+              "retained": 16,
+              "gained": 1,
+              "lost": 3
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 18,
+              "retained": 17,
+              "gained": 1,
+              "lost": 5
+            },
+            "needle": {
+              "total": 35,
+              "exact": 11,
+              "retained": 9,
+              "gained": 2,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 6,
+              "retained": 5,
+              "gained": 1,
+              "lost": 2
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "primer": {
+              "total": 32,
+              "exact": 27,
+              "retained": 26,
+              "gained": 1,
+              "lost": 1
+            },
+            "read": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 4
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 27,
+              "retained": 26,
+              "gained": 1,
+              "lost": 4
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 23
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 30,
+              "retained": 28,
+              "gained": 2,
+              "lost": 1
+            },
+            "weather": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 4
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 5
+            }
+          }
+        },
+        "inner5": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.726423172916639,
+            "fresh": 0.7099912301653383,
+            "lookup": 2.8413475278824096
+          },
+          "eval_seconds": 6.067972916876897,
+          "peak_allocated": 478781440,
+          "timings": [
+            54.521601667693304,
+            54.14811711045062,
+            54.975147217077335,
+            54.42638681654727
+          ],
+          "tps": 54.473994242120284,
+          "answers": {
+            "frozen": {
+              "exact": 168,
+              "retained": 153,
+              "gained": 15,
+              "lost": 366
+            },
+            "fresh": {
+              "exact": 43,
+              "retained": 37,
+              "gained": 6,
+              "lost": 94
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 20
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 26
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 30
+            },
+            "copy": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "count": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 5
+            },
+            "equal": {
+              "total": 32,
+              "exact": 12,
+              "retained": 11,
+              "gained": 1,
+              "lost": 8
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 23,
+              "retained": 23,
+              "gained": 0,
+              "lost": 9
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 4
+            },
+            "math": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 20
+            },
+            "needle": {
+              "total": 35,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 10
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 6,
+              "retained": 3,
+              "gained": 3,
+              "lost": 4
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 28
+            },
+            "primer": {
+              "total": 32,
+              "exact": 13,
+              "retained": 12,
+              "gained": 1,
+              "lost": 15
+            },
+            "read": {
+              "total": 32,
+              "exact": 14,
+              "retained": 13,
+              "gained": 1,
+              "lost": 5
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 6
+            },
+            "revision": {
+              "total": 32,
+              "exact": 18,
+              "retained": 16,
+              "gained": 2,
+              "lost": 11
+            },
+            "story": {
+              "total": 32,
+              "exact": 10,
+              "retained": 10,
+              "gained": 0,
+              "lost": 20
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 16,
+              "retained": 13,
+              "gained": 3,
+              "lost": 16
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 23
+            }
+          }
+        },
+        "full4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.1782096664516035,
+            "fresh": 0.1675050955976365,
+            "lookup": 1.2498146314469596
+          },
+          "eval_seconds": 8.080968517810106,
+          "peak_allocated": 478781440,
+          "timings": [
+            40.906080314081606,
+            40.60962843946697,
+            40.80414067184267,
+            40.4007289194757
+          ],
+          "tps": 40.70688455565482,
+          "answers": {
+            "frozen": {
+              "exact": 419,
+              "retained": 402,
+              "gained": 17,
+              "lost": 117
+            },
+            "fresh": {
+              "exact": 107,
+              "retained": 102,
+              "gained": 5,
+              "lost": 29
+            },
+            "lookup": {
+              "exact": 9,
+              "retained": 5,
+              "gained": 4,
+              "lost": 15
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 29,
+              "retained": 28,
+              "gained": 1,
+              "lost": 3
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "copy": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "count": {
+              "total": 32,
+              "exact": 6,
+              "retained": 5,
+              "gained": 1,
+              "lost": 4
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 16,
+              "gained": 2,
+              "lost": 3
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 2
+            },
+            "math": {
+              "total": 32,
+              "exact": 18,
+              "retained": 17,
+              "gained": 1,
+              "lost": 5
+            },
+            "needle": {
+              "total": 35,
+              "exact": 11,
+              "retained": 8,
+              "gained": 3,
+              "lost": 4
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 3
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "primer": {
+              "total": 32,
+              "exact": 24,
+              "retained": 23,
+              "gained": 1,
+              "lost": 4
+            },
+            "read": {
+              "total": 32,
+              "exact": 15,
+              "retained": 14,
+              "gained": 1,
+              "lost": 4
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 22,
+              "retained": 21,
+              "gained": 1,
+              "lost": 9
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 24
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 30,
+              "retained": 28,
+              "gained": 2,
+              "lost": 1
+            },
+            "weather": {
+              "total": 32,
+              "exact": 23,
+              "retained": 23,
+              "gained": 0,
+              "lost": 8
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 5
+            }
+          }
+        },
+        "inner4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.49440210181806876,
+            "fresh": 0.4802902177579141,
+            "lookup": 2.2829787844703313
+          },
+          "eval_seconds": 5.095373791176826,
+          "peak_allocated": 478781440,
+          "timings": [
+            64.84616476688832,
+            65.6930208143918,
+            64.16340019236375,
+            64.70155768858677
+          ],
+          "tps": 64.77386122773754,
+          "answers": {
+            "frozen": {
+              "exact": 226,
+              "retained": 210,
+              "gained": 16,
+              "lost": 309
+            },
+            "fresh": {
+              "exact": 54,
+              "retained": 48,
+              "gained": 6,
+              "lost": 83
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 20
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 18
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 25
+            },
+            "copy": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "count": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 5
+            },
+            "equal": {
+              "total": 32,
+              "exact": 12,
+              "retained": 11,
+              "gained": 1,
+              "lost": 8
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 4
+            },
+            "math": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 18
+            },
+            "needle": {
+              "total": 35,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 10
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 3,
+              "gained": 5,
+              "lost": 4
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 17
+            },
+            "primer": {
+              "total": 32,
+              "exact": 16,
+              "retained": 15,
+              "gained": 1,
+              "lost": 12
+            },
+            "read": {
+              "total": 32,
+              "exact": 15,
+              "retained": 14,
+              "gained": 1,
+              "lost": 4
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "revision": {
+              "total": 32,
+              "exact": 24,
+              "retained": 22,
+              "gained": 2,
+              "lost": 5
+            },
+            "story": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 17
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 17,
+              "retained": 15,
+              "gained": 2,
+              "lost": 14
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 15,
+              "retained": 15,
+              "gained": 0,
+              "lost": 16
+            }
+          }
+        },
+        "inner7": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 1.1121107049707937,
+            "fresh": 1.092979933898573,
+            "lookup": 3.5077621217757935
+          },
+          "eval_seconds": 8.123170654056594,
+          "peak_allocated": 478781440,
+          "timings": [
+            40.72939793438586,
+            40.96583085923047,
+            40.72504337427193,
+            40.87772309848279
+          ],
+          "tps": 40.803560516434324,
+          "answers": {
+            "frozen": {
+              "exact": 104,
+              "retained": 91,
+              "gained": 13,
+              "lost": 428
+            },
+            "fresh": {
+              "exact": 35,
+              "retained": 29,
+              "gained": 6,
+              "lost": 102
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 20
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "copy": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "count": {
+              "total": 32,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 6
+            },
+            "equal": {
+              "total": 32,
+              "exact": 10,
+              "retained": 9,
+              "gained": 1,
+              "lost": 10
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 16
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 4
+            },
+            "math": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 21
+            },
+            "needle": {
+              "total": 35,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 10
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 3,
+              "retained": 1,
+              "gained": 2,
+              "lost": 6
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "primer": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 23
+            },
+            "read": {
+              "total": 32,
+              "exact": 9,
+              "retained": 9,
+              "gained": 0,
+              "lost": 9
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 15,
+              "retained": 15,
+              "gained": 0,
+              "lost": 17
+            },
+            "revision": {
+              "total": 32,
+              "exact": 12,
+              "retained": 9,
+              "gained": 3,
+              "lost": 18
+            },
+            "story": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 23
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 16,
+              "retained": 13,
+              "gained": 3,
+              "lost": 16
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 31
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 29
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "inner2-full2": {
+          "frozen": {
+            "exact": 418,
+            "retained": 396,
+            "gained": 22,
+            "lost": 84
+          },
+          "fresh": {
+            "exact": 108,
+            "retained": 99,
+            "gained": 9,
+            "lost": 20
+          },
+          "lookup": {
+            "exact": 24,
+            "retained": 10,
+            "gained": 14,
+            "lost": 10
+          }
+        },
+        "inner3-full2": {
+          "frozen": {
+            "exact": 291,
+            "retained": 270,
+            "gained": 21,
+            "lost": 210
+          },
+          "fresh": {
+            "exact": 75,
+            "retained": 66,
+            "gained": 9,
+            "lost": 53
+          },
+          "lookup": {
+            "exact": 3,
+            "retained": 1,
+            "gained": 2,
+            "lost": 19
+          }
+        },
+        "inner3-full3": {
+          "frozen": {
+            "exact": 291,
+            "retained": 259,
+            "gained": 32,
+            "lost": 177
+          },
+          "fresh": {
+            "exact": 75,
+            "retained": 65,
+            "gained": 10,
+            "lost": 47
+          },
+          "lookup": {
+            "exact": 3,
+            "retained": 0,
+            "gained": 3,
+            "lost": 14
+          }
+        },
+        "inner5-full3": {
+          "frozen": {
+            "exact": 168,
+            "retained": 145,
+            "gained": 23,
+            "lost": 291
+          },
+          "fresh": {
+            "exact": 43,
+            "retained": 34,
+            "gained": 9,
+            "lost": 78
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 14
+          }
+        },
+        "inner4-full4": {
+          "frozen": {
+            "exact": 226,
+            "retained": 196,
+            "gained": 30,
+            "lost": 223
+          },
+          "fresh": {
+            "exact": 54,
+            "retained": 44,
+            "gained": 10,
+            "lost": 63
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 9
+          }
+        },
+        "inner7-full4": {
+          "frozen": {
+            "exact": 104,
+            "retained": 86,
+            "gained": 18,
+            "lost": 333
+          },
+          "fresh": {
+            "exact": 35,
+            "retained": 26,
+            "gained": 9,
+            "lost": 81
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 9
+          }
+        }
+      },
+      "order": [
+        "full1",
+        "inner1",
+        "full2",
+        "inner2",
+        "inner3",
+        "full3",
+        "inner5",
+        "full4",
+        "inner4",
+        "inner7"
+      ]
+    },
+    {
+      "seed": 4202,
+      "checkpoint": "702e67010bb50c881d9577f8308f7e53307c8887f14cbe750c1ef97e6ce810e7",
+      "candidate": "3621b89b6cf8ec6ef2aee7f2a12a5bed8106a57be8c288988b0180cfa88d3844",
+      "variants": {
+        "inner2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.10378606096052531,
+            "fresh": 0.107370266335548,
+            "lookup": 0.981044920663985
+          },
+          "eval_seconds": 3.0561088658869267,
+          "peak_allocated": 478781440,
+          "timings": [
+            105.78722957336048,
+            101.73001488129594,
+            96.6487385234155,
+            105.00765009324
+          ],
+          "tps": 103.36883248726798,
+          "answers": {
+            "frozen": {
+              "exact": 457,
+              "retained": 441,
+              "gained": 16,
+              "lost": 66
+            },
+            "fresh": {
+              "exact": 114,
+              "retained": 110,
+              "gained": 4,
+              "lost": 17
+            },
+            "lookup": {
+              "exact": 16,
+              "retained": 12,
+              "gained": 4,
+              "lost": 13
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 30,
+              "retained": 27,
+              "gained": 3,
+              "lost": 2
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "count": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 17,
+              "gained": 1,
+              "lost": 5
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 1,
+              "retained": 0,
+              "gained": 1,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 15,
+              "retained": 12,
+              "gained": 3,
+              "lost": 5
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 2,
+              "gained": 3,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 5,
+              "gained": 3,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "primer": {
+              "total": 32,
+              "exact": 18,
+              "retained": 16,
+              "gained": 2,
+              "lost": 2
+            },
+            "read": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 7
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 5
+            },
+            "story": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 11
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 3
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 1
+            },
+            "variable": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "weather": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 5
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 24,
+              "retained": 24,
+              "gained": 0,
+              "lost": 6
+            }
+          }
+        },
+        "inner3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.22879823812065073,
+            "fresh": 0.23507643903611022,
+            "lookup": 1.5566581998552596
+          },
+          "eval_seconds": 4.060232257004827,
+          "peak_allocated": 478781440,
+          "timings": [
+            79.41174834486029,
+            80.42394938893095,
+            69.5012052687483,
+            77.3604055086819
+          ],
+          "tps": 78.3860769267711,
+          "answers": {
+            "frozen": {
+              "exact": 359,
+              "retained": 342,
+              "gained": 17,
+              "lost": 165
+            },
+            "fresh": {
+              "exact": 85,
+              "retained": 81,
+              "gained": 4,
+              "lost": 46
+            },
+            "lookup": {
+              "exact": 5,
+              "retained": 4,
+              "gained": 1,
+              "lost": 21
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 24,
+              "retained": 22,
+              "gained": 2,
+              "lost": 7
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 15
+            },
+            "count": {
+              "total": 32,
+              "exact": 7,
+              "retained": 5,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 20,
+              "retained": 17,
+              "gained": 3,
+              "lost": 5
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 4
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 11,
+              "retained": 9,
+              "gained": 2,
+              "lost": 8
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 2,
+              "gained": 3,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 5,
+              "gained": 3,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 7
+            },
+            "primer": {
+              "total": 32,
+              "exact": 13,
+              "retained": 12,
+              "gained": 1,
+              "lost": 6
+            },
+            "read": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 10
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 14
+            },
+            "story": {
+              "total": 32,
+              "exact": 13,
+              "retained": 12,
+              "gained": 1,
+              "lost": 16
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 15
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 3
+            },
+            "variable": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 14
+            },
+            "weather": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 23
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 11
+            }
+          }
+        },
+        "full3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.16475515437863988,
+            "fresh": 0.15783006745266775,
+            "lookup": 1.251884551275344
+          },
+          "eval_seconds": 6.0673295359592885,
+          "peak_allocated": 478781440,
+          "timings": [
+            53.85302653220152,
+            54.370728736402434,
+            48.63502784754298,
+            50.17631863062445
+          ],
+          "tps": 52.01467258141298,
+          "answers": {
+            "frozen": {
+              "exact": 439,
+              "retained": 430,
+              "gained": 9,
+              "lost": 77
+            },
+            "fresh": {
+              "exact": 107,
+              "retained": 103,
+              "gained": 4,
+              "lost": 24
+            },
+            "lookup": {
+              "exact": 22,
+              "retained": 13,
+              "gained": 9,
+              "lost": 12
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 23,
+              "retained": 23,
+              "gained": 0,
+              "lost": 6
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 2
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 2,
+              "retained": 1,
+              "gained": 1,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 16,
+              "retained": 11,
+              "gained": 5,
+              "lost": 6
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 2
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 3
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 1
+            },
+            "read": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 5
+            },
+            "story": {
+              "total": 32,
+              "exact": 26,
+              "retained": 25,
+              "gained": 1,
+              "lost": 3
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 3
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 11
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "inner5": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.6182808488043904,
+            "fresh": 0.6274764397240787,
+            "lookup": 2.939033387199281
+          },
+          "eval_seconds": 6.1014943982008845,
+          "peak_allocated": 478781440,
+          "timings": [
+            54.119388589017696,
+            54.02726118742729,
+            54.252074486500725,
+            50.61711077767539
+          ],
+          "tps": 54.073324888222494,
+          "answers": {
+            "frozen": {
+              "exact": 178,
+              "retained": 163,
+              "gained": 15,
+              "lost": 344
+            },
+            "fresh": {
+              "exact": 47,
+              "retained": 42,
+              "gained": 5,
+              "lost": 85
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 25
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 10,
+              "retained": 10,
+              "gained": 0,
+              "lost": 19
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "copy": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "count": {
+              "total": 32,
+              "exact": 7,
+              "retained": 5,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 14,
+              "gained": 4,
+              "lost": 8
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 15
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 2,
+              "retained": 1,
+              "gained": 1,
+              "lost": 16
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 2,
+              "gained": 3,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 5,
+              "gained": 4,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "primer": {
+              "total": 32,
+              "exact": 9,
+              "retained": 8,
+              "gained": 1,
+              "lost": 10
+            },
+            "read": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 15
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 10
+            },
+            "revision": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 19
+            },
+            "story": {
+              "total": 32,
+              "exact": 6,
+              "retained": 6,
+              "gained": 0,
+              "lost": 22
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 29
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 21
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 27
+            }
+          }
+        },
+        "full4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.21829821271418884,
+            "fresh": 0.2145122947031363,
+            "lookup": 1.3896432906862288
+          },
+          "eval_seconds": 8.127391119021922,
+          "peak_allocated": 478781440,
+          "timings": [
+            40.371371196889875,
+            40.32306786132191,
+            37.9471117308265,
+            38.40108136122697
+          ],
+          "tps": 39.36207461127444,
+          "answers": {
+            "frozen": {
+              "exact": 405,
+              "retained": 395,
+              "gained": 10,
+              "lost": 112
+            },
+            "fresh": {
+              "exact": 94,
+              "retained": 90,
+              "gained": 4,
+              "lost": 37
+            },
+            "lookup": {
+              "exact": 16,
+              "retained": 9,
+              "gained": 7,
+              "lost": 16
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 12
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 24,
+              "retained": 24,
+              "gained": 0,
+              "lost": 8
+            },
+            "count": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 1
+            },
+            "equal": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 30,
+              "retained": 29,
+              "gained": 1,
+              "lost": 2
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 2,
+              "retained": 1,
+              "gained": 1,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 14,
+              "retained": 10,
+              "gained": 4,
+              "lost": 7
+            },
+            "needle": {
+              "total": 35,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 3,
+              "retained": 2,
+              "gained": 1,
+              "lost": 3
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "primer": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 5
+            },
+            "read": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 5
+            },
+            "story": {
+              "total": 32,
+              "exact": 24,
+              "retained": 23,
+              "gained": 1,
+              "lost": 5
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 4
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 19
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "inner4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.4233091397728159,
+            "fresh": 0.4319875375383851,
+            "lookup": 2.306396287585062
+          },
+          "eval_seconds": 5.121836582897231,
+          "peak_allocated": 478781440,
+          "timings": [
+            64.59890080420185,
+            65.02458798662677,
+            59.534411544996146,
+            57.41331261171515
+          ],
+          "tps": 62.066656174599,
+          "answers": {
+            "frozen": {
+              "exact": 241,
+              "retained": 226,
+              "gained": 15,
+              "lost": 281
+            },
+            "fresh": {
+              "exact": 62,
+              "retained": 56,
+              "gained": 6,
+              "lost": 71
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 25
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 12
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 29
+            },
+            "count": {
+              "total": 32,
+              "exact": 7,
+              "retained": 5,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 15,
+              "gained": 3,
+              "lost": 7
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 21,
+              "retained": 21,
+              "gained": 0,
+              "lost": 10
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 3,
+              "retained": 2,
+              "gained": 1,
+              "lost": 15
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 2,
+              "gained": 3,
+              "lost": 3
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 5,
+              "gained": 4,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 10,
+              "retained": 10,
+              "gained": 0,
+              "lost": 22
+            },
+            "primer": {
+              "total": 32,
+              "exact": 10,
+              "retained": 9,
+              "gained": 1,
+              "lost": 9
+            },
+            "read": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 14
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "revision": {
+              "total": 32,
+              "exact": 15,
+              "retained": 15,
+              "gained": 0,
+              "lost": 17
+            },
+            "story": {
+              "total": 32,
+              "exact": 10,
+              "retained": 9,
+              "gained": 1,
+              "lost": 19
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 25
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 27
+            },
+            "variable": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 15
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 9,
+              "retained": 9,
+              "gained": 0,
+              "lost": 21
+            }
+          }
+        },
+        "inner7": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.933976207371432,
+            "fresh": 0.9402034561069026,
+            "lookup": 3.744461150396438
+          },
+          "eval_seconds": 8.17404767894186,
+          "peak_allocated": 478781440,
+          "timings": [
+            41.14313596174222,
+            41.00601391368157,
+            35.67937889981595,
+            38.01598756773032
+          ],
+          "tps": 39.511000740705946,
+          "answers": {
+            "frozen": {
+              "exact": 133,
+              "retained": 122,
+              "gained": 11,
+              "lost": 385
+            },
+            "fresh": {
+              "exact": 34,
+              "retained": 31,
+              "gained": 3,
+              "lost": 96
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 25
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 3,
+              "retained": 3,
+              "gained": 0,
+              "lost": 26
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "copy": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "count": {
+              "total": 32,
+              "exact": 7,
+              "retained": 5,
+              "gained": 2,
+              "lost": 3
+            },
+            "equal": {
+              "total": 32,
+              "exact": 17,
+              "retained": 13,
+              "gained": 4,
+              "lost": 9
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 24
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 1
+            },
+            "math": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 17
+            },
+            "needle": {
+              "total": 35,
+              "exact": 2,
+              "retained": 1,
+              "gained": 1,
+              "lost": 4
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 5,
+              "gained": 4,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "primer": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 11
+            },
+            "read": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 16
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 18
+            },
+            "revision": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 21
+            },
+            "story": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 23
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 29
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 25
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            }
+          }
+        },
+        "full1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.08162589837518598,
+            "fresh": 0.08579769852878041,
+            "lookup": 0.9576889144049751
+          },
+          "eval_seconds": 2.090026593999937,
+          "peak_allocated": 469958656,
+          "timings": [
+            153.19647118738382,
+            157.40104906903065,
+            127.5196832866449,
+            145.63736545459116
+          ],
+          "tps": 149.4169183209875,
+          "answers": {
+            "frozen": {
+              "exact": 507,
+              "retained": 507,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 127,
+              "retained": 127,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "inner1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.08162589837518598,
+            "fresh": 0.08579769852878041,
+            "lookup": 0.9576889144049751
+          },
+          "eval_seconds": 2.0916627279948443,
+          "peak_allocated": 469958656,
+          "timings": [
+            154.8454625075344,
+            155.85048696265937,
+            129.34717137755086,
+            122.74169478260859
+          ],
+          "tps": 142.09631694254261,
+          "answers": {
+            "frozen": {
+              "exact": 507,
+              "retained": 507,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 127,
+              "retained": 127,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "full2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.11362123929207373,
+            "fresh": 0.11072091201826327,
+            "lookup": 1.1130664083692763
+          },
+          "eval_seconds": 4.123576352139935,
+          "peak_allocated": 478781440,
+          "timings": [
+            78.86063668733439,
+            79.77495524580195,
+            71.82898176496774,
+            78.12474267076146
+          ],
+          "tps": 78.49268967904793,
+          "answers": {
+            "frozen": {
+              "exact": 463,
+              "retained": 452,
+              "gained": 11,
+              "lost": 55
+            },
+            "fresh": {
+              "exact": 117,
+              "retained": 113,
+              "gained": 4,
+              "lost": 14
+            },
+            "lookup": {
+              "exact": 23,
+              "retained": 17,
+              "gained": 6,
+              "lost": 8
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 4
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "count": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 2,
+              "retained": 1,
+              "gained": 1,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 17,
+              "retained": 13,
+              "gained": 4,
+              "lost": 4
+            },
+            "needle": {
+              "total": 35,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 2
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 6,
+              "retained": 3,
+              "gained": 3,
+              "lost": 2
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "story": {
+              "total": 32,
+              "exact": 27,
+              "retained": 26,
+              "gained": 1,
+              "lost": 2
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 2
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 30
+            },
+            "variable": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 4
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 1
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "inner2-full2": {
+          "frozen": {
+            "exact": 457,
+            "retained": 402,
+            "gained": 55,
+            "lost": 61
+          },
+          "fresh": {
+            "exact": 114,
+            "retained": 101,
+            "gained": 13,
+            "lost": 16
+          },
+          "lookup": {
+            "exact": 16,
+            "retained": 9,
+            "gained": 7,
+            "lost": 14
+          }
+        },
+        "inner3-full2": {
+          "frozen": {
+            "exact": 359,
+            "retained": 306,
+            "gained": 53,
+            "lost": 157
+          },
+          "fresh": {
+            "exact": 85,
+            "retained": 75,
+            "gained": 10,
+            "lost": 42
+          },
+          "lookup": {
+            "exact": 5,
+            "retained": 4,
+            "gained": 1,
+            "lost": 19
+          }
+        },
+        "inner3-full3": {
+          "frozen": {
+            "exact": 359,
+            "retained": 300,
+            "gained": 59,
+            "lost": 139
+          },
+          "fresh": {
+            "exact": 85,
+            "retained": 71,
+            "gained": 14,
+            "lost": 36
+          },
+          "lookup": {
+            "exact": 5,
+            "retained": 2,
+            "gained": 3,
+            "lost": 20
+          }
+        },
+        "inner5-full3": {
+          "frozen": {
+            "exact": 178,
+            "retained": 155,
+            "gained": 23,
+            "lost": 284
+          },
+          "fresh": {
+            "exact": 47,
+            "retained": 41,
+            "gained": 6,
+            "lost": 66
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "inner4-full4": {
+          "frozen": {
+            "exact": 241,
+            "retained": 203,
+            "gained": 38,
+            "lost": 202
+          },
+          "fresh": {
+            "exact": 62,
+            "retained": 51,
+            "gained": 11,
+            "lost": 43
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "inner7-full4": {
+          "frozen": {
+            "exact": 133,
+            "retained": 113,
+            "gained": 20,
+            "lost": 292
+          },
+          "fresh": {
+            "exact": 34,
+            "retained": 27,
+            "gained": 7,
+            "lost": 67
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 16
+          }
+        }
+      },
+      "order": [
+        "inner2",
+        "inner3",
+        "full3",
+        "inner5",
+        "full4",
+        "inner4",
+        "inner7",
+        "full1",
+        "inner1",
+        "full2"
+      ]
+    },
+    {
+      "seed": 4203,
+      "checkpoint": "f7dee6e7328f07f043423cdeac4b8e749a4231a17a202ad105488412db68671d",
+      "candidate": "ca7c18899ebf1e5195f5346b6417fbf66d9dbe6e6b1188fb63cfb34c8212937b",
+      "variants": {
+        "inner5": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.5015343754616213,
+            "fresh": 0.46807781947141436,
+            "lookup": 4.143424957517594
+          },
+          "eval_seconds": 6.073080878937617,
+          "peak_allocated": 604482048,
+          "timings": [
+            47.86355337661183,
+            53.28677027932338,
+            52.405944987411154,
+            52.62111435112937
+          ],
+          "tps": 52.51352966927026,
+          "answers": {
+            "frozen": {
+              "exact": 159,
+              "retained": 139,
+              "gained": 20,
+              "lost": 278
+            },
+            "fresh": {
+              "exact": 36,
+              "retained": 32,
+              "gained": 4,
+              "lost": 74
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 27
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 15
+            },
+            "copy": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 18
+            },
+            "count": {
+              "total": 32,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 16,
+              "retained": 10,
+              "gained": 6,
+              "lost": 8
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 14
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 6,
+              "retained": 5,
+              "gained": 1,
+              "lost": 6
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 8
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 26
+            },
+            "primer": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 13
+            },
+            "read": {
+              "total": 32,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 10
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "revision": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 13
+            },
+            "story": {
+              "total": 32,
+              "exact": 14,
+              "retained": 11,
+              "gained": 3,
+              "lost": 7
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 31
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 9,
+              "retained": 7,
+              "gained": 2,
+              "lost": 6
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 15,
+              "retained": 13,
+              "gained": 2,
+              "lost": 8
+            }
+          }
+        },
+        "full4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.501520266893202,
+            "fresh": 0.44830168726816344,
+            "lookup": 7.341323428683811
+          },
+          "eval_seconds": 8.092094126157463,
+          "peak_allocated": 604915200,
+          "timings": [
+            35.07471588884185,
+            33.51880952511185,
+            38.93661652859005,
+            40.323402816572816
+          ],
+          "tps": 37.00566620871595,
+          "answers": {
+            "frozen": {
+              "exact": 347,
+              "retained": 325,
+              "gained": 22,
+              "lost": 92
+            },
+            "fresh": {
+              "exact": 84,
+              "retained": 80,
+              "gained": 4,
+              "lost": 26
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 19,
+              "retained": 18,
+              "gained": 1,
+              "lost": 13
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 31,
+              "gained": 1,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 5
+            },
+            "count": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 16,
+              "retained": 11,
+              "gained": 5,
+              "lost": 7
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 3
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 11,
+              "retained": 9,
+              "gained": 2,
+              "lost": 2
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 4
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 22,
+              "retained": 22,
+              "gained": 0,
+              "lost": 8
+            },
+            "primer": {
+              "total": 32,
+              "exact": 7,
+              "retained": 7,
+              "gained": 0,
+              "lost": 7
+            },
+            "read": {
+              "total": 32,
+              "exact": 13,
+              "retained": 11,
+              "gained": 2,
+              "lost": 2
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 17,
+              "retained": 14,
+              "gained": 3,
+              "lost": 3
+            },
+            "story": {
+              "total": 32,
+              "exact": 15,
+              "retained": 13,
+              "gained": 2,
+              "lost": 5
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 23,
+              "retained": 23,
+              "gained": 0,
+              "lost": 9
+            },
+            "variable": {
+              "total": 32,
+              "exact": 14,
+              "retained": 10,
+              "gained": 4,
+              "lost": 3
+            },
+            "weather": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 16
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 3
+            }
+          }
+        },
+        "inner4": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.4046227716030307,
+            "fresh": 0.3697268392309288,
+            "lookup": 4.017384090120831
+          },
+          "eval_seconds": 5.091078522847965,
+          "peak_allocated": 604849664,
+          "timings": [
+            56.18185804015922,
+            49.7113710364061,
+            62.890079027211634,
+            65.22502232518268
+          ],
+          "tps": 59.53596853368543,
+          "answers": {
+            "frozen": {
+              "exact": 219,
+              "retained": 201,
+              "gained": 18,
+              "lost": 216
+            },
+            "fresh": {
+              "exact": 59,
+              "retained": 53,
+              "gained": 6,
+              "lost": 53
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 23
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 14
+            },
+            "copy": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 13
+            },
+            "count": {
+              "total": 32,
+              "exact": 4,
+              "retained": 2,
+              "gained": 2,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 16,
+              "retained": 12,
+              "gained": 4,
+              "lost": 6
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 24,
+              "retained": 24,
+              "gained": 0,
+              "lost": 7
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 6,
+              "retained": 5,
+              "gained": 1,
+              "lost": 6
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 8
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 6,
+              "retained": 6,
+              "gained": 0,
+              "lost": 24
+            },
+            "primer": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 12
+            },
+            "read": {
+              "total": 32,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 10
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 4
+            },
+            "revision": {
+              "total": 32,
+              "exact": 9,
+              "retained": 7,
+              "gained": 2,
+              "lost": 10
+            },
+            "story": {
+              "total": 32,
+              "exact": 14,
+              "retained": 11,
+              "gained": 3,
+              "lost": 7
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 16,
+              "retained": 16,
+              "gained": 0,
+              "lost": 16
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 19,
+              "retained": 19,
+              "gained": 0,
+              "lost": 13
+            },
+            "variable": {
+              "total": 32,
+              "exact": 10,
+              "retained": 8,
+              "gained": 2,
+              "lost": 5
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 17,
+              "retained": 15,
+              "gained": 2,
+              "lost": 6
+            }
+          }
+        },
+        "inner7": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.6836656162923004,
+            "fresh": 0.652984605910461,
+            "lookup": 4.330272492908296
+          },
+          "eval_seconds": 8.131694113835692,
+          "peak_allocated": 605275648,
+          "timings": [
+            34.44892788244906,
+            32.516148663960564,
+            39.64067065298717,
+            41.47952820952129
+          ],
+          "tps": 37.04479926771812,
+          "answers": {
+            "frozen": {
+              "exact": 113,
+              "retained": 99,
+              "gained": 14,
+              "lost": 318
+            },
+            "fresh": {
+              "exact": 27,
+              "retained": 22,
+              "gained": 5,
+              "lost": 84
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 30
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 20
+            },
+            "copy": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 23
+            },
+            "count": {
+              "total": 32,
+              "exact": 3,
+              "retained": 1,
+              "gained": 2,
+              "lost": 1
+            },
+            "equal": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 12
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 10,
+              "retained": 10,
+              "gained": 0,
+              "lost": 21
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 9
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 8
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 29
+            },
+            "primer": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 13
+            },
+            "read": {
+              "total": 32,
+              "exact": 5,
+              "retained": 3,
+              "gained": 2,
+              "lost": 10
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 7
+            },
+            "revision": {
+              "total": 32,
+              "exact": 6,
+              "retained": 4,
+              "gained": 2,
+              "lost": 13
+            },
+            "story": {
+              "total": 32,
+              "exact": 11,
+              "retained": 9,
+              "gained": 2,
+              "lost": 9
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 1,
+              "retained": 1,
+              "gained": 0,
+              "lost": 31
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "variable": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 7
+            },
+            "weather": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 32
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 12,
+              "retained": 10,
+              "gained": 2,
+              "lost": 11
+            }
+          }
+        },
+        "full1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.2961756277205625,
+            "fresh": 0.2506172804108073,
+            "lookup": 4.514030668470594
+          },
+          "eval_seconds": 2.092855906812474,
+          "peak_allocated": 596036096,
+          "timings": [
+            127.32098546288981,
+            136.78439336946457,
+            152.09991660370227,
+            150.49817083049334
+          ],
+          "tps": 143.64128209997895,
+          "answers": {
+            "frozen": {
+              "exact": 417,
+              "retained": 417,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 106,
+              "retained": 106,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 21,
+              "retained": 21,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "inner1": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.2961756277205625,
+            "fresh": 0.2506172804108073,
+            "lookup": 4.514030668470594
+          },
+          "eval_seconds": 2.0943528809584677,
+          "peak_allocated": 596036096,
+          "timings": [
+            123.58983808701501,
+            147.06876359514285,
+            151.06782991276296,
+            159.39367209725722
+          ],
+          "tps": 149.0682967539529,
+          "answers": {
+            "frozen": {
+              "exact": 417,
+              "retained": 417,
+              "gained": 0,
+              "lost": 0
+            },
+            "fresh": {
+              "exact": 106,
+              "retained": 106,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 11,
+              "retained": 11,
+              "gained": 0,
+              "lost": 0
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 8,
+              "retained": 8,
+              "gained": 0,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "primer": {
+              "total": 32,
+              "exact": 14,
+              "retained": 14,
+              "gained": 0,
+              "lost": 0
+            },
+            "read": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 0
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 0
+            },
+            "story": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 13,
+              "retained": 13,
+              "gained": 0,
+              "lost": 0
+            },
+            "weather": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 21,
+              "retained": 21,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "full2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.37444328935882837,
+            "fresh": 0.323964809059876,
+            "lookup": 5.781926049126519
+          },
+          "eval_seconds": 4.144563220907003,
+          "peak_allocated": 604391936,
+          "timings": [
+            61.147122421268485,
+            63.26584467410275,
+            78.65812427667232,
+            78.15915399136877
+          ],
+          "tps": 70.71249933273576,
+          "answers": {
+            "frozen": {
+              "exact": 406,
+              "retained": 396,
+              "gained": 10,
+              "lost": 21
+            },
+            "fresh": {
+              "exact": 103,
+              "retained": 99,
+              "gained": 4,
+              "lost": 7
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 30,
+              "retained": 29,
+              "gained": 1,
+              "lost": 2
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 31,
+              "gained": 1,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "count": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 18,
+              "retained": 17,
+              "gained": 1,
+              "lost": 1
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 29,
+              "retained": 29,
+              "gained": 0,
+              "lost": 2
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 11,
+              "retained": 10,
+              "gained": 1,
+              "lost": 1
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 8,
+              "gained": 1,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 2
+            },
+            "primer": {
+              "total": 32,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 2
+            },
+            "read": {
+              "total": 32,
+              "exact": 12,
+              "retained": 11,
+              "gained": 1,
+              "lost": 2
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 17,
+              "retained": 15,
+              "gained": 2,
+              "lost": 2
+            },
+            "story": {
+              "total": 32,
+              "exact": 17,
+              "retained": 17,
+              "gained": 0,
+              "lost": 1
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 12,
+              "retained": 10,
+              "gained": 2,
+              "lost": 3
+            },
+            "weather": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 3
+            }
+          }
+        },
+        "inner2": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.27313650306953974,
+            "fresh": 0.2306046185810442,
+            "lookup": 3.8868644048297214
+          },
+          "eval_seconds": 3.131173860048875,
+          "peak_allocated": 604391936,
+          "timings": [
+            90.6242301288078,
+            77.81205057759976,
+            103.76799159544142,
+            105.21115964895692
+          ],
+          "tps": 97.19611086212461,
+          "answers": {
+            "frozen": {
+              "exact": 397,
+              "retained": 372,
+              "gained": 25,
+              "lost": 45
+            },
+            "fresh": {
+              "exact": 98,
+              "retained": 93,
+              "gained": 5,
+              "lost": 13
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 21,
+              "retained": 21,
+              "gained": 0,
+              "lost": 10
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "count": {
+              "total": 32,
+              "exact": 3,
+              "retained": 2,
+              "gained": 1,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 20,
+              "retained": 17,
+              "gained": 3,
+              "lost": 1
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 27,
+              "retained": 27,
+              "gained": 0,
+              "lost": 4
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 9,
+              "retained": 7,
+              "gained": 2,
+              "lost": 4
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 9,
+              "retained": 8,
+              "gained": 1,
+              "lost": 0
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 27,
+              "retained": 26,
+              "gained": 1,
+              "lost": 4
+            },
+            "primer": {
+              "total": 32,
+              "exact": 10,
+              "retained": 8,
+              "gained": 2,
+              "lost": 6
+            },
+            "read": {
+              "total": 32,
+              "exact": 14,
+              "retained": 10,
+              "gained": 4,
+              "lost": 3
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 14,
+              "retained": 12,
+              "gained": 2,
+              "lost": 5
+            },
+            "story": {
+              "total": 32,
+              "exact": 20,
+              "retained": 17,
+              "gained": 3,
+              "lost": 1
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 13,
+              "retained": 9,
+              "gained": 4,
+              "lost": 4
+            },
+            "weather": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 22,
+              "retained": 20,
+              "gained": 2,
+              "lost": 1
+            }
+          }
+        },
+        "inner3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.3201768615919321,
+            "fresh": 0.28303528107659665,
+            "lookup": 3.892093718998016
+          },
+          "eval_seconds": 4.150920749176294,
+          "peak_allocated": 605275648,
+          "timings": [
+            71.98721050311288,
+            67.44471506880598,
+            79.47976500268409,
+            79.07564740519184
+          ],
+          "tps": 75.53142895415236,
+          "answers": {
+            "frozen": {
+              "exact": 286,
+              "retained": 265,
+              "gained": 21,
+              "lost": 152
+            },
+            "fresh": {
+              "exact": 76,
+              "retained": 71,
+              "gained": 5,
+              "lost": 35
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 12,
+              "retained": 12,
+              "gained": 0,
+              "lost": 19
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 6
+            },
+            "copy": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 6
+            },
+            "count": {
+              "total": 32,
+              "exact": 3,
+              "retained": 2,
+              "gained": 1,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 17,
+              "retained": 14,
+              "gained": 3,
+              "lost": 4
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 25,
+              "retained": 25,
+              "gained": 0,
+              "lost": 6
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 8,
+              "retained": 6,
+              "gained": 2,
+              "lost": 5
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 3,
+              "retained": 2,
+              "gained": 1,
+              "lost": 6
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 16,
+              "retained": 15,
+              "gained": 1,
+              "lost": 15
+            },
+            "primer": {
+              "total": 32,
+              "exact": 4,
+              "retained": 4,
+              "gained": 0,
+              "lost": 10
+            },
+            "read": {
+              "total": 32,
+              "exact": 10,
+              "retained": 6,
+              "gained": 4,
+              "lost": 7
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "revision": {
+              "total": 32,
+              "exact": 11,
+              "retained": 10,
+              "gained": 1,
+              "lost": 7
+            },
+            "story": {
+              "total": 32,
+              "exact": 15,
+              "retained": 12,
+              "gained": 3,
+              "lost": 6
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 20,
+              "retained": 20,
+              "gained": 0,
+              "lost": 12
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 26,
+              "retained": 26,
+              "gained": 0,
+              "lost": 6
+            },
+            "variable": {
+              "total": 32,
+              "exact": 11,
+              "retained": 8,
+              "gained": 3,
+              "lost": 5
+            },
+            "weather": {
+              "total": 32,
+              "exact": 5,
+              "retained": 5,
+              "gained": 0,
+              "lost": 27
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 19,
+              "retained": 17,
+              "gained": 2,
+              "lost": 4
+            }
+          }
+        },
+        "full3": {
+          "sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "nll": {
+            "frozen": 0.44025511902901227,
+            "fresh": 0.38694701936375886,
+            "lookup": 6.688362242683532
+          },
+          "eval_seconds": 6.1652793909888715,
+          "peak_allocated": 604482048,
+          "timings": [
+            40.554535465718104,
+            41.02873643266054,
+            52.58823275534673,
+            53.438164228311855
+          ],
+          "tps": 46.80848459400363,
+          "answers": {
+            "frozen": {
+              "exact": 391,
+              "retained": 372,
+              "gained": 19,
+              "lost": 45
+            },
+            "fresh": {
+              "exact": 97,
+              "retained": 93,
+              "gained": 4,
+              "lost": 13
+            },
+            "lookup": {
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "skills": {
+            "alphabet": {
+              "total": 32,
+              "exact": 24,
+              "retained": 23,
+              "gained": 1,
+              "lost": 8
+            },
+            "brackets": {
+              "total": 32,
+              "exact": 32,
+              "retained": 31,
+              "gained": 1,
+              "lost": 0
+            },
+            "copy": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 1
+            },
+            "count": {
+              "total": 32,
+              "exact": 2,
+              "retained": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "equal": {
+              "total": 32,
+              "exact": 19,
+              "retained": 15,
+              "gained": 4,
+              "lost": 3
+            },
+            "list_item": {
+              "total": 32,
+              "exact": 28,
+              "retained": 28,
+              "gained": 0,
+              "lost": 3
+            },
+            "lookup": {
+              "total": 32,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "math": {
+              "total": 32,
+              "exact": 12,
+              "retained": 10,
+              "gained": 2,
+              "lost": 1
+            },
+            "needle": {
+              "total": 35,
+              "exact": 0,
+              "retained": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "path_check": {
+              "total": 32,
+              "exact": 7,
+              "retained": 5,
+              "gained": 2,
+              "lost": 3
+            },
+            "prefix_suffix": {
+              "total": 32,
+              "exact": 24,
+              "retained": 24,
+              "gained": 0,
+              "lost": 6
+            },
+            "primer": {
+              "total": 32,
+              "exact": 10,
+              "retained": 10,
+              "gained": 0,
+              "lost": 4
+            },
+            "read": {
+              "total": 32,
+              "exact": 12,
+              "retained": 11,
+              "gained": 1,
+              "lost": 2
+            },
+            "repeat": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "revision": {
+              "total": 32,
+              "exact": 16,
+              "retained": 14,
+              "gained": 2,
+              "lost": 3
+            },
+            "story": {
+              "total": 32,
+              "exact": 18,
+              "retained": 16,
+              "gained": 2,
+              "lost": 2
+            },
+            "tool_box": {
+              "total": 32,
+              "exact": 31,
+              "retained": 31,
+              "gained": 0,
+              "lost": 1
+            },
+            "tool_pair": {
+              "total": 32,
+              "exact": 32,
+              "retained": 32,
+              "gained": 0,
+              "lost": 0
+            },
+            "variable": {
+              "total": 32,
+              "exact": 14,
+              "retained": 10,
+              "gained": 4,
+              "lost": 3
+            },
+            "weather": {
+              "total": 32,
+              "exact": 30,
+              "retained": 30,
+              "gained": 0,
+              "lost": 2
+            },
+            "wildcard": {
+              "total": 32,
+              "exact": 18,
+              "retained": 18,
+              "gained": 0,
+              "lost": 3
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "inner2-full2": {
+          "frozen": {
+            "exact": 397,
+            "retained": 366,
+            "gained": 31,
+            "lost": 40
+          },
+          "fresh": {
+            "exact": 98,
+            "retained": 89,
+            "gained": 9,
+            "lost": 14
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "inner3-full2": {
+          "frozen": {
+            "exact": 286,
+            "retained": 264,
+            "gained": 22,
+            "lost": 142
+          },
+          "fresh": {
+            "exact": 76,
+            "retained": 68,
+            "gained": 8,
+            "lost": 35
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "inner3-full3": {
+          "frozen": {
+            "exact": 286,
+            "retained": 259,
+            "gained": 27,
+            "lost": 132
+          },
+          "fresh": {
+            "exact": 76,
+            "retained": 66,
+            "gained": 10,
+            "lost": 31
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "inner5-full3": {
+          "frozen": {
+            "exact": 159,
+            "retained": 136,
+            "gained": 23,
+            "lost": 255
+          },
+          "fresh": {
+            "exact": 36,
+            "retained": 30,
+            "gained": 6,
+            "lost": 67
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "inner4-full4": {
+          "frozen": {
+            "exact": 219,
+            "retained": 183,
+            "gained": 36,
+            "lost": 164
+          },
+          "fresh": {
+            "exact": 59,
+            "retained": 44,
+            "gained": 15,
+            "lost": 40
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "inner7-full4": {
+          "frozen": {
+            "exact": 113,
+            "retained": 93,
+            "gained": 20,
+            "lost": 254
+          },
+          "fresh": {
+            "exact": 27,
+            "retained": 18,
+            "gained": 9,
+            "lost": 66
+          },
+          "lookup": {
+            "exact": 0,
+            "retained": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "order": [
+        "inner5",
+        "full4",
+        "inner4",
+        "inner7",
+        "full1",
+        "inner1",
+        "full2",
+        "inner2",
+        "inner3",
+        "full3"
+      ]
+    }
+  ]
+}

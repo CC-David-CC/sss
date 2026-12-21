@@ -2,7 +2,7 @@
 
 [Attention supervision](ATTENTION.md) · [30M Q4 correction pilot](CORRECTION.md) · [Which row was copied?](ROW-SWAPS.md)
 
-[Research map through ID 100](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md) · [Rule controls](RULES.md) · [Bit sensitivity](BIT-SCREEN.md) · [Recurrent sensitivity](SENSITIVITY.md) · [Rate and depth on RTX 3070](RATE-DEPTH.md) · [512-round dense study](DENSE512.md) · [Lookup key replay](LOOKUP.md) · [Six weight formats](formats256/README.md)
+[Learning when to continue](LEARNED-LOOPS.md) · [Which blocks should repeat?](LOOP-SCOPE.md) · [Research map through ID 115](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md) · [Rule controls](RULES.md) · [Bit sensitivity](BIT-SCREEN.md) · [Recurrent sensitivity](SENSITIVITY.md) · [Rate and depth on RTX 3070](RATE-DEPTH.md) · [512-round dense study](DENSE512.md) · [Lookup key replay](LOOKUP.md) · [Six weight formats](formats256/README.md)
 
 [Source and isolation](ISOLATION.md) · [Numerical contract](CODEC.md) · [Fixture outcomes](fixture-v1/cpu.csv) · [Observer timing](fixture-v1/cpu-timing.csv) · [Unsubmitted 30M plan](fixture-v1/r4-plan.json)
 

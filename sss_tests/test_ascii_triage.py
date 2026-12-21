@@ -10,8 +10,8 @@ from sss.suites.ascii_school.triage import ordered, review
 class TriageTest(unittest.TestCase):
     def test_order(self):
         data = review(Path(__file__).parents[1])
-        self.assertEqual(data["coverage"]["groups"], 21)
-        self.assertEqual({*range(1, 87), *range(92, 101)}, {r["id"] for r in data["rows"]})
+        self.assertEqual(data["coverage"]["groups"], 28)
+        self.assertEqual(set(range(1, 116)), {r["id"] for r in data["rows"]})
         self.assertEqual([r["wave"] for r in data["rows"][:3]], ["Replay"] * 3)
         self.assertEqual(data["coverage"]["cpu_rows"], 18)
         self.assertEqual(
