@@ -68,3 +68,17 @@ Seed 4203 gained the most on fresh panels. Its average never-correct count fell 
 Always answering LOOP earns 25% against the observed 20.33%. It earns zero correct pairs because every target changes. The models answered both variants correctly on 88 of 4,608 pairs. This separates success on a small subset from systematic graph traversal. These historical scores remain unchanged.
 
 Run `python -B -m tools.residual.path_audit BANK ARCHIVE_ROOT` from the repository root. The audit checks assessment hashes against the three pinned manifests and independently validates each generated answer. It reads only the bank manifest and archived assessments.
+
+## Separate depth-balanced development check
+
+[Per-graph outcomes](path-depth.csv). At round 2048, evaluate all three saved parents on the same four new graph pairs at each depth. Each graph has four starts and a revision that changes every target. CPU FP32, one model pass, teacher-forced exact token match. No updates. The always-LOOP control earns 24 of 96 at each depth.
+
+| Hops | Seed 4201 /32 | Seed 4202 /32 | Seed 4203 /32 | Total /96 | Literal values /48 | Both revisions /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 8 | 5 | 8 | 21 | 4 | 1 |
+| 2 | 8 | 4 | 7 | 19 | 1 | 0 |
+| 3 | 5 | 7 | 5 | 17 | 2 | 1 |
+
+Only 7 of 144 literal values were exact. Correct handling of both graph revisions occurred twice in 144 paired opportunities. This small screen does not establish a depth trend. It motivates testing intermediate address supervision at a fixed number of hops before spending more computation on longer paths.
+
+Reproduce with `python -B -m unittest tools.residual.test_path_depth` and `python -B -m tools.residual.path_depth ARCHIVE_ROOT`. Keep these development graphs separate from future training and blind qualification.
