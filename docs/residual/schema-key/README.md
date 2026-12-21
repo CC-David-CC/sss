@@ -98,3 +98,9 @@ Event checkpoint `7a6c91c656db11680293c670646df3de831da9af7b3f4669a67f8c5b1c1b08
 For seed 4201 all 32 Weather transcripts initially missed a quote in the first span. In 22 cases the first error occurred at byte 47–50 and in ten cases at byte 67–68. Key and opening constraints each recovered zero. The envelope recovered 28/32. Both paired calls and box reading remained 32/32. The unconstrained CPU scores matched the official counts. This checkpoint was selected because of a collapse. Its recovery rate cannot be extrapolated to scheduled checkpoints.
 
 Event checkpoint `376faf4b8388d2f93381dad20cf2a45a44d55b1995d3761e8c8a4c455b94e906`, round 1984 seed 4201 archive manifest `10bd4449c7cd2fc97dded71df5b6bab5df9ed77b37a4ae564773a009772dbfb8`.
+
+## Round 2002 selected joint failure
+
+Seed 4202, selected for a collapse. CPU teacher-forced replay matched the official zero hits for both Weather and paired tools. In 31 Weather items and every paired item the first disagreement was a quote versus ASCII s. Key-only and opening policies recovered zero. Enforcing the envelope recovered 30/32 Weather and 32/32 paired items. The box task scored 8/32 on CPU versus 9/32 officially, so the CPU rescue of 24 box items cannot be attributed to the official run. These repeated formatting errors share a pattern. The diagnostic changes neither official scores nor promotion eligibility. No tools executed.
+
+Event checkpoint `67d585895665cbb5f191bb4d9561ce926bb05fd9d63c48f3bc728184e0c0744b`, round 2048 seed 4202 archive manifest `aa2a7147d72f18dfd9e50c13049aae39a82b89715a441cb81b2c0c9f43e6fa4d`.
