@@ -44,3 +44,23 @@ Replace only the two requested key characters with ?? and subtract the resulting
 At round 1536 the masked key reader scored 284, 286 and 278 of 288 per seed. Direct row and value-initial readers each scored 142/864. The key reader has access to the six candidate keys and uses the reader's learned letter and digit scores to rank them. This experiment tests whether the change in state reveals which key was requested. A parser can read that key directly from the prompt. The open research question is how to use that signal to retrieve the associated value within the network. No lookup answer scores changed.
 
 Run with `--neutral` for [round 512](neutral512.csv) and [round 1536](neutral1536.csv). These measurements reuse the development tables and the previously highlighted layer.
+
+## Matching without providing candidate key identities
+
+At round 1536 a separately fitted matcher selected the requested row **838/864** times (97.0%) using layer 3 states at the two key characters and the difference between actual and masked final prompt states. The single prompt scored 293/864. The same 48 development tables were reused for each seed, so these are paired exploratory measurements. The layer was selected after earlier analysis.
+
+| Row representation | Query | 4201 | 4202 | 4203 | Total | Rotated links |
+|---|---|---:|---:|---:|---:|---:|
+| Equals sign | Single | 65 | 75 | 80 | 220 | 145 |
+| Equals sign | Difference | 156 | 169 | 172 | 497 | 70 |
+| Both key positions | Single | 106 | 93 | 94 | 293 | 117 |
+| Both key positions | Difference | 283 | 287 | 268 | 838 | 3 |
+
+Each fold fits two ridge maps on 36 tables. One represents each query as coefficients over training queries. The other represents each row as coefficients over the corresponding training rows. Their dot product scores the match on 12 held-out tables. Only training correspondences supply labels. At test time the parser provides row boundaries and the query mask. Row features always come from a masked pass, so the single-query control also pays for that pass. Rotated links move all scores one row before grading. Uniform choice expects 144 hits.
+
+This measures access to a row. Copying the six value characters, end-to-end answer quality and learning speed still need independent checks. No model parameters changed. [Seed measurements](matching.csv)
+
+```sh
+python -B -m tools.residual.row_match "$ARCHIVE_ROOT" 1536
+python -B -m unittest sss_integration.test_row_match sss_integration.test_query_readout
+```

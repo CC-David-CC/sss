@@ -118,7 +118,7 @@ def measure(net, groups, single=False, neutral=False):
             )
 
 
-def run(root, end, single=False, neutral=False):
+def run(root, end, single=False, neutral=False, *, probe=measure):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     groups = probes()
@@ -132,7 +132,7 @@ def run(root, end, single=False, neutral=False):
         net.eval_dtype = torch.float32
         net.load_state_dict(load_checkpoint(path)["weights"])
         require(identity(net) == p["candidate"], "Wrong model")
-        for row in measure(net, groups, single=single, neutral=neutral):
+        for row in probe(net, groups, single=single, neutral=neutral):
             yield dict(seed=s, end=end, **row)
 
 
