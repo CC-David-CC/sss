@@ -23,3 +23,19 @@ Run from the repository root with the independently archived parents and CPU PyT
 python -m unittest sss_integration.test_ascii_q3_reversal
 python -B -m tools.residual.q3_reversal "$ARCHIVES" > new-reversal.jsonl
 ```
+
+## Matched training follow-up
+
+The [isolated runner](../../tools/residual/q3_followup.py) uses the existing SSS precision path. It requires the independently sealed Q1 round-256 and refitted Q2 round-272 archives. It verifies the source hashes before loading and after copying the history. Both branches inherit the same weights, moments, cursors and GPU RNG. Initial Q3 conversion uses zero carry. On each subsequent committed update, only the FP32 arm adds the previous post-rounding error to the AdamW proposal before stochastic Q3 encoding. Persist the new error and update count with the optimizer. The forward pass sees only decoded Q3 weights.
+
+On an independently allocated matching GPU, use private output directories and set EXPIRY to the reservation end in Unix seconds. Run this command per seed (4201, 4202, 4203) and arm (off, fp32), first with END=273, then resume at END=274. Use the same run directory across observation boundaries and a different one per treatment and seed.
+
+```sh
+CUBLAS_WORKSPACE_CONFIG=:4096:8 python -B -m tools.residual.q3_followup \
+  "$BANK" "$ARCHIVES" "$RUN" --seed "$SEED" --feedback "$ARM" \
+  --until "$END" --reserved-until "$EXPIRY"
+```
+
+Before extending to END=288, require the direct replay to match the archived Q3 path on initial conversion, first update, candidate digests, selections and evaluation hits. Require the paired carry arm to match the direct arm through the first update and use identical probes and lessons thereafter. Compare mean fresh exact count in rounds 273–288, stable answers, losses, training seconds and peak allocation by seed. No equivalence claim. A two-round screen does not establish durable improvement.
+
+CPU checks cover synthetic split restart, missing and nonfinite corrections, wrong step count and wrong treatment. Independent CPU fork checks on the three full parents substituted a CPU generator for the incompatible CUDA generator only for deterministic initial conversion. GPU replay and comparative learning measurements remain pending.
