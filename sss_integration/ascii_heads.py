@@ -101,6 +101,7 @@ def statistics(logp, selected):
 
 def objective(arm, selected, assignment=None):
     """A fixed total supervision weight per example across the active targets."""
+    require(arm not in ("J", "K"), "Row objective requires all candidates")
     require(len(selected) == depth(arm), "Loop count changed")
     if arm in ("A", "H"):
         return None
@@ -108,7 +109,7 @@ def objective(arm, selected, assignment=None):
     values = -selected[-1][:, :, 2]
     if arm == "B":
         return keys[:, 1]
-    if arm == "C":
+    if arm in ("C", "L"):
         return values[:, 2]
     if arm == "E":
         require(
@@ -138,8 +139,15 @@ class Supervision:
             count > 0 and len(self.captured) == depth(self.arm),
             "Unexpected activation count",
         )
+        if self.arm in ("J", "K"):
+            logp, _ = aligned(self.net, self.captured[0], pairs)
+            self.captured.clear()
+            cost = row_loss(logp, pairs, self.arm == "K")
+            self.totals.append(cost.detach().sum())
+            return WEIGHT * cost.sum() * 7 / count
         scores = [
-            aligned(self.net, q, pairs, self.arm == "G")[1] for q in self.captured
+            aligned(self.net, q, pairs, self.arm in ("G", "L"))[1]
+            for q in self.captured
         ]
         self.captured.clear()
         cost = objective(self.arm, scores, self.assignment)
@@ -148,3 +156,27 @@ class Supervision:
         self.totals.append(cost.detach().sum())
         # Seven labels per practice example, even for a split microbatch.
         return WEIGHT * cost.sum() * 7 / count
+
+
+def row_loss(logp, pairs, shifted):
+    """Compare head 2 at the first value byte of all six candidate rows."""
+    labels = [annotations(p, shifted) for p in pairs]
+    starts = [p[0].index(b"\n") + 4 for p in pairs]
+    require(
+        logp.shape == (len(pairs), 8, labels[0][0] + 1)
+        and all(
+            j + 1 == logp.shape[-1] and v in range(s, s + 60, 10) and s + 50 < j
+            for (j, (_, _, v)), s in zip(labels, starts, strict=True)
+        ),
+        "Invalid value layout",
+    )
+    offsets = torch.tensor(starts, device=logp.device)[:, None] + 10 * torch.arange(
+        6, device=logp.device
+    )
+    targets = torch.tensor(
+        [(v - s) // 10 for (_, (_, _, v)), s in zip(labels, starts, strict=True)],
+        device=logp.device,
+    )
+    return torch.nn.functional.cross_entropy(
+        logp[:, 2].gather(1, offsets), targets, reduction="none"
+    )

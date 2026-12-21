@@ -102,3 +102,37 @@ class Heads(unittest.TestCase):
         self.assertIsNone(objective("H", [None, None]))
         with self.assertRaises(ValueError):
             objective("F", [torch.ones(6, 8, 3)])
+
+
+class RowTest(unittest.TestCase):
+    def test_rows(self):
+        from .ascii_heads import row_loss
+
+        pairs = probes()[0]
+        n = annotations(pairs[0])[0] + 1
+        z = torch.zeros(6, 8, n)
+        for i, p in enumerate(pairs):
+            z[i, 2, annotations(p)[1][2]] = 10
+        z.requires_grad_()
+        real = row_loss(z, pairs, False)
+        wrong = row_loss(z, pairs, True)
+        self.assertTrue((real < 0.001).all() and (wrong > 10).all())
+        real.sum().backward()
+        self.assertEqual(int(z.grad.count_nonzero()), 36)
+        torch.testing.assert_close(real[2:4], row_loss(z[2:4] + 7, pairs[2:4], False))
+        with self.assertRaises(ValueError):
+            row_loss(z[:, :, :-1], pairs, False)
+
+    def test_real_layer(self):
+        from .ascii_heads import Supervision
+
+        for arm in "JKL":
+            model = Small(5, 32, 32, 1, 1, 8, 2)
+            pairs = probes()[0]
+            x, _ = materialize(pairs, "cpu")
+            with observe(model) as logs:
+                model(x)
+                loss = Supervision(model, arm, logs, None)(list(enumerate(pairs)), 42)
+                self.assertFalse(logs)
+                loss.backward()
+            self.assertTrue(model.layers[4].qkv.weight.grad.norm() > 0)

@@ -22,6 +22,7 @@ from sss.suites.ascii_school.attention import (
     LAYER,
     MATRIX,
     RATE,
+    ROW_ARMS,
     STEPS,
     WEIGHT,
     depth,
@@ -447,7 +448,7 @@ def main():
     )
     require(
         args.arms
-        and set(args.arms) <= set(ARMS)
+        and set(args.arms) <= set(ARMS) | set(ROW_ARMS)
         and len(args.arms) == len(set(args.arms)),
         "Unknown or repeated arm",
     )
