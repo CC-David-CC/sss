@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[70-category research map](RESEARCH.md) · [30M protection study](PROTECTION.md)
+
 [Source and isolation](ISOLATION.md) · [Numerical contract](CODEC.md) · [Fixture outcomes](fixture-v1/cpu.csv) · [Observer timing](fixture-v1/cpu-timing.csv) · [Unsubmitted 30M plan](fixture-v1/r4-plan.json)
 
 ## What the CPU fixture shows
