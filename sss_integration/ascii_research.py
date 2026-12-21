@@ -160,7 +160,18 @@ def run(args):
                 h.wide_sums = WideSums(h.net)
         if update == "batch64":
             args.batch = 64
-    if mode:
+    if mode in study.NEEDLE:
+        from sss.suites.ascii_school.needle_practice import variants
+
+        if (
+            args.balanced or args.profile != "small"
+            or depth is not None or getattr(args, "carry", None) is not None
+        ):
+            raise ValueError("Expected adaptive dense parent")
+        mapping, replacements, added = variants(lessons, set(h.school.tree.cases), mode)
+        excluded.update(added)
+        contract = study.contract(contract, mode)
+    elif mode:
         if not args.balanced or args.profile != "small":
             raise ValueError("Only balanced dense continuations supported")
         contract = study.contract(contract, mode)
@@ -317,10 +328,15 @@ def run(args):
         # Uniform control retains exactly the same pool order before the first
         # qualifying skill, then isolates the effect of adaptive replay.
         ids = guard._select(
-            pools, sorted(pools) if args.balanced or update else focus, cursors, []
+            pools, sorted(pools) if args.balanced or update or mode in study.NEEDLE else focus, cursors, []
         )
         pool = lessons
-        if mode:
+        if mode in study.NEEDLE:
+            from collections import ChainMap
+
+            ids = [mapping.get(k, k) for k in ids]
+            pool = ChainMap(replacements, lessons)
+        elif mode:
             from collections import ChainMap
             from sss.suites.ascii_school.table_practice import replace_tables
 

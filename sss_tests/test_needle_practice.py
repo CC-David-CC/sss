@@ -39,3 +39,29 @@ class AllRows(unittest.TestCase):
                 query_pair(*rows[:2], keep, {(a, b)[1 - keep]["id"]})
         with self.assertRaises(ValueError):
             query_pair(rows[0], rows[2], 0, set())
+
+    def test_variants(self):
+        from sss.records import digest
+        from sss.suites.ascii_school.interventions import boundary, contract
+        from sss.suites.ascii_school.needle_practice import variants
+
+        lessons = {}
+        for row in memory(512, 2, "train-fixture"):
+            v = {"skill_id": "ascii.needle", "row": row}
+            lessons[digest(v)] = v
+        a, b, excluded = variants(lessons, set(), "needle-control")
+        self.assertFalse(a or b)
+        mapped, extra, also = variants(lessons, set(), "needle-query")
+        self.assertEqual(also, excluded)
+        self.assertEqual(len(extra), 6)
+        self.assertEqual(set(mapped.values()), set(extra))
+        self.assertEqual(
+            (mapped, extra, also),
+            variants(dict(reversed(list(lessons.items()))), set(), "needle-query"),
+        )
+        self.assertEqual(boundary("needle-query"), 768)
+        self.assertNotEqual(
+            contract("p", "needle-control"), contract("p", "needle-query")
+        )
+        with self.assertRaises(ValueError):
+            variants(lessons, excluded, "needle-query")

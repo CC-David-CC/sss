@@ -94,3 +94,44 @@ def query_pair(left, right, keep, excluded):
             "Overlap or label mismatch",
         )
     return tuple(rows)
+
+
+def variants(lessons, frozen, mode):
+    """Return the source-to-treatment mapping and a common fresh exclusion set."""
+    from collections import defaultdict
+
+    from sss.records import digest
+
+    from .interventions import NEEDLE
+
+    require(mode in NEEDLE, "Unknown needle comparison")
+    groups = defaultdict(list)
+    original = set()
+    for k, v in lessons.items():
+        row = v["row"]
+        original.add(row["id"])
+        if v["skill_id"] == "ascii.needle" and row["position"] != "absent":
+            require(k == digest(v), "Wrong source lesson")
+            groups[row["pair"]].append(k)
+    require(groups and not original & frozen, "Overlapping source bank")
+    seen = set()
+    remap = {}
+    extra = {}
+    for pair, keys in sorted(groups.items()):
+        require(len(keys) == 2, "Broken needle pair")
+        keys = sorted(keys)
+        source = [lessons[k]["row"] for k in keys]
+        keep = int(digest(["needle-anchor-v1", pair]), 16) % 2
+        changed = query_pair(*source, keep, frozen)
+        for k, row in zip(keys, changed, strict=True):
+            if row["id"] == lessons[k]["row"]["id"]:
+                continue
+            require(
+                row["id"] not in original and row["id"] not in seen, "Repeated query"
+            )
+            seen.add(row["id"])
+            if mode == "needle-query":
+                v = {**lessons[k], "row": row}
+                remap[k] = digest(v)
+                extra[remap[k]] = v
+    return remap, extra, seen

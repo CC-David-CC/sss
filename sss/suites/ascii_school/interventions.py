@@ -1,9 +1,11 @@
 """Prespecified comparisons from a shared checkpoint with identical lesson order."""
 
 from math import cos, pi
+
 from sss.records import digest
 
-TABLES = ("reuse", "independent")
+NEEDLE = ("needle-control", "needle-query")
+TABLES = ("reuse", "independent", *NEEDLE)
 TERNARY = ("q2-bf16", "q2-sum4", "q2-sum8")
 THREE_BIT = ("q3-sum4", "q3-sum8", "q3-bf16", "q3-fp32")
 HIGH_BIT = {f"q{bits}-sum4": bits for bits in (5, 6, 7, 8)}
@@ -80,6 +82,8 @@ UPDATES = (
 
 
 def boundary(mode):
+    if mode in NEEDLE:
+        return 768
     if mode in TABLES:
         return 64
     if mode in UPDATES:
@@ -88,6 +92,8 @@ def boundary(mode):
 
 
 def contract(parent, mode):
+    if mode in NEEDLE:
+        return digest([parent, "needle-practice-v1", mode])
     kind = "table-practice-v1" if boundary(mode) == 64 else "update-study-v1"
     return digest([parent, kind, mode])
 

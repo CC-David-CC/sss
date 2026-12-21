@@ -66,3 +66,19 @@ Seed 4203 predicted the distractor initial as often as the correct initial (18 e
 Use `needle_practice.query_pair(left, right, keep, excluded)` on matched training pairs only. Choose the table to repeat by index 0 or 1. Change the requested key on the other lesson to retrieve its original label. Compare against the original value swap with identical label order and masks. This also changes which row supplies the value and repeats a table, so it cannot isolate attention alone. Reject missing targets, ambiguous rows and excluded IDs. Run `python -B -m unittest sss_tests.test_needle_practice` before generating a separate fork.
 
 Both anchor choices passed the practice bank check across 495 pairs with 24,195 unique training IDs and zero frozen validation overlaps in each bank. No blind examples were used. This establishes fixture validity only. Existing training remains unchanged.
+
+## Paired late-training screen
+
+Use a sealed round 768 dense parent per seed. Start with 4203 as a diagnostic, then 4201 and 4202. Both arms inherit model and optimizer and use the same uniform selection from the parent cursors. Hold the rate and schedule unchanged. In the control, keep the original two value-swapped examples. In the query arm, choose one of those tables deterministically per pair and ask two different questions about it. The response tokens, lengths and masks are identical at corresponding positions. No absent example changes. Exclude the union of prompts across arms from fresh evaluation. The shared change to uniform selection means neither arm estimates the effect of continuing adaptive selection.
+
+Use rounds 769–784 as a screening window. Compare mean whole fresh needle answers out of eight, split into present and absent, then fresh answers on the remaining 20 skills and frozen transitions. Inspect query sensitivity separately. Verify exposure counts, order after reversing the mapping, token counts, source digests and matching fresh panels before comparing. Three seeds are exploratory. Do not promote from this screen.
+
+After verifying the source manifest against [the recorded pins](dense768/sources.json), use a new private destination per seed and mode. Use needle-control and needle-query as MODE. The first one-round invocation tests restart.
+
+```sh
+python -B -m sss_integration.ascii_fork "$SOURCE" "$SOURCE/slot0.pt" "$NEW" "$MODE"
+python -B -m sss_integration.ascii_research "$BANK" "$NEW" --seed "$SEED" --table-practice "$MODE" --until 769
+python -B -m sss_integration.ascii_research "$BANK" "$NEW" --seed "$SEED" --table-practice "$MODE" --until 784
+```
+
+The first cross-device restart was rejected before training. PyTorch 2.7.1 with CUDA 11.8 reconstructed a different initialization fingerprint from PyTorch 2.14.0 with CUDA 13.2 despite equal bank, tree, seed and shape. Preserve the continuation check and use the original training environment for this comparison.
