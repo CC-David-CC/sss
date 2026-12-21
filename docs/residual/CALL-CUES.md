@@ -24,3 +24,18 @@ All three seeds made identical discrete choices over the 32 label pairs. Removin
 | Give the requested values, plural with not | 320 | 0 |
 
 Run `python -B -m tools.residual.call_cues BANK ARCHIVES` on CPU with the sealed round-2112 inputs. The 96 observations reuse 32 examples across seeds. This diagnostic concerns one teacher-forced next token. The independent training screen starts from earlier parents and tests whether layout balance improves the matched decisions.
+
+## Training outcome
+
+**Length balancing failed the matched-decision screen.** All three balanced runs scored zero on the primary measure. Reversing the association yielded 18 correct pairs, 17 of them from one seed. That intervention also erased the original parallel-call skill for seed 4203 (32/32 to 0/32).
+
+| Layout | Both decisions correct per seed /64 | Fresh /504 | Frozen /2025 | Paired calls /96 | Box task /96 | Parent hits lost | Training seconds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Initial | 0, 0, 0 | 364 | 1443 | 94 | 92 | 0 | — |
+| X correlated | 3, 0, 0 | 339 | 1397 | 95 | 65 | 90 | 26.35 |
+| Y balanced | 0, 0, 0 | 344 | 1394 | 93 | 64 | 92 | 26.17 |
+| Z reversed | 1, 17, 0 | 332 | 1350 | 52 | 57 | 136 | 25.54 |
+
+Fresh panels change across trials and match across arms within trial. Frozen scores use the same items. Box includes requests that need no call. Seconds sum training only across seeds and exclude evaluation, saving and restart. Comparisons with the long runner require a common timing boundary. No arm demonstrated reliable transfer. All three conditions supplied positive single and parallel requests, but no explicit negative instruction naming a second box. An informative next test would pair inclusion and exclusion commands in practice with disjoint wording on the probe. Keep ordinary skill replay matched and measure unwanted extra calls separately.
+
+[Audited results](call-screen.csv) include the initial state and both trials. Training source `80ba84116cdc72a1784b2f01a068749052d85fec`. All 18 trial states verified. Seed 4201 X resumed after trial one. Recreate the report with `python -B -m tools.residual.call_report BANK RUN_ROOT`. The reporter checks item identities, transitions, checkpoints, moment steps, matched budgets and source pins. It reads recorded probe decisions. No blind items were used.
