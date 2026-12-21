@@ -36,3 +36,20 @@ For each seed and target, choose the layer and head with highest average target 
 The selected heads stayed close to the 16.67% equal-share reference. These previously used tables are exploratory. The results leave open multi-head, distributed and earlier-position mechanisms. A next test could compare direct matching between the two requested characters and the six keys before asking the model to generate any value.
 
 Reproduce on verified archives with `python -B -m tools.residual.layer_probe "$ARCHIVE" 1216`. Each CSV row aggregates 24 tables. The variation measure is shared by heads and targets within a layer and split.
+
+## Why Weather reached zero
+
+The [first-error replay](tool-drops.json) reproduced the nine aggregate frozen counts across three seeds and three tool skills using CPU FP32. Every Weather error for seed 4202 occurred in the first forecast call. Of 32 cases, 29 first diverged at the final letter of the namespace `mcp__weather`. The other three first diverged inside the city argument.
+
+| Expected | Predicted | Cases |
+|---|---|---:|
+| r | END_TURN | 22 |
+| r | l | 5 |
+| r | c | 2 |
+| k | n | 3 |
+
+The scorer uses the recorded correct prefix and identifies the first disagreement only. A later completion after a wrong token cannot be inferred. No tool executes. This isolates where generation failed. It leaves the cause of the parameter change open. A useful next control is to measure argument correctness under a fixed protocol template alongside unchanged full-call scoring.
+
+For historical context, scan all 21 skills for simultaneous zero fresh and frozen scores with at least 75% frozen accuracy on each adjacent round. Across the three seeds, 24 paired-tool events and 15 Weather events met the rule, including seven simultaneous events. No other skill met it. This descriptive rule was chosen after observing the failure. Endpoints lack a neighbor, so the round-1216 event itself is excluded from these counts.
+
+Reproduce with `python -B -m tools.residual.tool_drops "$BANK" "$ARCHIVE" docs/residual/dense1216 1216`. Outcome keys give one-based supervised span and token offsets followed by expected and predicted ASCII codes or named controls. Only aggregate error counts and historical scores are exported.
