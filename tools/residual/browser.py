@@ -80,6 +80,28 @@ with sync_playwright() as p:
     page.click("[data-view=plan]")
     assert len(export("csv")) == 18
     assert all(r["status"] == "pending" for r in measure())
+    page.click("[data-view=triage]")
+    assert len(export("csv")) == 86
+    page.select_option("#wave", "CPU")
+    assert len(measure()) == 20
+    page.select_option("#gate", "80")
+    page.reload()
+    assert page.input_value("#gate") == "80"
+    page.click("[data-goto='61']")
+    assert measure()[0]["id"] == 61
+    page.click("#reset")
+    page.click("[data-view=triage]")
+    page.select_option("#panel", "Directions")
+    page.click("[data-cell='3']")
+    assert len(export("csv")) == 25
+    page.select_option("#sample", "4202")
+    assert export("manifest")["rows"] == measure() and measure()[0]["seed"] == 4202
+    page.screenshot(path=proof / "directions.png")
+    page.select_option("#panel", "Depth")
+    assert len(measure()) == 8 and measure()[-1]["forward"] == 512
+    page.select_option("#panel", "Protection")
+    assert sum(t["blocked"] for t in measure()) == 54504
+    page.click("#reset")
     page.click("[data-view=history]")
     assert len(export("csv")) == 2 and "4203 excluded" in page.inner_text("#screen")
     page.select_option("#archivePanel", "Matrix")

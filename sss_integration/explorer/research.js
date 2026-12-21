@@ -36,6 +36,10 @@ function archive(){
  table(["Mode","Batch","First rate","Next rate",...valid.map(x=>"Seed "+x.seed)],Object.entries(h.schedule).map(([mode,r])=>[esc(mode),r.batch.join("/"),fmt(r.first,8),fmt(r.second,8),...valid.map(x=>fmt(x.metrics[metric].values[mode],4))])));
 }
 function extraView(v){
+ if(v==="triage"){
+    $("#intro").innerHTML=badge("Research planning and synthetic CPU evidence","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):f.panel==="Directions"?select("sample","Seed"):"");
+ }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
     return '<label>Search by number or text<input type="search" id="query" maxlength="96" value="'+esc(f.query)+'" placeholder="Try 61 or gradient"></label>'+select("section","Section")+select("evidenceClass","Evidence");
@@ -53,3 +57,38 @@ document.addEventListener("input",e=>{
  render();
  $("#query").focus(); $("#query").setSelectionRange(at,at);
 });
+
+function triage(){
+ const lab=data.pilots;
+ if(f.panel==="Directions"){
+   const run=lab.directions.find(r=>r.seed===Number(f.sample));
+   const grid=run.grid;
+   displayed=grid.map(x=>({seed:run.seed,adam:x.adam,sgd:x.sgd,loss:x.loss,first:x.per_example[0],second:x.per_example[1],predicted_first:x.predicted_delta[0],predicted_second:x.predicted_delta[1],batch:run.batch,initial:run.parent}));
+   const vals=grid.map(r=>r.loss),lo=Math.min(...vals),hi=Math.max(...vals),axis=[-.25,0,.25,.5,1];
+   const cell=(x,y)=>{
+     const i=grid.findIndex(r=>r.adam===x&&r.sgd===y),loss=grid[i].loss;
+     const a=(loss-lo)/(hi-lo||1);
+     return '<button class="lossCell" aria-label="AdamW '+x+' SGD '+y+' loss '+fmt(loss,3)+'" aria-pressed="'+(i===+f.cell)+'" style="background:hsl('+(175-148*a)+' 58% '+(86-14*Math.abs(.5-a))+'%)" data-cell="'+i+'">'+(loss===lo?"Best ":"")+fmt(loss,3)+'</button>';
+   };
+   const r=displayed[+f.cell],base=displayed.find(x=>x.adam===0&&x.sgd===0);
+   return '<div class="grid">'+art("Training loss on two examples",'<p>One 30M initialization. Rows scale AdamW and columns scale the negative gradient. Select a cell. Lower is better.</p>'+table(["AdamW / SGD",...axis],axis.map(a=>[a,...axis.map(b=>cell(a,b))])))+
+   art("Selected proposal",line("AdamW",r.adam)+line("SGD",r.sgd)+line("Loss",fmt(r.loss,5))+line("Measured change",delta(r.loss-base.loss))+line("First example, predicted",delta(r.predicted_first))+line("First example, actual",delta(r.first-base.first))+line("Second example, predicted",delta(r.predicted_second))+line("Second example, actual",delta(r.second-base.second))+'<small>Local linear predictions can fail on large steps. All 25 candidates used training examples only.</small>')+'</div>'+
+   art("Same two gradients at lower precision",table(["Format","Pair storage, MiB","Cosine","Difference from FP32"],run.compression.map(x=>[x.bits===32?"FP32":"Q"+x.bits,fmt(x.pair_bytes/2**20,3),fmt(x.cosine,6),fmt(x.cosine-run.compression[0].cosine,6)]))+'<p>Per-group scales included. These are payloads, with decoded workspace excluded. CSV exports the grid.</p>');
+ }
+ if(f.panel==="Depth"){
+  displayed=lab.depth.rows.map(r=>({T:r.t,K:r.k,forward:r.blocks,backward:r.differentiated,saved_bytes:r.saved_nonparameter_storage,cosine:r.agreement?.all.cosine??null,opposite:r.agreement?.all.opposite??null,before:r.objective,after:r.after,forward_seconds:r.forward_s,backward_seconds:r.backward_s}));
+  return art("One batch · eight shared blocks",'<p>The original model has 30,482,944 parameters. Saved storage counts nonparameter tensors held by the backward graph. The 64-pass reference gradient is unmeasured.</p>'+table(["T","K","Block calls","With gradient","Saved MiB","Cosine vs full","Opposite signs","Loss before","Loss after"],displayed.map(x=>[x.T,x.K,x.forward,x.backward,fmt(x.saved_bytes/2**20),fmt(x.cosine,3),x.opposite?.toLocaleString("en-US")??"—",fmt(x.before,3),fmt(x.after,3)])));
+ }
+ if(f.panel==="Protection"){
+   displayed=lab.projection.flatMap(r=>r.trace.map(t=>({arm:r.arm,restart:r.restart,...t})));
+   return art("Attention output · layer one",'<p>One matrix with 262,144 weights. The other layers remain trainable. A protected code is a storage guarantee. The rest of the network can still change behavior.</p>'+table(["Arm","Step","Changed","Blocked","Scale changes","Lock violations","Movement norm","Split replay"],displayed.map(r=>[esc(r.arm),r.step,r.changed,r.blocked,r.scale_changes,r.protected_violations,fmt(r.movement,4),r.restart?"Exact":"Failed"])));
+ }
+ displayed=data.research.filter(r=>f.wave==="All"||f.wave===r.wave);
+ const names=[...new Set(displayed.map(r=>r.group))];
+ const chosen=lab.steps[f.gate];
+ return '<div class="metrics">'+tile("Categories",displayed.length,"Of 86 in the register")+tile("Shared experiment groups",names.length,"Reuse data and computation")+tile("Scope requested",f.gate+"%","A planning target, independent of accuracy")+'</div>'+art("Evidence required at this scope",'<p>'+esc(chosen)+'. Coverage of one group never certifies all related categories.</p>')+
+ names.map(n=>{
+  const rs=displayed.filter(x=>x.group===n);
+  return art(n,'<span class="pill">'+esc(rs[0].wave)+'</span><p>'+esc(rs[0].probe)+'</p><div class="links">'+rs.map(r=>trigger("goto",r.id,r.id+" · "+r.category)).join(" ")+'</div>');
+ }).join("");
+}

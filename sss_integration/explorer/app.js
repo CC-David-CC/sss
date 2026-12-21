@@ -5,8 +5,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=(x,d=2)=>x==null?"—":Number(x).toFixed(d), delta=x=>x==null?"—":(x>0?"+":"")+fmt(x), mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 const arms={D:"None",F:"FP32",H:"FP16",P8:"Q8",P4:"Q4",P2:"Q2"};
 const views=all('nav button').map(b=>b.dataset.view);
-const defaults={query:"",section:"All",evidenceClass:"All",archivePanel:"fresh",view:"compare",arm:"P4",seed:"All",horizon:"4",status:"Complete",point:"1",slot:"0",split:"Frozen",active:"All",hardware:"All",stage:"All",model:"All",schedule:"All",study:"All",params:"All"};
-const options={section:["All","Matter","Geometry","Dynamics","Knowledge","Agency"],evidenceClass:["All","Planned","Archive","CPU"],archivePanel:["fresh","exact","lost","final","Matrix","Lookup"],arm:Object.keys(arms),seed:["All","4201","4202","4203"],horizon:["1","2","3","4"],status:["Complete","Partial","All"],point:["1","2","3","4"],slot:Array.from({length:32},(_,i)=>String(i)),split:["Frozen","Fresh","Familiar"],stage:["All","Synthetic continuation","30M continuation"],hardware:["All","CPU","GPU"],model:["All","Tiny ASCII","30M dense"],active:["All","13408","30482944"],params:["All","13408","30482944"],schedule:["All","quarter"],study:["All","Residual precision"]};
+const defaults={panel:"Queue",sample:"4201",cell:"6",gate:"20",wave:"All",query:"",section:"All",evidenceClass:"All",archivePanel:"fresh",view:"compare",arm:"P4",seed:"All",horizon:"4",status:"Complete",point:"1",slot:"0",split:"Frozen",active:"All",hardware:"All",stage:"All",model:"All",schedule:"All",study:"All",params:"All"};
+const options={panel:["Queue","Directions","Depth","Protection"],sample:["4201","4202","4203"],cell:Array.from({length:25},(_,i)=>String(i)),gate:["20","40","60","80"],wave:["All","Replay","CPU","Probe","Paired","Build"],section:["All","Matter","Geometry","Dynamics","Knowledge","Agency"],evidenceClass:["All","Planned","Archive","CPU"],archivePanel:["fresh","exact","lost","final","Matrix","Lookup"],arm:Object.keys(arms),seed:["All","4201","4202","4203"],horizon:["1","2","3","4"],status:["Complete","Partial","All"],point:["1","2","3","4"],slot:Array.from({length:32},(_,i)=>String(i)),split:["Frozen","Fresh","Familiar"],stage:["All","Synthetic continuation","30M continuation"],hardware:["All","CPU","GPU"],model:["All","Tiny ASCII","30M dense"],active:["All","13408","30482944"],params:["All","13408","30482944"],schedule:["All","quarter"],study:["All","Residual precision"]};
 const params=new URLSearchParams(location.hash.slice(1));
 let f={...defaults};
 f.query=(params.get("query")||"").slice(0,96);
@@ -122,16 +122,16 @@ function render(){
  const isRun=["compare","trace"].includes(v);
  if(!extra)$("#intro").innerHTML=v==="plan"?badge("Proposed GPU campaign","30.48M continuation plan","The matched study starts from each seed’s own round-256 checkpoint."):badge("Synthetic CPU fixture · 13,408 parameters",v==="trace"?"Where did the update go?":"What survives Q4 rounding?",v==="trace"?"A signed trace from an actual optimizer update. Select a weight and a round.":"The same Q4 weights and AdamW rule start every arm. Only the saved rounding correction changes. Two synthetic skills, exploratory results.");
  $("#filters").innerHTML=extra+(isRun?select("arm","Correction")+select("seed","Seed")+select("horizon","Through round")+(v==="trace"?select("point","Trace round")+select("slot","Weight"):select("split","Curve"))+select("status","Run status"):'')+'<div class="actions"><button id="reset">Reset</button><button id="csv">Export CSV</button><button id="manifest">Manifest</button><button id="print">Print</button></div>'+(isRun?'<details><summary>Study and hardware filters</summary><div class="filters">'+Object.entries({study:"Study",model:"Model",stage:"Stage",params:"Parameters",active:"Active parameters",hardware:"Hardware",schedule:"Schedule"}).map(([k,n])=>select(k,n)).join("")+'</div></details>':'');
- $("#screen").innerHTML=(data.excluded.length?'<div class="warn">Quarantined '+data.excluded.length+' · '+esc(data.excluded.map(x=>x.reason).join(" · "))+'</div>':"")+(v==="map"?researchMap():v==="history"?archive():v==="plan"?plan():v==="trace"?trace(chosen()):compare(chosen()))+'<div id="evidence"></div>';
+ $("#screen").innerHTML=(data.excluded.length?'<div class="warn">Quarantined '+data.excluded.length+' · '+esc(data.excluded.map(x=>x.reason).join(" · "))+'</div>':"")+(v==="triage"?triage():v==="map"?researchMap():v==="history"?archive():v==="plan"?plan():v==="trace"?trace(chosen()):compare(chosen()))+'<div id="evidence"></div>';
  $("#csv").disabled=!displayed.length;
 }
 function change(k,val){if(k==="arm"||k==="slot")val=String(val);f[k]=val;if(+f.point>+f.horizon)f.point=f.horizon;render()}
 document.addEventListener("change",e=>{let t=e.target;if(t.matches("select")){const open=$(".filters details")?.open;change(t.id,t.value);if(open&&$(".filters details"))$(".filters details").open=true;$("#"+t.id)?.focus()}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("button,[data-measure]");if(!b)return;
- if(b.dataset.goto){f.section=f.evidenceClass="All";change("query",b.dataset.goto);$("#query").focus();return}
+ if(b.dataset.goto){f.view="map";f.section=f.evidenceClass="All";change("query",b.dataset.goto);$("#query").focus();return}
  if(b.dataset.measure)return evidence(b.dataset.measure);
- for(const k of ["view","arm","slot"])if(b.dataset[k])return change(k,b.dataset[k]);
+ for(const k of ["view","arm","slot","cell"])if(b.dataset[k])return change(k,b.dataset[k]);
  if(b.id==="reset"){f={...defaults,view:f.view};render()}
  if(["csv","manifest"].includes(b.id))exportData(b.id==="csv");
  if(b.id==="print")window.print()
