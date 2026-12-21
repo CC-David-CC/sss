@@ -23,3 +23,17 @@ These are fresh answers gained per elapsed minute from the Q1 parent. Seed 4203 
 [Matched differences](final-304.csv) · [Elapsed time](wall304.csv) · [Stage training rates](rates304.csv) · [Skill observations](skills304.csv) · [Round 288](../transfer-288/README.md) · [Restart reconciliation](../LEARNING-SPEED.md)
 
 Run `python -BS -m tools.residual.stage_pairs 304 new.csv docs/residual/transfer-304/stage-*.json`. Independent CPU regeneration matched the published contrasts byte for byte.
+
+## Useful learning per second
+
+Take the final 16-round mean of fresh exact answers per 168, subtract the same measure for the Q1 parent and divide by all 48 rounds of elapsed runner time including evaluation and saves. Average the rates equally across seeds with complete timing for every treatment. A negative result means fewer correct answers on comparable fresh panels. This is an estimated change in capability, not the number of examples solved during training.
+
+| Path | 4201 gain/s | 4202 gain/s | Matched mean gain/s | Mean elapsed seconds | Worst frozen change from replay |
+|---|---:|---:|---:|---:|---:|
+| Stay Q1 | +0.01147 | +0.00802 | +0.00974 | 667.5 | +14 |
+| Jump Q4 | +0.00529 | +0.01128 | +0.00829 | 691.5 | −218 |
+| Q2 through Q4 | −0.00631 | −0.00267 | −0.00449 | 692.5 | −215 |
+
+Q1 finished sooner on both seeds. The faster learner depended on seed. Direct Q4 lost up to 218 frozen answers during the transition and subsequently recovered. The gradual schedule failed to avoid the initial drop. Deprioritize that schedule. Compare staying at Q1 with a direct jump at a lower rate, including a lower-rate Q1 control. Report conversion cost separately and charge recovery time to the path that incurred it.
+
+[Timing and parent measurements](wall304.csv) · [Late-window changes](rates304.csv)
