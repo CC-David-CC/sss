@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 900" font-family="sans-serif" font-size="15" fill="#172843">
+<rect width="960" height="900" fill="#f6f8fb"/>
+<text x="30" y="43" font-size="26" font-weight="bold">Five skills account for 80.8% of fresh misses</text>
+<text x="30" y="73">30M dense · rounds 2433–2816 · three seeds · 9,216 attempts per skill per panel</text>
+<text x="30" y="111">Skill</text><text x="170" y="111" fill="#006957">Fresh accuracy</text><text x="352" y="111" fill="#7743a1">Familiar accuracy</text><text x="612" y="111">Fresh</text><text x="708" y="111">Familiar</text><text x="845" y="111">Slope</text>
+<text x="30" y="140">lookup</text>
+<rect x="170" y="128" width="31.22" height="8" fill="#007563"/><text x="612" y="140">7.4%</text>
+<rect x="170" y="138" width="404.05" height="8" fill="#7743a1"/><text x="708" y="140">96.2%</text>
+<text x="845" y="140">-0.080</text>
+<text x="30" y="174">path_check</text>
+<rect x="170" y="162" width="77.79" height="8" fill="#007563"/><text x="612" y="174">18.5%</text>
+<rect x="170" y="172" width="387.64" height="8" fill="#7743a1"/><text x="708" y="174">92.3%</text>
+<text x="845" y="174">-0.107</text>
+<text x="30" y="208">count</text>
+<rect x="170" y="196" width="139.18" height="8" fill="#007563"/><text x="612" y="208">33.1%</text>
+<rect x="170" y="206" width="411.34" height="8" fill="#7743a1"/><text x="708" y="208">97.9%</text>
+<text x="845" y="208">+0.167</text>
+<text x="30" y="242">needle</text>
+<rect x="170" y="230" width="214.69" height="8" fill="#007563"/><text x="612" y="242">51.1%</text>
+<rect x="170" y="240" width="404.87" height="8" fill="#7743a1"/><text x="708" y="242">96.4%</text>
+<text x="845" y="242">+0.254</text>
+<text x="30" y="276">equal</text>
+<rect x="170" y="264" width="231.24" height="8" fill="#007563"/><text x="612" y="276">55.1%</text>
+<rect x="170" y="274" width="411.11" height="8" fill="#7743a1"/><text x="708" y="276">97.9%</text>
+<text x="845" y="276">+0.095</text>
+<text x="30" y="310">primer</text>
+<rect x="170" y="298" width="357.93" height="8" fill="#007563"/><text x="612" y="310">85.2%</text>
+<rect x="170" y="308" width="410.48" height="8" fill="#7743a1"/><text x="708" y="310">97.7%</text>
+<text x="845" y="310">-0.035</text>
+<text x="30" y="344">math</text>
+<rect x="170" y="332" width="369.73" height="8" fill="#007563"/><text x="612" y="344">88.0%</text>
+<rect x="170" y="342" width="407.56" height="8" fill="#7743a1"/><text x="708" y="344">97.0%</text>
+<text x="845" y="344">+0.076</text>
+<text x="30" y="378">wildcard</text>
+<rect x="170" y="366" width="381.99" height="8" fill="#007563"/><text x="612" y="378">91.0%</text>
+<rect x="170" y="376" width="413.48" height="8" fill="#7743a1"/><text x="708" y="378">98.4%</text>
+<text x="845" y="378">-0.107</text>
+<text x="30" y="412">alphabet</text>
+<rect x="170" y="400" width="383.40" height="8" fill="#007563"/><text x="612" y="412">91.3%</text>
+<rect x="170" y="410" width="383.82" height="8" fill="#7743a1"/><text x="708" y="412">91.4%</text>
+<text x="845" y="412">+0.099</text>
+<text x="30" y="446">weather</text>
+<rect x="170" y="434" width="392.34" height="8" fill="#007563"/><text x="612" y="446">93.4%</text>
+<rect x="170" y="444" width="396.58" height="8" fill="#7743a1"/><text x="708" y="446">94.4%</text>
+<text x="845" y="446">+0.032</text>
+<text x="30" y="480">story</text>
+<rect x="170" y="468" width="392.43" height="8" fill="#007563"/><text x="612" y="480">93.4%</text>
+<rect x="170" y="478" width="410.29" height="8" fill="#7743a1"/><text x="708" y="480">97.7%</text>
+<text x="845" y="480">+0.163</text>
+<text x="30" y="514">tool_pair</text>
+<rect x="170" y="502" width="404.55" height="8" fill="#007563"/><text x="612" y="514">96.3%</text>
+<rect x="170" y="512" width="405.14" height="8" fill="#7743a1"/><text x="708" y="514">96.5%</text>
+<text x="845" y="514">+0.036</text>
+<text x="30" y="548">revision</text>
+<rect x="170" y="536" width="405.87" height="8" fill="#007563"/><text x="612" y="548">96.6%</text>
+<rect x="170" y="546" width="415.26" height="8" fill="#7743a1"/><text x="708" y="548">98.9%</text>
+<text x="845" y="548">+0.091</text>
+<text x="30" y="582">copy</text>
+<rect x="170" y="570" width="408.74" height="8" fill="#007563"/><text x="612" y="582">97.3%</text>
+<rect x="170" y="580" width="417.86" height="8" fill="#7743a1"/><text x="708" y="582">99.5%</text>
+<text x="845" y="582">+0.097</text>
+<text x="30" y="616">prefix_suffix</text>
+<rect x="170" y="604" width="408.83" height="8" fill="#007563"/><text x="612" y="616">97.3%</text>
+<rect x="170" y="614" width="414.35" height="8" fill="#7743a1"/><text x="708" y="616">98.7%</text>
+<text x="845" y="616">+0.003</text>
+<text x="30" y="650">read</text>
+<rect x="170" y="638" width="409.29" height="8" fill="#007563"/><text x="612" y="650">97.5%</text>
+<rect x="170" y="648" width="413.76" height="8" fill="#7743a1"/><text x="708" y="650">98.5%</text>
+<text x="845" y="650">+0.010</text>
+<text x="30" y="684">variable</text>
+<rect x="170" y="672" width="411.25" height="8" fill="#007563"/><text x="612" y="684">97.9%</text>
+<rect x="170" y="682" width="415.58" height="8" fill="#7743a1"/><text x="708" y="684">98.9%</text>
+<text x="845" y="684">-0.046</text>
+<text x="30" y="718">tool_box</text>
+<rect x="170" y="706" width="411.71" height="8" fill="#007563"/><text x="612" y="718">98.0%</text>
+<rect x="170" y="716" width="411.34" height="8" fill="#7743a1"/><text x="708" y="718">97.9%</text>
+<text x="845" y="718">+0.035</text>
+<text x="30" y="752">brackets</text>
+<rect x="170" y="740" width="412.30" height="8" fill="#007563"/><text x="612" y="752">98.2%</text>
+<rect x="170" y="750" width="412.16" height="8" fill="#7743a1"/><text x="708" y="752">98.1%</text>
+<text x="845" y="752">-0.022</text>
+<text x="30" y="786">list_item</text>
+<rect x="170" y="774" width="415.44" height="8" fill="#007563"/><text x="612" y="786">98.9%</text>
+<rect x="170" y="784" width="415.58" height="8" fill="#7743a1"/><text x="708" y="786">98.9%</text>
+<text x="845" y="786">-0.079</text>
+<text x="30" y="820">repeat</text>
+<rect x="170" y="808" width="419.50" height="8" fill="#007563"/><text x="612" y="820">99.9%</text>
+<rect x="170" y="818" width="419.91" height="8" fill="#7743a1"/><text x="708" y="820">100.0%</text>
+<text x="845" y="820">-0.002</text>
+<text x="30" y="858">Slope measures change in fresh answers out of eight per 1,000 runner seconds, averaged across seeds.</text>
+<text x="30" y="883">Repeated observations are dependent. Familiar items come from the practice bank.</text></svg>
