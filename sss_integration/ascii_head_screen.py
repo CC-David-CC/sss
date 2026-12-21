@@ -32,10 +32,12 @@ from sss.suites.ascii_school.attention import (
     validation,
     verify_splits,
 )
+from sss.suites.ascii_school.call_practice import POLICIES, mix
 from sss.suites.ascii_school.displacement import LATE
 from sss.suites.ascii_school.residual_report import read, require
 from tools.residual.dense_history import verify_inputs
 
+from .ascii_call_screen import decisions
 from .ascii_heads import Supervision, aligned, mute, observe, statistics
 from .ascii_recurrent import new_model, repeated
 from .ascii_research import decode, probe, score
@@ -131,7 +133,7 @@ def host(seed, arm, state):
     require(identity(h.net) == h.last["candidate_sha256"], "Wrong weights")
     h.net.to("cuda")
     h.net.eval_dtype = torch.float32
-    n = depth(arm)
+    n = depth("A" if arm in POLICIES else arm)
     h.net.forward = partial(repeated, h.net, loops=n, backward=n)
     h.opt = make_opt(h.net, RATE)
     h.assignment = None
@@ -167,6 +169,16 @@ def practice(h, arm, examples, root):
     ids = [e["lesson_id"] for e in examples]
     req = {"lesson_ids": ids, "batch_size": BATCH, "steps": STEPS}
     torch.cuda.reset_peak_memory_stats()
+    if arm in POLICIES:
+        h.train(req, examples, root, h.last, None)
+        row = read(root / "training.json")
+        require(
+            row["selection"] == digest(ids)
+            and row["examples"] == BATCH * STEPS
+            and row["labels"] == sum(sum(e["mask"]) for e in examples),
+            "Call budget mismatch",
+        )
+        return {**row, "tokens_per_second": row["tokens"] / row["seconds"]}
     from .ascii_contrast import contrast
 
     with (contrast if arm in CONTRAST_ARMS else observe)(h.net) as logs:
@@ -338,6 +350,8 @@ def committed(root, config):
 def run(args, seed, arm, bank):
     check(args)
     planned, groups, key, frozen, panels = bank
+    if arm in POLICIES:
+        planned = mix(planned, arm, seed, set(frozen).union(*panels))
     root = args.out / f"{seed}-{arm}"
     root.mkdir(exist_ok=True, mode=0o700)
     config = {
@@ -349,8 +363,8 @@ def run(args, seed, arm, bank):
         "rate": RATE,
         "steps": STEPS,
         "batch": BATCH,
-        "weight": WEIGHT,
-        "depth": depth(arm),
+        "weight": 0 if arm in POLICIES else WEIGHT,
+        "depth": depth("A" if arm in POLICIES else arm),
         "parent": LATE[seed],
         "hardware": torch.cuda.get_device_name(),
         "torch": str(torch.__version__),
@@ -380,6 +394,8 @@ def run(args, seed, arm, bank):
             del state
         atomic(root / "config.json", config)
         history = [evaluate(h, frozen, panels[0], groups, None)]
+        if arm in POLICIES:
+            history[0]["call_choice"] = decisions(h.net, frozen)
         atomic(root / "baseline.json", history[0])
     for i in range(len(history), args.until + 1):
         check(args)
@@ -387,6 +403,8 @@ def run(args, seed, arm, bank):
         d = root / f"trial-{i}"
         train = practice(h, arm, planned[i - 1], d)
         assessment = evaluate(h, frozen, panels[i], groups, history[-1]["passed"])
+        if arm in POLICIES:
+            assessment["call_choice"] = decisions(h.net, frozen)
         assessment.update(
             training=train,
             assignment=None
@@ -455,7 +473,8 @@ def main():
     )
     require(
         args.arms
-        and set(args.arms) <= set(ARMS) | set(ROW_ARMS) | set(CONTRAST_ARMS)
+        and set(args.arms)
+        <= set(ARMS) | set(ROW_ARMS) | set(CONTRAST_ARMS) | set(POLICIES)
         and len(args.arms) == len(set(args.arms)),
         "Unknown or repeated arm",
     )
