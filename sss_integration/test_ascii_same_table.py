@@ -1,0 +1,36 @@
+import unittest
+
+import torch
+from sss.suites.ascii_school.retrieval import key_swaps
+
+from .ascii_same_table import metrics, oracle, screen
+from .test_ascii_recurrent import tiny
+
+
+class SameTable(unittest.TestCase):
+    def test_same_table(self):
+        group = [pair for (i, tool, k), pair in key_swaps(1) if not tool]
+        self.assertTrue(oracle(group))
+        with self.assertRaises(ValueError):
+            oracle([group[0]] * 6)
+        seq, mask = group[0]
+        with self.assertRaises(ValueError):
+            oracle([(seq[:-2] + bytes([seq[-2] ^ 1]) + seq[-1:], mask)] + group[1:])
+        model = tiny().eval()
+        model.eval_dtype = torch.float32
+        rows = screen(model, 2)
+        self.assertEqual([r["tool"] for r in rows], [False, True] * 2)
+
+    def test_constant_wrong_and_right(self):
+        target = torch.arange(6)
+        p = torch.eye(128)[:6]
+        correct = torch.ones(6, dtype=torch.bool)
+        a = metrics(p, target, correct)
+        self.assertEqual(
+            (a["shift"], a["first"], a["changed"], a["exact"]), (1, 6, 15, 6)
+        )
+        b = metrics(p.roll(1, 0), target, ~correct)
+        self.assertEqual((b["first"], b["changed"], b["exact"]), (0, 15, 0))
+        self.assertAlmostEqual(b["shift"], -0.2)
+        c = metrics(p[:1].repeat(6, 1), target, ~correct)
+        self.assertEqual((c["shift"], c["first"], c["changed"]), (0, 1, 0))
