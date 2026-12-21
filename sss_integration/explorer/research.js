@@ -38,7 +38,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU checks and P4 training","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training"].includes(f.panel)?select("sample","Seed"):"");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Bit sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -61,6 +61,7 @@ document.addEventListener("input",e=>{
 function triage(){
  if(f.panel==="P4 training")return depthPilot();
  if(f.panel==="Rule evidence")return rulePilot();
+ if(f.panel==="Bit sensitivity")return bitPilot();
  const lab=data.pilots;
  if(f.panel==="Directions"){
    const run=lab.directions.find(r=>r.seed===Number(f.sample));
@@ -140,4 +141,22 @@ function rulePilot(){
  '<p>Across 48 episodes. Counts cover linear prefix and bend checks, independent of wall time. Bytes measure the serialized state. Each decoder is supplied in advance. A lookup table has no matching entry on any new input.</p>'+
  table(["Third example","Eager checks","Lazy checks","Table bytes","Survivor bytes","Trigram bytes"],costs))+
  art("Interpreting the controls","<p>Redundant evidence leaves all three rules possible. A forced guess breaks ties toward the lowest number. Distinguishing evidence leaves one solution inside the supplied family. A contradiction eliminates every candidate, so prediction cost is undefined. The 384 answers within a condition share examples and rules.</p>");
+}
+
+function bitPilot(){
+ const records=data.pilots.bits, selected=records.find(r=>r.seed===Number(f.sample));
+ const summary=["gradient","random","low"].map(method=>{
+  const xs=records.flatMap(r=>r.rows.filter(t=>t.method===method));
+  return [method,xs.length,xs.filter(x=>x.measured<0).length,xs.filter(x=>x.validation<0).length,xs.filter(x=>x.predicted*x.measured>0).length,xs.reduce((a,x)=>a+x.changed,0)];
+ });
+ displayed=selected.rows.map(({by_panel,...t})=>({seed:selected.seed,source:selected.source,converted:selected.converted,...t,...by_panel}));
+ const detail=displayed.map(t=>[t.bit,t.method,t.group,t.slot,t.alternatives,fmt(t.predicted*1e6,2),fmt(t.measured*1e6,2),fmt(t.validation*1e6,2),t.gained,t.lost]);
+ return art("Do training gradients predict a useful bit change?",
+ '<p>Three 30M models trained for three rounds. One Q4 attention matrix per copy. Each intervention starts from the same converted state for that seed. A negative change means lower loss. Sign agreement is measured on the practice examples.</p>'+
+ table(["Selection","Edits","Practice improved","Validation improved","Sign agreed","Validation tokens changed"],summary))+
+ art("One flip at a time · seed "+f.sample,
+ '<p>All changes in millionths of mean answer loss. Bit 0 is the least significant. Alternatives have the same scale, bit position and movement direction. Low selects the smallest absolute predicted effect. Each edit was reverted before the next.</p>'+
+ table(["Bit","Selection","Group","Slot","Alternatives","Predicted","Practice","Validation","Gained","Lost"],detail))+
+ art("Separate cost of converting one matrix",table(["Panel","Loss change"],Object.entries(selected.conversion_delta).map(([k,v])=>[esc(k),fmt(v,7)]))+
+ '<p>Checkpoint <code>'+esc(selected.source)+'</code></p><p>Converted <code>'+esc(selected.converted)+'</code></p>');
 }

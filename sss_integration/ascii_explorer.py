@@ -14,6 +14,8 @@ from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
 
+from sss.suites.ascii_school.bit_review import check_bits
+
 HERE = Path(__file__).parent
 TEMPLATES = HERE / "explorer"
 BASE = HERE.parent / "docs/benchmarks"
@@ -47,6 +49,10 @@ def build(raw, out):
     result["research"] = result["pilots"].pop("rows")
     result["pilots"]["p4"] = validate(
         json.loads((BASE.parent / "residual/fixture-v1/p4.json").read_bytes())
+    )
+    result["pilots"]["bits"] = check_bits(
+        json.loads((BASE.parent / "residual/fixture-v1/bits.json").read_bytes()),
+        result["pilots"]["p4"],
     )
     result["historical"] = import_history(BASE)
     result["snapshot"] = digest(

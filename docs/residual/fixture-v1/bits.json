@@ -1,0 +1,728 @@
+[
+  {
+    "seed": 4201,
+    "source": "fc98f59e5b8030c0817a23ccd9e938dabd329f28c4f7808879fc690549c47984",
+    "converted": "8cac46552f4b449c3cbeb3a5cd45b6730e7f9d18e3250233891bf1bc927f4b69",
+    "matrix": "layers.0.o.weight",
+    "conversion_delta": {
+      "practice_equal": 0.0011639491575989175,
+      "practice_count": -0.0014152333468980816,
+      "validation_equal": 0.00019790110444668774,
+      "validation_count": 0.0012632530713442836
+    },
+    "rows": [
+      {
+        "bit": 0,
+        "method": "gradient",
+        "group": 3633,
+        "slot": 9,
+        "predicted": -0.0006193463923409581,
+        "measured": -0.0006163074877323232,
+        "validation": 9.302648403595667e-06,
+        "by_panel": {
+          "practice_equal": -0.0012432977645017718,
+          "practice_count": 1.0682789037125273e-05,
+          "validation_equal": -1.4553738688197898e-05,
+          "validation_count": 3.315903549538923e-05
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "random",
+        "group": 3633,
+        "slot": 22,
+        "predicted": 0.0003180426429025829,
+        "measured": 0.00031894118828607737,
+        "validation": 2.3095192549869165e-05,
+        "by_panel": {
+          "practice_equal": 0.000642781063392342,
+          "practice_count": -4.898686820187237e-06,
+          "validation_equal": 9.311462639501056e-06,
+          "validation_count": 3.687892246023727e-05
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "low",
+        "group": 3633,
+        "slot": 11,
+        "predicted": -1.9764618627959862e-05,
+        "measured": -1.9712236031720065e-05,
+        "validation": 2.5706431124846232e-06,
+        "by_panel": {
+          "practice_equal": -4.9838511765029625e-05,
+          "practice_count": 1.0414039701589495e-05,
+          "validation_equal": -1.3586380047008947e-05,
+          "validation_count": 1.8727666271978194e-05
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "gradient",
+        "group": 5360,
+        "slot": 21,
+        "predicted": -0.001403906149789691,
+        "measured": -0.0013952499698708168,
+        "validation": -7.293197293453159e-05,
+        "by_panel": {
+          "practice_equal": -0.002730566973755441,
+          "practice_count": -5.9932965986192466e-05,
+          "validation_equal": -4.0111403914678406e-05,
+          "validation_count": -0.00010575254195438477
+        },
+        "alternatives": 12,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "random",
+        "group": 5360,
+        "slot": 16,
+        "predicted": 0.00013654508802574128,
+        "measured": 0.00013653767644599552,
+        "validation": 2.9298797438358053e-05,
+        "by_panel": {
+          "practice_equal": 0.00021212849344327822,
+          "practice_count": 6.094685944871281e-05,
+          "validation_equal": 7.724280690254645e-06,
+          "validation_count": 5.087331418646146e-05
+        },
+        "alternatives": 12,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "low",
+        "group": 5360,
+        "slot": 31,
+        "predicted": -5.591780427494086e-05,
+        "measured": -5.6054359688050004e-05,
+        "validation": -5.738947113444193e-05,
+        "by_panel": {
+          "practice_equal": -9.418552734823116e-05,
+          "practice_count": -1.792319202786885e-05,
+          "validation_equal": 1.0419393732391535e-05,
+          "validation_count": -0.0001251983360012754
+        },
+        "alternatives": 12,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "gradient",
+        "group": 3633,
+        "slot": 27,
+        "predicted": -0.002160285832360387,
+        "measured": -0.002124446048638956,
+        "validation": 1.5828933378723986e-06,
+        "by_panel": {
+          "practice_equal": -0.004303090420098438,
+          "practice_count": 5.419832282052561e-05,
+          "validation_equal": -8.429848800018541e-05,
+          "validation_count": 8.746427467593021e-05
+        },
+        "alternatives": 3,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "random",
+        "group": 3633,
+        "slot": 31,
+        "predicted": 0.00026582033024169505,
+        "measured": 0.0002659485562811585,
+        "validation": -1.6637285157157337e-05,
+        "by_panel": {
+          "practice_equal": 0.0006271834786291883,
+          "practice_count": -9.528636606687124e-05,
+          "validation_equal": 4.072256163229794e-05,
+          "validation_count": -7.399713194661262e-05
+        },
+        "alternatives": 3,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "low",
+        "group": 3633,
+        "slot": 31,
+        "predicted": 0.00026582033024169505,
+        "measured": 0.0002659485562811585,
+        "validation": -1.6637285157157337e-05,
+        "by_panel": {
+          "practice_equal": 0.0006271834786291883,
+          "practice_count": -9.528636606687124e-05,
+          "validation_equal": 4.072256163229794e-05,
+          "validation_count": -7.399713194661262e-05
+        },
+        "alternatives": 3,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "gradient",
+        "group": 5009,
+        "slot": 27,
+        "predicted": -0.0042279381304979324,
+        "measured": -0.004102158521713244,
+        "validation": -0.0003939514096975086,
+        "by_panel": {
+          "practice_equal": -0.007960448344800072,
+          "practice_count": -0.00024386869862641491,
+          "validation_equal": -7.66275364360719e-05,
+          "validation_count": -0.0007112752829589453
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "random",
+        "group": 5009,
+        "slot": 29,
+        "predicted": 0.0009535134886391461,
+        "measured": 0.0009593138976943111,
+        "validation": -0.0003047011863605408,
+        "by_panel": {
+          "practice_equal": 0.0019876036031653277,
+          "practice_count": -6.897580777670553e-05,
+          "validation_equal": 8.62866726740498e-05,
+          "validation_count": -0.0006956890453951314
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "low",
+        "group": 5009,
+        "slot": 25,
+        "predicted": 0.0007687937468290329,
+        "measured": 0.0007752428794651038,
+        "validation": -0.00016622094772007247,
+        "by_panel": {
+          "practice_equal": 0.0016177750386663844,
+          "practice_count": -6.728927973617682e-05,
+          "validation_equal": 6.151525152207557e-05,
+          "validation_count": -0.0003939571469622205
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      }
+    ]
+  },
+  {
+    "seed": 4202,
+    "source": "050bdbd0b3a420fc8444b882bbd1f252e050dac244246b8f2f4a0a7a42e09fcf",
+    "converted": "9f5501769d06f21574c0b8fe48b3df22457d7852e0e5e7b4a381bf1b71af6a6e",
+    "matrix": "layers.0.o.weight",
+    "conversion_delta": {
+      "practice_equal": 0.013248554376622448,
+      "practice_count": 0.0005125917999714569,
+      "validation_equal": -0.0007903829253430965,
+      "validation_count": 7.127096111964049e-05
+    },
+    "rows": [
+      {
+        "bit": 0,
+        "method": "gradient",
+        "group": 1930,
+        "slot": 18,
+        "predicted": -0.0004847286327276379,
+        "measured": -0.00048332870155715427,
+        "validation": -2.606977041907585e-05,
+        "by_panel": {
+          "practice_equal": -0.0009548093784797831,
+          "practice_count": -1.184802463452539e-05,
+          "validation_equal": -5.13336955890939e-05,
+          "validation_count": -8.058452490578016e-07
+        },
+        "alternatives": 13,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "random",
+        "group": 1930,
+        "slot": 11,
+        "predicted": -2.833176222338807e-05,
+        "measured": -2.8223436557950343e-05,
+        "validation": 3.4177173129264216e-06,
+        "by_panel": {
+          "practice_equal": -4.832681911326464e-05,
+          "practice_count": -8.120054002636046e-06,
+          "validation_equal": 7.749783384893016e-06,
+          "validation_count": -9.143487590401733e-07
+        },
+        "alternatives": 13,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "low",
+        "group": 1930,
+        "slot": 30,
+        "predicted": 1.494216667197179e-05,
+        "measured": 1.4981655631338131e-05,
+        "validation": 4.657709016804394e-06,
+        "by_panel": {
+          "practice_equal": 4.6852466572794293e-05,
+          "practice_count": -1.688915531011803e-05,
+          "validation_equal": 1.3398323392607367e-05,
+          "validation_count": -4.082905358998579e-06
+        },
+        "alternatives": 13,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "gradient",
+        "group": 1930,
+        "slot": 18,
+        "predicted": -0.0009694572654552758,
+        "measured": -0.0009638850373281799,
+        "validation": -5.177418937197566e-05,
+        "by_panel": {
+          "practice_equal": -0.001904138607011302,
+          "practice_count": -2.3631467645057747e-05,
+          "validation_equal": -0.00010200138566581265,
+          "validation_count": -1.5469930781386587e-06
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "random",
+        "group": 1930,
+        "slot": 29,
+        "predicted": -0.0005057223024778068,
+        "measured": -0.0005039854893711462,
+        "validation": -1.735225691779519e-05,
+        "by_panel": {
+          "practice_equal": -0.0009814094800072032,
+          "practice_count": -2.6561498735089284e-05,
+          "validation_equal": -4.6727099548346876e-05,
+          "validation_count": 1.2022585712756495e-05
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "low",
+        "group": 1930,
+        "slot": 13,
+        "predicted": -5.5573214922333136e-05,
+        "measured": -5.539611560958363e-05,
+        "validation": -2.1127323897932038e-06,
+        "by_panel": {
+          "practice_equal": -9.186975871251779e-05,
+          "practice_count": -1.8922472506649468e-05,
+          "validation_equal": -7.725649841791582e-06,
+          "validation_count": 3.5001850622051744e-06
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "gradient",
+        "group": 1930,
+        "slot": 27,
+        "predicted": -0.0013015237636864185,
+        "measured": -0.001291321959528675,
+        "validation": -6.379480486454724e-05,
+        "by_panel": {
+          "practice_equal": -0.002569665517534788,
+          "practice_count": -1.2978401522562022e-05,
+          "validation_equal": -0.00012529372446083362,
+          "validation_count": -2.2958852682608555e-06
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "random",
+        "group": 1930,
+        "slot": 29,
+        "predicted": -0.0010114446049556136,
+        "measured": -0.001005507170823771,
+        "validation": -3.406718532414279e-05,
+        "by_panel": {
+          "practice_equal": -0.0019575620775977506,
+          "practice_count": -5.345226404979142e-05,
+          "validation_equal": -9.217986838613683e-05,
+          "validation_count": 2.404549773785125e-05
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "low",
+        "group": 1930,
+        "slot": 29,
+        "predicted": -0.0010114446049556136,
+        "measured": -0.001005507170823771,
+        "validation": -3.406718532414279e-05,
+        "by_panel": {
+          "practice_equal": -0.0019575620775977506,
+          "practice_count": -5.345226404979142e-05,
+          "validation_equal": -9.217986838613683e-05,
+          "validation_count": 2.404549773785125e-05
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "gradient",
+        "group": 1930,
+        "slot": 27,
+        "predicted": -0.002603047527372837,
+        "measured": -0.0025625312803750078,
+        "validation": -0.00012433629128100632,
+        "by_panel": {
+          "practice_equal": -0.005099159169201423,
+          "practice_count": -2.590339154859289e-05,
+          "validation_equal": -0.00024356901581827108,
+          "validation_count": -5.103566743741572e-06
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "random",
+        "group": 1930,
+        "slot": 25,
+        "predicted": -0.002096680225804448,
+        "measured": -0.002072642415053649,
+        "validation": -8.180500163325333e-05,
+        "by_panel": {
+          "practice_equal": -0.003929898421016913,
+          "practice_count": -0.00021538640909038453,
+          "validation_equal": -0.00014735215908920352,
+          "validation_count": -1.6257844177303138e-05
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "low",
+        "group": 1930,
+        "slot": 30,
+        "predicted": 0.00011953733337577432,
+        "measured": 0.00012034065567457543,
+        "validation": 3.502286451001306e-05,
+        "by_panel": {
+          "practice_equal": 0.00037455869756665774,
+          "practice_count": -0.0001338773862175069,
+          "validation_equal": 0.00010655982019544194,
+          "validation_count": -3.651409117541582e-05
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      }
+    ]
+  },
+  {
+    "seed": 4203,
+    "source": "0bb63c613a408efbeb160e8ce86ec0aac0a5dbbb2c72b686b0a8d60ac01a2346",
+    "converted": "f58248b11a5d7c4f014104494b75d4952bafa7c97a365ecae0d6fc5d6cb0bc99",
+    "matrix": "layers.0.o.weight",
+    "conversion_delta": {
+      "practice_equal": -0.00018968740499362285,
+      "practice_count": -0.0005657873032179628,
+      "validation_equal": -0.00015807635254880617,
+      "validation_count": -0.0011941947492749294
+    },
+    "rows": [
+      {
+        "bit": 0,
+        "method": "gradient",
+        "group": 7113,
+        "slot": 24,
+        "predicted": -9.632258297642693e-05,
+        "measured": -9.643797503668117e-05,
+        "validation": 1.8261410184242793e-06,
+        "by_panel": {
+          "practice_equal": 2.4812530709517056e-06,
+          "practice_count": -0.00019535720314431404,
+          "validation_equal": 5.762493579409417e-06,
+          "validation_count": -2.110211542560858e-06
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "random",
+        "group": 7113,
+        "slot": 9,
+        "predicted": -2.5048591851373203e-05,
+        "measured": -2.5070014564967588e-05,
+        "validation": -2.2121366897269457e-06,
+        "by_panel": {
+          "practice_equal": -4.608273676091901e-07,
+          "practice_count": -4.9679201762325986e-05,
+          "validation_equal": 1.829762837336768e-06,
+          "validation_count": -6.254036216790659e-06
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 0,
+        "method": "low",
+        "group": 7113,
+        "slot": 11,
+        "predicted": 1.1425402135500917e-06,
+        "measured": 1.138629357990556e-06,
+        "validation": 1.1248522025809893e-06,
+        "by_panel": {
+          "practice_equal": -2.0437942190656977e-06,
+          "practice_count": 4.32105293504681e-06,
+          "validation_equal": 2.175608997713463e-06,
+          "validation_count": 7.409540744851562e-08
+        },
+        "alternatives": 10,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "gradient",
+        "group": 7113,
+        "slot": 24,
+        "predicted": -0.00019264516595285386,
+        "measured": -0.00019345532727729764,
+        "validation": 3.6732876559433802e-06,
+        "by_panel": {
+          "practice_equal": 4.938499704093546e-06,
+          "practice_count": -0.0003918491542586888,
+          "validation_equal": 1.162935687666622e-05,
+          "validation_count": -4.282781564779459e-06
+        },
+        "alternatives": 9,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "random",
+        "group": 7113,
+        "slot": 12,
+        "predicted": -0.00016455155855510384,
+        "measured": -0.0001651575562450977,
+        "validation": 4.49996833546025e-06,
+        "by_panel": {
+          "practice_equal": 6.69545366534241e-06,
+          "practice_count": -0.0003370105661555378,
+          "validation_equal": 8.11419444446751e-06,
+          "validation_count": 8.857422264529902e-07
+        },
+        "alternatives": 9,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 1,
+        "method": "low",
+        "group": 7113,
+        "slot": 11,
+        "predicted": 2.2850804271001834e-06,
+        "measured": 2.2887858266863043e-06,
+        "validation": 2.5138542324200375e-06,
+        "by_panel": {
+          "practice_equal": -3.9954444649679954e-06,
+          "practice_count": 8.573016118340604e-06,
+          "validation_equal": 4.389544198214745e-06,
+          "validation_count": 6.381642666253295e-07
+        },
+        "alternatives": 9,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "gradient",
+        "group": 7113,
+        "slot": 24,
+        "predicted": -0.0003852903319057077,
+        "measured": -0.00038830839423588913,
+        "validation": 7.261028801499106e-06,
+        "by_panel": {
+          "practice_equal": 9.961418005289407e-06,
+          "practice_count": -0.0007865782064770677,
+          "validation_equal": 2.3334872920086763e-05,
+          "validation_count": -8.812815317088551e-06
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "random",
+        "group": 7113,
+        "slot": 30,
+        "predicted": 1.1221876775380224e-05,
+        "measured": 1.1139778145619408e-05,
+        "validation": 2.0330277402808017e-06,
+        "by_panel": {
+          "practice_equal": 4.720603796921907e-07,
+          "practice_count": 2.1807495911546626e-05,
+          "validation_equal": 2.253151125730657e-06,
+          "validation_count": 1.8129043548309465e-06
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 2,
+        "method": "low",
+        "group": 7113,
+        "slot": 30,
+        "predicted": 1.1221876775380224e-05,
+        "measured": 1.1139778145619408e-05,
+        "validation": 2.0330277402808017e-06,
+        "by_panel": {
+          "practice_equal": 4.720603796921907e-07,
+          "practice_count": 2.1807495911546626e-05,
+          "validation_equal": 2.253151125730657e-06,
+          "validation_count": 1.8129043548309465e-06
+        },
+        "alternatives": 4,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "gradient",
+        "group": 4393,
+        "slot": 24,
+        "predicted": -0.0005612846580334008,
+        "measured": -0.0005734043237660465,
+        "validation": -2.863939172181515e-06,
+        "by_panel": {
+          "practice_equal": -2.824374520836101e-05,
+          "practice_count": -0.001118564902323732,
+          "validation_equal": -3.8010291663236745e-05,
+          "validation_count": 3.2282413318873715e-05
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "random",
+        "group": 4393,
+        "slot": 27,
+        "predicted": 5.1799925131490454e-05,
+        "measured": 5.185480006784232e-05,
+        "validation": -1.6030697071872657e-08,
+        "by_panel": {
+          "practice_equal": 2.0201889496113123e-06,
+          "practice_count": 0.00010168941118607333,
+          "validation_equal": -7.334612150737552e-06,
+          "validation_count": 7.302550756593806e-06
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "bit": 3,
+        "method": "low",
+        "group": 4393,
+        "slot": 27,
+        "predicted": 5.1799925131490454e-05,
+        "measured": 5.185480006784232e-05,
+        "validation": -1.6030697071872657e-08,
+        "by_panel": {
+          "practice_equal": 2.0201889496113123e-06,
+          "practice_count": 0.00010168941118607333,
+          "validation_equal": -7.334612150737552e-06,
+          "validation_count": 7.302550756593806e-06
+        },
+        "alternatives": 2,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      }
+    ]
+  }
+]
