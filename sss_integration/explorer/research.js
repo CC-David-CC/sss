@@ -37,8 +37,8 @@ function archive(){
 }
 function extraView(v){
  if(v==="triage"){
-    $("#intro").innerHTML=badge("30M research · CPU, Tesla P4 and RTX 3070","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
+    $("#intro").innerHTML=badge("30M research · CPU, P4, RTX 3070 and Blackwell","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","Dense learning","P4 training","Rate and depth","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Dense learning")return densePilot();
  if(f.panel==="Rate and depth")return ratePilot();
  if(f.panel==="Recurrent sensitivity")return sensitivityPilot();
  if(f.panel==="P4 training")return depthPilot();
@@ -211,4 +212,34 @@ function ratePilot(){
  art("All twelve rounds · seed "+f.sample,'<p>Choose a round to see all skills. Item transitions refer to the frozen panel. The export contains the selected seed.</p>'+
  table(["K","Peak rate","Round","Fresh","Frozen","Kept","Lost","Gained","Train loss","Val. loss","Tokens/s","Peak MiB"],cells))+
  '<a href="rate-study.json">All rounds, per-skill measurements and paired effects</a>';
+}
+
+function densePilot(){
+ const panel=data.pilots.dense;
+ const sample=panel.rows.filter(r=>r.seed===Number(f.sample));
+ displayed=sample.map(({skills,...rest})=>rest);
+ const plotSeries=(key,label,color,scale)=>({
+  name:label,color,ys:sample.map(r=>r[key]*scale),ids:sample.map(r=>"dense/"+r.seed+"/"+r.end)
+ });
+ const labels=sample.map(r=>String(r.end));
+ const last=panel.decisions.at(-1);
+ const cells=sample.map(r=>[trigger("measure","dense/"+r.seed+"/"+r.end,r.end),fmt(r.exact),fmt(r.fresh),fmt(r.retained),fmt(r.lost),fmt(r.train_loss,4),fmt(r.validation_loss,4),fmt(r.tokens/1e6,1),fmt(r.seconds/60,1)]);
+ return '<p>Adaptive curriculum · 30.48M dense · 512 rounds. Each point covers the preceding 32 rounds including the labeled round. Choose any point for all 21 skills. The plateau test uses its own longer windows.</p>'+
+ '<div class="grid">'+art("Mean accuracy by round, %",plot([plotSeries("exact","Frozen","#245d99",100/675),plotSeries("fresh","Fresh","#007666",100/168)],labels,[0,100],1))+
+ art("Mean transitions per round",plot([plotSeries("lost","Lost","#ac471a",1),plotSeries("gained","Gained","#007666",1)],labels,null,1))+'</div>'+
+ art("Three-seed decision at round "+last.round,'<p>Upper bounds for improvement are '+fmt(last.exact.upper_pp)+' percentage points frozen and '+fmt(last.fresh.upper_pp)+' fresh. Both must be below one point at two consecutive checks to trigger investigation. '+(last.investigate?"Investigate the apparent plateau.":"The trigger has not fired.")+'</p>')+
+ art("Seed "+f.sample+" · nonoverlapping windows",'<p>Counts and losses are means. Millions of tokens and training minutes are cumulative. Export uses this seed and window size.</p>'+
+ table(["Through","Frozen / 675","Fresh / 168","Kept","Lost","Train loss","Val. loss","Tokens, M","Minutes"],cells))+
+ '<p><a href="dense-rounds.csv">Round data</a> · <a href="dense-skills.csv">Skills</a> · <a href="dense-curves.svg">Accuracy, speed and loss</a> · <a href="dense-decisions.json">Decision history</a> · <a href="dense-sources.json">Origins</a></p>';
+}
+
+function denseEvidence(key){
+ const [,seed,end]=key.split("/");
+ const panel=data.pilots.dense;
+ const r=panel.rows.find(x=>x.seed===Number(seed)&&x.end===Number(end));
+ if(!r)return;
+ $("#evidence").innerHTML=art("Seed "+seed+" · rounds "+r.first+" to "+end,
+ '<p>Each count sums 32 rounds. Frozen questions repeat, and fresh examples vary. Source CSV digest <code>'+esc(panel.source)+'</code></p>'+
+ table(["Skill","Frozen","Fresh"],Object.entries(r.skills).map(([s,pair])=>[esc(s),pair[0]+" / "+(32*(s==="needle"?35:32)),pair[1]+" / 256"])));
+ $("#evidence").scrollIntoView({block:"nearest"});
 }

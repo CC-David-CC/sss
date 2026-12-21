@@ -2,6 +2,8 @@
 
 [Recent ASCII School experiments, data and controls](docs/benchmarks/README.md)
 
+[Adaptive training through round 512](docs/residual/DENSE512.md) · [Learning curves](docs/residual/dense512/curves.svg)
+
 [Model size and speed from 125M to 160B](docs/MODEL-SIZE.md) charts the measured GPU pilots and the cost of activating more experts.
 
 [How practice volume and workflow reliability scale](docs/SSS-SCALING.md) includes projected lesson counts for 21 to 1,000 skills and success curves for tasks with up to 50 required steps.

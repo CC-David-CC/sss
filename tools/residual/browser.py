@@ -120,6 +120,18 @@ with sync_playwright() as p:
     page.select_option("#sample", "4203")
     assert all(r["seed"] == 4203 for r in measure())
     page.screenshot(path=proof / "sensitivity.png")
+    page.select_option("#panel", "Dense learning")
+    page.select_option("#sample", "4201")
+    assert len(measure()) == 16 and measure()[-1]["last_frozen"] == 521
+    assert sum(int(x["end"]) == 512 for x in export("csv")) == 1
+    page.locator("circle").last.focus()
+    page.keyboard.press("Enter")
+    assert (
+        "needle" in page.inner_text("#evidence")
+        and page.locator("#evidence tbody tr").count() == 21
+    )
+    page.screenshot(path=proof / "dense.png")
+    page.reload()
     page.select_option("#panel", "Rate and depth")
     for seed in ("4201", "4202", "4203"):
         page.select_option("#sample", seed)

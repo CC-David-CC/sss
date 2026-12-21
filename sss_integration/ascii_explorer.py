@@ -17,6 +17,8 @@ from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
 
+from sss.suites.ascii_school.dense_windows import windows
+
 HERE = Path(__file__).parent
 TEMPLATES = HERE / "explorer"
 BASE = HERE.parent / "docs/benchmarks"
@@ -65,6 +67,8 @@ def build(raw, out):
         (BASE.parent / "residual/fixture-v1/rate-study.json").read_bytes()
     )
     result["pilots"]["rates"] = {"runs": rates, **rate_summary(rates)}
+    dense = BASE.parent / "residual/dense512"
+    result["pilots"]["dense"] = windows(dense)
     result["historical"] = import_history(BASE)
     result["snapshot"] = digest(
         [result["snapshot"], result["research"], result["historical"], result["pilots"]]
@@ -127,6 +131,14 @@ def build(raw, out):
         (work / "rate-study.json").write_text(
             json.dumps(result["pilots"]["rates"], indent=2)
         )
+        for name in (
+            "rounds.csv",
+            "skills.csv",
+            "decisions.json",
+            "sources.json",
+            "curves.svg",
+        ):
+            shutil.copyfile(dense / name, work / ("dense-" + name))
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {
             str(p.relative_to(work)): file_sha256(p)
