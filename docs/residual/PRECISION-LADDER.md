@@ -1,6 +1,6 @@
 # Starting with Q1 and learning at higher precision
 
-**Proposed by CC-David-CC.** Can a one-bit start preserve useful answers while a second, third and fourth bit let the network learn harder skills? The conversion rehearsal is complete. Training along these paths remains a proposed follow-up.
+**Proposed by CC-David-CC.** Can a one-bit start preserve useful answers while a second, third and fourth bit let the network learn harder skills? The first two training rounds are measured on all three seeds. The final comparison still requires the later stages.
 
 [Signed results and gaps](signed-long/README.md) · [Three verified conversions](fixture-v1/q1-lift.json) · [CPU verifier](../../tools/residual/precision_lift.py) · [Codecs](../../sss_integration/ascii_packed.py)
 
@@ -17,7 +17,38 @@ Each parent is a sealed 30,482,944-parameter model trained from scratch for 256 
 
 SSS verified the checkpoint sidecar, candidate identity, optimizer state and step count, then compared decoded FP32 values after packing. The 8,704 dense parameters per model stay outside the matrix codecs. Q1 represents each group of 32 values as signs times a shared magnitude. In these checkpoints Q2 exactly represents those two values and adds zero. **The first update is where the test becomes interesting.** If the update rarely crosses the rounding threshold, the third level can remain unused. If the maximum magnitude grows, the whole group's scale can move without a sign change. Track both effects.
 
-The CPU rehearsal also passed each converted matrix through Q3 and Q4 without training between conversions. The largest absolute change in either subsequent step was 1.49 × 10⁻⁸. Training changes that situation. For example, a Q3 group with magnitudes 1, 2 and 3 cannot be represented exactly on the usual Q4 grid with step 3/7. Measure the immediate conversion effect again at every trained boundary. No scores for a trained ladder are available yet.
+The CPU rehearsal also passed each converted matrix through Q3 and Q4 without training between conversions. The largest absolute change in either subsequent step was 1.49 × 10⁻⁸. Training changes that situation. For example, a Q3 group with magnitudes 1, 2 and 3 cannot be represented exactly on the usual Q4 grid with step 3/7. Measure the immediate conversion effect again at every trained boundary. The diagnostic below covers just the first transition.
+
+## What happened after training resumed?
+
+[Graph, seed matrix and retention](switch-258/README.md) · [Aggregate audit](fixture-v1/first-audit-v1.json) · [Scale and rounding experiment](TERNARY-SCREEN.md)
+
+The rate changed **once**, from 0.00055 at round 256 to 0.0001375 for all four treatments. The Q1 control received exactly the same rate reduction. A jump directly to Q4 skips both Q2 and Q3. The staged paths that begin at Q2 are still indistinguishable at round 258.
+
+![First switch from Q1](switch-258/scores.svg)
+
+* Across three seeds, staying at Q1 retained 876 of the 960 correct answers on the replay host, lost 84 and gained 120. Q1 has 952,320 trainable shared magnitudes, plus binary signs and 8,704 dense parameters. AdamW also has separate moments. A count of one bit per matrix entry excludes those scales and other state.
+* All Q3 and Q4 runs fell during round 257 and partially recovered during round 258. Direct Q4 moved from 963 after conversion to 383 and then 486. This does not imply that Q4 is inherently poor. [Q4 trained from scratch](signed-long/precision.csv) reached 1,005 of 2,025 at round 256 with Q4 sums, a separate cohort.
+* Standard Q2 scored 29 of 2,025 after 128 updates. Only 495 of 91,422,720 matrix entries were zero. The mean of the three median group ranges was 2.14 times the starting value. Quantization based on the largest value can amplify a whole group even when the signs barely move. The follow-up isolates this scale rule and rounding.
+* Q3 and Q4 use stochastic rounding during updates. Q1 and standard Q2 use deterministic rounding. These are comparisons of complete training formats. The individual effect of bit count cannot be isolated from them.
+
+### Reproducibility
+
+The original training source is [7d657ef](https://github.com/CC-David-CC/sss/tree/7d657ef822a476c0797dea2d03fb155c76fd0eae). Use a separate output per seed and arm. Set CUBLAS_WORKSPACE_CONFIG to `:4096:8` on an authorized GPU. Run the command below for seeds 4201–4203 and arms stay, ladder, skip2 and jump. Supply the existing immutable lesson bank and sealed per-seed parent. The reservation argument is the Unix expiry of that allocation.
+
+```sh
+python -m sss_integration.ascii_precision_path "$BANK" "$PARENT" "$NEW_RUN" \
+  --seed "$SEED" --arm "$ARM" --until 258 --reserved-until "$EXPIRY"
+```
+
+For the restart check, run through 257 and resume the same directory through 258. Copy finalized outputs into a separate read-only archive. The [CPU audit](../../tools/residual/path_receipt.py) expects the three q1-sum4-SEED-256-v1 parents and ladder-v1-258/SEED-ARM folders. For seed 4201 the two ladder folders are test-full-a and test-split-a. Their packed weights, dense tensors, optimizer, RNG and all panel predictions matched. The split replay contributes no extra seed.
+
+```sh
+python -m tools.residual.path_receipt "$ARCHIVE" first-audit-v1.json
+python -BS -m tools.residual.path_chart docs/residual/fixture-v1/first-audit-v1.json new-report
+```
+
+Each archived run has a new identity. Rebuilding the report from the published aggregates reproduces the same bytes. A new training run has different timing and hardware receipts.
 
 ## Matched trial plan
 

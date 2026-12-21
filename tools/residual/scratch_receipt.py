@@ -92,7 +92,7 @@ def aligned(rows, ref, initial, expected, *, horizon=ROUND):
             )
 
 
-def verify_state(state, mode, seed, meta):
+def verify_state(state, mode, seed, meta, *, rate=0.00055):
     model = new_model(seed)
     packet = state["q4"]
     bits = int(mode[1])
@@ -130,7 +130,7 @@ def verify_state(state, mode, seed, meta):
     require(len(opt["param_groups"]) == 1, "Optimizer groups")
     group = opt["param_groups"][0]
     require(
-        group["lr"] == 0.00055
+        group["lr"] == rate
         and group["weight_decay"] == 0.1
         and tuple(group["betas"]) == (0.9, 0.95),
         "Optimizer schedule",
