@@ -39,3 +39,17 @@ Path checking contributed +1.069 points on familiar questions and −0.088 on fr
 Mean fresh gain was +0.00370/s. Frozen items recorded 5,159 gains and 5,175 losses. Of 2,410 gains in the first 32 rounds, 284 remained correct for every subsequent check through 32 rounds. Lookup scored 129/1,536 fresh. None of 130 frozen lookup gains persisted continuously for 32 rounds, even though 44 were correct at that endpoint. These are correlated events. [Persistence](../persistence/2048.csv) · [Separate formatting replay](../schema-key/README.md#round-2002-selected-joint-failure)
 
 [Archive receipts](sources.json) · [Round metrics](rounds.csv) · [Skills](skills.csv) · [Windows](windows.csv) · [Training speed](speed.csv) · [Elapsed speed](elapsed.csv) · [Skill contributions](skill-speed.csv) · [Retrieval](needle.csv) · [Frozen transitions](turnover.csv) · [Equality](equality.csv)
+
+## Did coverage become more reliable?
+
+Each block checks the same 675 frozen items at its baseline and the next 64 rounds. Count an item as always correct only if it passes all 65 checks. Variable items include both occasional successes and occasional errors. The table averages eight block counts per seed in each window. Adjacent blocks share one observation.
+
+| Seed | Fresh change /168 | Always correct before → after | Variable before → after | Never correct before → after |
+|---|---:|---:|---:|---:|
+| 4201 | +0.60 | 207.75 → 211.38 | 430.12 → 423.75 | 37.12 → 39.88 |
+| 4202 | +0.75 | 194.88 → 193.25 | 433.88 → 437.00 | 46.25 → 44.75 |
+| 4203 | +6.70 | 168.00 → 168.50 | 429.25 → 460.00 | 77.75 → 46.50 |
+
+Seed 4203 gained the most on fresh panels. Its average never-correct count fell by 31.25 while always-correct coverage grew by just 0.50. These are changes in counts. They do not identify individual items moving between categories. Across seeds the within-window trend in always-correct coverage slowed from +15.72 to +0.50 items per 1,000 runner seconds. This stringent measure is sensitive to brief failures such as malformed tool calls.
+
+[Raw counts and slopes by seed](stability.csv) use the same timing convention as the fresh trend. Reproduce with `python -BS -m tools.residual.stable_speed docs/residual`. The reporter checks all 21 skills and reconciles each block's gains and losses against the timing table.
