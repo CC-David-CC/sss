@@ -4,12 +4,15 @@ import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
+
 import torch
 from torch.utils.checkpoint import checkpoint
-from .ascii_school_cuda import make_opt, save_checkpoint, load_checkpoint, identity
-from .ascii_residual import Feedback, encode, decode, fingerprint, finish
+
+from sss.suites.ascii_school.residual import ARMS, layout, plan, validate_plan
+
 from .ascii_q4 import Q4, pack, unpack
-from sss.suites.ascii_school.residual import layout, ARMS, plan, validate_plan
+from .ascii_residual import Feedback, decode, encode, fingerprint, finish
+from .ascii_school_cuda import identity, load_checkpoint, make_opt, save_checkpoint
 
 
 def grid(steps, arm):
@@ -127,7 +130,7 @@ class Codec(unittest.TestCase):
                 d[0] = 5 if i == 3 else -3 if i == 9 else 0
                 target = w + d + c
                 new = unpack(pack(target))
-                st, next_c, lost = finish(target, new, arm)
+                _, next_c, lost = finish(target, new, arm)
                 next_c = next_c if next_c is not None else torch.zeros_like(w)
                 roundoff = (
                     new.double()
@@ -274,3 +277,73 @@ class Optimizer(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             q.optimizer_step(net, opt)
         self.assertEqual(before, fingerprint(q.save()))
+
+
+class IsolatedParent(unittest.TestCase):
+    def test_snapshot(self):
+        import shutil
+        from unittest.mock import patch
+
+        from sss.records import file_sha256
+
+        from .ascii_residual_fixture import immutable_copy
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            src = path / "parent.pt"
+            save_checkpoint(path, "parent", {"x": torch.tensor(2)}, 0)
+            expected = file_sha256(src)
+            dst = path / "fork.pt"
+            with self.assertRaises(ValueError):
+                immutable_copy(src, dst, expected)
+            for p in path.iterdir():
+                p.chmod(0o400)
+            with self.assertRaises(ValueError):
+                immutable_copy(src, dst, "0" * 64)
+            self.assertEqual(int(immutable_copy(src, dst, expected)["x"]), 2)
+            self.assertFalse(src.samefile(dst))
+            real = shutil.copyfile
+
+            def move(a, b):
+                result = real(a, b)
+                src.chmod(0o600)
+                src.write_bytes(b"changed")
+                return result
+
+            with (
+                patch("shutil.copyfile", side_effect=move),
+                self.assertRaises(ValueError),
+            ):
+                immutable_copy(src, path / "race.pt", expected)
+            self.assertFalse((path / "race.pt").exists())
+
+    def test_assembled_resume(self):
+        import json
+
+        from .ascii_residual_fixture import panels, prepare, run_arm
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            bank = panels()
+            sha = prepare(4201, bank, path / "source")
+            for restart in (False, True):
+                run_arm(
+                    path / "source/parent.pt",
+                    path / str(restart),
+                    bank,
+                    4201,
+                    "P4",
+                    sha,
+                    "f" * 40,
+                    restart=restart,
+                )
+
+            def get(restart, i):
+                return json.loads(
+                    (path / str(restart) / f"r{i:06d}/assessment.json").read_bytes()
+                )
+
+            for i in range(1, 5):
+                a, b = get(False, i), get(True, i)
+                for k in ("state", "scores", "coverage", "trace", "step"):
+                    self.assertEqual(a[k], b[k])
