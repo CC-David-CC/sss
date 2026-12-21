@@ -53,13 +53,19 @@ def snapshot(root):
     )
 
 
+LOW_RATE = ("jump-sixteenth-q4", "stay-sixteenth-q4")
+
+
 def config_for(c, seed, label, proof):
-    require(label in ARMS or label in RULES or label in TRANSFERS, "Unknown treatment")
+    require(
+        label in ARMS or label in RULES or label in TRANSFERS + LOW_RATE,
+        "Unknown treatment",
+    )
     arm = label if label in ARMS else "ladder"
-    if label in TRANSFERS:
+    if label in TRANSFERS + LOW_RATE:
         arm, rate, _ = label.split("-")
     want = plan(seed, arm)
-    if label in TRANSFERS:
+    if label in TRANSFERS + LOW_RATE:
         want.update(
             version="q1-transfer-v2",
             q2_rule="nearest-refit" if arm == "ladder" else None,
