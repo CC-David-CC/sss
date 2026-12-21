@@ -1,0 +1,29 @@
+wave,group,categories,attached,planned,planned_ids,first_check
+Replay,Batch phase,4,4,0,,Reconcile the archived cells and deliberately drop one seed.
+Replay,Skill transitions,4,3,1,35,Audit exposure and paired changes. Flag missing item-level evidence.
+Replay,Architecture counts,3,3,0,,"Recount active, shared and stored weights in the pilot. Audit timing conditions."
+CPU,Residuals,3,3,0,,"Compare one recorded step with decoded movement, carry, byte count and restart."
+CPU,Protected projection,3,3,0,,"Check writable movement, violations and a corrupted decoder on one 30M layer."
+CPU,Repeated blocks,6,6,0,,Match logits at fixed T. Inspect saved bytes and gradient disagreement.
+CPU,Gradient pair,8,6,2,39 41,"One practice batch, two gradient vectors, five encodings and a small candidate grid."
+Probe,Digit sum,1,1,0,,Exhaust the decimal oracle and both nesting orders.
+Probe,Packed logic,3,1,2,107 114,"Check digits, individual lanes, tails and corrupt gates."
+Probe,Rule evidence,4,4,0,,Give a baseline two ambiguous observations and one distinguishing case. Check on new inputs.
+Probe,Delayed memory,4,1,3,7 20 77,Generate renamed chains and length controls. Validate every target with a second traversal.
+Probe,State and intervention,7,2,5,15 22 51 68 69,"Probe reset, noise and one changed field on a copy. Restore and verify the original digest."
+Probe,Subspace checks,4,3,1,26,Compare one training-derived direction with an equal-cost random control and a numerical derivative.
+Paired,Adapter subsets,3,1,2,88 91,"Test gradient ownership, inactive state and replacement rollback."
+Paired,Adapter loops,1,0,1,90,Measure simultaneous and successive orders on the same frozen core.
+Paired,Attention supervision,8,8,0,,"Compare key, value and per-loop source supervision with token-only and shuffled-target controls."
+Paired,Depth transfer,4,1,3,74 76 82,Hold tasks fixed. Vary depth with and without local supervision and a hard halt bound.
+Paired,Learning budget,4,0,4,32 34 38 45,Reuse one verified checkpoint and compare two predeclared practice policies. Log every call.
+Paired,Correction allocation,5,0,5,53 54 58 63 67,Hold bytes fixed. Randomize placement of writable fields against a ranked policy.
+Paired,Systems,3,0,3,28 29 42,"Check one block against a decoded, stored or exact derivative reference before a full model."
+Build,Attention adapters,1,0,1,99,Train retrieval and extraction adapters separately and check the original weights after each merge.
+Build,Alternative operators,5,0,5,17 18 19 21 27,"Swap one block or local update at equal width. Test causality, derivatives and reset."
+Build,Compiled interfaces,5,0,5,50 60 62 66 86,Verify one bounded circuit in a 30M block and compare a correct route with bypass.
+Build,Refinement and cache,6,0,6,55 57 59 78 79 81,Test one extra pass against recomputation. Verify cache isolation and convergence before an implicit solve.
+Build,Native instructions,3,0,3,101 109 110,Reconcile native binaries and verify resources per target.
+Build,Learned circuits,7,0,7,102 104 105 106 108 111 112,Verify the digital graph and fallback before replacement.
+Build,Shared device,2,0,2,113 115,Use matched solo measurements before a dedicated overlap test.
+Build,Agent and world,4,0,4,31 33 36 70,Build one shared observation trace and evaluate a route ablation and an interrupted goal.
