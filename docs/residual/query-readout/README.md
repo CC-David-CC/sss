@@ -64,3 +64,7 @@ This measures access to a row. Copying the six value characters, end-to-end answ
 python -B -m tools.residual.row_match "$ARCHIVE_ROOT" 1536
 python -B -m unittest sss_integration.test_row_match sss_integration.test_query_readout
 ```
+
+### Round 1600 repeat
+
+Re-running the same procedure with round 1600 checkpoints on the same development tables gave 852/864 for both key positions with reference subtraction (286, 286, 280), 296/864 without subtraction and 1/864 with rotated links after subtraction. Each checkpoint gets its own fitted maps. This checks reproducibility across training time on a shared bank. Independent generalization to new tables remains open. [Measurements](matching1600.csv)
