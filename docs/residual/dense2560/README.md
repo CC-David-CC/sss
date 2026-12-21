@@ -19,3 +19,19 @@ For interior rounds 2305–2559, count a skill event when frozen and fresh score
 [Raw rounds](rounds.csv) · [Per-skill answers](skills.csv) · [Skill trends](skill-trends.csv) · [Elapsed time](elapsed.csv) · [Fitted trends](trends.csv) · [Retrieval](needle.csv) · [Transitions](turnover.csv) · [Checkpoint receipts](sources.json) · [Decisions](decisions.json)
 
 All 7,680 round records and 161,280 skill records derive from sealed histories verified again after restoration. The previous round-2304 turnover, persistence and equality tables reproduced byte for byte. Use the [previous procedure](../dense2304/) with archive end 2560 and block ends 2368, 2432, 2496 and 2560.
+
+## When do tools fail together?
+
+[All onsets and recovery times](zero-runs.csv) across 21 skills and rounds 2049–2560. Count an onset when the prior frozen score was at least 75% and both fresh and frozen scores fall to zero. Detection uses no subsequent score. First return means at least 75% frozen again. Missing returns remain censored. This differs from screening only for one-round failures.
+
+| Seed | Paired calls | Weather | Both in same round | Largest overlap at nonzero shift | Mean overlap over all shifts |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 9 | 4 | 1 | 1 | 0.070 |
+| 4202 | 5 | 5 | 3 | 1 | 0.049 |
+| 4203 | 16 | 5 | 4 | 2 | 0.156 |
+
+All 44 skill events recovered to threshold in one round. They span 36 distinct seed-rounds. Combined frozen scores went from 1,392/1,408 to zero and back to 1,394/1,408. Fresh scores on return were 349/352. No other skill met this onset definition. It misses ongoing low performance and gradual decline.
+
+Rotate weather onset times modulo 512 within each seed while keeping paired calls fixed. For two seeds the real alignment exceeds every shifted alignment. The shifts preserve event spacing but assume circular boundaries and ignore evolving skill levels. This is descriptive evidence of synchronization. It does not establish a shared cause. A useful next test compares the first incorrect token and the CALL versus END_TURN margin for both tasks at the same saved failure.
+
+Reproduce with `python -BS -m tools.residual.zero_runs docs/residual/dense2560 2560`. Pass the resulting list of CSV dictionaries to `tools.residual.zero_runs.shifts(rows, seed)` for the overlap sequence starting at offset zero. The analysis leaves all historical scores unchanged.
