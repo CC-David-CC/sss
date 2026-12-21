@@ -52,8 +52,8 @@ def check(model, depth, pairs):
     if not torch.isfinite(z).all():
         raise ValueError("Nonfinite logits")
     ok = ((z.argmax(-1) == y) | (y == -100)).all(1)
-    # The supervised assistant role tag precedes the first character.
-    pos = torch.tensor([mask.index(1) for _, mask in pairs])
+    # materialize shifts targets one place left. The role tag is unsupervised.
+    pos = torch.tensor([mask.index(1) - 1 for _, mask in pairs])
     i = torch.arange(len(pairs))
     truth = y[i, pos]
     if len(set(truth.tolist())) != len(pairs) or truth.min() < 32:

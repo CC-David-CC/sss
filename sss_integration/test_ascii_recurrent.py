@@ -132,3 +132,26 @@ class ProtectionTests(unittest.TestCase):
         self.assertGreater(q.trace[0]["blocked"], 0)
         self.assertGreater(q.trace[0]["changed"], 0)
         self.assertTrue(torch.all(codes(q.packet["data"]) != 0))
+
+
+class TransferTests(unittest.TestCase):
+    def test_oracle_distance_and_mask_shift(self):
+        from unittest.mock import patch
+
+        from sss.suites.ascii_school.retrieval import key_swaps
+
+        from .ascii_school_cuda import materialize
+        from .ascii_transfer_screen import chains, check
+
+        for n in (1, 4, 5, 64, 128):
+            a, b = chains(n)
+            self.assertEqual(a[0].count(b"->"), 2 * n)
+            self.assertNotEqual(a[0][a[1].index(1)], b[0][b[1].index(1)])
+        pairs = [p for (_, tool, _), p in key_swaps(1) if not tool]
+        _, y = materialize(pairs, "cpu")
+        logits = torch.zeros(*y.shape, 128)
+        for i, (tokens, mask) in enumerate(pairs):
+            logits[i, mask.index(1) - 1, tokens[mask.index(1)]] = 1
+        with patch("sss_integration.ascii_transfer_screen.repeated", return_value=logits):
+            r = check(None, 1, pairs)
+        self.assertEqual((r["first"], r["changed"], r["exact"]), (6, 5, 0))
