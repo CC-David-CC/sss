@@ -9,6 +9,42 @@ from .residual_report import HASH, require
 ARMS = ((1, 1), (2, 1), (2, 2))
 
 
+def check_rounds(rows):
+    require([x["round"] for x in rows] == [1, 2, 3], "Need all three rounds")
+    last = 0
+    for row in rows:
+        require(
+            row["qualified"] is False
+            and all(HASH.fullmatch(row[k]) for k in ("candidate", "paired"))
+            and all(
+                type(row[f]) is int and row[f] >= 0
+                for f in ("lost", "gained", "retained")
+            )
+            and row["exact"] == row["retained"] + row["gained"]
+            and last == row["lost"] + row["retained"],
+            "Invalid item transitions",
+        )
+        require(
+            set(row["skills"]) == {"ascii." + s for s in SKILLS}
+            and all(
+                0 <= v["fresh"] <= v["total"] == 8 and 0 <= v["exact"] <= v["frozen"]
+                for v in row["skills"].values()
+            ),
+            "Missing skill or invalid score",
+        )
+        for field, total in (
+            ("exact", row["exact"]),
+            ("fresh", row["fresh"]),
+            ("total", 168),
+            ("frozen", 675),
+        ):
+            require(
+                sum(r[field] for r in row["skills"].values()) == total,
+                "Incorrect numerator or denominator",
+            )
+        last = row["exact"]
+
+
 def validate(runs):
     require(len(runs) == 9, "Incomplete depth run set")
     matched = {}
@@ -30,40 +66,7 @@ def validate(runs):
             "Mismatched device or layout",
         )
         rows = run["rounds"]
-        require([x["round"] for x in rows] == [1, 2, 3], "Need all three rounds")
-        last = 0
-        for row in rows:
-            require(
-                row["qualified"] is False
-                and all(HASH.fullmatch(row[k]) for k in ("candidate", "paired"))
-                and all(
-                    type(row[f]) is int and row[f] >= 0
-                    for f in ("lost", "gained", "retained")
-                )
-                and row["exact"] == row["retained"] + row["gained"]
-                and last == row["lost"] + row["retained"],
-                "Invalid item transitions",
-            )
-            require(
-                set(row["skills"]) == {"ascii." + s for s in SKILLS}
-                and all(
-                    0 <= v["fresh"] <= v["total"] == 8
-                    and 0 <= v["exact"] <= v["frozen"]
-                    for v in row["skills"].values()
-                ),
-                "Missing skill or invalid score",
-            )
-            for field, total in (
-                ("exact", row["exact"]),
-                ("fresh", row["fresh"]),
-                ("total", 168),
-                ("frozen", 675),
-            ):
-                require(
-                    sum(r[field] for r in row["skills"].values()) == total,
-                    "Incorrect numerator or denominator",
-                )
-            last = row["exact"]
+        check_rounds(rows)
         require(
             run["transfer"]["parent"] == run["checkpoint"]
             and run["transfer"]["spec"] == run["depth"]
