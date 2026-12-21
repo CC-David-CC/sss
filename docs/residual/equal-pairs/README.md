@@ -89,3 +89,9 @@ Replay archive manifests by seed
 - 4201 `c71d2dc307484af1ac6438f4365e098732d7063e857a03be75b55abc0b3f0659`
 - 4202 `2867cc6b9c966cbce412a1a912fd34cc0e00c887cadc308c488d6fd24e641a7c`
 - 4203 `6a262bb947bf5cda8d243b2d2114dcb0fecaaccd13f73c1f6482ce2e867e142a`
+
+## Equal-token scheduling plan
+
+Use --equal-replay --block-replay in the trainer and reporter. Compare against the verified other20-v1 replay trials, matching seed and P or S order. In each four-update block regroup the same 80 background examples from 20 skills every update to five skills with four items each per update. Shuffle skill assignment to steps independently per block using the seed. Keep all 16 equality items in their previous positions. Verify the identical lesson multiset every 96 presentations. Both schedules have identical input and target counts over every four updates. Per-step loss weighting and padding can change. Elapsed time is measured, not fixed.
+
+Primary signal is the paired endpoint fresh difference across the same 168 cases after 48 updates. Require a positive difference averaged over P and S in every seed, no increase in total frozen losses and no decrease in total complete groups to advance blocking. Inspect per-seed time and frozen net per trial second. Repeated orders share parents. Report pooled totals descriptively. No promotion or blind access.

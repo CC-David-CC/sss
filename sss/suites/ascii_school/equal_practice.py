@@ -133,3 +133,31 @@ def from_bank(bank, planned, seed, excluded):
     )
     with gzip.open(p, "rb") as f:
         return replay(planned, map(json.loads, f), seed, excluded)
+
+
+def blocked(planned, seed):
+    """Regroup 4 updates of 20 skills into 4 updates of 5 skills x 4 items."""
+    require(
+        len(planned) == 2 and all(len(b) == 576 for b in planned), "Bad replay layout"
+    )
+    rng = rand(f"equal-blocked-v1/{seed}")
+    result = []
+    for batch in planned:
+        dest = []
+        for base in range(0, 576, 96):
+            columns = list(range(20))
+            rng.shuffle(columns)
+            for step in range(4):
+                dest.extend(
+                    batch[base + 24 * i + j]
+                    for i in range(4)
+                    for j in columns[5 * step : 5 * step + 5]
+                )
+                dest.extend(batch[base + 24 * step + 20 : base + 24 * step + 24])
+            require(
+                sorted(e["lesson_id"] for e in dest[-96:])
+                == sorted(e["lesson_id"] for e in batch[base : base + 96]),
+                "Changed block exposure",
+            )
+        result.append(dest)
+    return result

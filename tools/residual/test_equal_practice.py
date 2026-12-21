@@ -54,3 +54,24 @@ class Matched(unittest.TestCase):
             replay(base, [], 4201, set())
         with self.assertRaisesRegex(ValueError, "overlap"):
             replay(base, [{"id": "held", "skill": "copy"}], 4201, {"held"})
+
+    def test_blocked(self):
+        from collections import Counter
+
+        from sss.suites.ascii_school.equal_practice import blocked
+
+        original = [[{"lesson_id": i} for i in range(576)]] * 2
+        for batch in blocked(original, 4201):
+            ids = [x["lesson_id"] for x in batch]
+            for start in range(0, 576, 96):
+                self.assertEqual(
+                    sorted(ids[start : start + 96]), list(range(start, start + 96))
+                )
+            for start in range(0, 576, 24):
+                self.assertEqual(
+                    ids[start + 20 : start + 24], list(range(start + 20, start + 24))
+                )
+                self.assertEqual(
+                    sorted(Counter(x % 24 for x in ids[start : start + 20]).values()),
+                    [4] * 5,
+                )

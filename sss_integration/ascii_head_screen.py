@@ -381,6 +381,8 @@ def run(args, seed, arm, bank):
             planned = equal_practice.from_bank(
                 args.bank, planned, seed, set(frozen).union(*panels)
             )
+        if args.block_replay:
+            planned = equal_practice.blocked(planned, seed)
         planned = equal_practice.mix(planned, arm, seed, set(frozen).union(*panels))
     root = args.out / f"{seed}-{arm}"
     root.mkdir(exist_ok=True, mode=0o700)
@@ -406,7 +408,7 @@ def run(args, seed, arm, bank):
         ],
     }
     if args.equal_replay:
-        config["replay"] = "other20-v1"
+        config["replay"] = "blocked5-v1" if args.block_replay else "other20-v1"
     if (root / "head.json").exists():
         state, history = committed(root, config)
         h = host(seed, arm, state)
@@ -500,12 +502,14 @@ def main():
         p.add_argument(name, type=Path)
     p.add_argument("--ram-trials", action="store_true")
     p.add_argument("--equal-replay", action="store_true")
+    p.add_argument("--block-replay", action="store_true")
     p.add_argument("--arms", required=True)
     p.add_argument("--seed", type=int, choices=LATE, required=True)
     p.add_argument("--until", type=int, choices=range(1, HORIZON + 1), required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--reserved-until", type=int, required=True)
     args = p.parse_args()
+    require(not args.block_replay or args.equal_replay, "Blocking requires replay")
     require(
         not args.equal_replay or set(args.arms) <= set(equal_practice.ARMS),
         "Replay requires equality arms",

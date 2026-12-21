@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from sss.records import digest, file_sha256
-from sss.suites.ascii_school.equal_practice import from_bank, mix, probes
+from sss.suites.ascii_school.equal_practice import blocked, from_bank, mix, probes
 from sss_integration.ascii_head_screen import (
     LATE,
     PIN,
@@ -18,7 +18,7 @@ from sss_integration.ascii_head_screen import (
 from sss_integration.ascii_recurrent import new_model
 
 
-def rows(root, bank, replay=False):
+def rows(root, bank, replay=False, block=False):
     planned, _, _, frozen, panels = corpus(bank)
     ids = [k for k, _ in probes()]
     for seed in (4201, 4202, 4203):
@@ -28,6 +28,8 @@ def rows(root, bank, replay=False):
             if replay
             else planned
         )
+        if block:
+            source = blocked(source, seed)
         for arm in "PS":
             path = root / f"{seed}-{arm}"
             cfg = read(path / "config.json")
@@ -41,7 +43,9 @@ def rows(root, bank, replay=False):
                 "Bad plan",
             )
             require(
-                cfg.get("replay") == ("other20-v1" if replay else None), "Wrong replay"
+                cfg.get("replay")
+                == ("blocked5-v1" if block else "other20-v1" if replay else None),
+                "Wrong replay",
             )
             batches = mix(source, arm, seed, set(frozen).union(*panels))
             require(
@@ -126,8 +130,18 @@ def rows(root, bank, replay=False):
 
 
 if __name__ == "__main__":
-    require(sys.argv[3:] in ([], ["--equal-replay"]), "Unknown option")
-    data = list(rows(Path(sys.argv[1]), Path(sys.argv[2]), bool(sys.argv[3:])))
+    require(
+        sys.argv[3:] in ([], ["--equal-replay"], ["--equal-replay", "--block-replay"]),
+        "Unknown option",
+    )
+    data = list(
+        rows(
+            Path(sys.argv[1]),
+            Path(sys.argv[2]),
+            bool(sys.argv[3:]),
+            "--block-replay" in sys.argv[3:],
+        )
+    )
     w = csv.DictWriter(sys.stdout, list(data[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(data)
