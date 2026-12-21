@@ -8,7 +8,6 @@ import torch
 
 from sss.records import digest
 from sss.suites.ascii_school.precision_path import (
-    RATE,
     SEEDS,
     bits,
     chain,
@@ -19,7 +18,7 @@ from sss.suites.ascii_school.precision_path import (
 )
 from sss.suites.ascii_school.residual_report import read, require
 from sss_integration.ascii_head_screen import PIN
-from sss_integration.ascii_precision_path import root_proof
+from sss_integration.ascii_precision_path import RATES, root_proof
 from sss_integration.ascii_residual import fingerprint
 from sss_integration.ascii_school_cuda import load_checkpoint
 from sss_integration.ascii_ternary_screen import RULES
@@ -27,6 +26,11 @@ from sss_integration.ascii_ternary_screen import RULES
 from .scratch_receipt import pinned, verify_state
 
 ARMS = ("stay", "ladder", "skip2", "jump")
+TRANSFERS = tuple(
+    f"{arm}-{rate}-q4"
+    for arm in ("jump", "stay", "ladder")
+    for rate in ("full", "quarter")
+)
 
 
 def scales(state):
@@ -50,8 +54,18 @@ def snapshot(root):
 
 
 def config_for(c, seed, label, proof):
+    require(label in ARMS or label in RULES or label in TRANSFERS, "Unknown treatment")
     arm = label if label in ARMS else "ladder"
+    if label in TRANSFERS:
+        arm, rate, _ = label.split("-")
     want = plan(seed, arm)
+    if label in TRANSFERS:
+        want.update(
+            version="q1-transfer-v2",
+            q2_rule="nearest-refit" if arm == "ladder" else None,
+            rate=RATES[rate],
+            diagnostic="paired fresh whole answers at round 258",
+        )
     if label in RULES:
         want.update(
             version="q2-screen-v1",
@@ -126,7 +140,7 @@ def audit(root, seed, label, proof, parent):
             and state["q4"].get("rule") == c.get("q2_rule"),
             "State mismatch",
         )
-        verify_state(state, f"q{width}-sum4", seed, meta, rate=RATE)
+        verify_state(state, f"q{width}-sum4", seed, meta, rate=c["rate"])
         d = root / f"r{n:06d}"
         a = read(d / "assessment.json")
         t = read(d / "training.json")
@@ -247,11 +261,12 @@ def same_training(a, b):
     )
 
 
-def collect(root, screen=False):
+def collect(root, screen=False, rates=False):
+    require(not (screen and rates), "Separate matched studies")
     dirs = root / "ladder-v1-258"
     data = []
     controls = []
-    labels = RULES if screen else ARMS
+    labels = TRANSFERS if rates else RULES if screen else ARMS
     for seed in SEEDS:
         p = root / f"q1-sum4-{seed}-256-v1"
         proof = root_proof(p, seed)
@@ -262,6 +277,8 @@ def collect(root, screen=False):
             folder = (root / "ternary-v1-258" if screen else dirs) / f"{seed}-{label}"
             if label == "ladder":
                 folder = original
+            elif rates:
+                folder = root / "transfer-v2-258" / f"{seed}-{label}"
             row = audit(folder, seed, label, proof, parent)
             print(
                 seed,
@@ -272,7 +289,16 @@ def collect(root, screen=False):
             )
             rows.append(row)
         verify_pairs(rows, labels)
-        if screen or seed == 4201:
+        if rates:
+            for row in rows:
+                arm, rate, _ = row["treatment"].split("-")
+                if rate == "quarter":
+                    name = "nearest-refit" if arm == "ladder" else arm
+                    base = root / "ternary-v1-258" if arm == "ladder" else dirs
+                    control = audit(base / f"{seed}-{name}", seed, name, proof, parent)
+                    same_training(control, row)
+                    controls.append(control["archive"])
+        elif screen or seed == 4201:
             control = audit(
                 original if screen else dirs / "test-split-a",
                 seed,
@@ -306,9 +332,10 @@ if __name__ == "__main__":
     args.add_argument("archive", type=Path)
     args.add_argument("output", type=Path)
     args.add_argument("--screen", action="store_true")
+    args.add_argument("--rates", action="store_true")
     a = args.parse_args()
     torch.set_num_threads(1)
-    results = collect(a.archive, a.screen)
+    results = collect(a.archive, a.screen, a.rates)
     with a.output.open("x") as f:
         json.dump(results, f, sort_keys=True, allow_nan=False, indent=2)
         f.write("\n")

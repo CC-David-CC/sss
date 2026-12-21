@@ -2,6 +2,8 @@
 
 [First switches from Q1, signed scores and retention](PRECISION-LADDER.md)
 
+[Q2 scale and rounding results](TERNARY-SCREEN.md) · [Learning rate at a switch](TRANSFER-RATES.md)
+
 [Signed training scores, all 21 skills and coverage gaps through round 512](signed-long/README.md)
 
 [Does another pass help? Three-seed signed scoring replay](SIGNED-SCORES.md)

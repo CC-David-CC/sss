@@ -53,3 +53,25 @@ class ChartTests(unittest.TestCase):
             p.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
                 matrix(p, False)
+
+    def test_scale_study(self):
+        src = ROOT / "fixture-v1/ternary-audit-v1.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "chart"
+            render(src, dst, True)
+            for path in dst.iterdir():
+                self.assertEqual(
+                    file_sha256(path), file_sha256(ROOT / "ternary-258" / path.name)
+                )
+            r = matrix(src, True)
+            self.assertEqual([x["fresh258"] for x in r[3::4]], [6, 248, 71, 71])
+            for lo, hi, delta in (
+                (0, 4, [88, 76, 78]),
+                (8, 12, [5, 0, -5]),
+                (0, 8, [16, 17, 32]),
+                (4, 12, [-67, -59, -51]),
+            ):
+                self.assertEqual(
+                    [r[hi + i]["fresh258"] - r[lo + i]["fresh258"] for i in range(3)],
+                    delta,
+                )
