@@ -27,3 +27,20 @@ Hold the requested key, all values and their order fixed. Begin with six differe
 Even with both sources of ambiguity removed, only 13 of 144 initials were correct. The digit intervention changed more predictions than the letter intervention, but 15 of those 19 changes simply replaced one wrong answer with another. These paired observations share tables and seeds. They do not isolate digit matching from sensitivity to any digit edit. A future control should substitute a different unrelated digit.
 
 Run `python -BS -m unittest sss_tests.test_key_parts` and `python -B -m tools.residual.key_parts ARCHIVE_ROOT 768`. An independent parser recovered all 192 labels from the prefixes. The scored examples are for development diagnosis only.
+
+## Round 768 replay
+
+[Aggregate records](dense768/lookup.jsonl) · [Earlier panel](LOOKUP.md)
+
+| Seed | Tool schema | Constant /48 | Right initial /288 | Complete /288 |
+|---|---|---:|---:|---:|
+| 4201 | Absent | 36 | 18 | 16 |
+| 4201 | Present | 45 | 15 | 14 |
+| 4202 | Absent | 38 | 24 | 23 |
+| 4202 | Present | 44 | 26 | 25 |
+| 4203 | Absent | 39 | 39 | 0 |
+| 4203 | Present | 45 | 36 | 0 |
+
+No model answered all six keys correctly on any table. Seeds 4201 and 4202 completed 78 of 83 responses with correct initials. Seed 4203 completed none of 75. A correct initial may be a guess. The next diagnostic should distinguish copied distractors from early stops, other suffix errors and delimiter failures. A retrieval treatment alone could miss the latter problems.
+
+The CPU run used the existing same-table scorer. The published wrapper also adds a per-table consistency check after scoring. That additional check was tested separately and was absent from the running replay.
