@@ -47,3 +47,5 @@ python -m tools.residual.binary_step > new-timing.json
 One Q4 master seed slipped below 60% after reaching it. No other confirmed crossing slipped during its observed follow-up. Late crossings have less follow-up. Times exclude assessment and checkpoint overhead. Device sharing differed, so the fastest observed method is a candidate for a controlled replay. Use BF16 as the speed reference and retain Q4 master as a higher-target comparator. Q1 still needs a demonstrated time advantage before scaling it.
 
 Reproduce with `python -BS -m tools.residual.time_target new-times.csv`. The thresholds are retrospective screens. Keep plateau decisions separate.
+
+[Matched one-row retrieval tests](NEEDLE-POSITION.md) examine the effect of target location across the three round-512 checkpoints.

@@ -1,0 +1,33 @@
+# Does the answer move with the key?
+
+The 512-token exercise has 14 data rows. Across the original practice bank, present answers appeared only in rows **2, 3, 8, 9, 11 and 12** (156, 174, 168, 162, 160 and 170 examples). There were 165 absent keys. Validation used rows 2, 3, 8, 9 and 12. Training longer on the same bank cannot directly expose a target in the other eight positions.
+
+## Reconstructing the earlier score
+
+[All 512 rounds by seed and split](fixture-v1/needle-split.csv) reconcile against the original per-skill counts. For rounds 481–512 pooled across seeds, fresh present answers scored 132/672 and missing keys scored 31/96. Frozen scores were 375/2,880 present and 141/480 absent. These are repeated presentations. The missing-key response explains some successes, but the models did retrieve complete values.
+
+## Paired intervention at round 512
+
+Use 16 new synthetic tables with two answer swaps each. Keep the query, answer, length, row contents and ordering of non-target rows fixed within each comparison. Move the target and its one-digit distractor together, with the target first. Score the entire answer including termination. Compare rows 1, 7 and 13 to adjacent rows 2, 8 and 12 respectively. The adjacent follow-up was chosen after seeing the initial failures. All seeds use the same tables. Treat each table as a cluster. This is exploratory CPU FP32 replay, separate from the historical GPU scores.
+
+[Initial placements](fixture-v1/needle-original.jsonl) and [one-row shifts](fixture-v1/needle-adjacent.jsonl) include the mean probability of the correct first character.
+
+| Seed | Unpracticed rows / 96 | Practiced rows / 96 | First character on unpracticed rows | First character on practiced rows |
+|---|---:|---:|---:|---:|
+| 4201 | 0 | 34 | 7 | 38 |
+| 4202 | 0 | 6 | 3 | 14 |
+| 4203 | 0 | 0 | 7 | 23 |
+
+Exact answers moved from 0/288 to 40/288. Correct initials moved from 17/288 to 75/288. The third seed improved on initials alone. Moving a row also shifts its neighbors and distance to the query, so this does not isolate a single internal mechanism. Only three unpracticed positions were tested.
+
+## Next training comparison
+
+Use the [opt-in practice transformation](../../sss/suites/ascii_school/needle_practice.py) on a separate fork, advancing the placement index per present pair and using the same index for both answer swaps. Retain lesson IDs separately, exclude any transformed overlaps, preserve missing examples and keep the original evaluation bank intact. Compare held-out retrieval across all 14 positions per update second against the unchanged schedule. Check regressions on all other skills. The generator is tested. Its effect on learning is unknown.
+
+Reproduce on private, sealed archives with a fresh output path.
+
+```sh
+python -BS -m tools.residual.needle_split "$BANK" "$ARCHIVES" new.csv
+python -B -m tools.residual.needle_move "$ARCHIVES" original
+python -B -m tools.residual.needle_move "$ARCHIVES" adjacent
+```
