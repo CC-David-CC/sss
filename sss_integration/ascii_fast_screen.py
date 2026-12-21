@@ -54,13 +54,13 @@ def flat(params):
     return torch.cat([p.detach().reshape(-1) for p in params])
 
 
-def run(out):
+def run(out, seed):
     budget()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     out.mkdir(mode=0o700)
     start = time.monotonic()
-    m = new_model(4201)
+    m = new_model(seed)
     parent = identity(m)
     params = list(m.parameters())
     base = flat(params)
@@ -142,7 +142,7 @@ def run(out):
         raise ValueError("Origin mismatch")
     report = {
         "version": "sss-fast-1",
-        "seed": 4201,
+        "seed": seed,
         "parent": parent,
         "batch": digest([[e["lesson_id"], e["mask"].hex()] for e in batch]),
         "labels": counts.tolist(),
@@ -165,4 +165,6 @@ def run(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("destination", type=Path)
-    run(p.parse_args().destination)
+    p.add_argument("--seed", type=int, default=4201)
+    args = p.parse_args()
+    run(args.destination, args.seed)
