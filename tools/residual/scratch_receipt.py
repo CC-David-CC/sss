@@ -73,9 +73,11 @@ def baseline(root):
     return doc, stable
 
 
-def aligned(rows, ref, initial, expected):
+def aligned(rows, ref, initial, expected, *, horizon=ROUND):
     require(
-        initial == expected and len(rows) == len(ref) == ROUND,
+        horizon in (128, ROUND)
+        and initial == expected
+        and len(rows) == len(ref) == horizon,
         "Initialization or horizon mismatch",
     )
     match(rows, ref)
@@ -151,7 +153,8 @@ def verify_state(state, mode, seed, meta):
             )
 
 
-def replay(folder, mode, seed, cases, ref):
+def replay(folder, mode, seed, cases, ref, *, horizon=ROUND):
+    require(horizon in (128, ROUND), "Unexpected checkpoint horizon")
     head = folder / "head.json"
     source = {
         k: pinned(folder / k)
@@ -166,8 +169,8 @@ def replay(folder, mode, seed, cases, ref):
     meta = state["meta"]
     require(
         read(head) == dict(digest=digest(meta), slot="slot0")
-        and meta["round"] == ROUND
-        and meta["step"] == ROUND * 64,
+        and meta["round"] == horizon
+        and meta["step"] == horizon * 64,
         "Uncommitted or incomplete",
     )
     start = read(folder / "baseline.json")
@@ -186,9 +189,13 @@ def replay(folder, mode, seed, cases, ref):
         all(start[k] == meta[k] for k in ("contract", "initial", "from_start")),
         "Contract mismatch",
     )
-    initial, rows = read_run(folder, ROUND)
+    initial, rows = read_run(folder, horizon)
     aligned(
-        rows, ref["observations"][seed - 4201], initial, ref["initial"][seed - 4201]
+        rows,
+        ref["observations"][seed - 4201][:horizon],
+        initial,
+        ref["initial"][seed - 4201],
+        horizon=horizon,
     )
     verify_state(state, mode, seed, meta)
     prior = set(start["passed"])

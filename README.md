@@ -1,3 +1,5 @@
+[Signed learning curves and full results matrix, rounds 128–512](docs/residual/signed-long/README.md)
+
 [SSS research map and 30M experiments](docs/residual/README.md) · [All 86 categories](docs/residual/RESEARCH.md)
 
 [Recent ASCII School experiments, data and controls](docs/benchmarks/README.md)

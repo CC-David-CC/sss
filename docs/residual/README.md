@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[Signed training scores, all 21 skills and coverage gaps through round 512](signed-long/README.md)
+
 [Does another pass help? Three-seed signed scoring replay](SIGNED-SCORES.md)
 
 [Q4 from scratch through round 256](../benchmarks/q4-start256/README.md)

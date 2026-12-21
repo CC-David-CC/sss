@@ -1,5 +1,7 @@
 # Does another pass help?
 
+[Training scores and the full matrix for rounds 128–512](signed-long/README.md)
+
 [Aggregate replay](fixture-v1/signed-scores.json) · [Original experiment](LEARNED-LOOPS.md) · [Scoring functions](../../sss/signed.py) · [Offline explorer](README.md)
 
 **The 30.48M models learned where to spend extra passes within the range they practiced.** All six recurrent runs beat randomly distributing the same number of passes. A forced fourth pass spoiled more answers than it fixed in five of those six runs. On longer tasks the models almost never chose to go past three passes, even when allowed five. These are different findings about judgment, answer quality and generalization.
