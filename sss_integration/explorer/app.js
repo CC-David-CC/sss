@@ -27,6 +27,7 @@ function exportData(csv){
  a.href=URL.createObjectURL(new Blob([text],{type:csv?"text/csv":"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function plot(series,labels,range,places=1){
+ if(series.some(s=>s.ys.length!==labels.length||s.ids.length!==labels.length||!s.ys.every(Number.isFinite)) || (range&&(!range.every(Number.isFinite)||range[1]<=range[0])))throw new Error("Invalid chart values or scale");
  const values=series.flatMap(s=>s.ys),lo=range?range[0]:Math.min(0,...values),hi=range?range[1]:Math.max(.0000001,...values);
  const x=i=>76+i*530/Math.max(1,labels.length-1),y=v=>205-(v-lo)*165/(hi-lo);
  let graph='<svg class="plot" viewBox="0 0 650 255" role="group" aria-label="Chart with inspectable measurements">';

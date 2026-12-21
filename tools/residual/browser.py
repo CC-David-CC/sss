@@ -134,6 +134,17 @@ with sync_playwright() as p:
         assert export("manifest")["rows"] == rows
     page.reload()
     assert page.input_value("#panel") == "Rate and depth"
+    for i, field in enumerate(("fresh", "exact")):
+        chart = page.locator("svg.plot").nth(i)
+        points = chart.locator("circle").evaluate_all(
+            "(els)=>els.map(el=>[Number(el.getAttribute('cy')),el.dataset.measure])"
+        )
+        assert len(points) == 12
+        limit = max([12, 40][i], max(r[field] for r in rows))
+        for (cy, slug), row in zip(points, rows, strict=True):
+            assert slug == "rate/" + row["candidate"]
+            assert abs(cy - (205 - 165 * row[field] / limit)) < 1e-6
+        assert "NaN" not in chart.evaluate("e=>e.outerHTML")
     page.screenshot(path=proof / "rates.png")
     page.locator("circle").first.focus()
     page.keyboard.press("Enter")

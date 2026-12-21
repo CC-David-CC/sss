@@ -205,7 +205,7 @@ function ratePilot(){
  const effect=({seed,k1_change,k2_change,interaction})=>[seed??"Equal mean",delta(k1_change),delta(k2_change),delta(interaction)];
  const cells=displayed.map(x=>[x.K,x.peak_lr,trigger("measure","rate/"+x.candidate,x.round),x.fresh,x.exact,x.retained,x.lost,x.gained,fmt(x.train_loss,3),fmt(x.validation_loss,3),fmt(x.training_tps,0),fmt(x.peak/2**20,1)]);
  return '<p>Two forward passes through eight blocks. K1 learns through the final pass. K2 learns through both. The peak rate drops from 0.00055 to 0.0001375. All four models start from the same weights within each seed.</p>'+
- '<div class="grid">'+chart("Fresh answers · out of 168",12)+chart("Frozen answers · out of 675",40)+'</div>'+
+ '<div class="grid">'+chart("fresh","Fresh answers · out of 168",12)+chart("exact","Frozen answers · out of 675",40)+'</div>'+
  art("Does the lower rate help more with K1?",'<p>Average fresh answers per round at quarter rate minus the original rate. The difference is the K1 change minus the K2 change. Each seed contributes three dependent rounds. Exploratory scratch training on one RTX 3070.</p>'+
  table(["Seed","K1 change","K2 change","Difference"],[...by_seed.map(effect),effect(overall)]))+
  art("All twelve rounds · seed "+f.sample,'<p>Choose a round to see all skills. Item transitions refer to the frozen panel. The export contains the selected seed.</p>'+
