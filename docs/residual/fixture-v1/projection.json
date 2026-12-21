@@ -1,0 +1,114 @@
+{
+  "lesson_masks": "b3d67b728592cfe19d556c37c484c8d934fd8fc41f4dc6dec0f854a4cfc266c5",
+  "projection": "layers.0.o.weight",
+  "runs": [
+    {
+      "anchor_bytes": 262144,
+      "arm": "dynamic",
+      "checkpoint_bytes": 366587231,
+      "codes": 131072,
+      "extra_reference_scale": 32768,
+      "final": "5c713c5e93d73ea870d5b7d771cfb45e51f34a9b361f4df451643ada8afa7623",
+      "initial": "c2e062e3cf1367c7ab58e3d091a6ddafa638b55d24d15a4fd29cd34c92cc7309",
+      "mask_bytes": 262144,
+      "restart": true,
+      "scale": 32768,
+      "trace": [
+        {
+          "blocked": 0,
+          "changed": 85697,
+          "gradient_norm": 0.6070458889007568,
+          "movement": 0.47590866684913635,
+          "protected_violations": 0,
+          "scale_changes": 8192,
+          "would_break": 0,
+          "step": 1
+        },
+        {
+          "blocked": 0,
+          "changed": 54269,
+          "gradient_norm": 0.2832950949668884,
+          "movement": 0.38625410199165344,
+          "protected_violations": 0,
+          "scale_changes": 8192,
+          "would_break": 0,
+          "step": 2
+        }
+      ],
+      "weights": 262144
+    },
+    {
+      "anchor_bytes": 262144,
+      "arm": "fixed",
+      "checkpoint_bytes": 366587231,
+      "codes": 131072,
+      "extra_reference_scale": 32768,
+      "final": "a0804b1c0d21fbb8ec7f63f1200a2ad4e94075918ecd080533616a3463d2f195",
+      "initial": "c2e062e3cf1367c7ab58e3d091a6ddafa638b55d24d15a4fd29cd34c92cc7309",
+      "mask_bytes": 262144,
+      "restart": true,
+      "scale": 32768,
+      "trace": [
+        {
+          "blocked": 0,
+          "changed": 86930,
+          "gradient_norm": 0.6070458889007568,
+          "movement": 0.48655322194099426,
+          "protected_violations": 0,
+          "scale_changes": 0,
+          "would_break": 0,
+          "step": 1
+        },
+        {
+          "blocked": 0,
+          "changed": 54632,
+          "gradient_norm": 0.2828826904296875,
+          "movement": 0.3863680362701416,
+          "protected_violations": 0,
+          "scale_changes": 0,
+          "would_break": 0,
+          "step": 2
+        }
+      ],
+      "weights": 262144
+    },
+    {
+      "anchor_bytes": 262144,
+      "arm": "prefix",
+      "checkpoint_bytes": 366587231,
+      "codes": 131072,
+      "extra_reference_scale": 32768,
+      "final": "8de3085df84e76d4473fc3cc7407875c2146b9f96216c12ea6a2f5b680b7657d",
+      "initial": "c2e062e3cf1367c7ab58e3d091a6ddafa638b55d24d15a4fd29cd34c92cc7309",
+      "mask_bytes": 262144,
+      "restart": true,
+      "scale": 32768,
+      "trace": [
+        {
+          "blocked": 32224,
+          "changed": 54706,
+          "gradient_norm": 0.6070458889007568,
+          "movement": 0.3857945203781128,
+          "protected_violations": 0,
+          "scale_changes": 0,
+          "would_break": 32224,
+          "step": 1
+        },
+        {
+          "blocked": 22280,
+          "changed": 32174,
+          "gradient_norm": 0.29577505588531494,
+          "movement": 0.2971124053001404,
+          "protected_violations": 0,
+          "scale_changes": 0,
+          "would_break": 22280,
+          "step": 2
+        }
+      ],
+      "weights": 262144
+    }
+  ],
+  "seed": 4201,
+  "study": "sss-prefix-1",
+  "torch": "2.10.0+cpu"
+}

@@ -36,7 +36,7 @@ def parse(source):
     if [r["id"] for r in rows] != list(range(1, 87)):
         raise ValueError("Expected one ordered entry per research category")
     names = Counter(r["category"].casefold() for r in rows)
-    if max(names.values()) != 1 or set(r["section"] for r in rows) != set(SECTIONS):
+    if max(names.values()) != 1 or {r["section"] for r in rows} != set(SECTIONS):
         raise ValueError("Duplicate name or missing section")
     for r in rows:
         links = [int(i) for i in r["related"].split(",")]

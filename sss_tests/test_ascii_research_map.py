@@ -19,7 +19,7 @@ class ResearchMapTests(unittest.TestCase):
                 "Reusable protected neural circuits",
             ],
         )
-        self.assertEqual(len(set(r["origin"] for r in rows)), 6)
+        self.assertEqual(len({r["origin"] for r in rows}), 6)
 
     def test_corrupt_register(self):
         for old, new in (

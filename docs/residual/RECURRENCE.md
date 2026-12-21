@@ -35,3 +35,20 @@ Keep T=64, K=1 as a separate stress check for 512 block calls and eight differen
 6. Publish a depth by distance table, exact numerators and denominators, errors, latency, instability and independent-seed variability. Report any losses beyond training depth. Predeclare a reliability threshold and uncertainty method before calling a chain length solved. Keep selection and final blind testing separate.
 
 The AdamW residual continuation and these experiments have separate identities. Random depth has its own checkpointed RNG. Test changing precision, auxiliary supervision, stopping, KV sharing and protected circuits individually after the fixed-depth controls.
+
+## Scratch CPU diagnostic
+
+[Aggregate measurements and per-layer errors](fixture-v1/depth.json). At seed 4201 we used two SSS practice examples with five supervised characters, starting each proposal from the same random initialization. Each pass adds the original embedding to the prior state, then applies the eight shared blocks. The first pass starts at the embedding. No KV cache. We made one clipped AdamW update at 0.00055 with fresh moments in each case. These are training probes only.
+
+| Forward loops | Backward loops | Block calls | Differentiated | Saved MiB | Cosine vs full | Loss before | Loss after |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 8 | 8 | 67.96 | 1 | 5.312 | 2.786 |
+| 2 | 1 | 16 | 8 | 67.96 | 0.396 | 5.329 | 1.771 |
+| 2 | 2 | 16 | 16 | 134.89 | 1 | 5.329 | 4.661 |
+| 8 | 1 | 64 | 8 | 67.96 | 0.229 | 5.386 | 2.234 |
+| 8 | 2 | 64 | 16 | 134.89 | 0.314 | 5.386 | 2.221 |
+| 8 | 4 | 64 | 32 | 268.73 | 0.411 | 5.386 | 2.330 |
+| 8 | 8 | 64 | 64 | 536.43 | 1 | 5.386 | 5.375 |
+| 64 | 1 | 512 | 8 | 67.96 | Unknown | 5.121 | 2.632 |
+
+Saved MiB measures unique nonparameter storage referenced by autograd before backward. This excludes transient workspace and does not measure peak VRAM. Logit digests match across K within T. At T=8 and K=1, 11,809,366 of 30,482,944 nonzero pairs had opposite signs. Full-history gradients are the derivative reference. A fixed optimizer step along them need not minimize the measured loss. There is no matched full-history T=64 gradient or evidence here about longer training.

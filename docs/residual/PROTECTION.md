@@ -28,3 +28,15 @@ The existing Q4 representation stores two offset codes per byte with zero point 
 Use a separate study ID and outputs from R4. Add Muon, saved optimizer residuals, distributed replicas and noncontiguous masks only after separate numerical and recovery checks. Never infer portability to them from a single-process AdamW test. Start the editor as a read-only inspection of candidate copies. Any eventual editing creates a new candidate with a verified source digest, an intervention record and a rollback by selecting the old candidate.
 
 A full 30,482,944 by 16 by 21 FP32 sensitivity table would take 40,969,076,736 bytes before metadata. Screen positions before intervening and store only the selected traces. No allocation follows from this estimate.
+
+## CPU scratch outcome
+
+[Three-arm aggregate](fixture-v1/projection.json). The first attention output projection has 262,144 weights. Each group locks all four bits of eight codes and the upper two bits of sixteen codes, leaving eight codes unrestricted. Other matrices remain dense. The optimizer is AdamW with fresh FP32 moments, two single-example microbatches per update, norm clip 1, decay 0.1 and rate 0.00055. Both updates used the same ordered practice IDs and masks in each arm.
+
+| Treatment | Code changes, steps 1 and 2 | Blocked proposals | Changed scales | Exact split replay |
+| --- | --- | --- | --- | --- |
+| Dynamic scales | 85,697 and 54,269 | 0 | 8,192 each step | Yes |
+| Fixed scales | 86,930 and 54,632 | 0 | 0 | Yes |
+| Fixed scales with locks | 54,706 and 32,174 | 54,504 | 0 | Yes |
+
+No lock violations. Counts are events, so a given weight can appear twice. An unpacked anchor and mask use 262,144 bytes each, plus 32,768 bytes of reference scales. The simulation deliberately keeps those arrays even for controls and has dense FP32 parameters. No memory savings or behavioral guarantee follows. The restart check compares the next model, moments, trace and RNG. Corrupt scales, masks, offsets, protected codes and unused codes fail independent checks.

@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from sss.suites.ascii_school.residual_history import import_history, effects
+from sss.suites.ascii_school.residual_history import effects, import_history
 
 
 class History(unittest.TestCase):
@@ -12,7 +12,7 @@ class History(unittest.TestCase):
         )
         self.assertEqual(
             h["lookup"]["reuse"],
-            dict(tables=288, constant=255, correct_initial=206, all_six=0),
+            {"tables": 288, "constant": 255, "correct_initial": 206, "all_six": 0},
         )
         self.assertEqual([r["seed"] for r in h["cycles"] if r["metrics"]], [4201, 4202])
         self.assertEqual(len(h["cycles"][-1]["missing"]), 4)
