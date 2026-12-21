@@ -123,6 +123,8 @@ with sync_playwright() as p:
     page.select_option("#panel", "Rate and depth")
     for seed in ("4201", "4202", "4203"):
         page.select_option("#sample", seed)
+        page.reload()
+        assert page.input_value("#sample") == seed
         rows = measure()
         assert len(rows) == 12 and {r["seed"] for r in rows} == {int(seed)}
         assert {(r["K"], r["peak_lr"]) for r in rows} == {
