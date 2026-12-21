@@ -27,3 +27,30 @@ class Displacement(unittest.TestCase):
         self.assertEqual(responses([8, 4, 1, 2, 3, 4], keys, 3), [-1, 4, 1, 2, 3, 4])
         with self.assertRaises(ValueError):
             movement(keys, [6] * 6)
+
+    def test_key_advantage(self):
+        from sss.suites.ascii_school.row_analysis import outcomes
+
+        row = {
+            "distinct": 1,
+            "changed": 0,
+            "first": 1,
+            "exact": 1,
+            "shift": 0,
+            "correct_p": 1 / 6,
+            "chosen": [3] * 6,
+            "copied": [3] * 6,
+        }
+        self.assertEqual(outcomes(row)["exact_advantage_pp"], 0)
+        correct = dict(
+            row,
+            chosen=list(range(6)),
+            copied=list(range(6)),
+            distinct=6,
+            changed=15,
+            first=6,
+            exact=6,
+        )
+        self.assertEqual(outcomes(correct)["exact_advantage_pp"], 100)
+        with self.assertRaises(ValueError):
+            outcomes(dict(row, copied=[2] * 6))
