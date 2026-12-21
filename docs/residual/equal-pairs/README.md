@@ -15,3 +15,24 @@ Each margin is the y logit minus the n logit. Contrast is the mean margin on mat
 Reproduce with `python -B -m tools.residual.equal_pairs BANK ARCHIVE ROUND` for each linked round. The runner verifies the bank and corresponding dense report checkpoint and candidate digests. Group CSV rows by seed and call `oracle` on the four margin columns in aa, ab, ba, bb order. Repeated inference matched all original group counts and contrasts exactly.
 
 The later [384-round trend](../dense2304/skill-trends.csv) has negative fresh slopes for all seeds but mixed frozen slopes. The probes do not establish the cause of that change. A follow-up should generate separate training quartets, match exposure and update count, and measure unseen complete groups per elapsed second alongside all other skills.
+
+## Matched training screen
+
+Question. Does teaching four related examples together improve transfer to new comparisons? P presents one quartet per update. S spreads each quartet across four updates by cyclically shifting the source group by column. Both arms receive identical questions every four updates, identical label order and mask lengths each step, and the same 20 lookup examples per batch. The other four examples are equality problems with one shared internal space. Ordinary SSS equality strings exclude spaces, keeping practice separate even from unseen bank examples. The diagnostic uses ordinary strings of lengths 4–11 and a single substituted character. It tests transfer across that format difference.
+
+Fork the three [sealed parents](../dense512/sources.json) separately with inherited AdamW, rate 0.0001375, full weights and 48 updates per arm. Each arm consumes 1,152 examples including 192 equality examples, 130,208 input tokens per seed. Use the same allocation for each pair. Run P then S for 4201, reverse for 4202 and repeat P then S for 4203. Stop the first P at trial 1 and resume to test restart. Six continuations total 288 updates and 12 trial checkpoints, about 4.4 GB in tensor payload before overhead. Run only on a separately available GPU with storage reserves intact.
+
+Primary outcome is complete new groups out of 48 at update 48, paired within seed. Also compare change from the on-device baseline per 1,000 measured trial seconds, whole answers, NLL, fresh and frozen equality and remaining 20 skills. Trial time covers training and assessment through the equality score, excluding checkpoint serialization. Keep full elapsed time separate. Advance only if P improves complete groups in all three pairs and average remaining-skill fresh accuracy does not decrease versus S. This is exploratory. Never promote from this probe.
+
+Use `python -B -m sss_integration.ascii_head_screen --bank BANK --parents ARCHIVE --out NEW --seed 4201 --arms P --until 1 --revision SHA --reserved-until UNIX_SECONDS`, then the same command with --until 2 and --arms PS. Use the corresponding order and seed for the remaining pairs. Use one isolated CUDA device and a fresh private output directory for the study. Training pending.
+
+### CPU preflight
+
+SSS whole-answer scoring on read-only copies with FP32 evaluation. Each parent passed manifest, checkpoint and sidecar checks. Diagnostic ID digest is `9b2044c4da5584f04354b6e3f495d7828911abf1cf3433411cd0771a28f0eab4`. These numbers are separate from the earlier first-character screen.
+
+| Seed | Exact /192 | All four /48 | NLL |
+|---|---:|---:|---:|
+| 4201 | 102 | 0 | 0.32659 |
+| 4202 | 104 | 1 | 0.38652 |
+| 4203 | 91 | 0 | 0.23528 |
+| Total | 297/576 | 1/144 | |
