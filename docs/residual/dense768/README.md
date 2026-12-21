@@ -15,3 +15,5 @@ Each comparison uses two adjacent 64-round windows. The elapsed denominator span
 These are interim observations. The next scheduled decision remains round 1024. Fresh panels rotate and item transitions are dependent. No blind results were used.
 
 [All rounds](rounds.csv) · [Per skill](skills.csv) · [Window changes](windows.csv) · [Retrieval](needle.csv) · [Training speed](speed.csv) · [Elapsed speed](elapsed.csv) · [Skill contributions](skill-speed.csv) · [Archive receipts](sources.json) · [Decision history](decisions.json) · [Previous results and reproduction instructions](../dense704/README.md)
+
+[Matched letter and digit test](../LOOKUP-DEPTH.md)
