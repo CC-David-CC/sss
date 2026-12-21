@@ -10,15 +10,16 @@ class ResearchMapTests(unittest.TestCase):
     def test_spine(self):
         rows = parse(self.registry)
         self.assertEqual(
-            [rows[i - 1]["category"] for i in (3, 37, 61, 70)],
+            [rows[i - 1]["category"] for i in (3, 37, 61, 70, 86)],
             [
                 "Numerical representation",
                 "Optimizer architecture",
                 "Immutable bit-level weight protection",
                 "Hybrid programmed and learned intelligence",
+                "Reusable protected neural circuits",
             ],
         )
-        self.assertEqual(len(set(r["origin"] for r in rows)), 5)
+        self.assertEqual(len(set(r["origin"] for r in rows)), 6)
 
     def test_corrupt_register(self):
         for old, new in (
