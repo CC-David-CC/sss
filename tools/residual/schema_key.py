@@ -25,15 +25,31 @@ def choose(prefix, raw):
     return raw
 
 
-def exact(pair, predictions):
+def exact(pair, predictions, rule=choose):
     # Stop at the first mismatch. Every prefix inspected so far is reachable.
     ids, mask = pair
     changed = False
     for i, learned in enumerate(mask):
         if learned:
             raw = predictions[i - 1]
-            selected = choose(bytes(ids[:i]), raw)
+            selected = rule(bytes(ids[:i]), raw)
             changed |= raw != selected
             if selected != ids[i]:
                 return "failed"
     return "rescued" if changed else "unchanged"
+
+
+def opening(prefix, raw):
+    """After CALL, emit only the fixed JSON opening up to the value string."""
+    pos = prefix.rfind(bytes([CALL]))
+    if pos >= 0:
+        emitted = prefix[pos:]
+        for declaration, key in PREFIXES.items():
+            fixed = OPEN + key + b'":"'
+            if (
+                prefix.startswith(declaration)
+                and len(emitted) < len(fixed)
+                and fixed.startswith(emitted)
+            ):
+                return fixed[len(emitted)]
+    return raw

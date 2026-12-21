@@ -28,3 +28,20 @@ Run the replay commands in each linked incident report with this revision. For e
 Seed 4201 at round 1452 failed all 32 paired calls. The first disagreement in each was at position 67 of span one, with d instead of b in the second argument key. The same rule recovered 31/32. One case had a second error. Box reading and Weather remained at 31/32 each. This checkpoint was selected for failure and shares the frozen bank with the original experiment.
 
 Use `python -m tools.residual.replay_drop BANK CAPTURE ARCHIVE MANIFEST_SHA CHECKPOINT_SHA` with seed 4201 round 1472 archive manifest `85bf763a1781797abc181dc93cd02a60566c4a6c6bf11afd53c948c4ce1e708c` and round 1452 checkpoint `03ff3224a1a83a24e7cbbdd08ce787d4fa3c146c91539d419a1c01d0b306ac0d`.
+
+## Fixed JSON opening replay
+
+After an emitted CALL and an exact single-tool declaration, the opening policy supplies the fixed JSON prefix through the opening quote of the argument value. It leaves the actual value, closing syntax, subsequent calls and prose to the model. The replay uses the same sequential first-error test as the key policy.
+
+| Seed 4201 round | Skill | Official | CPU FP32 | Key only | Fixed opening |
+|---|---|---:|---:|---:|---:|
+| 1613 | Weather | 23 | 23 | 23 | 23 |
+| 1613 | Paired tools | 0 | 0 | 0 | 0 |
+| 1613 | Box reading | 31 | 32 | 32 | 32 |
+| 1669 | Weather | 0 | 0 | 0 | 21 |
+| 1669 | Paired tools | 31 | 31 | 31 | 31 |
+| 1669 | Box reading | 31 | 31 | 31 | 31 |
+
+Each row covers 32 transcripts. At round 1669 the first Weather error in every transcript was at supervised byte 10 of the first span, predicting a instead of n in the JSON field arguments. The model had already emitted CALL. The first mismatch at round 1613 in paired calls was much later, byte 83. None of those transcripts recovered. CPU replay differed from the official box score by one at round 1613. These are selected incidents, with no changes to training, production tools or official scores.
+
+Reproduce with python -m tools.residual.replay_drop BANK EVENT_DIR ARCHIVE_DIR MANIFEST_SHA CHECKPOINT_SHA using verified event captures and their next archive.

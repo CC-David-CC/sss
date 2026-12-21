@@ -48,3 +48,18 @@ class SchemaTest(unittest.TestCase):
         pred[-3] = 0
         self.assertEqual(exact(pair, pred), "failed")
         self.assertEqual(exact(pair, pred[: len(prefix) - 1] + [0]), "failed")
+
+    def test_opening(self):
+        from tools.residual.schema_key import opening
+
+        for tool, key in [(LOOK, b"label"), (WEATHER, b"city")]:
+            prefix = (
+                bytes([BOS, TOOLS]) + compact([tool]).encode() + bytes([EOM, ASSISTANT])
+            )
+            fixed = OPEN + key + b'":"'
+            self.assertEqual(opening(prefix, 65), 65)
+            for i in range(1, len(fixed)):
+                self.assertEqual(opening(prefix + fixed[:i], 65), fixed[i])
+            for suffix in (fixed, fixed + b"foo", OPEN + b"x"):
+                self.assertEqual(opening(prefix + suffix, 65), 65)
+        self.assertEqual(opening(OPEN, 65), 65)
