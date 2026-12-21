@@ -22,3 +22,23 @@ The [decision record](decisions.json) was reproduced from all 3,072 round summar
 Fresh panels rotate. Lookup missed 1,460 of 1,536 questions, even as paired tool exercises gained 44 hits. The three final checkpoints reflect 354.92M, 350.46M and 364.42M training tokens respectively. Different adaptive lesson mixes mean equal rounds do not imply equal token counts.
 
 [All rounds](rounds.csv) · [Per skill](skills.csv) · [Window changes](windows.csv) · [Retrieval](needle.csv) · [Training rates](speed.csv) · [Elapsed rates](elapsed.csv) · [Skill contributions](skill-speed.csv) · [Verified checkpoints](sources.json) · [Timing definitions](../dense704/README.md) · [Prior check](../DENSE512.md)
+
+## Which questions stay wrong?
+
+[Per-skill transitions](turnover.csv) use the same 675 frozen questions for each of three seeds. The window includes round 960 as the starting observation, then 64 transitions through round 1024. Counts describe seed-question pairs. Losses and gains include repeated changes on the same question.
+
+| Skill | Always correct | Never correct | Both outcomes | Losses | Gains |
+|---|---:|---:|---:|---:|---:|
+| Lookup | 0 | 69 | 27 | 176 | 177 |
+| Path check | 0 | 38 | 58 | 430 | 429 |
+| Needle | 2 | 34 | 69 | 406 | 416 |
+| Count | 1 | 16 | 79 | 452 | 456 |
+| Equality | 1 | 2 | 93 | 696 | 704 |
+| Repeat | 93 | 0 | 3 | 16 | 16 |
+| All 21 skills | 572 | 169 | 1284 | 6139 | 6136 |
+
+Lookup, path check and needle account for 141 of the 169 persistent misses. Equality has the most losses even though almost every question was answered correctly at least once. An occasional correct answer can arise from guessing. Measure sensitivity to changing the requested key for lookup and consistency under label-balanced input changes for equality before attributing these failures to a mechanism.
+
+Reproduce from the private frozen bank and sealed archives with
+`python -BS -m tools.residual.dense_turnover "$BANK" "$ARCHIVE" docs/residual/dense1024 1024`.
+The reducer verifies source digests, IDs and every round's gained, lost and retained counts before emitting aggregates.
