@@ -80,6 +80,34 @@ with sync_playwright() as p:
     page.click("[data-view=plan]")
     assert len(export("csv")) == 18
     assert all(r["status"] == "pending" for r in measure())
+    page.click("[data-view=history]")
+    assert len(export("csv")) == 2 and "4203 excluded" in page.inner_text("#screen")
+    page.select_option("#archivePanel", "Matrix")
+    assert len(export("csv")) == 51
+    page.select_option("#archivePanel", "Lookup")
+    assert export("csv")[1]["constant"] == "255" or measure()[0]["constant"] == 255
+    page.click("[data-view=map]")
+    assert len(export("csv")) == 86
+    page.fill("#query", "61")
+    assert len(measure()) == 1 and "Immutable bit-level" in page.inner_text("#screen")
+    page.reload()
+    assert (
+        page.input_value("#query") == "61" and export("manifest")["rows"] == measure()
+    )
+    page.click("[data-goto='68']")
+    assert measure()[0]["id"] == 68
+    page.fill("#query", "<img src=abc>")
+    assert page.is_disabled("#csv") and not page.locator("img").count()
+    page.click("#reset")
+    page.select_option("#section", "Agency")
+    assert len(measure()) == 10
+    page.click("#reset")
+    page.fill("#query", "recurrent")
+    page.screenshot(path=proof / "map.png")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.set_viewport_size({"width": 1380, "height": 980})
+    page.click("#reset")
     page.click("[data-view=compare]")
     page.click(".filters details summary")
     page.select_option("#hardware", "GPU")

@@ -43,3 +43,11 @@ Open preview-v1/index.html directly. The offline companion uses the original HTM
 ## Independent capacity gate
 
 The 30.48M proposal covers 18 continuations and 288 arm-rounds. Each has 64 steps over 2,048 presentations, giving 18,432 updates and 589,824 presentations in total. The two checkpoint slots across all 18 runs would require at least 10,951,630,848 bytes before metadata, logs, parents and staging. This excludes RAM and workspace. Estimate time only after timing a dedicated smoke round including evaluation and checkpointing. R4 has no queue submission or allocated capacity. No raw history or live pointer is an acceptable input. Select sealed independent parent copies and validate the manifests first.
+
+## Research map and historical evidence
+
+Open Research map in the generated preview and search by category number, phrase, section or evidence status. A numeric search selects exactly one ID. Follow Related to inspect a neighboring study. Export the filtered rows or save their manifest. The register in RESEARCH.md is the source for the view. The category tests reject missing or duplicate numbers, broken links, missing checks and unsupported status labels. The browser exercise checks reload, filtering, export and phone layout.
+
+History uses five pinned CSV files. The importer checks each digest and reconciles 30,807 skill records against 1,467 rounds and all 51 published summaries. For the matched six-condition batch and rate analysis, seeds 4201 and 4202 cover rounds 257–272. Seed 4203 lacks four conditions at this snapshot. The fixed-rate batch effect on mean fresh exact counts was −0.5000 and −0.1875 answers per 168 respectively. The phase interaction was +0.1250 and −0.1875. This describes the archived means. Per-step execution logs and equality of all underlying training histories remain unverified.
+
+The archived lookup diagnostic reports 255 constant initial predictions across 288 tables under reuse and 260 under independent generation. Both have zero all-six successes. Recomputing aggregate totals does not establish per-table sensitivity, response probabilities or a cause. Those analyses require the original records or a separate controlled replay.

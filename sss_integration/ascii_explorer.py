@@ -8,6 +8,8 @@ import time
 from pathlib import Path
 
 from sss.records import canonical, digest, file_sha256
+from sss.suites.ascii_school.research_map import parse
+from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
 
 HERE = Path(__file__).parent
@@ -38,6 +40,11 @@ def build(raw, out):
     ):
         raise ValueError("Choose a new independent preview destination")
     result = collect(raw)
+    result["research"] = parse((BASE.parent / "residual/RESEARCH.md").read_text())
+    result["historical"] = import_history(BASE)
+    result["snapshot"] = digest(
+        [result["snapshot"], result["research"], result["historical"]]
+    )
     out.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         work = Path(tmp) / "preview"
@@ -78,7 +85,12 @@ def build(raw, out):
         template = (TEMPLATES / "index.html").read_text()
         page = (
             template.replace("/*STYLES*/", (TEMPLATES / "style.css").read_text())
-            .replace("/*APP*/", (TEMPLATES / "app.js").read_text())
+            .replace(
+                "/*APP*/",
+                (TEMPLATES / "research.js").read_text()
+                + "\n"
+                + (TEMPLATES / "app.js").read_text(),
+            )
             .replace("__SNAPSHOT__", embedded(result))
         )
         (work / "index.html").write_text(page)
