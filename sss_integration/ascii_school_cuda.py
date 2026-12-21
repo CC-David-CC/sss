@@ -467,6 +467,8 @@ class Host:
                         reduction="sum",
                     )
                 objective = loss / count
+                if getattr(self, "attention_loss", None) is not None:
+                    objective = objective + self.attention_loss(batch, count)
                 if loss_scale != 1:
                     objective = objective * loss_scale
                 objective.backward()
