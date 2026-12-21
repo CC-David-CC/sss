@@ -33,3 +33,19 @@ Both baselines agree on the sign in all nine cells. The small Q1 versus Q2 diffe
 For 4201 through 288, staying at Q1 gained 1.51 fresh answers per minute since 256. Direct Q4 recovered to −0.10 per minute over the whole interval, despite gaining 7.18 per minute in its second half. Using the single replay panel instead gives +2.73 and +1.09 respectively. The Q3 path lost 4.32 per minute against the historical window. This seed alone cannot settle the choice.
 
 Run `python -BS -m tools.residual.from_parent new.csv docs/residual/transfer-272` and append subsequent stage directories in order for longer horizons. Parent clocks are cumulative seconds from round 256 after verifying each archive with root_proof. Missing stage numbers prevent a rate calculation.
+
+## A repeatable failure on sorting four words
+
+[Matched skill records for rounds 257–272](transfer-272/skills-paired.csv) · [Collector](../../tools/residual/stage_skills.py) · [Exercise generator](../../sss/suites/ascii_school/exercises.py)
+
+The alphabet task requires returning four nouns in sorted order with spaces. Each seed has 128 fresh attempts over 16 panels. The table counts paired outcomes for the same question in each panel.
+
+| Seed | Q1 alone correct | Direct Q4 alone correct | Both correct | Both wrong | Refit Q2 correct |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 86 | 0 | 31 | 11 | 118 |
+| 4202 | 87 | 1 | 33 | 7 | 120 |
+| 4203 | 89 | 1 | 29 | 9 | 119 |
+
+This is a diagnostic selected after viewing the outcomes. The totals count repeated exposures across seeds. They do not establish independent statistical trials. The paired counts locate the failure but cannot tell us whether the model chose a wrong word, sorted incorrectly or missed the formatting. A targeted replay should separate these before changing the curriculum.
+
+Run `python -B -m tools.residual.stage_skills ARCHIVES RECEIPT_DIRECTORY new.csv 272` against the sealed stage archives. The export validates archive hashes, panel IDs, per-item skill labels, support and hit totals. Each contrast uses Q1 as the reference. Only present pairs are exported. The columns stay_only, arm_only, both and neither partition eight fresh questions per row. Frozen counts have a separate denominator. No prompts, answers or identifiers are exported.
