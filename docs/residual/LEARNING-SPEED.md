@@ -49,3 +49,18 @@ The alphabet task requires returning four nouns in sorted order with spaces. Eac
 This is a diagnostic selected after viewing the outcomes. The totals count repeated exposures across seeds. They do not establish independent statistical trials. The paired counts locate the failure but cannot tell us whether the model chose a wrong word, sorted incorrectly or missed the formatting. A targeted replay should separate these before changing the curriculum.
 
 Run `python -B -m tools.residual.stage_skills ARCHIVES RECEIPT_DIRECTORY new.csv 272` against the sealed stage archives. The export validates archive hashes, panel IDs, per-item skill labels, support and hit totals. Each contrast uses Q1 as the reference. Only present pairs are exported. The columns stay_only, arm_only, both and neither partition eight fresh questions per row. Frozen counts have a separate denominator. No prompts, answers or identifiers are exported.
+
+### Where does sorting first go wrong?
+
+The [CPU replay](../../tools/residual/alphabet_error.py) reconstructs the checkpoint, checks the decoded weight identity and replays the endpoint's eight fresh sorting prompts using the correct preceding bytes. It locates the first wrong predicted byte. An incorrect initial can reflect a word choice or spelling error. This test cannot establish the internal cause.
+
+| Round 272 | Seed | Exact | First letter of words 1 / 2 / 3 / 4 | Inside word | Space or protocol |
+|---|---|---:|---|---:|---:|
+| Q1 | 4201 | 8 | 0 / 0 / 0 / 0 | 0 | 0 |
+| Q1 | 4202 | 8 | 0 / 0 / 0 / 0 | 0 | 0 |
+| Q1 | 4203 | 7 | 0 / 0 / 1 / 0 | 0 | 0 |
+| Direct Q4 | 4201 | 0 | 1 / 4 / 2 / 0 | 1 | 0 |
+| Direct Q4 | 4202 | 2 | 0 / 1 / 1 / 1 | 3 | 0 |
+| Direct Q4 | 4203 | 5 | 1 / 1 / 0 / 1 | 0 | 0 |
+
+Thirteen of 17 direct Q4 failures began on word initials. These are eight shared prompts across seeds. CPU FP32 is a diagnostic replay. Keep the GPU results authoritative. Run `python -B -m tools.residual.alphabet_error BANK ARCHIVES docs/residual/transfer-272/stage-*-stay-272.json docs/residual/transfer-272/stage-*-jump-272.json` with the verified stage receipts.
