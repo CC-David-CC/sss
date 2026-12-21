@@ -82,3 +82,5 @@ python -B -m sss_integration.ascii_research "$BANK" "$NEW" --seed "$SEED" --tabl
 ```
 
 The first cross-device restart was rejected before training. PyTorch 2.7.1 with CUDA 11.8 reconstructed a different initialization fingerprint from PyTorch 2.14.0 with CUDA 13.2 despite equal bank, tree, seed and shape. Preserve the continuation check and use the original training environment for this comparison.
+
+For the paired screen use `python -B -m tools.residual.needle_match BANK OUTPUT SEED END`. The private layout uses `parents/SEED/slot0.pt` beside `output/SEED-control` and `output/SEED-query`. END is 768 for preflight, 769 after the first save or 784 after restart. The verifier reconstructs 16 rounds of source order, validates label tokens and masks and checks the committed prefix against the reconstructed treatment selections and fresh panels. At preflight seed 4203 had 672 scheduled replacements over 32,768 presentations. This checks exposure only.
