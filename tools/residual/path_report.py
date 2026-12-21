@@ -17,12 +17,14 @@ from sss_integration.ascii_head_screen import (
 )
 
 
-def export(root, seed, *, attention=False):
+def export(root, seed, *, attention=False, rank=False):
     from sss_integration.ascii_path_row import ARMS as ROW_ARMS
+    from sss_integration.ascii_path_row import RANK
 
+    attention = attention or rank
     common = None
     refs = {}
-    for arm in ROW_ARMS if attention else ARMS:
+    for arm in RANK if rank else ROW_ARMS if attention else ARMS:
         base = root / f"{seed}-{arm}"
         cfg = read(base / "config.json")
         require(
@@ -33,7 +35,10 @@ def export(root, seed, *, attention=False):
             and cfg["path_version"] == VERSION
             and cfg["weight"]
             == (
-                0.25 if arm.endswith("_aux") or arm in ("row_true", "row_shift") else 0
+                0.25
+                if arm.endswith("_aux")
+                or arm in ("row_true", "row_shift", "rank_true", "rank_shift")
+                else 0
             ),
             "Config mismatch",
         )
@@ -148,9 +153,14 @@ def export(root, seed, *, attention=False):
 
 
 if __name__ == "__main__":
-    require(sys.argv[3:] in ([], ["--attention"]), "Invalid mode")
+    require(sys.argv[3:] in ([], ["--attention"], ["--rank"]), "Invalid mode")
     rows = list(
-        export(Path(sys.argv[1]), int(sys.argv[2]), attention=bool(sys.argv[3:]))
+        export(
+            Path(sys.argv[1]),
+            int(sys.argv[2]),
+            attention=bool(sys.argv[3:]),
+            rank=sys.argv[3:] == ["--rank"],
+        )
     )
     w = csv.DictWriter(sys.stdout, list(rows[0]), lineterminator="\n")
     w.writeheader()

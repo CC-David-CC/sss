@@ -1,0 +1,5 @@
+# Relative address selection
+
+Repeat the [row intervention](PATH-ROW.md) with identical renamed practice for 48 updates. Rank the four possible destinations by the attention mass summed across each two-character address. The training loss for head zero in block five is twice the negative log of the selected destination mass divided by total mass on all four destinations, with the logarithm applied to that ratio. Compute in log space. Keep the existing coefficient 0.25 and batch denominator. The factor two preserves the number of supervised character contributions, without assuming equal gradient magnitudes.
+
+Compare rank_plain, rank_true and rank_shift using the same launch protocol and 4201–4203 rotation. Require identical plain endpoint candidate digests to the previous study. Maintain the strict retrieval screen of beating both controls on each seed. Primary behavioral outcome remains change in paired traversals per training second. Check retention cost and distinguish top choice from absolute mass. No evaluation-only addresses enter training. Export using tools.residual.path_report with --rank.

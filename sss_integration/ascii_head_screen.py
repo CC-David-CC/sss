@@ -57,7 +57,7 @@ PIN = "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7"
 PARENTS = Path(__file__).parents[1] / "docs/residual/dense512/sources.json"
 
 
-PATH_ARMS = path_practice.ARMS + ascii_path_row.ARMS
+PATH_ARMS = path_practice.ARMS + ascii_path_row.ALL
 
 
 def ram_only(mounts):
@@ -210,7 +210,7 @@ def practice(h, arm, examples, root, targets=None):
     torch.cuda.reset_peak_memory_stats()
     if arm in POLICIES or arm in equal_practice.ARMS or arm in PATH_ARMS:
         aux = None
-        if arm in ("row_true", "row_shift"):
+        if arm in ascii_path_row.ALL and not arm.endswith("_plain"):
             aux = ascii_path_row.Row(h.net, arm)
             handle = h.net.layers[LAYER].qkv.register_forward_hook(aux.capture)
             h.attention_loss = aux
@@ -227,7 +227,7 @@ def practice(h, arm, examples, root, targets=None):
         row = read(root / "training.json")
         if aux is not None:
             require(not aux.pending and aux.rows == len(ids), "Incomplete supervision")
-            row["row_nll" if arm in ascii_path_row.ARMS else "address_nll"] = float(torch.stack(aux.losses).sum()) / (2 * len(ids))
+            row["row_nll" if arm in ascii_path_row.ALL else "address_nll"] = float(torch.stack(aux.losses).sum()) / (2 * len(ids))
         require(
             row["selection"] == digest(ids)
             and row["examples"] == BATCH * STEPS
@@ -408,7 +408,7 @@ def run(args, seed, arm, bank):
     planned, groups, key, frozen, panels = bank
     targets = [None] * HORIZON
     if arm in PATH_ARMS:
-        policy = "rename" if arm in ascii_path_row.ARMS else arm
+        policy = "rename" if arm in ascii_path_row.ALL else arm
         planned, targets = zip(*(path_practice.lessons(policy, n) for n in (1, 2)), strict=True)
     elif arm in POLICIES:
         planned = mix(planned, arm, seed, set(frozen).union(*panels))
@@ -448,8 +448,8 @@ def run(args, seed, arm, bank):
     if arm in PATH_ARMS:
         config.update(layer=3, weight=ascii_path_aux.WEIGHT if arm.endswith("_aux") else 0,
                       path_version=path_practice.VERSION, addresses=digest(targets))
-    if arm in ascii_path_row.ARMS:
-        config.update(layer=LAYER, weight=0 if arm == "row_plain" else ascii_path_row.WEIGHT, head=0)
+    if arm in ascii_path_row.ALL:
+        config.update(layer=LAYER, weight=0 if arm.endswith("_plain") else ascii_path_row.WEIGHT, head=0)
     if args.equal_replay:
         config["replay"] = "blocked5-v1" if args.block_replay else "other20-v1"
     if (root / "head.json").exists():
@@ -477,7 +477,7 @@ def run(args, seed, arm, bank):
             history[0]["equality"] = equal_practice.assess(h.net, score)
         if arm in PATH_ARMS:
             history[0]["paths"] = ascii_path_aux.assess(h.net, score)
-        if arm in ascii_path_row.ARMS:
+        if arm in ascii_path_row.ALL:
             history[0]["row_probe"] = ascii_path_row.diagnostic(h.net)
         atomic(root / "baseline.json", history[0])
     for i in range(len(history), args.until + 1):
@@ -488,7 +488,7 @@ def run(args, seed, arm, bank):
         assessment = evaluate(h, frozen, panels[i], groups, history[-1]["passed"])
         if arm in PATH_ARMS:
             assessment["paths"] = ascii_path_aux.assess(h.net, score)
-        if arm in ascii_path_row.ARMS:
+        if arm in ascii_path_row.ALL:
             assessment["row_probe"] = ascii_path_row.diagnostic(h.net)
         if arm in POLICIES:
             assessment["call_choice"] = decisions(h.net, frozen)

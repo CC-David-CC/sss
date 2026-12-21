@@ -12,7 +12,15 @@ from .ascii_heads import distribution, observe
 from .ascii_path_aux import Address
 
 ARMS = ("row_plain", "row_true", "row_shift")
+RANK = ("rank_plain", "rank_true", "rank_shift")
+ALL = ARMS + RANK
 WEIGHT = 0.25
+
+
+def relative_loss(scores):
+    # Two units per row to match the sum over the two addressed positions.
+    mass = scores.logsumexp(-1)
+    return -2 * mass.log_softmax(1)[:, 0].sum()
 
 
 def positions(pair):
@@ -57,9 +65,11 @@ class Row(Address):
             self.net,
             self.pending.pop(),
             [pair for _, pair in batch],
-            self.targets == "row_shift",
+            self.targets.endswith("_shift"),
         )
-        loss = -selected[:, 0].sum()
+        loss = (
+            relative_loss(selected) if self.targets in RANK else -selected[:, 0].sum()
+        )
         self.rows += len(batch)
         self.losses.append(loss.detach())
         return WEIGHT * loss / count

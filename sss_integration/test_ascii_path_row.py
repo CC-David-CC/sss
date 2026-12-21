@@ -35,3 +35,21 @@ class Rows(unittest.TestCase):
             j = positions(pair)[0]
             self.assertEqual(float(x.grad[k, j + 1 :].abs().sum()), 0)
             self.assertGreater(float(x.grad[k, j].abs().sum()), 0)
+
+    def test_relative(self):
+        from .ascii_path_row import relative_loss
+
+        x = torch.zeros(3, 4, 2, dtype=torch.double, requires_grad=True)
+        loss = relative_loss(x)
+        self.assertAlmostEqual(
+            loss.item(), 6 * torch.log(torch.tensor(4.0, dtype=torch.double)).item()
+        )
+        loss.backward()
+        self.assertTrue((x.grad[:, 0] < 0).all())
+        self.assertTrue((x.grad[:, 1:] > 0).all())
+        y = torch.randn_like(x)
+        torch.testing.assert_close(relative_loss(y), relative_loss(y - 1000))
+        self.assertLess(
+            relative_loss(y + torch.tensor([1.0, 0.0, 0.0, 0.0])[None, :, None]),
+            relative_loss(y),
+        )
