@@ -95,3 +95,21 @@ Replay archive manifests by seed
 Use --equal-replay --block-replay in the trainer and reporter. Compare against the verified other20-v1 replay trials, matching seed and P or S order. In each four-update block regroup the same 80 background examples from 20 skills every update to five skills with four items each per update. Shuffle skill assignment to steps independently per block using the seed. Keep all 16 equality items in their previous positions. Verify the identical lesson multiset every 96 presentations. Both schedules have identical input and target counts over every four updates. Per-step loss weighting and padding can change. Elapsed time is measured, not fixed.
 
 Primary signal is the paired endpoint fresh difference across the same 168 cases after 48 updates. Require a positive difference averaged over P and S in every seed, no increase in total frozen losses and no decrease in total complete groups to advance blocking. Inspect per-seed time and frozen net per trial second. Repeated orders share parents. Report pooled totals descriptively. No promotion or blind access.
+
+## Equal-token results
+
+Keep mixed replay as the retention control. Blocking improved net frozen gains per second but missed all three schedule gates. Fresh differences summed over P and S were +5, −4 and +4 in seed order. Previously correct answers lost increased by 12 and complete groups decreased by two. The largest net improvement came from seed 4203, which contributed 15 of the 16 additional frozen hits.
+
+| Schedule | Fresh /1008 | Frozen /4050 | Acquired | Lost | Net frozen per second | Complete groups /288 | Trial seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Twenty skills per update | 720 | 2924 | 108 | 70 | +0.367 | 5 | 103.66 |
+| Five skills per update | 725 | 2940 | 136 | 82 | +0.540 | 3 | 100.02 |
+
+Totals count six runs per schedule with shared parents, including repeated questions. Time measures training and assessment, excluding checkpoint serialization. The same graphics-sharing RTX 3070 ran the two schedules at different times. The timing difference is descriptive. Stronger evidence would require paired replications with counterbalanced timing. The earlier focused versus replay comparison used different question sets for training. This experiment isolates regrouping within replay and cannot assign the earlier retention difference to any single cause.
+
+[Blocked trials](blocked.csv) and [blocked minus mixed differences](schedule.csv) use the same questions within seed. Run the replay comparison command with --blocked. Training and reporting used revision `4c385623f71158cb6e2ce0e0ecdc29d068406a45`. The first baseline attempt stopped on disk pressure before training. A separate run used a read-only system disk, private RAM output and temporary memory. All 12 saved states were archived and verified before releasing temporary storage.
+
+Blocked archive manifests by seed
+- 4201 `961e2750e1c1826fba424d12711955e54213e0eab0ca80357ed8bed6979ccf60`
+- 4202 `7e78b6cbf11d4bec9bbb8c91a474d8f1985d2b3883919879460e68dbdc5a7b39`
+- 4203 `e65707b051a07ea5c5b801010a0d48d7fa64ae2a7b67692e8796b02ba5fc7c5a`
