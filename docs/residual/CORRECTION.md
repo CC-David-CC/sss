@@ -59,3 +59,19 @@ Use the review branch's reporter after all six heads verify. The reporter reads 
 ```sh
 python -m tools.residual.carry_receipt "$OUT" "$REPORT/correction.json"
 ```
+
+## Restart check on the GPU
+
+For seed 4201, a separate FP32 feedback run continued from the verified round-257 state. An independent run went directly from the same round-256 parent to 258. Both reached 458/675 frozen and 103/168 fresh. The decoded weights, packed Q4 state including feedback, optimizer, CPU and GPU random states, cursor and both rounds of numerical measurements matched exactly. The two files have different hashes because elapsed times and their dependent record hashes differ. See the [comparison receipt](fixture-v1/restart-f.json) and [verification code](../../tools/residual/carry_restart.py). This checks one restart on one device. Round 258 has no matched six-arm comparison.
+
+To repeat the check, use the same reservation safeguards and revision as above. Start with a separate, verified, writable copy of the completed F run in `carry-split-F`. Keep the original read-only. Start `carry-continuous-F` in an empty destination. The reporter requires two complete histories and excludes variable timing and memory measurements from the comparison.
+
+```sh
+for run in carry-split-F carry-continuous-F
+do
+  python -m sss_integration.ascii_carry_study "$BANK" "$PARENT" "$HISTORY" \
+    "$OUT/$run" --seed 4201 --arm F --until 258 \
+    --revision "$GIT_REVISION" --reserved-until "$END_EPOCH" || exit 1
+done
+python -m tools.residual.carry_restart "$OUT" "$REPORT/restart-f.json"
+```
