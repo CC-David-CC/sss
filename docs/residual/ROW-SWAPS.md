@@ -49,4 +49,28 @@ taskset -c "$CORE" python -m sss_integration.ascii_displacement "$PARENTS" "$OUT
 python -c 'import json,sys,pathlib; from sss.suites.ascii_school.row_analysis import checked,summarize; print(json.dumps(checked(summarize(pathlib.Path(sys.argv[1]))),indent=2))' "$OUT"
 ```
 
-The next controlled screen should separate the position of the query from the ability to complete a selected value. Move the same key to the end of a training-independent table under a matched prompt length and inspect the first erroneous character and stop token. Keep the historical early and late controls untouched. Any new practice material must use independent instances.
+## Moving the question below the table
+
+The [round-512 position screen](fixture-v1/position.json) moved the same question below the same six rows. It preserved the prompt length, target, token mask and original row order. The before condition reproduced the independent controls for all 864 requests. This subset uses just one row order, so its denominator is half that of the earlier test.
+
+| Seed | Correct first letter before / after | Exact before / after | Tables with one predicted initial before / after |
+| ---: | ---: | ---: | ---: |
+| 4201 | 22 / 11 | 20 / 3 | 40 / 22 |
+| 4202 | 30 / 11 | 25 / 1 | 33 / 15 |
+| 4203 | 32 / 5 | 0 / 0 | 41 / 17 |
+| All | 84 / 27 | 45 / 4 | 114 / 54 |
+
+Moving the question made outputs more varied, yet exact accuracy fell from 45/864 to 4/864. All 45 previously correct answers were lost. Four different requests became correct. The table-paired difference was −4.75 percentage points (95% bootstrap interval −5.90 to −3.59, conditional on these three models). The intervention changes both the instruction order and its distance from the answer. A future distance test should vary only the spacing while keeping the instruction order fixed.
+
+Seed 4203 reveals a second failure. In the original order it got 32 first characters right but never completed the value. After a correct initial, 23 predictions missed character two, one stopped immediately, six missed character three and two missed character four. The reporter counts only the first divergence. In the JSON, char0 means a wrong first character, stop1 means termination after one correct character, and complete requires the correct delimiter.
+
+Use ab2b0f9 for the additional replay on all three sealed models, then run the [aggregate verifier](../../tools/residual/position_receipt.py) at the review tip. Keep the earlier copy directories available read-only. No training or blind tasks are involved.
+
+```sh
+for SEED in 4201 4202 4203
+do
+  taskset -c "$CORE" python -m sss_integration.ascii_displacement \
+    "$PARENTS" "$OUT/position-$SEED" --seed "$SEED" --query-position || exit 1
+done
+python -m tools.residual.position_receipt "$OUT" "$REPORT/position.json"
+```

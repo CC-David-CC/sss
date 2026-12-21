@@ -1,0 +1,139 @@
+{
+  "round": 512,
+  "tables": 48,
+  "keys_per_table": 6,
+  "per_seed": [
+    {
+      "seed": 4201,
+      "checkpoint": "83ef312c96f62978714a3488b02a1a31e949cbb81823e0fdb67aaadfcd784f98",
+      "counts": {
+        "before": {
+          "first": 22,
+          "exact": 20,
+          "constant": 40
+        },
+        "after": {
+          "first": 11,
+          "exact": 3,
+          "constant": 22
+        }
+      },
+      "outcomes": {
+        "before": {
+          "char0": 266,
+          "complete": 20,
+          "char5": 2
+        },
+        "after": {
+          "char0": 277,
+          "stop4": 1,
+          "char3": 2,
+          "complete": 3,
+          "stop1": 2,
+          "stop2": 1,
+          "char1": 2
+        }
+      },
+      "transitions": {
+        "retained": 0,
+        "lost": 20,
+        "gained": 3,
+        "neither": 265
+      }
+    },
+    {
+      "seed": 4202,
+      "checkpoint": "702e67010bb50c881d9577f8308f7e53307c8887f14cbe750c1ef97e6ce810e7",
+      "counts": {
+        "before": {
+          "first": 30,
+          "exact": 25,
+          "constant": 33
+        },
+        "after": {
+          "first": 11,
+          "exact": 1,
+          "constant": 15
+        }
+      },
+      "outcomes": {
+        "before": {
+          "char0": 258,
+          "complete": 25,
+          "char5": 2,
+          "char2": 2,
+          "char3": 1
+        },
+        "after": {
+          "char0": 266,
+          "char2": 2,
+          "stop1": 2,
+          "char3": 1,
+          "char1": 2,
+          "complete": 1,
+          "stop0": 11,
+          "char4": 1,
+          "stop4": 2
+        }
+      },
+      "transitions": {
+        "retained": 0,
+        "lost": 25,
+        "gained": 1,
+        "neither": 262
+      }
+    },
+    {
+      "seed": 4203,
+      "checkpoint": "f7dee6e7328f07f043423cdeac4b8e749a4231a17a202ad105488412db68671d",
+      "counts": {
+        "before": {
+          "first": 32,
+          "exact": 0,
+          "constant": 41
+        },
+        "after": {
+          "first": 5,
+          "exact": 0,
+          "constant": 17
+        }
+      },
+      "outcomes": {
+        "before": {
+          "char0": 256,
+          "char1": 23,
+          "char2": 6,
+          "char3": 2,
+          "stop1": 1
+        },
+        "after": {
+          "char0": 283,
+          "char1": 5
+        }
+      },
+      "transitions": {
+        "retained": 0,
+        "lost": 0,
+        "gained": 0,
+        "neither": 288
+      }
+    }
+  ],
+  "after_minus_before_pp": {
+    "exact": {
+      "mean": -4.745370370370369,
+      "low": -5.902777777777776,
+      "high": -3.5879629629629624
+    },
+    "first": {
+      "mean": -6.5972222222222205,
+      "low": -7.870370370370369,
+      "high": -5.3240740740740735
+    },
+    "constant": {
+      "mean": -41.66666666666667,
+      "low": -52.77777777777778,
+      "high": -30.555555555555557
+    }
+  }
+}
