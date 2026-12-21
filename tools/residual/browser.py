@@ -119,6 +119,17 @@ with sync_playwright() as p:
     )
     page.select_option("#sample", "4201")
     page.screenshot(path=proof / "low256.png", full_page=True)
+    page.select_option("#panel", "Q3 sums")
+    assert len(measure()) == len(export("csv")) == 5
+    assert [r["exact"] for r in measure()] == [434, 91, 72, 61, 65]
+    page.select_option("#sample", "4203")
+    page.reload()
+    assert [r["exact"] for r in measure()] == [411, 64, 90, 90, 76]
+    page.locator('circle[data-measure="scratch/q3-fp32/4203/256"]').first.press("Enter")
+    assert page.locator("#evidence tbody tr").count() == 21
+    assert page.locator("#evidence a").first.get_attribute("href") == "q3-256/q3-fp32/rounds.csv"
+    page.select_option("#sample", "4201")
+    page.screenshot(path=proof / "q3-256.png", full_page=True)
     page.select_option("#panel", "Learned loops")
     data = measure()
     assert len(data) >= 36 and all(

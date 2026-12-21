@@ -156,7 +156,7 @@ class LongScores(unittest.TestCase):
             manifest = json.loads((report / "manifest.json").read_bytes())
             for filename, sha in manifest["outputs"].items():
                 self.assertEqual(file_sha256(report / filename), sha)
-            saved = DOCS / "residual/signed-long/manifest.json"
+            saved = DOCS / "residual/signed-long-256/manifest.json"
             if saved.exists():
                 self.assertEqual(
                     saved.read_bytes(), (report / "manifest.json").read_bytes()

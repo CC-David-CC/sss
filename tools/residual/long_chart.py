@@ -586,7 +586,7 @@ These models inherited 256 rounds of learning, then trained for 16 more. Totals 
 
 ## Q1 through Q8 by training history
 
-[Next test, Q1 → Q2 → Q3 → Q4](../PRECISION-LADDER.md). On all three Q1 parents the first conversion preserved every decoded matrix weight. Training through the stages is pending.
+[Next test, Q1 → Q2 → Q3 → Q4](../PRECISION-LADDER.md). On all three Q1 parents the first conversion preserved every decoded matrix weight. [First-stage rate comparisons](../TRANSFER-RATES.md) cover the initial switch. Later stages remain separate.
 
 ![Signed frozen scores from scratch, conversion only and late switching](precision.svg)
 

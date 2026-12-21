@@ -20,7 +20,7 @@ from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, read, require
 from sss.suites.ascii_school.row_analysis import checked as check_rows
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
-from sss.suites.ascii_school.scratch_windows import LOW
+from sss.suites.ascii_school.scratch_windows import LOW, Q3, Q4
 from sss.suites.ascii_school.scratch_windows import review as scratch_review
 from sss.suites.ascii_school.triage import review
 
@@ -135,6 +135,11 @@ def build(raw, out):
             "low256",
             "c4169e3f76847b73371cdf6f7caeb4aaf3d043f0b3b58e638d8ffdaf618fb6f2",
         ),
+        (
+            "q3",
+            "q3-256",
+            "58bdbf3803a9427ebd9ff89b1e27fbf5c00513e10113489180a3eddf3dde6490",
+        ),
     ):
         source = BASE / folder
         require(
@@ -145,7 +150,7 @@ def build(raw, out):
         for name, sig in cohorts[folder].items():
             require(file_sha256(source / name) == sig, "Changed scratch aggregate")
         result["pilots"][label] = (
-            scratch_review(source, LOW) if label == "low" else scratch_review(source)
+            scratch_review(source, {"low": LOW, "scratch": Q4, "q3": Q3}[label])
         )
     formats = BASE.parent / "residual/formats256"
     require(
