@@ -18,6 +18,7 @@ from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.attention import (
     ARMS,
     BATCH,
+    CONTRAST_ARMS,
     HORIZON,
     LAYER,
     MATRIX,
@@ -166,8 +167,14 @@ def practice(h, arm, examples, root):
     ids = [e["lesson_id"] for e in examples]
     req = {"lesson_ids": ids, "batch_size": BATCH, "steps": STEPS}
     torch.cuda.reset_peak_memory_stats()
-    with observe(h.net) as logs:
-        aux = Supervision(h.net, arm, logs, h.assignment)
+    from .ascii_contrast import contrast
+
+    with (contrast if arm in CONTRAST_ARMS else observe)(h.net) as logs:
+        aux = (
+            logs(arm)
+            if arm in CONTRAST_ARMS
+            else Supervision(h.net, arm, logs, h.assignment)
+        )
         h.attention_loss = aux
         h.train(req, examples, root, h.last, None)
         h.attention_loss = None
@@ -448,7 +455,7 @@ def main():
     )
     require(
         args.arms
-        and set(args.arms) <= set(ARMS) | set(ROW_ARMS)
+        and set(args.arms) <= set(ARMS) | set(ROW_ARMS) | set(CONTRAST_ARMS)
         and len(args.arms) == len(set(args.arms)),
         "Unknown or repeated arm",
     )

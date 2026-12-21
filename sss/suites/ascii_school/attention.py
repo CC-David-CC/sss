@@ -24,6 +24,7 @@ ARMS = {
     "H": "Two loops, tokens",
     "I": "Two loops, both on last pass",
 }
+CONTRAST_ARMS = {"M": "Centered initial", "N": "Shifted centered initial"}
 ROW_ARMS = {
     "J": "Value among six rows",
     "K": "Shifted value among six rows",
@@ -42,7 +43,10 @@ TRAIN = SUFFIX + b" Practice."
 
 
 def depth(arm):
-    require(arm in ARMS or arm in ROW_ARMS, "Unknown attention treatment")
+    require(
+        arm in ARMS or arm in ROW_ARMS or arm in CONTRAST_ARMS,
+        "Unknown attention treatment",
+    )
     return 2 if arm in ("F", "H", "I") else 1
 
 
