@@ -30,6 +30,7 @@ from .ascii_packed import Binary, Ternary, ThreeBit
 from .ascii_q4 import Q4
 from .ascii_research import probe, run, score
 from .ascii_school_cuda import identity, load_checkpoint
+from .ascii_ternary_screen import RULES, Screen
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -160,17 +161,24 @@ class RecordingCodec:
     def save(self):
         return self.current.save()
 
+    def build(self, width):
+        args = self.owner.args
+        rule = getattr(args, "q2_rule", None)
+        if width == 2 and rule:
+            return Screen(self.owner.h.net, args.seed, rule)
+        return create(self.owner.h.net, args.seed, width)
+
     def restore(self, state, *, step):
         require(step % 64 == 0, "Incomplete round")
         width = bits(self.owner.args.arm, step // 64)
-        self.current = create(self.owner.h.net, self.owner.args.seed, width)
+        self.current = self.build(width)
         self.current.restore(state)
         self.params = self.current.params
 
     def switch(self, width):
         old = self.current
         if self.mode != f"q{width}-direct":
-            new = create(self.owner.h.net, self.owner.args.seed, width)
+            new = self.build(width)
             new.gen.set_state(old.gen.get_state())
             new.encode(initial=True)
             new.expand()
@@ -223,6 +231,12 @@ class PrecisionPath(CarryStudy):
                 }
             ),
         }
+        if a.q2_rule:
+            self.config.update(
+                version="q2-screen-v1",
+                q2_rule=a.q2_rule,
+                outcome="paired fresh whole answers at round 258",
+            )
         self.contract = digest(self.config)
         self.feedback = RecordingCodec(self)
         return self.contract
@@ -385,6 +399,7 @@ def main():
         p.add_argument(name, type=Path)
     p.add_argument("--seed", type=int, choices=SEEDS, required=True)
     p.add_argument("--arm", choices=PATHS, required=True)
+    p.add_argument("--q2-rule", choices=RULES)
     p.add_argument("--until", type=int, required=True)
     p.add_argument("--reserved-until", type=int, required=True)
     p.set_defaults(
@@ -398,6 +413,7 @@ def main():
         start_q4="q1-sum4",
     )
     a = p.parse_args()
+    require(not a.q2_rule or (a.arm == "ladder" and a.until <= 258), "Q2 screen only")
     require(
         a.run.parent.is_dir()
         and not a.run.is_symlink()
