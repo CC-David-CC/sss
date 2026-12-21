@@ -113,3 +113,16 @@ Blocked archive manifests by seed
 - 4201 `961e2750e1c1826fba424d12711955e54213e0eab0ca80357ed8bed6979ccf60`
 - 4202 `7e78b6cbf11d4bec9bbb8c91a474d8f1985d2b3883919879460e68dbdc5a7b39`
 - 4203 `e65707b051a07ea5c5b801010a0d48d7fa64ae2a7b67692e8796b02ba5fc7c5a`
+
+## Sensitivity to the starting model
+
+The 47% relative difference measures net changes on repeated frozen questions per trial second. It should not be used as a general estimate of transfer speed. Excluding 4203 reduces the difference to about 10%, one additional net frozen answer and one additional fresh answer. This schedule also loses eleven extra frozen answers without 4203. Retain mixed practice for the next screen.
+
+| Seed omitted | Mixed net /s | Blocked net /s | Extra losses | Extra fresh hits |
+|---|---:|---:|---:|---:|
+| None | 0.367 | 0.540 | 12 | 5 |
+| 4201 | 0.580 | 0.750 | 9 | 0 |
+| 4202 | 0.275 | 0.601 | 4 | 9 |
+| 4203 | 0.246 | 0.269 | 11 | 1 |
+
+[Full precision and denominators](sensitivity.csv) via `python -BS -m tools.residual.schedule_sensitivity docs/residual/equal-pairs`. Omit both P and S for a seed together, then divide pooled net changes by pooled seconds. These overlapping subsets are sensitivity checks only.
