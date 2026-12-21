@@ -15,6 +15,7 @@ from sss.suites.ascii_school.pointer_steps import (
     walk,
 )
 from sss.suites.ascii_school.pointer_scoring import signed, audit
+from sss.suites.ascii_school.pointer_transfer import challenge, compare
 from .ascii_pointer_steps import forward
 from .ascii_pointer_train import ARMS, gate
 from .ascii_head_screen import atomic
@@ -93,7 +94,7 @@ def trace(taps, n):
 
 
 @torch.no_grad()
-def examine(net, scope, t, learned, cases, record):
+def observations(net, scope, t, learned, cases):
     rows = []
     for i in range(0, len(cases), BATCH):
         group = cases[i : i + BATCH]
@@ -140,6 +141,11 @@ def examine(net, scope, t, learned, cases, record):
                     exact=ok,
                 )
             )
+    return rows
+
+
+def examine(net, scope, t, learned, cases, record):
+    rows = observations(net, scope, t, learned, cases)
     require(
         sorted(r["uid"] for r in rows if r["exact"]) == record["passed"],
         "Replay disagrees with exact IDs",
@@ -192,6 +198,16 @@ def replay(a, root, hashes):
             "Panel mismatch",
         )
         out[s] = examine(net, scope, t, learned, cases, hist[-1][s][mode])
+    if a.transfer:
+        out["transfer"] = {}
+        for length in (4, 5):
+            cases = challenge(length)
+            leaf = {"panel": digest([uid for uid, _, _ in cases])}
+            for budget in (3, 5) if learned else (1,):
+                leaf[str(budget)] = compare(
+                    observations(net, scope, budget, learned, cases), learned
+                )
+            out["transfer"][str(length)] = leaf
     print(arm, n, out["new"], flush=True)
     return out
 
@@ -202,6 +218,7 @@ def main():
     p.add_argument("pin")
     p.add_argument("output", type=Path)
     p.add_argument("--reserved-until", type=int, required=True)
+    p.add_argument("--transfer", action="store_true")
     a = p.parse_args()
     require(not a.output.exists(), "New destination required")
     a.out = a.output.parent
