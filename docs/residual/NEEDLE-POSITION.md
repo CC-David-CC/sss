@@ -31,3 +31,18 @@ python -BS -m tools.residual.needle_split "$BANK" "$ARCHIVES" new.csv
 python -B -m tools.residual.needle_move "$ARCHIVES" original
 python -B -m tools.residual.needle_move "$ARCHIVES" adjacent
 ```
+
+## Present keys and missing keys through round 576
+
+The [expanded replay](dense576/needle.csv) reproduces the original round-512 export byte for byte when run with the earlier archive. Over all 576 rounds, seed 4203 retrieved zero of 4,032 present fresh values and zero of 17,280 present frozen values. It correctly reported 156 fresh and 685 frozen absences. Frozen observations repeatedly test the same items. These are counts of attempts.
+
+| Fresh target present | Rounds 449–512 | Rounds 513–576 |
+|---|---:|---:|
+| 4201 | 178 / 448 | 202 / 448 |
+| 4202 | 71 / 448 | 54 / 448 |
+| 4203 | 0 / 448 | 0 / 448 |
+| All seeds | 249 / 1,344 | 256 / 1,344 |
+
+Meanwhile, absent-key hits fell from 70 to 55 per 192 attempts across seeds. The aggregate needle score fell even though the present-key total increased. Treat retrieval and absence detection as separate diagnostics alongside the unchanged exact-answer score.
+
+Run `python -BS -m tools.residual.needle_split BANK ARCHIVES NEW.csv --end 576 --report docs/residual/dense576`. The optional end and report arguments select verified later checkpoints without modifying the historical evaluator.

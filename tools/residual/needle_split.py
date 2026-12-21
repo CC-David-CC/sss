@@ -1,9 +1,9 @@
 """Separate missing-key answers from retrieval without altering historical scores."""
 
+import argparse
 import csv
 import gzip
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 
@@ -27,7 +27,8 @@ def tally(records, positions):
     return counts
 
 
-def run(bank, archives):
+def run(bank, archives, end=512, report=None):
+    require(end in range(512, 1025, 64), "Unexpected horizon")
     require(
         file_sha256(bank / "manifest.json")
         == "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
@@ -56,7 +57,7 @@ def run(bank, archives):
                     )
                 ] += 1
         print(split, sorted(locations.items()))
-    doc = Path("docs/residual/dense512")
+    doc = report or Path(f"docs/residual/dense{end}")
     with (doc / "skills.csv").open() as f:
         known = {
             (int(r["seed"]), int(r["round"])): r
@@ -71,18 +72,23 @@ def run(bank, archives):
         }
     require(len(frozen) == 35, "Incomplete validation")
     fresh = {}
-    for i in range(1, 513):
+    for i in range(1, end + 1):
         tag = digest([manifest, i, "fresh-v1"])
         fresh[i] = {
             r["id"]: r["position"] for r in memory(512, 5, tag + "/practice/needle")
         }
-    for parent in read(doc / "sources.json"):
+    sources = read(doc / "sources.json")
+    require(
+        [p["seed"] for p in sources] == [4201, 4202, 4203] and len(known) == 3 * end,
+        "Incomplete seed coverage",
+    )
+    for parent in sources:
         seed = parent["seed"]
-        base = archives / f"dense-{seed}-512-v1"
+        base = archives / f"dense-{seed}-{end}-v1"
         proof = base / "source.sha256"
         require(file_sha256(proof) == parent["manifest"], "Wrong archive")
         pins = {s[66:]: s[:64] for s in proof.read_text().splitlines()}
-        for i in range(1, 513):
+        for i in range(1, end + 1):
             name = f"r{i:06d}/assessment.json"
             require(file_sha256(base / name) == pins[name], "Changed assessment")
             record = read(base / name)
@@ -125,11 +131,17 @@ def run(bank, archives):
 
 
 if __name__ == "__main__":
-    bank, archives, dst = map(Path, sys.argv[1:])
+    parser = argparse.ArgumentParser()
+    for name in ("bank", "archives", "dst"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--end", type=int, default=512)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    dst = args.dst
     require(not dst.exists(), "New output only")
-    rows = list(run(bank, archives))
+    rows = list(run(args.bank, args.archives, args.end, args.report))
     for split in ("fresh", "frozen"):
-        for start in (1, 481):
+        for start in (1, args.end - 31):
             group = [r for r in rows if r["split"] == split and r["round"] >= start]
             print(
                 split,
