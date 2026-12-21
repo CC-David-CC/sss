@@ -52,3 +52,15 @@ The CPU run used the existing same-table scorer. The published wrapper also adds
 Of 576 responses, 364 started with the initial of a different row and 137 started outside the six initials. Among 75 starting correctly, 61 first failed on character two, 10 on character three, three on character four and one on character five. No answer ended prematurely. These counts combine paired schema variants. An initial match alone does not identify which row the model intended to copy.
 
 Run `python -B -m tools.residual.lookup_errors ARCHIVE_ROOT 768 4203`. The CPU replay checks the earlier first-character and whole-answer counts and stops scoring each response at the first divergence. The char field suffix is zero-based.
+
+## Same replay across all seeds
+
+[Remaining two seed receipts](dense768/errors4201-2.jsonl). Each row combines the two schema variants over the same 48 tables and six keys. All first and complete counts reconciled with the original replay.
+
+| Seed | Wrong initial matching another row | Initial outside table | Correct initial | Complete | Failed after correct initial |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 174 | 369 | 33 | 30 | 3 |
+| 4202 | 250 | 276 | 50 | 48 | 2 |
+| 4203 | 364 | 137 | 75 | 0 | 75 |
+
+The best initial score belongs to the worst whole-answer model. First-character accuracy alone would steer selection toward seed 4203. Keep whole-answer generalization primary. Test retrieval and copying separately. A matching initial does not establish that the rest of a distractor would have been copied.
