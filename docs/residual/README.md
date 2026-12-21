@@ -1,6 +1,6 @@
 # ASCII School experiment explorer
 
-[86-category research map](RESEARCH.md) · [30M protection study](PROTECTION.md)
+[86-category research map](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md)
 
 [Source and isolation](ISOLATION.md) · [Numerical contract](CODEC.md) · [Fixture outcomes](fixture-v1/cpu.csv) · [Observer timing](fixture-v1/cpu-timing.csv) · [Unsubmitted 30M plan](fixture-v1/r4-plan.json)
 
@@ -51,3 +51,24 @@ Open Research map in the generated preview and search by category number, phrase
 History uses five pinned CSV files. The importer checks each digest and reconciles 30,807 skill records against 1,467 rounds and all 51 published summaries. For the matched six-condition batch and rate analysis, seeds 4201 and 4202 cover rounds 257–272. Seed 4203 lacks four conditions at this snapshot. The fixed-rate batch effect on mean fresh exact counts was −0.5000 and −0.1875 answers per 168 respectively. The phase interaction was +0.1250 and −0.1875. This describes the archived means. Per-step execution logs and equality of all underlying training histories remain unverified.
 
 The archived lookup diagnostic reports 255 constant initial predictions across 288 tables under reuse and 260 under independent generation. Both have zero all-six successes. Recomputing aggregate totals does not establish per-table sensitivity, response probabilities or a cause. Those analyses require the original records or a separate controlled replay.
+
+## Quick screens
+
+[Speed-first triage](TRIAGE.md) · [Three training-only direction grids](fixture-v1/directions-v1.json) · [Recurrent computation](RECURRENCE.md) · [Bit protection](PROTECTION.md)
+
+For the scratch CPU diagnostics use a CPU-only Linux PyTorch environment, one assigned core, private temporary storage, 6 GiB or more available RAM and unique output directories. These commands invoke no scheduler or GPU.
+
+```sh
+taskset -c "$CORE" python -m sss_integration.ascii_protection "$WORK/prefix"
+taskset -c "$CORE" python -m sss_integration.ascii_recurrent "$WORK/depth"
+for seed in 4201 4202 4203
+do
+  taskset -c "$CORE" python -m sss_integration.ascii_fast_screen "$WORK/screen-$seed" --seed "$seed"
+done
+```
+
+The 25-point grid compares two signed steps computed from the same original 30M initialization. One is the first clipped AdamW step. The second follows the negative gradient. Its size was normalized using the FP32 vector norm. The subsequent double-precision check found the second vector about 0.87% longer on seed 4201. Keep these exploratory and do not treat them as exactly matched lengths. The grid tests coefficients −0.25, 0, 0.25, 0.5 and 1 on each axis. The best measured point used only AdamW with coefficients 0.25, 1 and 0.25 respectively. This is a two-example, five-label practice batch, repeated across three initializations. At 6, 0 and 9 grid points respectively, the linear prediction indicated improvement for both examples but the combined measured loss increased. Training-side acceptance must measure the actual proposed step.
+
+The Q8 gradient pair took 68,586,624 bytes including scales, compared with 243,863,552 bytes at FP32. The three pair cosines at FP32 were 0.24206, 0.18306 and 0.10626. At Q8 they were 0.24205, 0.18305 and 0.10626. Q2 gave 0.17792, 0.13572 and 0.07662. A two-gradient comparison cannot establish full-batch geometry preservation. All storage values are payloads, with other training memory excluded. These are separate from low-bit gradient accumulation and feedback.
+
+The [second direction screen](fixture-v1/directions.json) recomputes both norms with FP64 accumulation and rejects differences in squared norm above one part per million. The same three starting identities, masks and packed gradient statistics matched within that host across the two versions. The winning coefficient remained unchanged for all three seeds. The original and replication hosts produced different initial model digests despite the same seed. Never pair their measurements. The research register uses CPU to mean partial fixture evidence, including restricted or reduced comparisons.
