@@ -17,3 +17,5 @@ Compared with staying at Q1, Q2 changed fresh counts by +0.625, −0.125 and −
 ```sh
 python -BS -m tools.residual.stage_pairs 272 new.csv docs/residual/transfer-272/stage-*.json
 ```
+
+[Q3 reversal diagnostic](../Q3-REVERSAL.md) tests synthetic corrections on these archived weights.
