@@ -9,7 +9,7 @@ function researchMap(){
  const cards=displayed.map(r=>'<article class="topic"><div class="line"><span class="tag">'+esc(r.section)+'</span><span class="pill">'+esc(r.evidence)+'</span></div>'+
  '<h2>'+r.id+' · '+esc(r.category)+'</h2><p>'+esc(r.hypothesis)+'</p><b>First experiment</b><p>'+esc(r.test)+'</p><b>Decision check</b><p>'+esc(r.check)+'</p>'+
  '<small>'+esc(r.origin)+'</small><div class="connections">Related '+r.related.split(",").map(x=>trigger("goto",x,x)).join(" ")+'</div></article>');
- return '<p role="status">'+total+' of '+data.research.length+' categories · Archive and CPU indicate partial evidence only. Select a related number to follow a connection.</p>'+
+ return '<p role="status">'+total+' of '+data.research.length+' categories · Archive, CPU and P4 indicate partial evidence only. Select a related number to follow a connection.</p>'+
  (total?'<div class="topics">'+cards.join("")+'</div>':art("No matching categories","Clear the search or reset your filters."));
 }
 function archive(){
@@ -37,8 +37,8 @@ function archive(){
 }
 function extraView(v){
  if(v==="triage"){
-    $("#intro").innerHTML=badge("Research planning and synthetic CPU evidence","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):f.panel==="Directions"?select("sample","Seed"):"");
+    $("#intro").innerHTML=badge("30M research · CPU checks and P4 training","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="P4 training")return depthPilot();
  const lab=data.pilots;
  if(f.panel==="Directions"){
    const run=lab.directions.find(r=>r.seed===Number(f.sample));
@@ -91,4 +92,37 @@ function triage(){
   const rs=displayed.filter(x=>x.group===n);
   return art(n,'<span class="pill">'+esc(rs[0].wave)+'</span><p>'+esc(rs[0].probe)+'</p><div class="links">'+rs.map(r=>trigger("goto",r.id,r.id+" · "+r.category)).join(" ")+'</div>');
  }).join("");
+}
+
+function depthPilot(){
+ const pilot=data.pilots.p4;
+ const runs=pilot.filter(r=>r.seed===Number(f.sample));
+ const colors=["#245d99","#ac471a","#007666"];
+ const curve=(field,title,limit)=>{
+  const series=runs.map((r,i)=>({name:"T"+r.depth.forward+" K"+r.depth.backward,color:colors[i],ys:r.rounds.map(row=>row[field]),ids:r.rounds.map(row=>"p4/"+row.candidate)}));
+  return art(title,plot(series,["Round 1","Round 2","Round 3"],[0,Math.max(limit,Math.ceil(Math.max(...series.flatMap(s=>s.ys))))],limit===3?2:0));
+ };
+ const names=["One pass","Two passes, last backward","Two passes, both backward"];
+ const legend=names.map((n,i)=>'<span class="swatch" style="background:'+colors[i]+'"></span>'+n).join(" &nbsp; ");
+ displayed=runs.flatMap(r=>r.rounds.map(row=>({seed:r.seed,T:r.depth.forward,K:r.depth.backward,...Object.fromEntries(Object.entries(row).filter(([key])=>key!=="skills"))})));
+ const cells=displayed.map(x=>[x.T,x.K,trigger("measure","p4/"+x.candidate,x.round),x.exact,x.fresh,x.retained,x.lost,x.gained,fmt(x.validation_loss,3),fmt(x.training_tps,0),fmt(x.decode_tps,1),fmt(x.peak/2**20,0)]);
+ const tests=runs.flatMap((r,i)=>r.transfer.probes.map(q=>[r.depth.forward,r.depth.backward,q.loops,q.keys.constant_tables+" / 6",q.keys.first+" / 36",q.keys.exact+" / 36",Object.values(q.chains).reduce((s,c)=>s+c.exact,0)+" / 18"]));
+ const summaries=names.map((name,i)=>{
+  const r=pilot.filter(x=>x.depth.forward===runs[i].depth.forward&&x.depth.backward===runs[i].depth.backward);
+  return [name,...r.map(x=>x.rounds[2].exact),fmt(mean(r.map(x=>x.rounds[2].exact))),fmt(mean(r.map(x=>x.rounds[2].fresh)))];
+ });
+ return '<p>'+legend+'</p><div class="grid">'+curve("exact","Frozen exact · out of 675",40)+curve("validation_loss","Validation loss · lower is better",3)+'</div>'+
+ art("Round three across all initializations",'<p>Exploratory. The same frozen questions are reused. All runs started from scratch. A poor start cannot prove a learning ceiling.</p>'+table(["Training","4201","4202","4203","Mean / 675","Fresh / 168"],summaries))+
+ art("Whole answers and resource use · seed "+f.sample,'<p>Choose a round for all 21 skills. T counts forward loops and K counts loops with gradients. Rates are tokens per second. Peak is allocated MiB.</p>'+table(["T","K","Round","Frozen","Fresh","Retained","Lost","Gained","Val. loss","Train","Decode","Peak"],cells))+
+ art("Do extra passes help on new queries?",'<p>Diagnostic only. There are two queries at each of nine sampled distances from 1 through 128 hops. Each table has six distinct target initials. Constant counts how often all initial predictions were identical.</p>'+table(["Train T","Train K","Test T","Constant","First right","Lookup exact","Chain exact"],tests))+
+ '<a href="depth-study.json">All measurements, per-skill details and diagnostic probabilities</a>';
+}
+function pilotEvidence(hash){
+ const run=data.pilots.p4.find(r=>r.rounds.some(x=>x.candidate===hash));
+ if(!run)return;
+ const row=run.rounds.find(x=>x.candidate===hash);
+ $("#evidence").innerHTML=art("Seed "+run.seed+" · round "+row.round+" · T"+run.depth.forward+" K"+run.depth.backward,
+ '<p>Parent <code>'+esc(run.initial)+'</code></p><p>Candidate <code>'+esc(hash)+'</code></p>'+
+ table(["Skill","Frozen","Fresh"],Object.entries(row.skills).map(([k,v])=>[esc(k),v.exact+" / "+v.frozen,v.fresh+" / "+v.total])));
+ $("#evidence").scrollIntoView({block:"nearest"});
 }

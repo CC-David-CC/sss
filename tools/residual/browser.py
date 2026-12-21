@@ -101,6 +101,15 @@ with sync_playwright() as p:
     assert len(measure()) == 8 and measure()[-1]["forward"] == 512
     page.select_option("#panel", "Protection")
     assert sum(t["blocked"] for t in measure()) == 54504
+    page.select_option("#panel", "P4 training")
+    assert len(export("csv")) == 9
+    page.select_option("#sample", "4203")
+    assert [r["exact"] for r in measure()[2::3]] == [26, 0, 22]
+    assert export("manifest")["rows"] == measure()
+    page.screenshot(path=proof / "p4.png")
+    page.locator("circle").first.focus()
+    page.keyboard.press("Enter")
+    assert "ascii.lookup" in page.inner_text("#evidence")
     page.click("#reset")
     page.click("[data-view=history]")
     assert len(export("csv")) == 2 and "4203 excluded" in page.inner_text("#screen")

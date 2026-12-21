@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from sss.records import canonical, digest, file_sha256
+from sss.suites.ascii_school.depth_review import validate
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.triage import review
@@ -42,6 +43,9 @@ def build(raw, out):
     result = collect(raw)
     result["pilots"] = review(BASE.parents[1])
     result["research"] = result["pilots"].pop("rows")
+    result["pilots"]["p4"] = validate(
+        json.loads((BASE.parent / "residual/fixture-v1/p4.json").read_bytes())
+    )
     result["historical"] = import_history(BASE)
     result["snapshot"] = digest(
         [result["snapshot"], result["research"], result["historical"], result["pilots"]]
@@ -95,6 +99,9 @@ def build(raw, out):
             .replace("__SNAPSHOT__", embedded(result))
         )
         (work / "index.html").write_text(page)
+        (work / "depth-study.json").write_text(
+            json.dumps(result["pilots"]["p4"], indent=2)
+        )
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {
             str(p.relative_to(work)): file_sha256(p)

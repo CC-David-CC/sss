@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from . import SKILLS
-from .residual_report import require
+from .residual_report import HASH, require
 
 ARMS = ((1, 1), (2, 1), (2, 2))
 
@@ -12,18 +12,21 @@ ARMS = ((1, 1), (2, 1), (2, 2))
 def validate(runs):
     require(len(runs) == 9, "Incomplete depth run set")
     matched = {}
-    for run in runs:
+    configs = [(s, t, k) for s in (4201, 4202, 4203) for t, k in ARMS]
+    for expected, run in zip(configs, runs, strict=True):
         seed = run["seed"]
         t, k = run["depth"]["forward"], run["depth"]["backward"]
         key = seed, t, k
         require(
-            key not in matched and (t, k) in ARMS and seed in (4201, 4202, 4203),
-            "Missing or duplicate configuration",
+            key == expected and key not in matched,
+            "Missing, reordered or duplicate configuration",
         )
         require(
             run["depth"]["device"] == "Tesla P4"
             and run["depth"]["precision"] == "fp32"
-            and run["depth"]["physical"] == 8,
+            and run["depth"]["physical"] == 8
+            and run["depth"]["input"] == "add at every pass"
+            and all(HASH.fullmatch(run[k]) for k in ("initial", "checkpoint")),
             "Mismatched device or layout",
         )
         rows = run["rounds"]
@@ -31,13 +34,24 @@ def validate(runs):
         last = 0
         for row in rows:
             require(
-                not row["qualified"]
+                row["qualified"] is False
+                and all(HASH.fullmatch(row[k]) for k in ("candidate", "paired"))
+                and all(
+                    type(row[f]) is int and row[f] >= 0
+                    for f in ("lost", "gained", "retained")
+                )
                 and row["exact"] == row["retained"] + row["gained"]
                 and last == row["lost"] + row["retained"],
                 "Invalid item transitions",
             )
             require(
-                set(row["skills"]) == {"ascii." + s for s in SKILLS}, "Missing skill"
+                set(row["skills"]) == {"ascii." + s for s in SKILLS}
+                and all(
+                    0 <= v["fresh"] <= v["total"] == 8
+                    and 0 <= v["exact"] <= v["frozen"]
+                    for v in row["skills"].values()
+                ),
+                "Missing skill or invalid score",
             )
             for field, total in (
                 ("exact", row["exact"]),
@@ -64,7 +78,12 @@ def validate(runs):
                 and check["keys"]["comparisons"] == 30
                 and set(check["chains"])
                 == {str(n) for n in (1, 2, 4, 5, 8, 16, 32, 64, 128)}
-                and all(r["total"] == 2 for r in check["chains"].values()),
+                and all(r["total"] == 2 for r in check["chains"].values())
+                and all(
+                    0 <= r["exact"] <= r["first"] <= r["total"]
+                    and 0 <= r["changed"] <= r["comparisons"]
+                    for r in [check["keys"], *check["chains"].values()]
+                ),
                 "Incorrect diagnostic bank",
             )
         matched[key] = (run["initial"], [(r["paired"], r["tokens"]) for r in rows])

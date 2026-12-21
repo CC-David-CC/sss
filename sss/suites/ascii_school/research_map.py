@@ -3,7 +3,7 @@
 from collections import Counter
 
 SECTIONS = ("Matter", "Geometry", "Dynamics", "Knowledge", "Agency")
-EVIDENCE = ("Planned", "CPU", "Archive")
+EVIDENCE = ("Planned", "CPU", "Archive", "P4")
 FIELDS = (
     "id",
     "section",
