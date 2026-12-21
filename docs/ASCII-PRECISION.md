@@ -257,3 +257,9 @@ Selected published pretraining rates give useful comparison points. They do not 
 | [Spectra, TriLM configuration](https://arxiv.org/pdf/2407.12327#page=23) | 99M and 190M, early then later peak | 0.0024 then 0.0015 |
 
 BitNet discusses updates to latent weights. Direct packed SSS training instead rounds the updated matrices back into codes. Differences in optimizer, batch, schedule and representation make 0.0024 a useful experimental comparison point with no assurance of stability or improvement.
+
+## Early training and late continuation
+
+[Q4 from initialization](benchmarks/q4-start32/README.md) follows three seeds and four training methods through 32 rounds. The [schedule experiment](benchmarks/cycles/README.md) isolates learning rate order and batch grouping after round 256. See the [controls](benchmarks/controls.md) for comparisons that still mix several effects.
+
+In the [continuation matrix](benchmarks/matrix/README.md), BF16 and FP16 mixed compute finished with 456 / 443 / 406 and 455 / 445 / 406 correct. At the matching FP32 compute setting, changing gradient sums from FP32 to FP64 gave 454 / 443 / 407 and 454 / 444 / 408. The FP64 arm gained one answer in each of the latter two seeds and lost none on the final frozen panel relative to FP32 sums. This measures only the 16-round continuation. It provides little evidence for a practical benefit from FP64 accumulation.
