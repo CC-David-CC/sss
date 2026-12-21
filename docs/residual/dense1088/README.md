@@ -15,3 +15,26 @@ Compare rounds 1025–1088 with 961–1024. The endpoint change compares two che
 The correlations between correct equal and unequal counts across checkpoints were −0.426, −0.516 and −0.762 in seed order. This repeats the [previous pattern](../dense1024/README.md#equality-by-expected-label) on the same frozen items. These are dependent observations. The interim check preserves the round-1024 plateau decisions. The next scheduled check is at 2048.
 
 [Archive receipts](sources.json) · [Round metrics](rounds.csv) · [Skills](skills.csv) · [Windows](windows.csv) · [Training speed](speed.csv) · [Elapsed speed](elapsed.csv) · [Skill contributions](skill-speed.csv) · [Retrieval](needle.csv) · [Frozen transitions](turnover.csv) · [Equality](equality.csv) · [Decisions](decisions.json)
+
+## Does changing one character change the answer?
+
+[Balanced equality probe](quartets.csv) · [Generator and greedy scorer](../../../tools/residual/equality_probe.py)
+
+For each string A, change one character to make B. Ask AA, AB, BA and BB in separate contexts. Both operands have identical marginal frequencies across the two labels. Always giving one valid answer solves half the prompts and zero complete sets. A complete set requires yes, no, no, yes with the correct turn ending. A correct pair means AA and AB both correct, or BB and BA both correct.
+
+| Length | Exact /576 | Constant valid answer /144 sets | Complete /144 sets | Correct pairs /288 | Reversed pairs /288 |
+|---|---:|---:|---:|---:|---:|
+| 3 | 344 | 76 | 13 | 66 | 8 |
+| 7 | 314 | 100 | 2 | 38 | 11 |
+| 11 | 291 | 113 | 0 | 18 | 15 |
+| All | 949/1728 | 289/432 | 15/432 | 122/864 | 34/864 |
+
+At length 11 the models beat a constant answer by only three prompts. Across lengths, first, middle and final edits yielded 2, 5 and 8 complete sets respectively. These exploratory counts reuse the same 144 groups across three seeds. Compare new runs on the same groups. Test whether varying mismatch locations during practice improves complete sets while preserving other skills.
+
+| Seed | Exact /576 | Complete /144 | Yes | No | Other |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 330 | 7 | 228 | 348 | 0 |
+| 4202 | 326 | 8 | 306 | 265 | 5 |
+| 4203 | 293 | 0 | 384 | 190 | 2 |
+
+CPU FP32 greedy decoding from prompt only. Each length and edit position uses 16 newly generated sets checked against the practice and validation prompt IDs. This development panel is separate from the frozen scores. Blind tasks remain sealed. Reproduce with `python -B -m tools.residual.equality_probe "$BANK" "$ARCHIVE" 1088`.
