@@ -205,3 +205,17 @@ These research branches keep two rolling checkpoints. The even-numbered boundari
 The three seeds scored 429, 419 and 378 out of 675. Comparing rounds 129–192 with 193–256, frozen accuracy improved by 4.26 percentage points on average and fresh accuracy by 4.99. Each seed improved on both measures. Neither plateau criterion was met. Brief overlapping diagnostic runs on the same GPU affect elapsed time and throughput. Treat these as operational measurements, not isolated speed benchmarks.
 
 [Weight precision and per-round evaluation](ASCII-PRECISION.md) compares rounded checkpoints and two Q4 training methods.
+
+## Balanced practice through round 256
+
+Starting from the same seeds, the balanced curriculum scores more exact answers at round 256. Its advantage in stable answers at round 128 has disappeared on two seeds. Stable means correct on all 16 final rounds. Every pair is ordered original then balanced.
+
+| Seed | Correct of 675 | Stable of 675 | Fresh change per round, last eight of 168 | Training tokens in millions |
+| --- | ---: | ---: | ---: | ---: |
+| 4201 | 429 / 434 | 259 / 225 | +6.625 | 90.72 / 87.52 |
+| 4202 | 419 / 431 | 243 / 233 | +0.375 | 85.16 / 87.52 |
+| 4203 | 378 / 411 | 176 / 206 | +3.500 | 87.82 / 87.52 |
+
+At the last balanced round within the original token budget the three balanced scores were 434, 425 and 411. Across the last eight rounds and three seeds, balanced practice gained 25 fresh math answers and 21 story answers while losing 16 variable and 10 read answers. Each of these totals covers 192 probes per skill. The balanced schedule improved on both panels from rounds 129–192 to 193–256. The mean gains were 3.25 percentage points on frozen validation and 3.00 points on fresh questions. Both exceed the one-point practical threshold. Continue learning. Blind evaluation stays sealed.
+
+[Curves](benchmarks/uniform256/curves.svg) · [Training and validation metrics](benchmarks/uniform256/rounds.csv) · [Matched token budgets](benchmarks/uniform256/paired.csv) · [Skill comparison](benchmarks/uniform256/trailing.csv) · [Stability](benchmarks/uniform256/stability.csv) · [Plateau checks](benchmarks/uniform256/decisions.json)
