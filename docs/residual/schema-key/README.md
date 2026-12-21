@@ -76,6 +76,7 @@ Use round 1792 as a retrospective reference and round 1856 as the next scheduled
 | Round | Official | CPU | Key | Opening | Envelope | CPU gains by seed |
 |---|---:|---:|---:|---:|---:|---|
 | [1792](panel1792.csv) | 276 | 276 | 276 | 276 | 280 | 0, 3, 1 |
+| [1856](panel1856.csv) | 273 | 273 | 273 | 273 | 273 | 0, 0, 0 |
 
 At 1792 all four recoveries came from the closing fields. Seed 4202 recovered three paired calls and 4203 recovered one box transcript. No Weather grades changed.
 
@@ -83,3 +84,5 @@ At 1792 all four recoveries came from the closing fields. Seed 4202 recovered th
 python -B -m tools.residual.tool_drops "$BANK" "$ARCHIVE_ROOT" docs/residual/dense1792 1792 > replay.json
 python -BS -m tools.residual.schema_panel replay.json docs/residual/dense1792/skills.csv 1792
 ```
+
+At 1856 all 15 errors persisted under every policy. The two scheduled checkpoints together show four recoveries in 576 repeated transcript assessments, versus 62 in the single selected failure at 1833. The two scheduled checkpoints alone cannot estimate how frequently the model enters a failure state between checkpoints. Across both checks all 18 CPU scores matched their official counterparts. Reproduce the second check by substituting 1856 for 1792 in both commands.
