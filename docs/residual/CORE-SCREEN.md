@@ -29,3 +29,21 @@ python -m tools.residual.skill_axes new-axes.json
 python -m unittest sss_integration.test_ascii_resident_binary
 python -m tools.residual.binary_step > new-timing.json
 ```
+
+## Useful learning per second
+
+[All 99 seed and target observations](fixture-v1/time-target.csv) use the same 256-round uniform study. A hit requires two consecutive, nonoverlapping 16-round windows at or above the target, each covering 2,688 fresh presentations. Search at every possible end round. A slip means a later rolling 16-round window fell below the threshold. Times are median cumulative update seconds at first confirmation. Report medians only for three hits. Unreached targets are censored at round 256.
+
+| Method | 40% fresh | 50% fresh | 60% fresh |
+|---|---:|---:|---:|
+| BF16 compute, FP32 weights | 150 s | 223 s | 2/3 |
+| Q4 with FP32 master | 471 s | 727 s | 1,166 s |
+| Direct Q4 | 747 s | 1/3 | 0/3 |
+| Q4 with Q4 sums | 832 s | 2/3 | 0/3 |
+| Q1 with Q4 sums | 900 s | 1/3 | 0/3 |
+| Streamed Q4 | 982 s | 1,427 s | 0/3 |
+| Q2 with Q4 sums and each of four Q3 methods | 0/3 | 0/3 | 0/3 |
+
+One Q4 master seed slipped below 60% after reaching it. No other confirmed crossing slipped during its observed follow-up. Late crossings have less follow-up. Times exclude assessment and checkpoint overhead. Device sharing differed, so the fastest observed method is a candidate for a controlled replay. Use BF16 as the speed reference and retain Q4 master as a higher-target comparator. Q1 still needs a demonstrated time advantage before scaling it.
+
+Reproduce with `python -BS -m tools.residual.time_target new-times.csv`. The thresholds are retrospective screens. Keep plateau decisions separate.
