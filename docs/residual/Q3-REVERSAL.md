@@ -39,3 +39,14 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 python -B -m tools.residual.q3_followup \
 Before extending to END=288, require the direct replay to match the archived Q3 path on initial conversion, first update, candidate digests, selections and evaluation hits. Require the paired carry arm to match the direct arm through the first update and use identical probes and lessons thereafter. Compare mean fresh exact count in rounds 273–288, stable answers, losses, training seconds and peak allocation by seed. No equivalence claim. A two-round screen does not establish durable improvement.
 
 CPU checks cover synthetic split restart, missing and nonfinite corrections, wrong step count and wrong treatment. Independent CPU fork checks on the three full parents substituted a CPU generator for the incompatible CUDA generator only for deterministic initial conversion. GPU replay and comparative learning measurements remain pending.
+
+### Before accepting a comparison
+
+After a completed boundary, make independent sealed copies named `SEED-off` and `SEED-fp32` in a new study directory. Use the same source revision that produced the runs. The original 288-round path must be archived alongside the earlier 258 and 272 stages. Use a new output filename per horizon and seed.
+
+```sh
+python -B -m tools.residual.q3_compare "$ARCHIVES" "$SEALED_STUDY" new.json \
+  --seed "$SEED" --end "$END"
+```
+
+The [comparison check](../../tools/residual/q3_compare.py) rejects a changed parent history, incorrect correction count, nonfinite carry, mismatched lesson or probe identities, or a different conversion or first update. Only elapsed observation time is excluded from first-update comparison. A direct replay must also reproduce the model digest and frozen, familiar and fresh hits at every round. Carry may change those later outcomes. Replaying archived records through the checker validates the measurement code only. A new GPU trajectory is needed to demonstrate independent reproduction.
