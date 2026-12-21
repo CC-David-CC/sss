@@ -69,3 +69,23 @@ Private archive manifest SHA-256 by seed, verified at source and destination bef
 Keep the 192 equality examples, their order within each arm, parents, rate, assessment and 48 updates fixed. Replace the 20 lookup slots per update with one practice item from each of the other 20 skills without replacement. Use --equal-replay on both the training command and reporter. The pairing test remains P versus S. Compare retention separately against the corresponding prior concentrated run in each seed. Require fewer lost frozen answers in all six comparisons and no decrease in aggregate complete groups to justify further replay work. Require improved fresh accuracy and new complete groups before calling this a capability gain.
 
 The lesson count is matched across curricula. Token counts and loss weighting vary with the curriculum. Replay gives 175,518, 176,133 and 175,933 model inputs per seed respectively. A change in retention here would support the whole training recipe. Isolating the contribution of token count would require another control.
+
+## Balanced replay results
+
+All six paired comparisons lost fewer previously correct answers. The largest benefit was on seed 4203, where the two concentrated runs each ended at 348/675 and replay ended at 427 and 428. This passes the replay retention screen. A within-replay pairing advantage on complete groups failed the all-seed rule because seed 4203 solved zero groups in both arms.
+
+| Curriculum and order | Frozen lost | Frozen gained | Frozen net per trial second | Fresh /504 | Complete groups /144 | Equality exact /576 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Focused P | 153 | 45 | −3.19 | 326 | 0 | 312 | 33.82 |
+| Replay P | 36 | 54 | +0.35 | 362 | 4 | 307 | 51.75 |
+| Focused S | 152 | 45 | −3.17 | 327 | 1 | 307 | 33.80 |
+| Replay S | 34 | 54 | +0.39 | 358 | 1 | 301 | 51.90 |
+
+Net speed divides total gains minus losses by summed trial time across three seeds. Each arm starts from the same 1,443 frozen hits. P and S share parents and questions, so combined counts describe repeated measurements. For example 305 losses fell to 70 across the six trials, a 77% reduction. Both replay arms improved fresh results against concentrated practice on average, but neither exceeded the parent count of 364 on its separate fresh panel. Individual equality answers decreased relative to focused practice. Whole-group success remains sparse. Prioritize mixed practice for retention, and compare with ordinary training at matched token or elapsed budgets before drawing a general efficiency conclusion.
+
+[Replay trials](replay.csv) and [paired effects](paired.csv) use training revision `5afbb107f1f64fc92b8c038be4db2bfd6b77503c` and the same RTX 3070. Run `python -BS -m tools.residual.replay_comparison docs/residual/equal-pairs` to regenerate the effects. Timings exclude startup, checkpoint saving and interruptions. A graphics guard halted an uncommitted attempt. The retry reproduced its first candidate digest. After an I/O pressure stop, 4201 S resumed from its verified midpoint. All 12 checkpoints were copied and verified before releasing temporary storage.
+
+Replay archive manifests by seed
+- 4201 `c71d2dc307484af1ac6438f4365e098732d7063e857a03be75b55abc0b3f0659`
+- 4202 `2867cc6b9c966cbce412a1a912fd34cc0e00c887cadc308c488d6fd24e641a7c`
+- 4203 `6a262bb947bf5cda8d243b2d2114dcb0fecaaccd13f73c1f6482ce2e867e142a`
