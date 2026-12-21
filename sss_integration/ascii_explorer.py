@@ -8,13 +8,14 @@ import time
 from pathlib import Path
 
 from sss.records import canonical, digest, file_sha256
+from sss.suites.ascii_school.bit_review import check_bits
 from sss.suites.ascii_school.depth_review import validate
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
 from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
 
-from sss.suites.ascii_school.bit_review import check_bits
+from sss.suites.ascii_school.direction_review import directional
 
 HERE = Path(__file__).parent
 TEMPLATES = HERE / "explorer"
@@ -52,6 +53,12 @@ def build(raw, out):
     )
     result["pilots"]["bits"] = check_bits(
         json.loads((BASE.parent / "residual/fixture-v1/bits.json").read_bytes()),
+        result["pilots"]["p4"],
+    )
+    result["pilots"]["sensitivities"] = directional(
+        json.loads(
+            (BASE.parent / "residual/fixture-v1/directions-jvp.json").read_bytes()
+        ),
         result["pilots"]["p4"],
     )
     result["historical"] = import_history(BASE)
@@ -109,6 +116,9 @@ def build(raw, out):
         (work / "index.html").write_text(page)
         (work / "depth-study.json").write_text(
             json.dumps(result["pilots"]["p4"], indent=2)
+        )
+        (work / "directions-jvp.json").write_text(
+            json.dumps(result["pilots"]["sensitivities"], indent=2)
         )
         (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
         files = {

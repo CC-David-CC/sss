@@ -38,7 +38,7 @@ function archive(){
 function extraView(v){
  if(v==="triage"){
     $("#intro").innerHTML=badge("30M research · CPU checks and P4 training","Fast screens","Start with shared diagnostics. Inspect measured depth, direction and lock effects separately from pending studies.");
-    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Bit sensitivity"].includes(f.panel)?select("sample","Seed"):"");
+    return select("panel","Show")+(f.panel==="Queue"?select("wave","Work type")+select("gate","Scope %"):["Directions","P4 training","Bit sensitivity","Recurrent sensitivity"].includes(f.panel)?select("sample","Seed"):"");
  }
  if(v==="map"){
     $("#intro").innerHTML=badge("SSS research program · five sections","Research map","Each category has a hypothesis, a first controlled experiment and a result that could challenge it. Numbers stay fixed across studies.");
@@ -59,6 +59,7 @@ document.addEventListener("input",e=>{
 });
 
 function triage(){
+ if(f.panel==="Recurrent sensitivity")return sensitivityPilot();
  if(f.panel==="P4 training")return depthPilot();
  if(f.panel==="Rule evidence")return rulePilot();
  if(f.panel==="Bit sensitivity")return bitPilot();
@@ -159,4 +160,32 @@ function bitPilot(){
  table(["Bit","Selection","Group","Slot","Alternatives","Predicted","Practice","Validation","Gained","Lost"],detail))+
  art("Separate cost of converting one matrix",table(["Panel","Loss change"],Object.entries(selected.conversion_delta).map(([k,v])=>[esc(k),fmt(v,7)]))+
  '<p>Checkpoint <code>'+esc(selected.source)+'</code></p><p>Converted <code>'+esc(selected.converted)+'</code></p>');
+}
+
+function sensitivityPilot(){
+ const panel=data.pilots.sensitivities.find(r=>r.seed===Number(f.sample));
+ const {records,explained,...shared}=panel;
+ const methods=[["pca","Principal","#007666"],["isotropic","Random","#ac471a"],["coordinates","Coordinates","#245d99"]];
+ const ranks=[1,2,4,8];
+ displayed=records.map(r=>({...shared,...r,fit_fraction:r.method==="pca"?explained.slice(0,r.rank).reduce((a,b)=>a+b,0):null}));
+ const graph=(title,transform,range,places)=>art(title,plot(methods.map(([key,name,color])=>{
+  const subset=displayed.filter(r=>r.method===key);
+  return {name,color,ys:subset.map(transform),ids:subset.map(r=>"jvp/"+r.method+"/"+r.rank)};
+ }),ranks.map(n=>n+" probe"+(n===1?"":"s")),range,places));
+ return '<p>Two passes through a trained 30M model. The last pass alone misses part of the gradient. A higher recovered fraction means a closer match to differentiating both passes. Each point tests one matrix on four practice examples.</p>'+
+ '<div class="grid">'+graph("Missing squared error removed, %",r=>100*r.recovered,[0,50],1)+
+ graph("Practice loss decrease after one trial step",r=>-r.delta,[0,Math.max(-panel.full_delta,...records.map(r=>-r.delta))*1.05],4)+'</div>'+
+ art("Matched steps · seed "+panel.seed,'<p>Loss decrease from the last pass alone was '+fmt(-panel.short_delta,6)+'. Both passes gave '+fmt(-panel.full_delta,6)+'. All trial changes were reverted. The basis fit and controls took '+fmt(panel.fit_seconds)+' seconds. Both reverse measurements together took '+fmt(panel.reverse_seconds)+' seconds.</p>'+
+ table(["Directions","Count","Recovered %","Loss decrease","JVP seconds","Basis MiB","Max error"],displayed.map(r=>[esc(r.method),trigger("measure","jvp/"+r.method+"/"+r.rank,r.rank),fmt(100*r.recovered,5),fmt(-r.delta,7),fmt(r.seconds),r.basis_bytes/2**20,r.max_error.toExponential(2)])))+
+ '<p>Probes ran on one CPU thread. Both controls are close to zero on the first plot. The table separates overlapping points. No model was trained during this diagnostic.</p><a href="directions-jvp.json">All three seeds and basis spectra</a>';
+}
+
+function sensitivityEvidence(key){
+ const [,method,rank]=key.split("/");
+ const row=displayed.find(r=>r.method===method&&r.rank===Number(rank));
+ if(!row)return;
+ $("#evidence").innerHTML=art("Seed "+row.seed+" · "+row.method+" · "+row.rank+" directions",
+ '<p>Checkpoint <code>'+esc(row.source)+'</code></p><p>Practice panel <code>'+esc(row.items)+'</code></p><p>Matrix '+esc(row.matrix)+' · step length '+fmt(row.radius,7)+' · starting loss '+fmt(row.initial_loss,6)+'</p>'+
+ (row.fit_fraction==null?'':'<p>'+fmt(100*row.fit_fraction,3)+'% of variation in the fit examples and '+fmt(100*row.recovered,3)+'% of missing squared error on separate examples.</p>'));
+ $("#evidence").scrollIntoView({block:"nearest"});
 }

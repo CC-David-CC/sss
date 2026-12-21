@@ -1,3 +1,5 @@
+[SSS research map and 30M experiments](docs/residual/README.md) · [All 86 categories](docs/residual/RESEARCH.md)
+
 [Recent ASCII School experiments, data and controls](docs/benchmarks/README.md)
 
 [Model size and speed from 125M to 160B](docs/MODEL-SIZE.md) charts the measured GPU pilots and the cost of activating more experts.

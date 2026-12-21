@@ -111,6 +111,15 @@ with sync_playwright() as p:
     assert export("manifest")["rows"][2]["posterior_bits"] is None
     assert "Undefined" in page.inner_text("#screen")
     page.screenshot(path=proof / "rules.png")
+    page.select_option("#panel", "Recurrent sensitivity")
+    assert len(export("csv")) == 12 and export("manifest")["rows"] == measure()
+    assert measure()[3]["rank"] == 8 and 0.38 < measure()[3]["recovered"] < 0.39
+    page.locator("circle").first.focus()
+    page.keyboard.press("Enter")
+    assert "layers.0.o.weight" in page.inner_text("#evidence")
+    page.select_option("#sample", "4203")
+    assert all(r["seed"] == 4203 for r in measure())
+    page.screenshot(path=proof / "sensitivity.png")
     page.select_option("#panel", "P4 training")
     assert len(export("csv")) == 9
     page.select_option("#sample", "4203")
