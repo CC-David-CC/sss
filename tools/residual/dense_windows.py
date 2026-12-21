@@ -12,12 +12,13 @@ from .dense_history import HORIZONS
 from .stage_pairs import SEEDS, require, write
 
 
-def summary(rows, end):
+def summary(rows, end, *, width=64):
+    require(type(width) is int and 1 <= width <= end // 2, "Invalid width")
     require(type(end) is int and end in HORIZONS, "Unknown horizon")
     cells = defaultdict(dict)
     for r in rows:
         n = int(r["round"])
-        if n <= end - 128:
+        if n <= end - 2 * width:
             continue
         seed = int(r["seed"])
         skill = r["skill"]
@@ -42,7 +43,7 @@ def summary(rows, end):
         for seed in SEEDS:
             group = cells[seed, skill]
             require(
-                sorted(group) == list(range(end - 127, end + 1))
+                sorted(group) == list(range(end - 2 * width + 1, end + 1))
                 and len({r["cases"] for r in group.values()}) == 1,
                 "Incomplete window",
             )
@@ -55,11 +56,11 @@ def summary(rows, end):
                 old, new = [
                     sum(
                         int(group[n][prefix + "correct"])
-                        for n in range(last - 63, last + 1)
+                        for n in range(last - width + 1, last + 1)
                     )
-                    for last in (end - 64, end)
+                    for last in (end - width, end)
                 ]
-                size = 64 * int(group[end][prefix + "cases"])
+                size = width * int(group[end][prefix + "cases"])
                 result[name + "_denominator"] = size
                 result[name + "_prior"] = old
                 result[name + "_current"] = new

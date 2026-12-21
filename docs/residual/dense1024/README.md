@@ -54,3 +54,11 @@ The reducer verifies source digests, IDs and every round's gained, lost and reta
 | 4203 | 466 | 422 | −0.730 |
 
 When equal pairs improved, unequal pairs tended to get worse. The direction of the average gap varied by seed. None of the 192 observations showed 16 correct on one side and zero on the other. Stored successes tell us which expected labels were matched. They cannot distinguish a wrong opposite label from malformed text. These dependent observations support a follow-up with paired one-character changes and raw output classification. Append `--equality` to the turnover command to reproduce the split.
+
+## Which skills contributed to the gain?
+
+Reading (+0.589 percentage points), math (+0.435) and needle retrieval (+0.369) accounted for about 55% of the overall +2.547 percentage-point fresh improvement. Path checking improved much more on familiar questions (+0.549 points of the overall familiar score) than on fresh questions (+0.029 points of the overall fresh score). Counting showed a similar gap (+0.191 versus −0.004). This is consistent with uneven transfer across skills. Different item difficulty could also contribute.
+
+The [63 seed and skill records](attribution.csv) cover rounds 513–768 and 769–1024. Each gain column divides by the skill denominator. Each contribution column divides by the entire split denominator. Contributions sum to the published gain for each seed on both frozen and fresh measures. Familiar results are descriptive only. No change to the stopping rule.
+
+Reproduce with `python -BS -m tools.residual.skill_attribution docs/residual/dense1024 new.csv`.
