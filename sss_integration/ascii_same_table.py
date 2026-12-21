@@ -11,17 +11,11 @@ import torch
 from sss.records import digest
 from sss.suites.ascii_school.retrieval import key_swaps
 
+from sss.suites.ascii_school.lookup_replay import PINS, aggregate
+
 from .ascii_recurrent import budget, new_model, repeated
 from .ascii_residual_fixture import immutable_copy
 from .ascii_school_cuda import identity, materialize
-
-PINS = {
-    "4201-32": "99824cecce4e94181de6f5544e8880c5c09866fb7a8e1da09bc11cfd02570f23",
-    "4202-32": "ab05b073434190eab02a47f0802ae7d23977b312283e9fabc1abff0500b45568",
-    "4201-128": "e9c762c4dbb70e8ad1a70d3b99c1650e097a68e675d5d1d120774ba375f6b238",
-    "4202-128": "53eddb7c5af88657a63f1a54d5be251e25bd5e826f233adc01ffa5bd1921469a",
-    "4203-128": "9d56ce86c89fbd54c92cca126a6eece426e2f9a15f7f00a2be3e8dabab470bd6",
-}
 
 
 def oracle(group):
@@ -177,8 +171,6 @@ def main():
             f.write(json.dumps(result, allow_nan=False) + "\n")
         tmp.rename(out)
         print(name, digest(result), result["seconds"], flush=True)
-
-    from sss.suites.ascii_school.lookup_replay import aggregate
 
     result = aggregate(args.output, PINS)
     with (args.output / "aggregate.json").open("x") as f:

@@ -9,6 +9,14 @@ from sss.records import digest
 
 from .residual_report import HASH, require
 
+PINS = {
+    "4201-32": "99824cecce4e94181de6f5544e8880c5c09866fb7a8e1da09bc11cfd02570f23",
+    "4202-32": "ab05b073434190eab02a47f0802ae7d23977b312283e9fabc1abff0500b45568",
+    "4201-128": "e9c762c4dbb70e8ad1a70d3b99c1650e097a68e675d5d1d120774ba375f6b238",
+    "4202-128": "53eddb7c5af88657a63f1a54d5be251e25bd5e826f233adc01ffa5bd1921469a",
+    "4203-128": "9d56ce86c89fbd54c92cca126a6eece426e2f9a15f7f00a2be3e8dabab470bd6",
+}
+
 CELLS = ((4201, 32), (4202, 32), (4201, 128), (4202, 128), (4203, 128))
 FIELDS = (
     "constant",
@@ -130,3 +138,72 @@ def aggregate(folder, pins):
             ]
             paired.append(dict(tool=tool, field=field, **paired_interval(changes)))
     return {"models": models, "paired": paired}
+
+
+def review(data):
+    models = data["models"]
+    expected = [(seed, n, t) for seed, n in CELLS for t in (False, True)]
+    require(
+        len(models) == len(expected) and len({r["bank"] for r in models}) == 1,
+        "Incomplete table study",
+    )
+    for r, (seed, n, t) in zip(models, expected, strict=True):
+        require(
+            r["tool"] is t
+            and (r["seed"], r["round"]) == (seed, n)
+            and r["checkpoint"] == PINS[f"{seed}-{n}"]
+            and HASH.fullmatch(r["bank"])
+            and HASH.fullmatch(r["candidate"])
+            and isfinite(r["seconds"])
+            and r["seconds"] > 0,
+            "Unexpected table cohort",
+        )
+        require(
+            all(
+                type(r[f]) is int
+                for f in (
+                    "first",
+                    "exact",
+                    "all_exact",
+                    "all_first",
+                    "constant",
+                    "changed",
+                )
+            )
+            and 0 <= r["exact"] <= r["first"] <= 288 - 5 * r["constant"]
+            and 0 <= r["all_exact"] <= r["all_first"] <= 48 - r["constant"] <= 48
+            and 6 * r["all_exact"] <= r["exact"]
+            and 6 * r["all_first"] <= r["first"]
+            and 5 * (48 - r["constant"]) <= r["changed"] <= 15 * (48 - r["constant"])
+            and 1 <= r["distinct"] <= 6
+            and 0 <= r["correct_p"] <= 1
+            and -0.2000001 <= r["shift"] <= r["correct_p"] + 1e-9,
+            "Invalid table totals",
+        )
+    for left, right in zip(models[::2], models[1::2], strict=True):
+        require(
+            left["candidate"] == right["candidate"],
+            "Different model for schema conditions",
+        )
+    pairs = data["paired"]
+    require(len(pairs) == len(FIELDS) * 2, "Missing paired effect")
+    for r, (tool, k) in zip(
+        pairs, [(t, k) for t in (False, True) for k in FIELDS], strict=True
+    ):
+        require(
+            r["tool"] is tool
+            and r["field"] == k
+            and isfinite(r["low"])
+            and isfinite(r["high"])
+            and r["low"] <= r["high"],
+            "Invalid interval",
+        )
+        selected = [
+            m for m in models if m["seed"] in (4201, 4202) and m["tool"] == tool
+        ]
+        diff = mean(m[k] for m in selected if m["round"] == 128) - mean(
+            m[k] for m in selected if m["round"] == 32
+        )
+        scale = 1 if k in ("shift", "correct_p", "distinct") else 48
+        require(abs(diff / scale - r["mean"]) < 1e-9, "Incorrect paired mean")
+    return data
