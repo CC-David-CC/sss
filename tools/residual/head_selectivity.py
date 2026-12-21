@@ -98,11 +98,16 @@ def replay(net, groups, expected, n):
     return result
 
 
+ROW_REFERENCE = "e3512c7970bb6d014c6f2bd359158d5f8675218f"
+ROW_STUDY = "ACJKL"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--reserved-until", type=int, required=True)
+    p.add_argument("--row-study", action="store_true")
     a = p.parse_args()
     require(
         not a.output.exists()
@@ -120,7 +125,7 @@ def main():
     for seed in LATE:
         net = new_model(seed).cuda().eval().requires_grad_(False)
         net.eval_dtype = torch.float32
-        for arm in ARMS:
+        for arm in ROW_STUDY if a.row_study else ARMS:
             require(
                 time.time() + 30 < a.reserved_until
                 and torch.cuda.mem_get_info()[0] + torch.cuda.memory_reserved()
@@ -141,7 +146,7 @@ def main():
             d = a.root / f"{seed}-{arm}"
             config = read(d / "config.json")
             require(
-                config["revision"] == REFERENCE
+                config["revision"] == (ROW_REFERENCE if a.row_study else REFERENCE)
                 and config["arm"] == arm
                 and config["seed"] == seed
                 and config["panel"] == panel
