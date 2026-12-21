@@ -11,6 +11,7 @@ from sss.records import canonical, digest, file_sha256
 from sss.suites.ascii_school.depth_review import validate
 from sss.suites.ascii_school.residual_history import import_history
 from sss.suites.ascii_school.residual_report import collect, require
+from sss.suites.ascii_school.rule_evidence import screen as rule_screen
 from sss.suites.ascii_school.triage import review
 
 HERE = Path(__file__).parent
@@ -42,6 +43,7 @@ def build(raw, out):
         raise ValueError("Choose a new independent preview destination")
     result = collect(raw)
     result["pilots"] = review(BASE.parents[1])
+    result["pilots"]["rules"] = rule_screen()
     result["research"] = result["pilots"].pop("rows")
     result["pilots"]["p4"] = validate(
         json.loads((BASE.parent / "residual/fixture-v1/p4.json").read_bytes())

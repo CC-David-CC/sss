@@ -101,6 +101,11 @@ with sync_playwright() as p:
     assert len(measure()) == 8 and measure()[-1]["forward"] == 512
     page.select_option("#panel", "Protection")
     assert sum(t["blocked"] for t in measure()) == 54504
+    page.select_option("#panel", "Rule evidence")
+    assert [int(r["correct"]) for r in export("csv")] == [128, 384, 0]
+    assert export("manifest")["rows"][2]["posterior_bits"] is None
+    assert "Undefined" in page.inner_text("#screen")
+    page.screenshot(path=proof / "rules.png")
     page.select_option("#panel", "P4 training")
     assert len(export("csv")) == 9
     page.select_option("#sample", "4203")

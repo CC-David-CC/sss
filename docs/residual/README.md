@@ -1,6 +1,6 @@
 # ASCII School experiment explorer
 
-[86-category research map](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md)
+[86-category research map](RESEARCH.md) · [Speed-first triage](TRIAGE.md) · [30M protection study](PROTECTION.md) · [Three-seed training on Tesla P4](P4.md) · [Rule controls](RULES.md)
 
 [Source and isolation](ISOLATION.md) · [Numerical contract](CODEC.md) · [Fixture outcomes](fixture-v1/cpu.csv) · [Observer timing](fixture-v1/cpu-timing.csv) · [Unsubmitted 30M plan](fixture-v1/r4-plan.json)
 

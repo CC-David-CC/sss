@@ -60,6 +60,7 @@ document.addEventListener("input",e=>{
 
 function triage(){
  if(f.panel==="P4 training")return depthPilot();
+ if(f.panel==="Rule evidence")return rulePilot();
  const lab=data.pilots;
  if(f.panel==="Directions"){
    const run=lab.directions.find(r=>r.seed===Number(f.sample));
@@ -125,4 +126,18 @@ function pilotEvidence(hash){
  '<p>Parent <code>'+esc(run.initial)+'</code></p><p>Candidate <code>'+esc(hash)+'</code></p>'+
  table(["Skill","Frozen","Fresh"],Object.entries(row.skills).map(([k,v])=>[esc(k),v.exact+" / "+v.frozen,v.fresh+" / "+v.total])));
  $("#evidence").scrollIntoView({block:"nearest"});
+}
+
+function rulePilot(){
+ const names={ambiguous:"Redundant",distinguishing:"Distinguishing",contradiction:"Contradictory"};
+ displayed=data.pilots.rules;
+ const result=displayed.map(r=>[names[r.condition],r.survivors/r.episodes,r.correct+" / "+r.checks,r.changed,r.abstained,r.suffix_exact,r.posterior_bits===null?"Undefined":fmt(r.posterior_bits/r.checks,3)]);
+ const costs=displayed.map(r=>[names[r.condition],r.eager,r.lazy,r.table_bytes,r.survivors?r.program_bytes:"No candidates",r.suffix_bytes]);
+ return art("When does one observation change the answer?",
+ '<p>This symbolic baseline knows 48 possible formulas. Two examples leave three competing continuations. Change only the third observation, then ask for eight unseen values per formula. These are synthetic reference calculations, separate from neural training.</p>'+
+ table(["Third example","Rules left","Forced exact","Revised","Abstained","Trigram exact","Posterior bits / answer"],result))+
+ art("What did the reference retain?",
+ '<p>Across 48 episodes. Counts cover linear prefix and bend checks, independent of wall time. Bytes measure the serialized state. Each decoder is supplied in advance. A lookup table has no matching entry on any new input.</p>'+
+ table(["Third example","Eager checks","Lazy checks","Table bytes","Survivor bytes","Trigram bytes"],costs))+
+ art("Interpreting the controls","<p>Redundant evidence leaves all three rules possible. A forced guess breaks ties toward the lowest number. Distinguishing evidence leaves one solution inside the supplied family. A contradiction eliminates every candidate, so prediction cost is undefined. The 384 answers within a condition share examples and rules.</p>");
 }
