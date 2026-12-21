@@ -53,3 +53,18 @@ Each block checks the same 675 frozen items at its baseline and the next 64 roun
 Seed 4203 gained the most on fresh panels. Its average never-correct count fell by 31.25 while always-correct coverage grew by just 0.50. These are changes in counts. They do not identify individual items moving between categories. Across seeds the within-window trend in always-correct coverage slowed from +15.72 to +0.50 items per 1,000 runner seconds. This stringent measure is sensitive to brief failures such as malformed tool calls.
 
 [Raw counts and slopes by seed](stability.csv) use the same timing convention as the fresh trend. Reproduce with `python -BS -m tools.residual.stable_speed docs/residual`. The reporter checks all 21 skills and reconciles each block's gains and losses against the timing table.
+
+## The fresh path score covers only one hop in this window
+
+[Audit by seed and round](path-audit.csv). The fresh sampler takes the first eight eligible path questions. Those are all four starts before and after one graph edit. For every seed and round from 1665 to 2048, reconstructed one-hop IDs exactly match the archive. Across seeds the same round uses the same graph. These 9,216 predictions cover only 384 distinct graph pairs.
+
+| Seed | Exact /3,072 | Value /1,536 | LOOP /768 | MISSING /768 | Both revisions correct /1,536 |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 678 | 159 | 236 | 283 | 44 |
+| 4202 | 610 | 90 | 263 | 257 | 23 |
+| 4203 | 586 | 37 | 264 | 285 | 21 |
+| Total | 1,874 | 286 | 763 | 825 | 88 |
+
+Always answering LOOP earns 25% against the observed 20.33%. It earns zero correct pairs because every target changes. The models answered both variants correctly on 88 of 4,608 pairs. This separates success on a small subset from systematic graph traversal. These historical scores remain unchanged.
+
+Run `python -B -m tools.residual.path_audit BANK ARCHIVE_ROOT` from the repository root. The audit checks assessment hashes against the three pinned manifests and independently validates each generated answer. It reads only the bank manifest and archived assessments.
