@@ -83,3 +83,26 @@ A separate learned readout recovered **845/864 complete values (97.8%)** from ro
 The parser identifies the question mask, key positions and six value slots per row. Both modes use masked table activations. The difference mode subtracts the masked final prompt state from the query state. A separate shared linear character decoder reads the six value activations in the selected row. No test answers enter the fit. This structured reader benefits from knowing the layout and the fixed answer length. An exact string parser could solve this format directly. These results establish recoverability with external structure and leave native generation, retention and speed open. The reader has no role in frozen benchmark scoring.
 
 Run with the archived round 1600 checkpoints using `python -B -m tools.residual.row_copy "$ARCHIVE_ROOT" 1600`.
+
+## One pass per query
+
+The [one-pass reader](../../../tools/residual/one_pass.py) uses one unmasked forward call per prompt in batches of 12. Both arms fit on 36 practice tables and evaluate on the same 48 new tables (split new-single) per seed. The previous masked experiment used different tables. This screen measures accuracy only.
+
+The last-state arm uses the final prompt position. The span arm takes both requested key positions at layer three, concatenates their states and matches against the two key positions in each row. A shared decoder fits characters at known practice value positions. Only practice rows use the correct row index to fit maps. Test row numbers enter scoring only. Moving the selected link by one row gives a negative control.
+
+Round 1600 span selected 864/864 rows and decoded 862/864 complete answers. Shifting the links scored 0/864. Last-state retrieval selected 300/864 rows and decoded 299/864 answers. [Individual runs](span1600.csv)
+
+```sh
+python -B -m tools.residual.one_pass "$ARCHIVE_ROOT" 1600
+python -B -m tools.residual.one_pass --random
+python -B -m unittest sss_integration.test_one_pass
+```
+
+### The random backbone control changes the interpretation
+
+| Backbone | Final position exact | Query span exact | Shifted span link exact |
+|---|---:|---:|---:|
+| [Random initialization](random141.csv) | 674/864 | 864/864 | 0/864 |
+| [Round 1600](span1600.csv) | 299/864 | 862/864 | 0/864 |
+
+The **backbone** was random in the control. The readout still learned from 216 practice questions per seed and received layout information. No training of the backbone was necessary for perfect span retrieval on this sample. The strong result is attributable to the combined structured method and available features. It cannot demonstrate acquisition of a lookup algorithm during SSS training. Final-position performance also dropped substantially after training under this particular fit. The readout is refitted per model, so this measures accessibility under the chosen method. It cannot establish that the training erased information. Neither external result contributes to native learning per second. A useful follow-up would remove positional annotations at inference and measure complete generated strings against matched training time.
