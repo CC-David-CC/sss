@@ -48,16 +48,29 @@ PAIRED_BATCH = {
 }
 
 
-def paired_groups(count, nominal):
+SMALL_FIRST = {
+    name.replace("big-", "small-"): rates for name, rates in PAIRED_BATCH.items()
+}
+ALL_BATCHES = PAIRED_BATCH | SMALL_FIRST
+
+
+def batch_order(mode):
+    if mode not in ALL_BATCHES:
+        raise ValueError("Unknown batch order")
+    return (16, 48) if mode in SMALL_FIRST else (48, 16)
+
+
+def paired_groups(count, nominal, mode="big-fixed"):
     if nominal != 32 or count <= 0 or count % 64:
         raise ValueError("Need complete 64-example pairs")
+    a, b = batch_order(mode)
     for start in range(0, count, 64):
-        yield start, 48
-        yield start + 48, 16
+        yield start, a
+        yield start + a, b
 
 
 UPDATES = (
-    tuple(PAIRED_BATCH)
+    tuple(ALL_BATCHES)
     + tuple(ALTERNATING)
     + ARITHMETIC
     + Q4_MODES
@@ -82,8 +95,8 @@ def contract(parent, mode):
 def multiplier(mode, step):
     if mode not in UPDATES or step <= 256 * 64:
         raise ValueError("Expected an update after the parent checkpoint")
-    if mode in PAIRED_BATCH:
-        return PAIRED_BATCH[mode][(step - 1) % 2]
+    if mode in ALL_BATCHES:
+        return ALL_BATCHES[mode][(step - 1) % 2]
     if mode in ALTERNATING:
         interval, offset = ALTERNATING[mode]
         phase = ((step - 256 * 64 - 1) // interval + offset) % 2

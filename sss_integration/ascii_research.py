@@ -141,8 +141,8 @@ def run(args):
             raise ValueError("Update studies require the original dense parent")
         contract = study.contract(contract, update)
         h.schedule = lambda step, steps, peak: peak * study.multiplier(update, step)
-        if update in study.PAIRED_BATCH:
-            h.grouping = study.paired_groups
+        if update in study.ALL_BATCHES:
+            h.grouping = lambda count, size: study.paired_groups(count, size, update)
         if update in study.ARITHMETIC:
             torch.set_float32_matmul_precision("highest")
             h.net.training_dtype = (

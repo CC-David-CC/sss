@@ -6,12 +6,13 @@
 
 | Question | Evidence | Scope of this snapshot |
 | --- | --- | --- |
+| How does Q2 learn from scratch? | [Q1, Q2 and Q4 with Q4 sums](low16/README.md) | Four methods, three seeds, 16 rounds each |
 | Can we train in four bits from the start? | [Learning curves and memory](q4-start32/README.md) | Four methods, three seeds, 32 rounds each |
 | Does the requested key change the model's answer? | [Table lookup](lookup96/README.md) | Two matched practice methods, three seeds, rounds 65–96 |
-| Do alternating steps and batches help? | [Design](cycles/README.md) and [completed comparisons](cycles/summary.csv) | Eight matched schedules, first complete seed, rounds 257–272 |
+| Do alternating steps and batches help? | [Design](cycles/README.md) and [completed comparisons](cycles/summary.csv) | Eight matched schedules, two complete seeds and a partial third, rounds 257–272 |
 | Do more bits in the gradient sum help? | [Precision methods](../ASCII-PRECISION.md) and [scores](matrix/README.md) | BF16, FP16, FP32 and FP32 with FP64 sums, three seeds, rounds 257–272 |
 | Which learning rate retained the most answers? | [Six fixed rates](rates/summary.csv) | Three seeds, rounds 257–272 |
-| How much does shape change the first round? | [Nine dense layouts and Q1–Q8 starts](dense-screen/README.md) | Exploratory, one seed |
+| How much does shape change the first round? | [Nine dense layouts and three Q1–Q8 rate comparisons](dense-screen/README.md) | Exploratory, one seed |
 | What happens with longer training? | [Adaptive](dense256/curves.svg) and [balanced](uniform256/curves.svg) | Three seeds through round 256 |
 | How fast were the hardware pilots? | [125M to 160B](../MODEL-SIZE.md) | Random weights, throughput only |
 

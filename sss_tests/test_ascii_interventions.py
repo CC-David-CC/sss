@@ -111,3 +111,37 @@ class Intervention(unittest.TestCase):
                 steps[-1][field] = original
             with self.assertRaises(ValueError):
                 validate_plan(mode, 257, trial, dict(base, tokens=100))
+
+    def test_batch_order_controls(self):
+        from sss.suites.ascii_school.interventions import (
+            SMALL_FIRST,
+            paired_groups,
+            batch_order,
+        )
+        from sss.suites.ascii_school.cycle import validate_plan
+
+        base = dict(tokens=123, labels=640, selection="a", steps=64, examples=2048)
+        self.assertEqual(set(SMALL_FIRST), {"small-high", "small-low", "small-fixed"})
+        for small in SMALL_FIRST:
+            big = small.replace("small-", "big-")
+            self.assertEqual(batch_order(small), (16, 48))
+            self.assertEqual(batch_order(big), (48, 16))
+            plan = list(paired_groups(2048, 32, small))
+            self.assertEqual(
+                [i for start, n in plan for i in range(start, start + n)],
+                list(range(2048)),
+            )
+            steps = []
+            for j, (_, size) in enumerate(plan):
+                self.assertEqual(size, (16, 48)[j % 2])
+                step = 16385 + j
+                self.assertEqual(multiplier(small, step), multiplier(big, step))
+                steps.append(
+                    dict(lr=0.00055 * multiplier(small, step), examples=size, labels=10)
+                )
+            receipt = dict(base, batch_plan=steps)
+            validate_plan(small, 257, receipt, base)
+            with self.assertRaises(ValueError):
+                validate_plan(big, 257, receipt, base)
+        with self.assertRaises(ValueError):
+            list(paired_groups(64, 32, "unknown"))
