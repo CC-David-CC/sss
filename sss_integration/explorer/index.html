@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>SSS · Experiment Explorer</title><style>/*STYLES*/</style>
+<header><div class="shell"><div class="brand"><b>SSS</b> Experiment Explorer<span id="version"></span></div>
+<nav aria-label="Studies"><button data-view="compare">Residual study</button><button data-view="trace">Weight trace</button><button data-view="plan">30M plan</button><a href="atlas.html">Original atlas</a><a href="atlas.pdf">Atlas PDF</a></nav></div></header>
+<main class="shell"><div id="intro"></div>
+<section class="filters" aria-label="Filters" id="filters"></section>
+<div id="screen" aria-live="polite"></div>
+<footer>Offline snapshot <a id="stamp" href="snapshot.json"></a> &nbsp; · &nbsp; Use Left and Right to change views. Choose a point for its evidence.</footer></main>
+<script type="application/json" id="data">__SNAPSHOT__</script>
+<script>/*APP*/</script></html>

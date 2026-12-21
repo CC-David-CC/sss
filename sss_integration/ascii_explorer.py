@@ -1,0 +1,119 @@
+"""Offline companion to the pinned geometry atlas, no training or web services."""
+
+import argparse
+import json
+import shutil
+import tempfile
+import time
+from pathlib import Path
+
+from sss.records import canonical, digest, file_sha256
+from sss.suites.ascii_school.residual_report import collect, require
+
+HERE = Path(__file__).parent
+TEMPLATES = HERE / "explorer"
+BASE = HERE.parent / "docs/benchmarks"
+LEGACY = {
+    "atlas.html": "1f568cf3b4b1d6905d0492c3215c101db7f05a9de9fd6ee68f47b5698cfb849b",
+    "atlas.pdf": "53421f3817cf474178fae5e5eb05639d92ce0a47708781547b8710fabdd00a1b",
+}
+
+
+def embedded(data):
+    return (
+        canonical(data)
+        .decode()
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+
+
+def build(raw, out):
+    started = time.perf_counter()
+    if (
+        out.exists()
+        or out.resolve().is_relative_to(HERE.parent.resolve())
+        or out.resolve().is_relative_to(raw.resolve())
+    ):
+        raise ValueError("Choose a new independent preview destination")
+    result = collect(raw)
+    out.parent.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        work = Path(tmp) / "preview"
+        (work / "records").mkdir(parents=True)
+        for filename, expected in LEGACY.items():
+            src = BASE / "explorer" / filename
+            require(file_sha256(src) == expected, "Original atlas changed")
+            shutil.copyfile(src, work / filename)
+        for run in result["runs"]:
+            for r in run["rounds"]:
+                f = f"records/{run['id']}-{r['round']}.json"
+                (work / f).write_bytes(
+                    canonical(
+                        {
+                            "configuration": run["config"],
+                            "id": run["id"],
+                            "measurement": r,
+                        }
+                    )
+                )
+                r["file"] = f
+                r["group"] = r["trace"][0]["group"]
+                r["layer"] = r["trace"][0]["layer"]
+                r["clipped"] = sum(x["clipped"] for x in r["trace"]) / len(r["trace"])
+                r["extremes"] = sum(x["extreme_codes"] for x in r["trace"])
+                del r["trace"]
+                r["failures"] = [
+                    {"item": k, "skill": v}
+                    for k, v in r["scores"]["frozen"]["items"].items()
+                    if k not in r["scores"]["frozen"]["passed"]
+                ]
+                del r["scores"]
+            for k in ("conversion", "original"):
+                run[k] = {s: t["exact"] for s, t in run[k].items()}
+        result["build"] = digest(
+            {f.name: file_sha256(f) for f in [Path(__file__), *TEMPLATES.glob("*.*")]}
+        )[:12]
+        template = (TEMPLATES / "index.html").read_text()
+        page = (
+            template.replace("/*STYLES*/", (TEMPLATES / "style.css").read_text())
+            .replace("/*APP*/", (TEMPLATES / "app.js").read_text())
+            .replace("__SNAPSHOT__", embedded(result))
+        )
+        (work / "index.html").write_text(page)
+        (work / "plan.json").write_text(json.dumps(result["manifest"], indent=2))
+        files = {
+            str(p.relative_to(work)): file_sha256(p)
+            for p in sorted(work.rglob("*"))
+            if p.is_file()
+        }
+        index = {
+            "build": result["build"],
+            "snapshot": result["snapshot"],
+            "plan": result["plan_id"],
+            "sha256": files,
+        }
+        (work / "snapshot.json").write_bytes(canonical(index))
+        if out.exists():
+            raise FileExistsError(out)
+        work.rename(out)
+    return {
+        "snapshot": index["snapshot"],
+        "runs": len(result["runs"]),
+        "quarantine": result["excluded"],
+        "build": result["build"],
+        "seconds": time.perf_counter() - started,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("source", type=Path)
+    p.add_argument("destination", type=Path)
+    args = p.parse_args()
+    print(json.dumps(build(args.source, args.destination)))
+
+
+if __name__ == "__main__":
+    main()

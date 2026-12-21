@@ -1,0 +1,106 @@
+"""Exercise a built preview without a server."""
+
+import csv
+import json
+import os
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+root = Path(sys.argv[1]).resolve()
+proof = Path(sys.argv[2]).resolve()
+proof.mkdir(mode=0o700, parents=True, exist_ok=False)
+with sync_playwright() as p:
+    executable = os.environ.get("SSS_BROWSER")
+    browser = p.chromium.launch(
+        executable_path=executable,
+        headless=True,
+        args=["--disable-gpu", "--disable-dev-shm-usage"],
+    )
+    ctx = browser.new_context(offline=True, viewport={"width": 1380, "height": 980})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on(
+        "request",
+        lambda r: (
+            errors.append(r.url)
+            if not r.url.startswith(("file:", "blob:", "data:"))
+            else None
+        ),
+    )
+    page.set_default_timeout(4500)
+    page.goto((root / "index.html").as_uri())
+    assert not errors, errors
+
+    def export(mode):
+        with page.expect_download() as info:
+            page.click("#" + mode)
+        f = info.value.path()
+        if mode == "csv":
+            return list(csv.DictReader(f.open()))
+        return json.loads(f.read_bytes())
+
+    def measure():
+        return page.evaluate("displayed")
+
+    page.screenshot(path=proof / "summary.png")
+    assert len(measure()) == 18
+    page.select_option("#seed", "4202")
+    page.select_option("#horizon", "2")
+    page.reload()
+    assert page.input_value("#seed") == "4202"
+    assert len(measure()) == 6
+    assert export("manifest")["rows"] == measure()
+    rows = export("csv")
+    assert len(rows) == 6
+    for row, want in zip(rows, measure(), strict=True):
+        for k, v in want.items():
+            assert row[k] == (
+                "" if v is None else str(v).lower() if isinstance(v, bool) else str(v)
+            ) or (isinstance(v, float) and float(row[k]) == v), (k, row[k], v)
+        file = root / "records" / (row["config"] + "-2.json")
+        raw = json.loads(file.read_bytes())
+        assert (
+            raw["configuration"]["seed"] == 4202
+            and int(row["frozen"]) == raw["measurement"]["frozen"]
+        )
+    page.locator("circle").last.focus()
+    page.keyboard.press("Enter")
+    assert "Configuration" in page.inner_text("#evidence")
+    page.click("#reset")
+    page.keyboard.press("ArrowRight")
+    assert page.locator("#slot").count() == 1
+    page.select_option("#slot", "7")
+    page.select_option("#point", "3")
+    assert len(export("csv")) == 32
+    page.screenshot(path=proof / "trace.png")
+    page.keyboard.press("Tab")
+    page.click("[data-view=plan]")
+    assert len(export("csv")) == 18
+    assert all(r["status"] == "pending" for r in measure())
+    page.click("[data-view=compare]")
+    page.click(".filters details summary")
+    page.select_option("#hardware", "GPU")
+    assert "No measurements" in page.inner_text("#screen")
+    assert page.is_disabled("#csv")
+    page.click("#reset")
+    page.select_option("#status", "Partial")
+    assert "No measurements" in page.inner_text("#screen")
+    page.click("#reset")
+    assert page.evaluate("safeCSV('=1+1')").startswith("\"'")
+    page.pdf(path=proof / "print.pdf", print_background=True, format="A4")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.screenshot(path=proof / "phone.png")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.goto((root / "atlas.html").as_uri())
+    assert page.locator("select option").count() == 15
+    before = page.input_value("select")
+    page.keyboard.press("ArrowRight")
+    assert before != page.input_value("select")
+    assert not errors, errors
+    browser.close()
+print(
+    "PASS offline Chromium, keyboard, measurements, matched CSV, JSON, empty filters, print and mobile, old atlas"
+)

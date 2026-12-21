@@ -1,0 +1,366 @@
+{
+  "allocation": null,
+  "jobs": [
+    {
+      "arm": "D",
+      "config": "488b01078d4ddf6c11c49af5d7ccdbeb0cbb52447d9ec01ee20bb08a448f5e5f",
+      "residual": {
+        "bits": 0,
+        "effective_levels": null,
+        "format": "none",
+        "padding": 0,
+        "payload": 0,
+        "scales": 0
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 262944768,
+      "status": "pending"
+    },
+    {
+      "arm": "F",
+      "config": "ea067d82d62cddb4ef972ffd09c4b45ca50c9e86d35f431691f2837c50ada646",
+      "residual": {
+        "bits": 32,
+        "effective_levels": null,
+        "format": "fp32",
+        "padding": 0,
+        "payload": 121896960,
+        "scales": 0
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 384841728,
+      "status": "pending"
+    },
+    {
+      "arm": "H",
+      "config": "f8aed86e51f554353dd961816ba997c7015d7c66388e019dc9ae9e4dec96c84c",
+      "residual": {
+        "bits": 16,
+        "effective_levels": null,
+        "format": "fp16",
+        "padding": 0,
+        "payload": 60948480,
+        "scales": 0
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 323893248,
+      "status": "pending"
+    },
+    {
+      "arm": "P8",
+      "config": "f8e332c401de14233cdb15e1d9611a9efa420443ae8c4f0f663fb5e8238e7be6",
+      "residual": {
+        "bits": 8,
+        "effective_levels": 255,
+        "format": "q8",
+        "padding": 0,
+        "payload": 30474240,
+        "scales": 3809280
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 297228288,
+      "status": "pending"
+    },
+    {
+      "arm": "P4",
+      "config": "b1a3ab82c0665c934307ee43cb9ae5142d2ac3cbca97097709ca0f4eba8454ea",
+      "residual": {
+        "bits": 4,
+        "effective_levels": 15,
+        "format": "q4",
+        "padding": 0,
+        "payload": 15237120,
+        "scales": 3809280
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 281991168,
+      "status": "pending"
+    },
+    {
+      "arm": "P2",
+      "config": "083d8da1d1638409a7a2356857f3c9d1ba4d688a37e5b48dec0481c4ca2a4ce8",
+      "residual": {
+        "bits": 2,
+        "effective_levels": 3,
+        "format": "q2",
+        "padding": 0,
+        "payload": 7618560,
+        "scales": 3809280
+      },
+      "seed": 4201,
+      "slot_tensor_bytes_lower_bound": 274372608,
+      "status": "pending"
+    },
+    {
+      "arm": "D",
+      "config": "ae1d0e3a6932de9fd27d71adf536534c7688b96469b6efbbedc2c5f8f2bf8f95",
+      "residual": {
+        "bits": 0,
+        "effective_levels": null,
+        "format": "none",
+        "padding": 0,
+        "payload": 0,
+        "scales": 0
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 262944768,
+      "status": "pending"
+    },
+    {
+      "arm": "F",
+      "config": "fb839ff4138b3bfeda4d6ac9fe7fdf32574bd6bafae463d6eac2ecf161405d06",
+      "residual": {
+        "bits": 32,
+        "effective_levels": null,
+        "format": "fp32",
+        "padding": 0,
+        "payload": 121896960,
+        "scales": 0
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 384841728,
+      "status": "pending"
+    },
+    {
+      "arm": "H",
+      "config": "9a2acf38dc0b2f129d66a1fc97d0b2bca7adced1d3b39ae4075235fe83e5fc32",
+      "residual": {
+        "bits": 16,
+        "effective_levels": null,
+        "format": "fp16",
+        "padding": 0,
+        "payload": 60948480,
+        "scales": 0
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 323893248,
+      "status": "pending"
+    },
+    {
+      "arm": "P8",
+      "config": "3eff8f939ffaa376fb1d1cdeacce38a182b3736624fbfee5c841899da3f0b7bb",
+      "residual": {
+        "bits": 8,
+        "effective_levels": 255,
+        "format": "q8",
+        "padding": 0,
+        "payload": 30474240,
+        "scales": 3809280
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 297228288,
+      "status": "pending"
+    },
+    {
+      "arm": "P4",
+      "config": "e563c68b6b297ec8c3ac2f05ffd7d50fe939bae6d8d1b6ffbd1363860ed59879",
+      "residual": {
+        "bits": 4,
+        "effective_levels": 15,
+        "format": "q4",
+        "padding": 0,
+        "payload": 15237120,
+        "scales": 3809280
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 281991168,
+      "status": "pending"
+    },
+    {
+      "arm": "P2",
+      "config": "f4ccdd735284a1226867ff41dc054ab99fa85d4436d1da6c162a1d429e40a17a",
+      "residual": {
+        "bits": 2,
+        "effective_levels": 3,
+        "format": "q2",
+        "padding": 0,
+        "payload": 7618560,
+        "scales": 3809280
+      },
+      "seed": 4202,
+      "slot_tensor_bytes_lower_bound": 274372608,
+      "status": "pending"
+    },
+    {
+      "arm": "D",
+      "config": "079b15f544a0ffa08eb6fe5f6e5bf77e999e2f7efede1ce9ac418603a2640950",
+      "residual": {
+        "bits": 0,
+        "effective_levels": null,
+        "format": "none",
+        "padding": 0,
+        "payload": 0,
+        "scales": 0
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 262944768,
+      "status": "pending"
+    },
+    {
+      "arm": "F",
+      "config": "5beb843d0ed631b9291d59dd576ff156057f5f77c92160d451def4f5d4e2736b",
+      "residual": {
+        "bits": 32,
+        "effective_levels": null,
+        "format": "fp32",
+        "padding": 0,
+        "payload": 121896960,
+        "scales": 0
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 384841728,
+      "status": "pending"
+    },
+    {
+      "arm": "H",
+      "config": "d9ddd2933807bee67b7838ac4106ec4d9cd9d8589b6ca089b8bb65c4e421da73",
+      "residual": {
+        "bits": 16,
+        "effective_levels": null,
+        "format": "fp16",
+        "padding": 0,
+        "payload": 60948480,
+        "scales": 0
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 323893248,
+      "status": "pending"
+    },
+    {
+      "arm": "P8",
+      "config": "14d8b21af99cffbd4599d781641f178819e259203b722da0fcb28cf7152c03ed",
+      "residual": {
+        "bits": 8,
+        "effective_levels": 255,
+        "format": "q8",
+        "padding": 0,
+        "payload": 30474240,
+        "scales": 3809280
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 297228288,
+      "status": "pending"
+    },
+    {
+      "arm": "P4",
+      "config": "f8453feb71f16393173e551e5587c41fe61e54da690bf2db92d78bfcbb323fe6",
+      "residual": {
+        "bits": 4,
+        "effective_levels": 15,
+        "format": "q4",
+        "padding": 0,
+        "payload": 15237120,
+        "scales": 3809280
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 281991168,
+      "status": "pending"
+    },
+    {
+      "arm": "P2",
+      "config": "45b9a884f6384ab4d1dee4e44fb9d742248669fdeaabd30d0050ce587c351414",
+      "residual": {
+        "bits": 2,
+        "effective_levels": 3,
+        "format": "q2",
+        "padding": 0,
+        "payload": 7618560,
+        "scales": 3809280
+      },
+      "seed": 4203,
+      "slot_tensor_bytes_lower_bound": 274372608,
+      "status": "pending"
+    }
+  ],
+  "protocol": {
+    "base": "94cff2d1627d32c3d024682adfe67ed45f74f505",
+    "batch": 32,
+    "blind": "sealed",
+    "carry_at_conversion": "zero",
+    "categories": [
+      3,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "correction_rounding": "nearest even",
+    "decision": "Exploratory. No equivalence margin. Keep repeated observations paired. Report incomplete seeds separately.",
+    "first": 257,
+    "forward": "direct Q4",
+    "gate": "Smoke D and F first, then all formats. Independent allocation and measured end-to-end round time required before expansion.",
+    "group": 32,
+    "last": 272,
+    "lr": 0.0001375,
+    "matched": [
+      "parent",
+      "conversion",
+      "seed",
+      "data_order",
+      "masks",
+      "update_boundaries",
+      "probe_ids",
+      "horizon",
+      "device",
+      "timing",
+      "optimizer",
+      "rounding_stream"
+    ],
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "epsilon": 1e-08,
+      "gradients": "fp32",
+      "moments": "fp32",
+      "name": "fused AdamW",
+      "norm_clip": 1.0,
+      "weight_decay": 0.1
+    },
+    "order": [
+      "D",
+      "F",
+      "H",
+      "P8",
+      "P4",
+      "P2"
+    ],
+    "parent_round": 256,
+    "primary": "per-seed paired difference in mean fresh whole-answer fraction over 16 rounds, then equal seed weights",
+    "question": "How much fresh exact accuracy and retention does persistent correction buy per byte?",
+    "round_examples": 2048,
+    "rounding": "stochastic after conversion",
+    "scale": "fp32 absmax",
+    "schedule": "quarter",
+    "seeds": [
+      4201,
+      4202,
+      4203
+    ],
+    "stage": "continuation",
+    "study": "post-update rounding feedback",
+    "treatment": [
+      "residual"
+    ],
+    "version": "sss-residual-1"
+  },
+  "resources": {
+    "expanded_parameter_bytes": 121931776,
+    "gpu_peak_bytes": null,
+    "gpu_seconds": null,
+    "gradient_bytes": 121931776,
+    "headroom": "Unknown until isolated measurement including checkpoint and evaluation. Excludes logs, metadata, buffer, RNG, transient staging and filesystem overhead.",
+    "matrix_elements": 30474240,
+    "moment_bytes": 243863552,
+    "parameters": 30482944,
+    "presentations": 589824,
+    "rounds": 288,
+    "seconds_per_round": null,
+    "two_slots_lower_bound_bytes": 10951630848,
+    "updates": 18432,
+    "weights_and_dense_bytes": 19081216
+  },
+  "submitted": false
+}
