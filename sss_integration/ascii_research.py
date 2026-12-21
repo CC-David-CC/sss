@@ -11,13 +11,13 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from sss.suites.ascii_school import interventions as study
 from sss.records import canonical, digest
+from sss.suites.ascii_school import interventions as study
 from sss.suites.ascii_school.school import stream, verify
 from sss_integration.ascii_school_cuda import (
-    Host,
     DENSE_SHAPES,
     PROFILES,
+    Host,
     batches,
     identity,
     load_checkpoint,
@@ -82,11 +82,11 @@ def decode(net):
 def familiar_panel(first, lessons, width=8):
     """A fixed sample of examples actually consumed in the initial round."""
     by_skill = {}
-    for identity in first:
-        lesson = lessons[identity]
-        if digest(lesson) != identity:
+    for lesson_key in first:
+        lesson = lessons[lesson_key]
+        if digest(lesson) != lesson_key:
             raise ValueError("Practice row changed")
-        by_skill.setdefault(lesson["skill_id"], []).append(identity)
+        by_skill.setdefault(lesson["skill_id"], []).append(lesson_key)
     if (
         len(set(first)) != len(first)
         or len(by_skill) != 21
@@ -179,6 +179,9 @@ def run(args):
     if carry is not None:
         contract = carry.bind(h, guard.policy_id)
     pointer = root / "head.json"
+    previous = getattr(args, "resume_shards", None)
+    if previous is not None and (args.profile == "small" or not pointer.is_file()):
+        raise ValueError("Explicit shard locations require a committed MoE run")
     if (mode or update) and not pointer.exists() and carry is None:
         raise ValueError("Prepare a separate research fork first")
     if carry is not None:
@@ -236,7 +239,8 @@ def run(args):
             manifest = root / (slot + ".json")
             if digest(json.loads(manifest.read_bytes())) != head["manifest"]:
                 raise ValueError("Checkpoint manifest mismatch")
-            state = inspect(manifest, args.scratch, args.moments, resume=True)
+            net0, net1, adam = previous or (root, args.scratch, args.moments)
+            state = inspect(manifest, net1, adam, resume=True, net0=net0)
         meta = state["meta"]
         if digest(meta) != head["digest"] or meta["contract"] != contract:
             raise ValueError("Wrong continuation")
@@ -497,6 +501,13 @@ if __name__ == "__main__":
     p.add_argument("--update-study", choices=study.UPDATES)
     p.add_argument("--scratch", type=Path)
     p.add_argument("--moments", type=Path)
+    p.add_argument(
+        "--resume-shards",
+        type=Path,
+        nargs=3,
+        metavar=("NET0", "NET1", "ADAM"),
+        help="Read previous MoE shards from these directories. Saves use the normal output directories.",
+    )
     args = p.parse_args()
     if args.profile != "small":
         if not args.scratch or not args.moments:

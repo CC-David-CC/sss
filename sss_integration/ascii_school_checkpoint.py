@@ -11,7 +11,7 @@ from sss.records import canonical, file_sha256
 from sss_integration.ascii_school_cuda import PROFILES, Model, identity
 
 
-def inspect(manifest, scratch=None, moments=None, *, resume=False):
+def inspect(manifest, scratch=None, moments=None, *, resume=False, net0=None):
     manifest = Path(manifest)
     meta = json.loads(manifest.read_bytes())
     profile = meta["spec"]["profile"]
@@ -39,7 +39,7 @@ def inspect(manifest, scratch=None, moments=None, *, resume=False):
             raise ValueError("Research state mismatch")
         return packet
 
-    tensors = load("net0", None)["weights"]
+    tensors = load("net0", net0)["weights"]
     rest = load("net1", scratch)["weights"]
     if set(tensors) & set(rest):
         raise ValueError("Duplicate tensor")

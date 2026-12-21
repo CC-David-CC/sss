@@ -1,14 +1,14 @@
 """Exercise full AdamW continuation without full-size MoE allocations."""
 
-from pathlib import Path
 import json
 import tempfile
-from types import SimpleNamespace as NS
 import unittest
+from pathlib import Path
+from types import SimpleNamespace as NS
 from unittest.mock import patch
-import torch
-from sss_integration.ascii_school_cuda import Host, PROFILES, Model, identity, make_opt
+
 from sss_integration.ascii_school_checkpoint import inspect
+from sss_integration.ascii_school_cuda import PROFILES, Host, Model, identity, make_opt
 
 
 class Shards(unittest.TestCase):
@@ -19,7 +19,7 @@ class Shards(unittest.TestCase):
             h = Host.__new__(Host)
             h.round = 128
             h.step = 1
-            h.spec = dict(profile="fixture", shape=shape)
+            h.spec = {"profile": "fixture", "shape": shape}
             h.school = NS(tree=NS(identity="tree"))
             h.args = NS(
                 run=root,
@@ -36,8 +36,13 @@ class Shards(unittest.TestCase):
                 opt.step()
 
             step(h.net, h.opt)
-            h.last = dict(candidate_sha256=identity(h.net))
-            meta = dict(round=128, step=1, candidate=h.last, cursors={"ascii.count": 9})
+            h.last = {"candidate_sha256": identity(h.net)}
+            meta = {
+                "round": 128,
+                "step": 1,
+                "candidate": h.last,
+                "cursors": {"ascii.count": 9},
+            }
             with patch(
                 "sss_integration.ascii_school_cuda.shutil.disk_usage",
                 return_value=NS(free=100 << 30),
@@ -46,6 +51,30 @@ class Shards(unittest.TestCase):
             path = root / "round128.json"
             state = inspect(path, h.args.scratch, h.args.moments, resume=True)
             self.assertEqual(state["meta"], meta)
+            import shutil
+
+            previous = [root / f"sealed-{k}" for k in ("net0", "net1", "adam")]
+            for k, src, dst in zip(
+                ("net0", "net1", "adam"),
+                (root, h.args.scratch, h.args.moments),
+                previous,
+                strict=True,
+            ):
+                dst.mkdir()
+                name = f"round128-{k}.pt"
+                shutil.copyfile(src / name, dst / name)
+                (dst / name).chmod(0o400)
+            state = inspect(
+                path, previous[1], previous[2], resume=True, net0=previous[0]
+            )
+            self.assertEqual(state["meta"], meta)
+            with self.assertRaises(FileNotFoundError):
+                inspect(path, previous[1], previous[2], resume=True, net0=previous[1])
+            invalid = root / "wrong"
+            invalid.mkdir()
+            (invalid / "round128-net0.pt").write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "Incorrect checksum for net0"):
+                inspect(path, previous[1], previous[2], resume=True, net0=invalid)
             fresh = Model(*shape)
             opt = make_opt(fresh, 0.001)
             fresh.load_state_dict(state["weights"])

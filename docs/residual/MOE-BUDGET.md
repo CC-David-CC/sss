@@ -31,3 +31,11 @@ The December 21 preflight recorded 65,588,568,064 free bytes on fast storage, 13
 Margin is the smallest surplus on any of the three filesystems after both generations and reserves. These optimistic figures omit logs, unrelated writes, archive staging and runtime safeguards. They are insufficient for launch approval. The dense job has its own larger storage guard. No live storage layout or threshold was changed. For the baseline, prioritize a verified remote predecessor and test restore before relying on local space for just one generation.
 
 Run `python -BS -m tools.residual.moe_storage 65588568064 13237542912 15886508032` and `python -BS -m unittest tools.residual.test_moe_storage`. F, S and R mean fast, scratch and root, ordered net0, net1, Adam for each generation.
+
+## Separate read and write placement
+
+The research runner accepts `--resume-shards NET0 NET1 ADAM` on a committed MoE run. Each argument is a directory containing that previous shard with its original name. Keep the original round manifest and head in the run directory. The reader checks each file against the digest in that manifest and validates model identity, optimizer coverage, round and research metadata. Subsequent saves still use the run, scratch and moments directories respectively. Omitting the new option preserves default paths. No files move automatically.
+
+A small CPU MoE fixture saved an AdamW step, copied three shards to separate read-only files, reloaded the network and optimizer and matched the uninterrupted model identity after another update. It also rejected a missing or damaged first shard. Reproduce with `python -B -m unittest sss_integration.test_ascii_shards tools.residual.test_moe_storage`. This tests the checkpoint reader. No full-size GPU resume was performed here.
+
+With observed free bytes 66853265408, 13237542912 and 15885217792 on fast, scratch and root, respectively, a 2.90B previous generation staged as SRF and its successor written FFF leave 8,570,539,776, 7,369,264,896 and 10,016,419,840 bytes free, including the 6 GiB reserves. The tightest surplus is 0.863 GiB. This excludes any additional local originals during staging. Only use a verified independent archive for staging and check actual free space before starting. The largest profile still lacks a two-generation fit.
