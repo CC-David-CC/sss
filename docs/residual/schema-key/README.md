@@ -104,3 +104,11 @@ Event checkpoint `376faf4b8388d2f93381dad20cf2a45a44d55b1995d3761e8c8a4c455b94e9
 Seed 4202, selected for a collapse. CPU teacher-forced replay matched the official zero hits for both Weather and paired tools. In 31 Weather items and every paired item the first disagreement was a quote versus ASCII s. Key-only and opening policies recovered zero. Enforcing the envelope recovered 30/32 Weather and 32/32 paired items. The box task scored 8/32 on CPU versus 9/32 officially, so the CPU rescue of 24 box items cannot be attributed to the official run. These repeated formatting errors share a pattern. The diagnostic changes neither official scores nor promotion eligibility. No tools executed.
 
 Event checkpoint `67d585895665cbb5f191bb4d9561ce926bb05fd9d63c48f3bc728184e0c0744b`, round 2048 seed 4202 archive manifest `aa2a7147d72f18dfd9e50c13049aae39a82b89715a441cb81b2c0c9f43e6fa4d`.
+
+## Round 2050 selected continuation failure
+
+Seed 4201, teacher-forced CPU replay. All 32 paired calls missed exactly one supervised token, position 49 of span one. The target was CALL and the prediction was END_TURN. All three formatting interventions recovered zero. Weather and box stayed 32/32. All raw counts agreed with the official evaluation. The remaining tokens match given the correct prefix, which cannot establish successful autonomous continuation. These 32 misses share one decision and do not represent 32 independent failure mechanisms.
+
+Next contrast for a training fork — keep examples and token budget matched, compare ordinary supervision with extra weight on continuation boundaries, and check both premature stopping on paired calls and extra calls on single-call items. Never provide the expected number of calls to the decoder. Evaluate both fresh generalization and the rate of newly stable items.
+
+Event checkpoint `9bc7ae0e475243c7687b19e6d07a1e4678e1566948230b3649265717f4b80189`, round 2112 seed 4201 archive manifest `9a89d9b48ee87d4a03ce6d07a0c6ec5c320768201a41343d2d02c09aa0aece95`.
