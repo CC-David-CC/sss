@@ -1,0 +1,96 @@
+{
+  "study": "q1-lift-v1",
+  "training_steps": 0,
+  "order": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "runs": [
+    {
+      "seed": 4201,
+      "checkpoint": "b7b66c2d78761a2a48ee7c723c36f801e7757f401134c6c2894ab42d4ebb374c",
+      "matrix_weights": 30474240,
+      "conversions": {
+        "2": {
+          "changed": 0,
+          "zeros": 0,
+          "max_absolute_error": 0,
+          "code_bytes": 7618560,
+          "scale_bytes": 3809280
+        },
+        "3": {
+          "changed": 2472160,
+          "zeros": 0,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "code_bytes": 11427840,
+          "scale_bytes": 3809280
+        },
+        "4": {
+          "changed": 1844768,
+          "zeros": 0,
+          "max_absolute_error": 7.450580596923828e-09,
+          "code_bytes": 15237120,
+          "scale_bytes": 3809280
+        }
+      }
+    },
+    {
+      "seed": 4202,
+      "checkpoint": "f433ee5313173d6ccb4517ac8ac18c93801d4639941a19acb718b8a9b8af7734",
+      "matrix_weights": 30474240,
+      "conversions": {
+        "2": {
+          "changed": 0,
+          "zeros": 0,
+          "max_absolute_error": 0,
+          "code_bytes": 7618560,
+          "scale_bytes": 3809280
+        },
+        "3": {
+          "changed": 2460064,
+          "zeros": 0,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "code_bytes": 11427840,
+          "scale_bytes": 3809280
+        },
+        "4": {
+          "changed": 1834656,
+          "zeros": 0,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "code_bytes": 15237120,
+          "scale_bytes": 3809280
+        }
+      }
+    },
+    {
+      "seed": 4203,
+      "checkpoint": "ca0c00c1d081cc2e19a982fabcb8fb4c9752e74fb540ecff1086cc0c4f83e6e9",
+      "matrix_weights": 30474240,
+      "conversions": {
+        "2": {
+          "changed": 0,
+          "zeros": 0,
+          "max_absolute_error": 0,
+          "code_bytes": 7618560,
+          "scale_bytes": 3809280
+        },
+        "3": {
+          "changed": 2478656,
+          "zeros": 0,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "code_bytes": 11427840,
+          "scale_bytes": 3809280
+        },
+        "4": {
+          "changed": 1839168,
+          "zeros": 0,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "code_bytes": 15237120,
+          "scale_bytes": 3809280
+        }
+      }
+    }
+  ]
+}

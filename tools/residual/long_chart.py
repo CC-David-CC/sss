@@ -1,8 +1,12 @@
 """Build a separate GitHub-readable scorecard using public SSS aggregates only."""
 
+import argparse
+import json
+import tempfile
 from pathlib import Path
-import argparse, json, tempfile
 from xml.sax.saxutils import escape
+
+from sss.records import file_sha256
 from sss.signed import VERSION
 from sss.suites.ascii_school.long_scores import (
     DOCS,
@@ -17,9 +21,8 @@ from sss.suites.ascii_school.long_scores import (
     Evidence,
     measure,
 )
-from sss.suites.ascii_school.results_matrix import write
 from sss.suites.ascii_school.residual_report import require
-from sss.records import file_sha256
+from sss.suites.ascii_school.results_matrix import write
 
 INK = "#102b41"
 SLATE = "#425d70"
@@ -107,7 +110,7 @@ def learning(z, out):
         c.text(left - 39, 163, ["Frozen questions", "Fresh questions"][j], 21, INK, 700)
         c.text(left + 411, 162, f"{n} per seed", 15, SLATE, 400, "end")
 
-        def x(i):
+        def x(i, left=left):
             return left + 407 * (i - 128) / 384
 
         def y(v):
@@ -251,6 +254,62 @@ def heat(z, out, skills):
     write(out / (filename + ".csv"), rows)
 
 
+def precision(z, out):
+    """Three separate protocols. Never use them as a paired precision effect."""
+    c = Chart(
+        1090,
+        641,
+        "When did low precision enter the experiment?",
+        "Frozen answers across three seeds. The studies use different histories, practice schedules and learning rates.",
+    )
+    arms = [
+        ("Trained from scratch", "Q4 sums  ·  round 256", z.learn, 256, "-sum4"),
+        ("Converted for evaluation", "Fixed weights  ·  round 256", z.width, 256, ""),
+        ("Switched after round 256", "Q4 sums  ·  round 272", z.forks, 272, "-sum4"),
+    ]
+    rows = []
+    for j, (name, desc, data, end, suffix) in enumerate(arms):
+        cx = 223 + 335 * j
+        c.text(cx, 160, name, 19, INK, 700, "middle")
+        c.text(cx, 186, desc, 15, SLATE, 400, "middle")
+        for i in range(1, 9):
+            y = 208 + (i - 1) * 47
+            if not j:
+                c.text(31, y + 23, f"Q{i}", 18, INK, 700)
+            r = measure(data, f"q{i}" + suffix, end, end, 675, "frozen")
+            rows.append(dict(study=name, **r))
+            v = r["normalized"]
+            if v is None:
+                c.rect(cx - 145, y, 290, 35, "#eef2f5", 6)
+                c.text(cx, y + 23, f"{r['seeds']}/3 seeds", 15, SLATE, 600, "middle")
+            else:
+                c.rect(cx - 145, y, 290, 35, "#f4f7f9", 6)
+                c.rect(cx - 1, y + 3, 2, 29, "#8395a4")
+                width = 1.38 * abs(v)
+                c.rect(
+                    cx - width if v < 0 else cx,
+                    y + 8,
+                    width,
+                    19,
+                    GREEN if v > 0 else "#b0481f",
+                    2,
+                )
+                c.text(
+                    cx + (86 if v < 0 else -86), y + 23, fmt(v), 16, INK, 700, "middle"
+                )
+        for n in [-100, 0, 100]:
+            c.text(cx + 1.38 * n, 599, fmt(n, 0), 14, SLATE, 600, "middle")
+    c.text(
+        33,
+        627,
+        "Each bar covers 2,025 assessments. Gray cells give the seed count where a comparison is incomplete.",
+        16,
+        SLATE,
+    )
+    c.save(out / "precision.svg")
+    write(out / "precision.csv", rows)
+
+
 def net(r):
     return fmt(r["normalized"])
 
@@ -273,9 +332,14 @@ def detail(dataset, modes, end):
     rows = []
     for m in modes:
         a, b = [measure(dataset, m, end, end, n, p) for p, n in PANELS.items()]
-        pair = lambda s: (
-            "—" if a[f"seed_{s}"] is None else f"{a[f'seed_{s}']} / {b[f'seed_{s}']}"
-        )
+
+        def pair(s, a=a, b=b):
+            return (
+                "—"
+                if a[f"seed_{s}"] is None
+                else f"{a[f'seed_{s}']} / {b[f'seed_{s}']}"
+            )
+
         rows.append(
             [
                 NAMES.get(m, m),
@@ -349,7 +413,7 @@ def markdown(z):
     rows = []
     for mode in NAMES:
 
-        def cell(i):
+        def cell(i, mode=mode):
             a, b = [measure(z.learn, mode, i, i, n, p) for p, n in PANELS.items()]
             return f"{net(a)} / {net(b)}" if a["seeds"] == 3 else f"— ({a['seeds']}/3)"
 
@@ -388,7 +452,7 @@ def markdown(z):
     skill = []
     for m, label in LABELS.items():
 
-        def cell2(t):
+        def cell2(t, m=m):
             f = measure(z.skills, m, t - 31, t, 35 if m == "needle" else 32, "frozen")
             b = measure(z.skills, m, t - 31, t, 8, "fresh")
             return f"{net(f)} / {net(b)}"
@@ -520,9 +584,17 @@ These models inherited 256 rounds of learning, then trained for 16 more. Totals 
 
 </details>
 
-## Changing precision during evaluation
+## Q1 through Q8 by training history
 
-Here the original adaptive models already trained through round 256. The same three checkpoints are read at different precisions. The table covers frozen questions only. Q2 after conversion and Q2 from scratch answer different questions about the training process.
+[Next test, Q1 → Q2 → Q3 → Q4](../PRECISION-LADDER.md). On all three Q1 parents the first conversion preserved every decoded matrix weight. Training through the stages is pending.
+
+![Signed frozen scores from scratch, conversion only and late switching](precision.svg)
+
+[Precision totals and coverage](precision.csv). At Q2, the models trained from scratch scored 9/2,025. Converting trained weights yielded 657/2,025. Switching the trained models to Q2 and continuing for 16 rounds yielded 1,191/2,025. Each answers a different question. Prior training, learning rate, practice selection and rounding all matter when interpreting these columns.
+
+### Changing precision during evaluation
+
+Here the original adaptive models already trained through round 256. The same three checkpoints are read at different precisions. The table covers frozen questions only.
 
 {table(["Weights", "4201", "4202", "4203", "Right / total", "Wrong", "Net", "Score"], grid)}
 
@@ -566,14 +638,15 @@ def build(out):
         learning(z, target)
         heat(z, target, True)
         heat(z, target, False)
+        precision(z, target)
         write(target / "matrix.csv", z.matrix())
         write(target / "transitions.csv", z.movement())
         (target / "README.md").write_text(markdown(z))
-        manifest = dict(
-            scoring=VERSION,
-            inputs=z.files,
-            outputs={p.name: file_sha256(p) for p in sorted(target.iterdir())},
-        )
+        manifest = {
+            "scoring": VERSION,
+            "inputs": z.files,
+            "outputs": {p.name: file_sha256(p) for p in sorted(target.iterdir())},
+        }
         (target / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n"
         )

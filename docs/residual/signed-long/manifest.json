@@ -30,6 +30,7 @@
     "residual/long-inputs/q2-sum4-4203-256.json": "7c5176c3fc3998d5dc06781ffcd87bbbec6636887ed5021a4032ef76b398350c",
     "residual/long-inputs/q3-bf16-4201-256.json": "47f0da662317e23020787be00b5c0cf8587450ae07223323c59e26ed8520f9fb",
     "residual/long-inputs/q3-bf16-4202-128.json": "368c6eb2849a4da5bc15aec019225ad4b370d58acb63d9f32bc2611be214ccf8",
+    "residual/long-inputs/q3-bf16-4202-256.json": "0d4199c2464fdae0321c7b4b7117ff822530eaf79560cb172961f9f0c500b860",
     "residual/long-inputs/q3-bf16-4203-128.json": "91b66785b36d1c71adb86873d89c01ec747bb113255431c638802c73848b833e",
     "residual/long-inputs/q3-fp32-4201-256.json": "fd24d8ea98095cad545025cf1c477fe9bc0370d4c077e40ee15b15d48b63618c",
     "residual/long-inputs/q3-fp32-4202-128.json": "3d50917c2666c1ff0a78910a0992657c592cccb03a5bf7e677975cdbf7a8a37a",
@@ -42,15 +43,18 @@
     "residual/long-inputs/q3-sum8-4203-128.json": "39abd78c4245bb577f06377784241524666df1ff564fe1489a29a539d63caaf4",
     "residual/long-inputs/q4-sum4-4201-256.json": "adb4362034475bebba3ed97c7e458aebdbb46ff9df32a1a624c349b0225b2f78",
     "residual/long-inputs/q4-sum4-4202-256.json": "d58c9aa936c49d1e4ff4849b2779101a1118c478332fc61a0f88b7a8b3959137",
-    "residual/long-inputs/q4-sum4-4203-128.json": "75e7a508c8c96a08de323c55e97bebacf9a38023f39892f7df83d65520519b6a"
+    "residual/long-inputs/q4-sum4-4203-128.json": "75e7a508c8c96a08de323c55e97bebacf9a38023f39892f7df83d65520519b6a",
+    "residual/long-inputs/q4-sum4-4203-256.json": "be526788a5009e58bf487d278aa679d1fe06b44e1a8c8f417d1757c2190e81f7"
   },
   "outputs": {
-    "README.md": "8a5ae7c550c8158b52f81a491c62382d50c27b2b021394d2bb32f270c54c343c",
+    "README.md": "ce522756b1e04e88fd640ce345cfdc683597f8d9ff0845863114772bb4af4214",
     "learning.csv": "586ad2178bb791c8bb21fdd6f7312c66657887f736b18fb18d1d8cd233f90e39",
     "learning.svg": "2d0a1e4840059f17a7360168d48a53c885f16161105063ad7ae04c66449f224a",
-    "matrix.csv": "8f60d0ac1cbae240b2a7e9e7dc86e43373f7a143c70f73141a1543e22b54a311",
-    "methods.csv": "71514bb45c86ddc78f5529304061a813db157963b7bcccdc0fd978e58a18e32c",
-    "methods.svg": "31e569f578340d83a3840f921132652e3f91cc930498da660dad2a304b220378",
+    "matrix.csv": "793d99e85ba888af9546e20d139d7910751fbc6503209fa9c735f5102ebb2a7b",
+    "methods.csv": "7e5f5a4bb54299af0ef78022fda16a8ff5f93895fdac0b333785d2ff5b0837e9",
+    "methods.svg": "b84ac80f4fa2f1696dbcf879fbf212b46a0a4f877496816609d18580c1b2186f",
+    "precision.csv": "1ffa44914f7cbfc57dddb6659926a1927a3f00a47822534fe348bd3a84634d81",
+    "precision.svg": "9ea0de6db8a0a8c6a728492f6d59a56f2a70576f190bcdbca89b38b863d839c5",
     "skills.csv": "466bf29bfa062f870988468f05c1b530d9638996ed419e6ce5377ded1f7da44e",
     "skills.svg": "40ffe4d363636e48f20db34b9fbf3b2a6feacd36a451115fbc4e126aa8aa153d",
     "transitions.csv": "1745fdd967f1009c65bcb0c3467ca5c997c0b27b25447a953588cacdf28f2326"

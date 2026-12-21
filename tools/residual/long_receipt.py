@@ -7,6 +7,7 @@ from pathlib import Path
 from sss.records import file_sha256
 from sss.suites.ascii_school import stability
 from sss.suites.ascii_school.residual_report import require
+
 from .scratch_receipt import GROUPS, PIN, REFERENCE, SEEDS, baseline, replay, torch
 
 FIELDS = ("round", "tokens", "exact", "fresh", "gained", "lost", "retained")
@@ -27,14 +28,14 @@ def export(source, reference, bank, mode, seed, horizon, out):
             "Wrong skill totals",
         )
         public.append([x[k] for k in FIELDS])
-    packet = dict(
-        horizon=horizon,
-        proof=proof,
-        bank=PIN,
-        uniform=REFERENCE,
-        columns=FIELDS,
-        observations=public,
-    )
+    packet = {
+        "horizon": horizon,
+        "proof": proof,
+        "bank": PIN,
+        "uniform": REFERENCE,
+        "columns": FIELDS,
+        "observations": public,
+    }
     pending = out.with_suffix(".pending")
     with pending.open("x") as f:
         json.dump(packet, f, separators=(",", ":"))

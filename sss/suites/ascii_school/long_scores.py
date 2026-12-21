@@ -1,14 +1,15 @@
 """Read verified training aggregates. Never score an absent run as a wrong answer."""
 
-from pathlib import Path
 import csv
+from pathlib import Path
 
-from sss.signed import performance
 from sss.records import file_sha256
+from sss.signed import performance
+
 from . import SKILLS
 from .dense_windows import windows
 from .residual_report import HASH, read, require
-from .scratch_windows import SEEDS, Q4
+from .scratch_windows import Q4, SEEDS
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
 MAIN = "adaptive"
@@ -110,7 +111,7 @@ def measure(data, mode, start, end, size, panel):
 
 
 def counts(x):
-    return dict(frozen=int(x["exact"]), fresh=int(x["fresh"]))
+    return {"frozen": int(x["exact"]), "fresh": int(x["fresh"])}
 
 
 def add(d, key, x):
@@ -122,6 +123,7 @@ def add(d, key, x):
 def verified_packets(folder, reference, series):
     seen = set()
     starts = {}
+    contracts = {}
     for path in sorted(folder.glob("*.json")):
         doc = read(path)
         proof = doc["proof"]
@@ -173,6 +175,10 @@ def verified_packets(folder, reference, series):
             == proof["packed_initial"],
             "Different initial packing",
         )
+        require(
+            contracts.setdefault((m, s), proof["contract"]) == proof["contract"],
+            "Conflicting restart contract",
+        )
         prior = None
         for j, (r, t, f, n, g, l, k) in enumerate(doc["observations"], 1):
             require(
@@ -183,11 +189,19 @@ def verified_packets(folder, reference, series):
                 and (prior is None or prior == l + k),
                 "Invalid practice or transition",
             )
-            add(
-                series,
-                (m, s, r),
-                dict(frozen=f, fresh=n, tokens=t, gained=g, lost=l, retained=k),
-            )
+            key = (m, s, r)
+            obs = {
+                "frozen": f,
+                "fresh": n,
+                "tokens": t,
+                "gained": g,
+                "lost": l,
+                "retained": k,
+            }
+            if key in series:
+                require(series[key] == obs, "Conflicting earlier round")
+            else:
+                add(series, key, obs)
             prior = f
 
 
@@ -240,9 +254,10 @@ class Evidence:
                     add(
                         self.skills,
                         (row["skill"], int(row["seed"]), int(row["round"])),
-                        dict(
-                            frozen=int(row["correct"]), fresh=int(row["fresh_correct"])
-                        ),
+                        {
+                            "frozen": int(row["correct"]),
+                            "fresh": int(row["fresh_correct"]),
+                        },
                     )
             else:
                 self.recorded(path / "skills.csv")
@@ -280,7 +295,7 @@ class Evidence:
             )
             key = m, s, i
             require(key not in self.formats, "Repeated conversion")
-            self.formats[key] = dict(frozen=f)
+            self.formats[key] = {"frozen": f}
         require(
             len(self.formats) == len(FORMATS) * 3 * 256,
             "Missing converted measurements",
@@ -342,7 +357,7 @@ class Evidence:
                 - int(row["lost"]),
                 "Bad continuation conversion",
             )
-            self.later[k] = dict(frozen=f)
+            self.later[k] = {"frozen": f}
         require(len(self.later) == 2 * 6 * 3 * 16, "Missing continuation conversion")
 
     def movement(self):

@@ -11,8 +11,8 @@ from sss.records import file_sha256
 from sss.suites.ascii_school.long_scores import (
     DOCS,
     MAIN,
-    SEEDS,
     NAMES,
+    SEEDS,
     Evidence,
     measure,
 )
@@ -102,13 +102,32 @@ class LongScores(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid practice or transition"):
                 Evidence(p.parent)
 
+    def test_verified_prefix(self):
+        doc = json.loads(next(INPUTS.glob("q1-sum4-4201-256.json")).read_bytes())
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "q1-sum4-4201-256.json").write_text(json.dumps(doc))
+            doc["observations"] = doc["observations"][:128]
+            doc["horizon"] = 128
+            doc["proof"]["checkpoint"] = "1" * 64
+            p = root / "q1-sum4-4201-128.json"
+            p.write_text(json.dumps(doc))
+            self.assertEqual(
+                Evidence(root).learn["q1-sum4", 4201, 128],
+                self.z.learn["q1-sum4", 4201, 128],
+            )
+            doc["observations"][-1][3] += 1
+            p.write_text(json.dumps(doc))
+            with self.assertRaisesRegex(ValueError, "Conflicting earlier round"):
+                Evidence(root)
+
     def test_public_export(self):
         with tempfile.TemporaryDirectory() as d:
             report = Path(d) / "new"
             build(report)
             with self.assertRaises(ValueError):
                 build(report)
-            for file in ("methods", "learning", "skills"):
+            for file in ("methods", "learning", "skills", "precision"):
                 svg = ET.parse(report / (file + ".svg"))
                 self.assertIsNotNone(svg.find("{*}title"))
                 self.assertNotIn(
@@ -117,7 +136,7 @@ class LongScores(unittest.TestCase):
             with (report / "matrix.csv").open() as f:
                 rows = list(csv.DictReader(f))
             self.assertEqual(
-                len(set((r["study"], r["mode"], r["panel"], r["last"]) for r in rows)),
+                len({(r["study"], r["mode"], r["panel"], r["last"]) for r in rows}),
                 len(rows),
             )
             for r in rows:

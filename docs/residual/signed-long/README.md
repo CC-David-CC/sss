@@ -12,7 +12,7 @@ Each correct whole answer earns one point. Each wrong answer costs one. **Net** 
 
 ![Training methods at matched checkpoints, frozen on the left and fresh on the right](methods.svg)
 
-Each cell in the table reads **frozen / fresh**. Charts round to whole points except close to zero and the two extremes. The number beside a dash gives the count of verified seeds in this snapshot. All 36 runs across the 12 methods above have verified histories to round 128. At round 256 the coverage is 29/36. The four additional Q5–Q8 rows identify gaps in long training. Inference conversions for these widths appear separately below.
+Each cell in the table reads **frozen / fresh**. Charts round to whole points except close to zero and the two extremes. The number beside a dash gives the count of verified seeds in this snapshot. All 36 runs across the 12 methods above have verified histories to round 128. At round 256 the coverage is 31/36. The four additional Q5–Q8 rows identify gaps in long training. Inference conversions for these widths appear separately below.
 
 | Training | 128 | 192 | 256 | 320 | 384 | 448 | 512 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,9 +25,9 @@ Each cell in the table reads **frozen / fresh**. Charts round to whole points ex
 | Q2 / Q4 sums | -98.22 / -99.60 | -99.11 / -98.41 | -99.11 / -99.21 | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | Q3 / Q4 sums | -83.80 / -84.92 | — (2/3) | — (2/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | Q3 / Q8 sums | -85.19 / -85.32 | — (2/3) | — (2/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
-| Q3 / BF16 sums | -85.09 / -87.30 | — (1/3) | — (1/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
+| Q3 / BF16 sums | -85.09 / -87.30 | — (2/3) | — (2/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | Q3 / FP32 sums | -84.00 / -81.35 | — (1/3) | — (1/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
-| Q4 / Q4 sums | -14.57 / -18.65 | — (2/3) | — (2/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
+| Q4 / Q4 sums | -14.57 / -18.65 | -5.28 / -3.57 | -0.74 / +0.79 | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | q5-sum4 | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | q6-sum4 | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
 | q7-sum4 | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) | — (0/3) |
@@ -41,13 +41,13 @@ This grid counts 16 methods × 3 seeds at each of the seven displayed rounds. A 
 | Round | Seed runs | Gaps | Frozen scored | Frozen missing | Fresh scored | Fresh missing |
 |---|---:|---:|---:|---:|---:|---:|
 | 128 | 36 | 12 | 24,300 | 8,100 | 6,048 | 2,016 |
-| 192 | 29 | 19 | 19,575 | 12,825 | 4,872 | 3,192 |
-| 256 | 29 | 19 | 19,575 | 12,825 | 4,872 | 3,192 |
+| 192 | 31 | 17 | 20,925 | 11,475 | 5,208 | 2,856 |
+| 256 | 31 | 17 | 20,925 | 11,475 | 5,208 | 2,856 |
 | 320 | 3 | 45 | 2,025 | 30,375 | 504 | 7,560 |
 | 384 | 3 | 45 | 2,025 | 30,375 | 504 | 7,560 |
 | 448 | 3 | 45 | 2,025 | 30,375 | 504 | 7,560 |
 | 512 | 3 | 45 | 2,025 | 30,375 | 504 | 7,560 |
-| Total | 106 | 230 | 71,550 | 155,250 | 17,808 | 38,640 |
+| Total | 110 | 226 | 74,250 | 152,550 | 18,480 | 37,968 |
 
 </details>
 
@@ -143,9 +143,9 @@ The three seed columns below show the numbers correct on **frozen / fresh**. Tot
 | Q2 / Q4 sums | 4 / 1 | 4 / 1 | 1 / 0 | 3/3 | 9/2,025 | -2007 | -99.11 | 2/504 | -500 | -99.21 |
 | Q3 / Q4 sums | 91 / 21 | 61 / 11 | — | 2/3 | 152/1,350 | -1046 | — | 32/336 | -272 | — |
 | Q3 / Q8 sums | 72 / 14 | 55 / 9 | — | 2/3 | 127/1,350 | -1096 | — | 23/336 | -290 | — |
-| Q3 / BF16 sums | 61 / 14 | — | — | 1/3 | 61/675 | -553 | — | 14/168 | -140 | — |
+| Q3 / BF16 sums | 61 / 14 | 59 / 16 | — | 2/3 | 120/1,350 | -1110 | — | 30/336 | -276 | — |
 | Q3 / FP32 sums | 65 / 13 | — | — | 1/3 | 65/675 | -545 | — | 13/168 | -142 | — |
-| Q4 / Q4 sums | 321 / 82 | 342 / 84 | — | 2/3 | 663/1,350 | -24 | — | 166/336 | -4 | — |
+| Q4 / Q4 sums | 321 / 82 | 342 / 84 | 342 / 88 | 3/3 | 1,005/2,025 | -15 | -0.74 | 254/504 | +4 | +0.79 |
 | q5-sum4 | — | — | — | 0/3 | — | — | — | — | — | — |
 | q6-sum4 | — | — | — | 0/3 | — | — | — | — | — | — |
 | q7-sum4 | — | — | — | 0/3 | — | — | — | — | — | — |
@@ -158,7 +158,7 @@ The three seed columns below show the numbers correct on **frozen / fresh**. Tot
 | Uniform BF16 | 189/2,025 | 1,097/2,025 | 1,276/2,025 | +26.02 |
 | Q1 / Q4 sums | 147/2,025 | 874/2,025 | 962/2,025 | -4.99 |
 | Q2 / Q4 sums | 19/2,025 | 18/2,025 | 9/2,025 | -99.11 |
-| Q4 / Q4 sums | 185/2,025 | 865/2,025 | 663/1,350 | — |
+| Q4 / Q4 sums | 185/2,025 | 865/2,025 | 1,005/2,025 | -0.74 |
 
 With Q4 gradient sums, Q1 reached 962 correct and Q2 reached 9 out of 2,025 frozen assessments. Q2 stayed near the bottom across all three seeds. These measurements alone cannot distinguish an optimization issue from a limitation of the representation. [Original 16-round results](../../benchmarks/low16/README.md)
 
@@ -208,9 +208,17 @@ These models inherited 256 rounds of learning, then trained for 16 more. Totals 
 
 </details>
 
-## Changing precision during evaluation
+## Q1 through Q8 by training history
 
-Here the original adaptive models already trained through round 256. The same three checkpoints are read at different precisions. The table covers frozen questions only. Q2 after conversion and Q2 from scratch answer different questions about the training process.
+[Next test, Q1 → Q2 → Q3 → Q4](../PRECISION-LADDER.md). On all three Q1 parents the first conversion preserved every decoded matrix weight. Training through the stages is pending.
+
+![Signed frozen scores from scratch, conversion only and late switching](precision.svg)
+
+[Precision totals and coverage](precision.csv). At Q2, the models trained from scratch scored 9/2,025. Converting trained weights yielded 657/2,025. Switching the trained models to Q2 and continuing for 16 rounds yielded 1,191/2,025. Each answers a different question. Prior training, learning rate, practice selection and rounding all matter when interpreting these columns.
+
+### Changing precision during evaluation
+
+Here the original adaptive models already trained through round 256. The same three checkpoints are read at different precisions. The table covers frozen questions only.
 
 | Weights | 4201 | 4202 | 4203 | Right / total | Wrong | Net | Score |
 |---|---:|---:|---:|---:|---:|---:|---:|
