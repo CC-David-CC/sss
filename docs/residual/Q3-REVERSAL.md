@@ -50,3 +50,9 @@ python -B -m tools.residual.q3_compare "$ARCHIVES" "$SEALED_STUDY" new.json \
 ```
 
 The [comparison check](../../tools/residual/q3_compare.py) rejects a changed parent history, incorrect correction count, nonfinite carry, mismatched lesson or probe identities, or a different conversion or first update. Only elapsed observation time is excluded from first-update comparison. A direct replay must also reproduce the model digest and frozen, familiar and fresh hits at every round. Carry may change those later outcomes. Replaying archived records through the checker validates the measurement code only. A new GPU trajectory is needed to demonstrate independent reproduction.
+
+### Timing the paired screen
+
+After the independent comparison succeeds, run `python -BS -m tools.residual.carry_speed COMPARISON.json new.csv LOG_1 [LOG_2 ...]`. The logs must include a separate launch to 273 and a resume to 274 per treatment, followed by a resume to 288 for the full stage. Reconcile each interval against the audited metrics. Report elapsed invocation seconds separately from training seconds. The wall measure includes repeated startup, saving and evaluation, excludes scheduling gaps and has one-second timestamp resolution.
+
+The two-round diagnostic has disproportionate restart overhead. Its denominator and panel count differ from the 16-round parent window. Only the full stage supports the planned 16-round comparison. Compare the fresh mean, frozen losses and total wall time together. A slower trajectory with identical damage can appear to lose fewer answers per minute. Never promote a negative slope for that reason.
