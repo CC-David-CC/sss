@@ -44,3 +44,53 @@ def reposition(row, index):
     item.update(context=row["context"], pair=row["pair"], position=pos + 1)
     verify(item)
     return item
+
+
+def query_pair(left, right, keep, excluded):
+    """Replace a practice value swap by a single query edit, keeping both labels."""
+    require(type(keep) is int and keep in (0, 1), "Invalid table choice")
+    rows = [left, right]
+    a, b = rows[keep], rows[1 - keep]
+    require(
+        a["skill"] == b["skill"] == "needle"
+        and a["pair"] == b["pair"]
+        and a["context"] == b["context"] == 512,
+        "Need a matched practice pair",
+    )
+    before = [verify(r) for r in rows]
+    prompt, answer = map(text, a["items"])
+    other, label = map(text, b["items"])
+    head, *lines, pad, question = prompt.split("\n")
+    hdr, *alt, tail, q = other.split("\n")
+    require(
+        (head, pad, question) == (hdr, tail, q)
+        and len(lines) == len(alt) == 14
+        and answer != label
+        and "MISSING" not in (answer, label),
+        "Wrong variant",
+    )
+    key = question.split()[1][:-1]
+    i = lines.index(key + "=" + answer)
+    (j,) = [p for p, line in enumerate(lines) if line.endswith("=" + label)]
+    near = lines[j][:9]
+    expected = lines.copy()
+    expected[i], expected[j] = key + "=" + label, near + "=" + answer
+    require(
+        abs(i - j) == 1
+        and expected == alt
+        and sum(x != y for x, y in zip(key, near, strict=True)) == 1,
+        "Unmatched swap",
+    )
+    changed = prompt.removesuffix(question) + question.replace(key, near)
+    new = one("needle", changed, label)
+    new.update(context=512, pair=a["pair"], position=j + 1)
+    rows[1 - keep] = new
+    for r, (ids, mask) in zip(rows, before, strict=True):
+        x, m = verify(r)
+        require(
+            r["id"] not in excluded
+            and mask == m
+            and ids[mask.index(1) :] == x[m.index(1) :],
+            "Overlap or label mismatch",
+        )
+    return tuple(rows)

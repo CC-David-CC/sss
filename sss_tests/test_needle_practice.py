@@ -21,3 +21,21 @@ class AllRows(unittest.TestCase):
         self.assertEqual(reposition(rows[-1], 2), rows[-1])
         with self.assertRaises(ValueError):
             reposition(rows[0], -1)
+
+    def test_query(self):
+        from sss.suites.ascii_school.needle_practice import query_pair
+
+        rows = list(memory(512, 2, "practice-query-fixture"))
+        for keep in (0, 1):
+            a, b = query_pair(*rows[:2], keep, set())
+            x, y = [text(r["items"][0]) for r in (a, b)]
+            self.assertEqual(x.rsplit("\n", 1)[0], y.rsplit("\n", 1)[0])
+            self.assertEqual(sum(i != j for i, j in zip(x, y, strict=True)), 1)
+            self.assertEqual(
+                [text(r["items"][1]) for r in (a, b)],
+                [text(r["items"][1]) for r in rows[:2]],
+            )
+            with self.assertRaises(ValueError):
+                query_pair(*rows[:2], keep, {(a, b)[1 - keep]["id"]})
+        with self.assertRaises(ValueError):
+            query_pair(rows[0], rows[2], 0, set())

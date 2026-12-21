@@ -60,3 +60,9 @@ At round 640, replay the early-position cases from 32 new deterministic tables. 
 Seed 4203 predicted the distractor initial as often as the correct initial (18 each). No prediction matched the first eight bytes. Seed 4202 sometimes copied the right value despite an unchanged first prediction across every key switch. Only seed 4201 ever got both initials correct when the requested key changed. This suggests testing matched query changes in practice as a separate intervention from position coverage. First-byte decisions alone cannot establish whether the key changes later probabilities.
 
 [Aggregate replay](dense640/query.jsonl) · [Probe code](../../tools/residual/needle_query.py). Run `python -B -m tools.residual.needle_query ARCHIVES 640` on CPU. Verify decoded weight identity and check first-position logits against prefix-only execution. Use the true preceding bytes to measure consecutive correct predictions until the first mistake. Exact answers include termination. No training, blind items or historical score changes.
+
+## Practice contrast for requested-key sensitivity
+
+Use `needle_practice.query_pair(left, right, keep, excluded)` on matched training pairs only. Choose the table to repeat by index 0 or 1. Change the requested key on the other lesson to retrieve its original label. Compare against the original value swap with identical label order and masks. This also changes which row supplies the value and repeats a table, so it cannot isolate attention alone. Reject missing targets, ambiguous rows and excluded IDs. Run `python -B -m unittest sss_tests.test_needle_practice` before generating a separate fork.
+
+Both anchor choices passed the practice bank check across 495 pairs with 24,195 unique training IDs and zero frozen validation overlaps in each bank. No blind examples were used. This establishes fixture validity only. Existing training remains unchanged.
