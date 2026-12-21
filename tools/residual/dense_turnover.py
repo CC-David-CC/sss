@@ -52,7 +52,7 @@ def transitions(panel, hits):
     }
 
 
-def report(bank, archive, doc, end, *, equality=False, persistence=False):
+def report(bank, archive, doc, end, *, equality=False, persistence=False, metric=None):
     require(end in HORIZONS, "Invalid end")
     require(
         file_sha256(bank / "manifest.json")
@@ -113,7 +113,7 @@ def report(bank, archive, doc, end, *, equality=False, persistence=False):
                 seed=seed,
                 end=end,
                 skill=skill,
-                **(survival if persistence else transitions)(
+                **(metric or (survival if persistence else transitions))(
                     panel, [h & panel for h in history]
                 ),
             )
