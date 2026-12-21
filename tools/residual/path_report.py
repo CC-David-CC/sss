@@ -17,10 +17,12 @@ from sss_integration.ascii_head_screen import (
 )
 
 
-def export(root, seed):
+def export(root, seed, *, attention=False):
+    from sss_integration.ascii_path_row import ARMS as ROW_ARMS
+
     common = None
     refs = {}
-    for arm in ARMS:
+    for arm in ROW_ARMS if attention else ARMS:
         base = root / f"{seed}-{arm}"
         cfg = read(base / "config.json")
         require(
@@ -29,7 +31,10 @@ def export(root, seed):
             and cfg["parent"] == LATE[seed]
             and cfg["bank"] == PIN
             and cfg["path_version"] == VERSION
-            and cfg["weight"] == (0.25 if arm.endswith("_aux") else 0),
+            and cfg["weight"]
+            == (
+                0.25 if arm.endswith("_aux") or arm in ("row_true", "row_shift") else 0
+            ),
             "Config mismatch",
         )
         matched = {
@@ -66,7 +71,7 @@ def export(root, seed):
             )
             if i:
                 tr = row["training"]
-                batch, _ = lessons(arm, i)
+                batch, _ = lessons("rename" if attention else arm, i)
                 require(
                     tr["selection"] == digest([v["lesson_id"] for v in batch])
                     and tr["steps"] == 24
@@ -91,7 +96,26 @@ def export(root, seed):
                 tr = {}
                 sha = cfg["parent"]
             both = sum(c["both"] for c in counts)
+            extra = {}
+            if attention:
+                probe = row["row_probe"]
+                require(
+                    len(probe) == 12
+                    and {(x["graph"], x["hops"]) for x in probe}
+                    == {(g, d) for g in range(4) for d in (1, 2, 3)},
+                    "Wrong probe",
+                )
+                require(
+                    all(0 <= x["top"] <= 8 and 0 <= x["mass"] <= 1 for x in probe),
+                    "Invalid retrieval",
+                )
+                extra = {
+                    "top": sum(x["top"] for x in probe),
+                    "mass": sum(x["mass"] for x in probe) / 12,
+                    "candidate": tr.get("candidate_sha256", ""),
+                }
             yield {
+                **extra,
                 "seed": seed,
                 "arm": arm,
                 "updates": 24 * i,
@@ -112,7 +136,7 @@ def export(root, seed):
                 "fresh": row["fresh"],
                 "seconds": total,
                 "train_nll": tr.get("nll", ""),
-                "aux_nll": tr.get("address_nll", ""),
+                "aux_nll": tr.get("row_nll" if attention else "address_nll", ""),
                 "fresh_nll": row["fresh_nll"],
                 "validation_nll": row["validation_nll"],
                 "decode_tps": row["decode_tps"],
@@ -124,7 +148,10 @@ def export(root, seed):
 
 
 if __name__ == "__main__":
-    rows = list(export(Path(sys.argv[1]), int(sys.argv[2])))
+    require(sys.argv[3:] in ([], ["--attention"]), "Invalid mode")
+    rows = list(
+        export(Path(sys.argv[1]), int(sys.argv[2]), attention=bool(sys.argv[3:]))
+    )
     w = csv.DictWriter(sys.stdout, list(rows[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
