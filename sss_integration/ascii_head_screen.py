@@ -377,6 +377,10 @@ def run(args, seed, arm, bank):
     elif arm in equal_practice.ARMS:
         ids = {k for k, _ in equal_practice.probes()}
         require(ids.isdisjoint(set(frozen).union(*panels)), "Diagnostic overlap")
+        if args.equal_replay:
+            planned = equal_practice.from_bank(
+                args.bank, planned, seed, set(frozen).union(*panels)
+            )
         planned = equal_practice.mix(planned, arm, seed, set(frozen).union(*panels))
     root = args.out / f"{seed}-{arm}"
     root.mkdir(exist_ok=True, mode=0o700)
@@ -401,6 +405,8 @@ def run(args, seed, arm, bank):
             for batch in planned
         ],
     }
+    if args.equal_replay:
+        config["replay"] = "other20-v1"
     if (root / "head.json").exists():
         state, history = committed(root, config)
         h = host(seed, arm, state)
@@ -493,12 +499,17 @@ def main():
     for name in ("bank", "parents", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--ram-trials", action="store_true")
+    p.add_argument("--equal-replay", action="store_true")
     p.add_argument("--arms", required=True)
     p.add_argument("--seed", type=int, choices=LATE, required=True)
     p.add_argument("--until", type=int, choices=range(1, HORIZON + 1), required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--reserved-until", type=int, required=True)
     args = p.parse_args()
+    require(
+        not args.equal_replay or set(args.arms) <= set(equal_practice.ARMS),
+        "Replay requires equality arms",
+    )
     require(
         len(args.revision) == 40
         and all(c in "0123456789abcdef" for c in args.revision),

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from sss.records import digest, file_sha256
-from sss.suites.ascii_school.equal_practice import mix, probes
+from sss.suites.ascii_school.equal_practice import from_bank, mix, probes
 from sss_integration.ascii_head_screen import (
     LATE,
     PIN,
@@ -18,11 +18,16 @@ from sss_integration.ascii_head_screen import (
 from sss_integration.ascii_recurrent import new_model
 
 
-def rows(root, bank):
+def rows(root, bank, replay=False):
     planned, _, _, frozen, panels = corpus(bank)
     ids = [k for k, _ in probes()]
     for seed in (4201, 4202, 4203):
         keys = set()
+        source = (
+            from_bank(bank, planned, seed, set(frozen).union(*panels))
+            if replay
+            else planned
+        )
         for arm in "PS":
             path = root / f"{seed}-{arm}"
             cfg = read(path / "config.json")
@@ -35,7 +40,10 @@ def rows(root, bank):
                 and cfg["steps"] == cfg["batch"] == 24,
                 "Bad plan",
             )
-            batches = mix(planned, arm, seed, set(frozen).union(*panels))
+            require(
+                cfg.get("replay") == ("other20-v1" if replay else None), "Wrong replay"
+            )
+            batches = mix(source, arm, seed, set(frozen).union(*panels))
             require(
                 cfg["lessons"]
                 == [
@@ -118,7 +126,8 @@ def rows(root, bank):
 
 
 if __name__ == "__main__":
-    data = list(rows(Path(sys.argv[1]), Path(sys.argv[2])))
+    require(sys.argv[3:] in ([], ["--equal-replay"]), "Unknown option")
+    data = list(rows(Path(sys.argv[1]), Path(sys.argv[2]), bool(sys.argv[3:])))
     w = csv.DictWriter(sys.stdout, list(data[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(data)

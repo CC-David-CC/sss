@@ -63,3 +63,9 @@ Private archive manifest SHA-256 by seed, verified at source and destination bef
 - 4201 `b2ab2afcd95cf7ec85a7df8ea6036deb93e41e30ba5abf8792f6aca3a001a535`
 - 4202 `1c80bfdb914b63054384a488c3315a2079db9c1f79fd8c8c9adc7d18bc80fc61`
 - 4203 `16d9518e380a097c6d64113a9bb0b7fc1f29a3cdba7916ca9a6a4ef6e34f950a`
+
+## Replay follow-up plan
+
+Keep the 192 equality examples, their order within each arm, parents, rate, assessment and 48 updates fixed. Replace the 20 lookup slots per update with one practice item from each of the other 20 skills without replacement. Use --equal-replay on both the training command and reporter. The pairing test remains P versus S. Compare retention separately against the corresponding prior concentrated run in each seed. Require fewer lost frozen answers in all six comparisons and no decrease in aggregate complete groups to justify further replay work. Require improved fresh accuracy and new complete groups before calling this a capability gain.
+
+The lesson count is matched across curricula. Token counts and loss weighting vary with the curriculum. Replay gives 175,518, 176,133 and 175,933 model inputs per seed respectively. A change in retention here would support the whole training recipe. Isolating the contribution of token count would require another control.

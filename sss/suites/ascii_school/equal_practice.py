@@ -87,3 +87,49 @@ def assess(net, score):
         "nll": loss,
         "complete": sum(hits.issuperset(ids[i : i + 4]) for i in range(0, 192, 4)),
     }
+
+
+def replay(planned, rows, seed, excluded):
+    """Replace the 20 lookup slots with one item per other skill each step."""
+    from . import SKILLS
+
+    pools = {k: [] for k in sorted(SKILLS) if k != "equal"}
+    require(
+        len(pools) == 20 and len(planned) == 2 and all(len(b) == 576 for b in planned),
+        "Bad layout",
+    )
+    seen = set(excluded)
+    for row in rows:
+        if row["skill"] == "equal":
+            continue
+        require(row["id"] not in seen, "Replay overlap")
+        seen.add(row["id"])
+        pools[row["skill"]].append(row)
+    rng = rand(f"equal-replay-v1/{seed}")
+    for pool in pools.values():
+        require(len(pool) >= 48, "Short pool")
+        rng.shuffle(pool)
+    result = [list(b) for b in planned]
+    for i in range(48):
+        for j, pool in enumerate(pools.values()):
+            row = pool[i]
+            verify(row)
+            lesson = {"skill_id": "ascii." + row["skill"], "row": row}
+            result[i // 24][24 * (i % 24) + j] = School.example(lesson, digest(lesson))
+    return result
+
+
+def from_bank(bank, planned, seed, excluded):
+    import gzip
+    import json
+
+    from sss.records import file_sha256
+
+    p = bank / "practice.jsonl.gz"
+    require(
+        file_sha256(p)
+        == json.loads((bank / "manifest.json").read_text())["sha256"]["practice"],
+        "Practice changed",
+    )
+    with gzip.open(p, "rb") as f:
+        return replay(planned, map(json.loads, f), seed, excluded)

@@ -45,3 +45,12 @@ class Matched(unittest.TestCase):
             self.assertEqual((result["exact"], result["complete"]), (n, expected))
         with self.assertRaisesRegex(ValueError, "Foreign"):
             assess(None, lambda *args: (["missing"], 0))
+
+    def test_replay_guard(self):
+        from sss.suites.ascii_school.equal_practice import replay
+
+        base = [list(range(576))] * 2
+        with self.assertRaisesRegex(ValueError, "Short pool"):
+            replay(base, [], 4201, set())
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            replay(base, [{"id": "held", "skill": "copy"}], 4201, {"held"})
