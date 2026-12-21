@@ -10,3 +10,15 @@ In the first matched seed, FP32 correction improved the average by 4.125 fresh a
 | Q3 with FP32 correction | 61.500 | 297 | 26 | 1,420 | 269 |
 
 Direct Q3 reproduced all 16 original candidate digests and hit sets. Both paths matched on conversion, first update, lessons and probes. FP32 correction preserved one fewer always-correct item. One seed gives no reliable estimate of the effect across initializations. Seeds 4202 and 4203 are pending. No qualification change.
+
+## Two-round restart diagnostic
+
+Each off and FP32 arm ran one round, saved state, restarted and ran a second round. Each direct replay matched both original Q3 checkpoints on candidate identity and hit sets. The corrected jobs matched their conversion and first update. The two-round window has extra startup cost.
+
+| Seed and receipt | Direct fresh | Corrected fresh | Frozen endpoint difference | Elapsed seconds direct / corrected |
+|---|---:|---:|---:|---:|
+| [4201](compare-4201-274.json) | 33.5 | 35 | +2 | [51 / 54](time4201-274.csv) |
+| [4202](compare-4202-274.json) | 29.5 | 34.5 | −8 | [58 / 55](time4202-274.csv) |
+| [4203](compare-4203-274.json) | 30.5 | 36.5 | +11 | [57 / 57](time4203-274.csv) |
+
+The mean gain was 4.17 fresh answers per panel. All three corrected arms remained well below their own Q2 starting averages. This early diagnostic shares rounds with the primary comparison and supplies no independent replication of it.
