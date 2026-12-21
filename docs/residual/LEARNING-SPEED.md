@@ -64,3 +64,17 @@ The [CPU replay](../../tools/residual/alphabet_error.py) reconstructs the checkp
 | Direct Q4 | 4203 | 5 | 1 / 1 / 0 / 1 | 0 | 0 |
 
 Thirteen of 17 direct Q4 failures began on word initials. These are eight shared prompts across seeds. CPU FP32 is a diagnostic replay. Keep the GPU results authoritative. Run `python -B -m tools.residual.alphabet_error BANK ARCHIVES docs/residual/transfer-272/stage-*-stay-272.json docs/residual/transfer-272/stage-*-jump-272.json` with the verified stage receipts.
+
+## What does a minute on the machine buy?
+
+[Wall times and training times](transfer-272/wall.csv) · [Log reconciliation](../../tools/residual/wall_speed.py)
+
+The runner's cumulative seconds measure training. To include evaluation, startup, checkpointing and shutdown, sum each path's START to DONE intervals from the launcher. The measurements have whole-second timestamps. They exclude gaps between jobs, off-host analysis and subsequent archiving. The difference includes multiple operations and is not an estimate of any one operation.
+
+| Through 272 | Seconds for seeds 4201 / 4202 / 4203 | Fresh gain per wall minute in seed order |
+|---|---|---|
+| Stay Q1 | 226 / 229 / 232 | +2.14 / +0.98 / +1.16 |
+| Direct Q4 | 233 / 233 / 233 | −5.99 / −5.36 / −4.89 |
+| Refit Q2 | 229 / 235 / 233 | +2.28 / +0.93 / +1.00 |
+
+Run `python -BS -m tools.residual.wall_speed new.csv LOG_DIRECTORY docs/residual/transfer-272` with private launch logs, appending later stage directories in order. Each included round must match the verified trajectory on its number, cumulative tokens and seconds, fresh and frozen counts, transitions and losses. Interrupted intervals are excluded. The public CSV contains aggregates only.
