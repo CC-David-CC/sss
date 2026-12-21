@@ -13,12 +13,14 @@ from sss.suites.ascii_school.curves import export
 from sss.suites.ascii_school.plateau import study
 from sss.suites.ascii_school.residual_report import HASH, require
 
+HORIZONS = range(512, 2049, 64)
+
 
 def check_horizon(end, interim):
     require(
         type(end) is int
         and type(interim) is bool
-        and end in range(512, 2049, 64)
+        and end in HORIZONS
         and interim == (end not in (512, 1024, 2048)),
         "Unexpected horizon",
     )

@@ -12,6 +12,7 @@ from sss.suites.ascii_school.chat import text
 from sss.suites.ascii_school.exercises import memory
 from sss.suites.ascii_school.residual_report import read, require
 from sss.suites.ascii_school.results_matrix import write
+from tools.residual.dense_history import HORIZONS
 
 
 def tally(records, positions):
@@ -28,7 +29,7 @@ def tally(records, positions):
 
 
 def run(bank, archives, end=512, report=None):
-    require(end in range(512, 1025, 64), "Unexpected horizon")
+    require(type(end) is int and end in HORIZONS, "Unexpected horizon")
     require(
         file_sha256(bank / "manifest.json")
         == "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
