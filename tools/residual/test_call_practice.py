@@ -15,7 +15,9 @@ class TestPractice(unittest.TestCase):
             self.assertEqual(sum(v for (n, k), v in counts.items() if n == 52), 128)
             self.assertEqual(
                 counts[52, "tool_pair"],
-                {"balanced": 64, "correlated": 128, "reversed": 0}[name],
+                {"balanced": 64, "correlated": 128, "reversed": 0, "explicit": 64}[
+                    name
+                ],
             )
             self.assertEqual(
                 [r["items"][1:] for r in items],
@@ -34,3 +36,23 @@ class TestPractice(unittest.TestCase):
     def test_reject(self):
         with self.assertRaises(ValueError):
             lessons(4201, 4, {next(panel(4201, 4, "balanced"))["id"]})
+
+    def test_explicit(self):
+        import json
+
+        from sss.suites.ascii_school.school import verify
+
+        for seed in (4201, 4202, 4203):
+            plans = lessons(seed, 48, set())
+            for a, b in zip(plans["explicit"], plans["balanced"], strict=True):
+                self.assertEqual(a["mask"], b["mask"])
+                self.assertEqual(
+                    bytes(t for t, m in zip(a["targets"], a["mask"]) if m),
+                    bytes(t for t, m in zip(b["targets"], b["mask"]) if m),
+                )
+            x = next(i for i in panel(seed, 48, "explicit") if i["skill"] == "tool_box")
+            prompt = text(x["items"][0])
+            self.assertIn(" not ", prompt)
+            x["items"][1]["arguments"] = json.dumps({"label": prompt.split()[4][:2]})
+            with self.assertRaises(AssertionError):
+                verify(x)

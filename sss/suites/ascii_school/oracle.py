@@ -109,6 +109,13 @@ def expected(row):
                     assert city == res["city"]
                     return str(res["c"]) + " C"
         names = [json.loads(c["arguments"])["label"] for c in calls]
+        exclusion = re.fullmatch(
+            r"Read box ([A-Z][0-9]) not ([A-Z][0-9])\. +Return the text\.", q
+        )
+        if exclusion:
+            selected, ignored = exclusion.groups()
+            assert k == "tool_box" and selected != ignored and names == [selected]
+            return results[calls[0]["call_id"]]["value"]
         assert " and ".join(names) == q.split(".")[0].split(" ", 2)[2]
         return " ".join(results[c["call_id"]].get("value", "MISSING") for c in calls)
     raise ValueError(k)

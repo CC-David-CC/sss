@@ -13,7 +13,7 @@ def panel(seed, groups, policy):
         type(seed) is int
         and type(groups) is int
         and 0 < groups <= 65
-        and policy in ("correlated", "balanced", "reversed"),
+        and policy in ("correlated", "balanced", "reversed", "explicit"),
         "Bad call design",
     )
     r = rand(f"call-length-v1/{seed}")
@@ -23,12 +23,18 @@ def panel(seed, groups, policy):
         block = []
         for j, a in enumerate(keys[4 * i : 4 * i + 4]):
             dual = j % 2 == 1
-            long = {"correlated": dual, "balanced": j >= 2, "reversed": not dual}[
-                policy
-            ]
+            long = {
+                "correlated": dual,
+                "balanced": j >= 2,
+                "explicit": j >= 2,
+                "reversed": not dual,
+            }[policy]
             b = keys[(4 * i + j + 2) % len(keys)]
             x, y = r.sample(NOUNS, 2)
             prompt = f"Read boxes {a} and {b}." if dual else f"Read box {a}."
+            if policy == "explicit":
+                link = "and" if dual else "not"
+                prompt = f"Read box {a} {link} {b}."
             suffix = " Return the text."
             prompt = prompt.ljust((52 if long else 40) - len(suffix)) + suffix
             calls = [call(1, "read_box", label=a)]
@@ -52,7 +58,7 @@ def panel(seed, groups, policy):
 def lessons(seed, groups, excluded):
     seen = set(excluded)
     plans = {}
-    for policy in ("correlated", "balanced", "reversed"):
+    for policy in ("correlated", "balanced", "reversed", "explicit"):
         records = []
         ids = set()
         for item in panel(seed, groups, policy):
@@ -66,7 +72,7 @@ def lessons(seed, groups, excluded):
     return plans
 
 
-POLICIES = {"X": "correlated", "Y": "balanced", "Z": "reversed"}
+POLICIES = {"X": "correlated", "Y": "balanced", "Z": "reversed", "V": "explicit"}
 
 
 def mix(planned, arm, seed, exclude):

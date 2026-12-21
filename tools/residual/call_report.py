@@ -12,17 +12,26 @@ from sss.suites.ascii_school.call_practice import POLICIES, mix
 from .head_receipt import LATE, corpus, require, verify_run
 
 
-def summarize(bank, root):
+def summarize(bank, root, extra=None, revision=None):
     plans, groups, key, frozen, panels = bank
     for seed in LATE:
         reference = None
-        for arm in POLICIES:
+        for arm in "XYZ" if extra is None else "YV":
+            require(arm in POLICIES, "Invalid arm")
             planned = mix(plans, arm, seed, set(frozen).union(*panels))
             cfg, hist, pin = verify_run(
-                root, seed, arm, (planned, groups, key, frozen, panels)
+                extra if arm == "V" else root,
+                seed,
+                arm,
+                (planned, groups, key, frozen, panels),
             )
             require(
-                cfg["revision"] == "80ba84116cdc72a1784b2f01a068749052d85fec"
+                cfg["revision"]
+                == (
+                    revision
+                    if arm == "V"
+                    else "80ba84116cdc72a1784b2f01a068749052d85fec"
+                )
                 and cfg["parent"] == LATE[seed]
                 and cfg["seed"] == seed
                 and cfg["arm"] == arm
@@ -68,8 +77,10 @@ def summarize(bank, root):
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    rows = list(summarize(corpus(Path(sys.argv[1])), Path(sys.argv[2])))
-    require(len(rows) == 27, "Missing comparison")
+    require(len(sys.argv) in (3, 5), "Expected BANK ROOT [EXTRA REVISION]")
+    extra = (Path(sys.argv[3]), sys.argv[4]) if len(sys.argv) == 5 else ()
+    rows = list(summarize(corpus(Path(sys.argv[1])), Path(sys.argv[2]), *extra))
+    require(len(rows) == (18 if extra else 27), "Missing comparison")
     w = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
