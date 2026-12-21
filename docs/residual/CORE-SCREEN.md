@@ -49,3 +49,5 @@ One Q4 master seed slipped below 60% after reaching it. No other confirmed cross
 Reproduce with `python -BS -m tools.residual.time_target new-times.csv`. The thresholds are retrospective screens. Keep plateau decisions separate.
 
 [Matched one-row retrieval tests](NEEDLE-POSITION.md) examine the effect of target location across the three round-512 checkpoints.
+
+[Eight-round rate screen](rate-grid-225/README.md) compares early acquisition and forgetting across Q1 through Q8 on a smaller model.
