@@ -112,3 +112,21 @@ Seed 4201, teacher-forced CPU replay. All 32 paired calls missed exactly one sup
 Next contrast for a training fork — keep examples and token budget matched, compare ordinary supervision with extra weight on continuation boundaries, and check both premature stopping on paired calls and extra calls on single-call items. Never provide the expected number of calls to the decoder. Evaluate both fresh generalization and the rate of newly stable items.
 
 Event checkpoint `9bc7ae0e475243c7687b19e6d07a1e4678e1566948230b3649265717f4b80189`, round 2112 seed 4201 archive manifest `9a89d9b48ee87d4a03ce6d07a0c6ec5c320768201a41343d2d02c09aa0aece95`.
+
+## Does the instruction control the second call?
+
+Seed 4201, CPU FP32, same 32 frozen pairs across checkpoints. Given the correct first call through END_CALL, score the next unrestricted token. The original requests two boxes. Two diagnostic instructions use the same labels and differ only by one equal-length word, as in `Read box A0 and B1.` versus `Read box A0 not B1.`. Expected actions are CALL and END_TURN respectively. The input ends before the choice. No tools execute.
+
+| Round | Original continue /32 | Short and continue /32 | Short not stop /32 | Both short choices correct /32 | Mean CALL minus END_TURN logits, original / and / not |
+|---|---:|---:|---:|---:|---|
+| 2048 | 32 | 0 | 32 | 0 | +10.88 / −14.06 / −14.31 |
+| 2050 | 0 | 0 | 32 | 0 | −2.51 / −15.25 / −15.29 |
+| 2112 | 32 | 0 | 32 | 0 | +16.72 / −2.32 / −2.03 |
+
+The original decision recovered. Neither short instruction elicited a second call at any tested checkpoint. Always stopping gets half the individual short decisions correct and zero pairs correct. The short templates change length, singular wording and the answer instruction compared with the original. The test cannot isolate which of those cues drives the difference. One selected seed and repeated labels limit generalization. Preserve these probes for evaluation only. A training comparison should vary phrasing and call count independently on separate practice examples.
+
+Run `python -B -m tools.residual.call_choice BANK SLOT SHA256` per checkpoint with the pinned SSS bank. The ordered slot digests are
+
+- 2048 `a593a8cd8f69a2b748def1653700d336204b2be7a1de4bbc8c3e27a4545d2041`
+- 2050 `9bc7ae0e475243c7687b19e6d07a1e4678e1566948230b3649265717f4b80189`
+- 2112 `e03a389b35a42d125e970b071253148c54352af07e13f045796f1ee6b0f9de49`
