@@ -68,3 +68,20 @@ The resource guard stopped seed 4203 after its first trial while inactive stagin
 W compares with V on the same three round-512 parents. Each group of four updates crosses singular and plural wording with inclusion and exclusion, 40 and 52 characters, and both result orders for parallel calls. Keep first and second labels, answers, target positions, optimizer, training seed and ordinary replay unchanged. Adding es reduces the padding before the answer instruction by two spaces. This tests noun and spacing together. The templates are synthetic and sometimes unidiomatic.
 
 At update 48 require more joint successes than V in every seed for a positive screen. Report false second calls on plural exclusions, missed calls on inclusions, fresh answers, frozen answers and losses. A drop in false calls alone can arise from always stopping. Use the same three-seed procedure with W, 144 updates and six new checkpoints. No promotion.
+
+### Noun balance outcome
+
+[All audited observations](call-noun.csv) · Training source `7eaa9a859e1e17ca36ff71f4769583faac04b020`
+
+The intervention failed the primary screen on all three seeds. It reduced false continuations on plural exclusions from 61 to 2 of 96, but correct continuations on plural inclusions fell from 86 to 12 of 96. On singular inclusions it fell from 34 to zero of 96. In aggregate the models made 14 second calls across 384 decisions, down from 181. Always stopping would also eliminate unwanted calls.
+
+| Seed | Joint decisions V → W /64 | Plural unwanted V → W /32 | Fresh V → W /168 | Frozen V → W /675 | Parallel transcripts V → W /32 |
+|---|---:|---:|---:|---:|---:|
+| 4201 | 40 → 2 | 9 → 0 | 123 → 123 | 504 → 502 | 32 → 32 |
+| 4202 | 16 → 8 | 31 → 0 | 122 → 120 | 500 → 499 | 31 → 31 |
+| 4203 | 3 → 0 | 21 → 2 | 92 → 98 | 371 → 389 | 11 → 29 |
+| Total | 59 → 10 | 61 → 2 | 337 → 341 | 1375 → 1390 | 74 → 92 |
+
+The apparent ordinary transcript improvement came entirely from seed 4203. Neither approach merits promotion. These probes measure one decision conditional on a correct first call. They reuse examples across noun forms and cannot estimate independent user-request error rates. For the next intervention, prioritize the difference between the logits for a matched inclusion and exclusion and require ordinary transcript retention. More changes to spacing alone have low priority.
+
+Reproduce via `python -B -m tools.residual.call_report BANK V_ROOT W_ROOT 7eaa9a859e1e17ca36ff71f4769583faac04b020 --noun`. Disk reserve delayed the third launch. The I/O guard stopped seed 4203 after saving update 24. Its verified restart finished update 48 without repeating the first trial. All six new and six comparison checkpoints were checked. Timing is unsuitable for comparing performance across these attempts.
