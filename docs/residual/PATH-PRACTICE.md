@@ -20,3 +20,20 @@ Use sss_integration.ascii_head_screen with the existing isolated allocation, ban
 | Rename with supervision | 22 | 497 | 22 | 11 | 122 | 8.05 |
 
 Supervision reduced forgetting in both comparisons on this seed. The primary paired gain per second was zero throughout. No promotion. Reproduce the export with `python -B -m tools.residual.path_report RUN_ROOT 4201` after completing all four arms at source ca5ab61ff70e14e4cdb77b6c355ae5b3e6bf3b8c. The reporter verifies checkpoint digests, final weights, committed history, parent, lesson selections and matched budgets. Times cover training only.
+
+## Three-seed outcome at 48 updates
+
+[4201](path-4201.csv) · [4202](path-4202.csv) · [4203](path-4203.csv)
+
+| Policy | Paths /288 | Pairs /144 | Mean paired gain/s | Frozen lost | Gained | Fresh /504 | Train seconds summed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Repeat | 72 | 1 | −0.00038 | 63 | 21 | 346 | 23.19 |
+| Rename | 75 | 2 | +0.04368 | 72 | 28 | 346 | 22.96 |
+| Repeat with supervision | 74 | 2 | +0.04211 | 59 | 29 | 342 | 23.72 |
+| Rename with supervision | 71 | 1 | −0.00067 | 62 | 36 | 349 | 23.89 |
+
+Each policy started with one successful pair across seeds. Average the three within-seed rates equally. Supervision changes pairs by 0, +1, 0 with fixed addresses and 0, 0, −1 with renamed addresses. The interaction in total endpoint pairs is −2. All four policies remain within four individual answers of the 72/288 always-LOOP shortcut, which solves zero pairs. Shared graph instances across seeds and small counts limit inference.
+
+The apparent retention benefit on 4201 reversed on 4202. Supervision with repeated addresses increased frozen losses from 6 to 15 there. Every arm had a net frozen loss across seeds. This experiment does not support scaling either intervention. Test direct address selection against a row-shuffled control before spending longer on this recipe. The diversity intervention varies names only. It cannot answer whether greater topology diversity helps.
+
+The 12 continuations completed 576 updates and 13,824 presentations. Training took 93.76 seconds summed on the graphics-sharing RTX 3070. Excludes startup, evaluation, restart and checkpoint work. All results are exploratory and remain ineligible for promotion.
