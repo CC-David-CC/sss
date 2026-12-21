@@ -45,3 +45,11 @@ After an emitted CALL and an exact single-tool declaration, the opening policy s
 Each row covers 32 transcripts. At round 1669 the first Weather error in every transcript was at supervised byte 10 of the first span, predicting a instead of n in the JSON field arguments. The model had already emitted CALL. The first mismatch at round 1613 in paired calls was much later, byte 83. None of those transcripts recovered. CPU replay differed from the official box score by one at round 1613. These are selected incidents, with no changes to training, production tools or official scores.
 
 Reproduce with python -m tools.residual.replay_drop BANK EVENT_DIR ARCHIVE_DIR MANIFEST_SHA CHECKPOINT_SHA using verified event captures and their next archive.
+
+## Closing the declared call
+
+A separate diagnostic supplies both the opening and the fixed remainder of a single declared call after the model emits a complete JSON string argument. The model chooses CALL, the argument contents and the closing quote. The policy supplies the required tool name and namespace where applicable, closing braces and END_CALL. It leaves further actions and text to the model. This assumes the exact SSS declaration and canonical field order.
+
+Seed 4201 round 1748 Weather scored 0/32 officially and on raw CPU replay. The key and opening rules both scored zero. Adding the fixed remainder recovered **11/32** complete transcripts. All first errors predicted ASCII a instead of e between positions 62 and 70 of span one. The other 21 transcripts still failed under the combined policy. Paired tools and box reading each scored 32/32 in all modes. This case was selected for failure and cannot estimate typical improvement. No live calls, model changes or grade adjustments.
+
+Event checkpoint SHA-256 `ac798fc364d7db215d4bac3e93b6c02a6dc782c06c89209e7c4de15d7a38b5bd`. Use the round 1792 archive for the same seed with the replay command above. Run `python -BS -m unittest sss_tests.test_schema_key` for boundary checks.

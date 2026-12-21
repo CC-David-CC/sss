@@ -53,3 +53,34 @@ def opening(prefix, raw):
             ):
                 return fixed[len(emitted)]
     return raw
+
+
+def envelope(prefix, raw):
+    """Use the single declared function only after a complete JSON string."""
+    import json
+
+    from sss.suites.ascii_school.chat import END_CALL
+
+    pos = prefix.rfind(OPEN)
+    if pos < 0:
+        return opening(prefix, raw)
+    for declaration, key in PREFIXES.items():
+        start = OPEN + key + b'":'
+        if not prefix.startswith(declaration) or not prefix.startswith(start, pos):
+            continue
+        value = prefix[pos + len(start) :]
+        try:
+            string, n = json.JSONDecoder().raw_decode(value.decode("ascii"))
+        except ValueError:
+            continue
+        if not isinstance(string, str):
+            continue
+        tail = value[n:]
+        fixed = (
+            b'},"name":"forecast","namespace":"mcp__weather"}'
+            if key == b"city"
+            else b'},"name":"read_box"}'
+        ) + bytes([END_CALL])
+        if len(tail) < len(fixed) and fixed.startswith(tail):
+            return fixed[len(tail)]
+    return opening(prefix, raw)

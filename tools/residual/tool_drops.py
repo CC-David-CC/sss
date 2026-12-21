@@ -71,7 +71,7 @@ def replay(bank, path, p, end):
         materialize,
         new_model,
     )
-    from tools.residual.schema_key import exact, opening
+    from tools.residual.schema_key import envelope, exact, opening
 
     torch.set_num_threads(1)
     require(file_sha256(bank / "manifest.json") == PIN, "Wrong bank")
@@ -89,6 +89,7 @@ def replay(bank, path, p, end):
         errors = Counter()
         constrained = Counter()
         fixed = Counter()
+        complete = Counter()
         with torch.no_grad():
             for j in range(0, len(cases), 8):
                 batch = cases[j : j + 8]
@@ -112,6 +113,10 @@ def replay(bank, path, p, end):
                     exact(pair, z, opening)
                     for pair, z in zip(batch, pred.tolist(), strict=True)
                 )
+                complete.update(
+                    exact(pair, z, envelope)
+                    for pair, z in zip(batch, pred.tolist(), strict=True)
+                )
                 errors.update(((pred != y) & (y != -100)).sum(1).tolist())
         yield {
             "seed": seed,
@@ -121,6 +126,7 @@ def replay(bank, path, p, end):
             "wrong_tokens_per_item": errors,
             "schema_key": constrained,
             "opening": fixed,
+            "envelope": complete,
         }
 
 

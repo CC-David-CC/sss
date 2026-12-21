@@ -63,3 +63,28 @@ class SchemaTest(unittest.TestCase):
             for suffix in (fixed, fixed + b"foo", OPEN + b"x"):
                 self.assertEqual(opening(prefix + suffix, 65), 65)
         self.assertEqual(opening(OPEN, 65), 65)
+
+    def test_envelope(self):
+        from sss.suites.ascii_school.chat import END_CALL
+        from tools.residual.schema_key import envelope
+
+        for tool, key, suffix in [
+            (LOOK, b"label", b'},"name":"read_box"}'),
+            (WEATHER, b"city", b'},"name":"forecast","namespace":"mcp__weather"}'),
+        ]:
+            prefix = (
+                bytes([BOS, TOOLS])
+                + compact([tool]).encode()
+                + bytes([EOM, ASSISTANT])
+                + OPEN
+                + key
+                + b'":'
+            )
+            value = compact('A "name"').encode()
+            for i in range(1, len(value)):
+                self.assertEqual(envelope(prefix + value[:i], 65), 65)
+            tail = suffix + bytes([END_CALL])
+            for i, c in enumerate(tail):
+                self.assertEqual(envelope(prefix + value + tail[:i], 65), c)
+            self.assertEqual(envelope(prefix + value + tail, 65), 65)
+            self.assertEqual(envelope(prefix + value + tail + bytes([CALL]), 65), 123)
