@@ -85,7 +85,21 @@ def decode(net, rows):
     ]
 
 
-def run(bank, archive, end):
+def batched(net, groups, size, decoder=decode):
+    require(type(size) is int and size in (1, 2, 4, 8, 16), "Invalid batch size")
+    for start in range(0, len(groups), size):
+        batch = groups[start : start + size]
+        require(
+            len({g[0] for g in batch}) == 1 and all(len(g[3]) == 4 for g in batch),
+            "Unaligned batch",
+        )
+        result = decoder(net, [row for g in batch for row in g[3]])
+        require(len(result) == 4 * len(batch), "Missing predictions")
+        for i, (length, pos, index, _) in enumerate(batch):
+            yield length, pos, index, result[4 * i : 4 * i + 4]
+
+
+def run(bank, archive, end, batch=1):
     import torch
 
     from tools.residual.needle_move import identity, load_checkpoint, new_model
@@ -115,20 +129,23 @@ def run(bank, archive, end):
         net.eval_dtype = torch.float32
         net.load_state_dict(load_checkpoint(path)["weights"])
         require(identity(net) == pin["candidate"], "Wrong weights")
-        for length, pos, index, group in groups:
+        for length, pos, index, predictions in batched(net, groups, batch):
             yield dict(
                 seed=seed,
                 end=end,
                 length=length,
                 offset=pos,
                 index=index,
-                **classify(decode(net, group)),
+                **classify(predictions),
             )
 
 
 if __name__ == "__main__":
-    bank, archive, end = sys.argv[1:]
-    results = list(run(Path(bank), Path(archive), int(end)))
+    bank, archive, end, *options = sys.argv[1:]
+    require(len(options) <= 1, "Unexpected arguments")
+    results = list(
+        run(Path(bank), Path(archive), int(end), int(options[0]) if options else 1)
+    )
     writer = csv.DictWriter(
         sys.stdout, fieldnames=list(results[0]), lineterminator="\n"
     )

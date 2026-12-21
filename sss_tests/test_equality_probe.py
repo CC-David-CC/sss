@@ -1,6 +1,6 @@
 import unittest
 
-from tools.residual.equality_probe import classify, panel, verify
+from tools.residual.equality_probe import batched, classify, panel, verify
 
 
 class Probe(unittest.TestCase):
@@ -24,3 +24,18 @@ class Probe(unittest.TestCase):
         self.assertEqual(classify(["yes", "no", "no", "yes"])["perfect"], 1)
         self.assertEqual(classify(["no", "yes", "yes", "no"])["reversed_pairs"], 2)
         self.assertEqual(classify(["other"] * 4)["constant"], 0)
+
+    def test_batch(self):
+        groups = list(panel([]))
+
+        def ids(net, rows):
+            return [r["id"] for r in rows]
+
+        ref = list(batched(None, groups, 1, ids))
+        for size in (2, 4, 8, 16):
+            self.assertEqual(ref, list(batched(None, groups, size, ids)))
+        for size in (0, 3, True):
+            with self.assertRaises(ValueError):
+                list(batched(None, groups, size, ids))
+        with self.assertRaises(ValueError):
+            list(batched(None, groups, 4, lambda net, rows: []))

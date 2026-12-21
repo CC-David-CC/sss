@@ -38,3 +38,16 @@ At length 11 the models beat a constant answer by only three prompts. Across len
 | 4203 | 293 | 0 | 384 | 190 | 2 |
 
 CPU FP32 greedy decoding from prompt only. Each length and edit position uses 16 newly generated sets checked against the practice and validation prompt IDs. This development panel is separate from the frozen scores. Blind tasks remain sealed. Reproduce with `python -B -m tools.residual.equality_probe "$BANK" "$ARCHIVE" 1088`.
+
+### CPU batching check
+
+On monitor-middle, the original and four-set batches matched all 1,728 per-prompt classifications (yes, no or other). Each timing covers panel decoding and fixture verification with a single CPU thread, excluding checkpoint loading. Batch order was reversed for seed 4202. This was a single comparison with concurrent fleet activity. The original default remains in place.
+
+| Seed | One set, seconds | Four sets, seconds |
+|---|---:|---:|
+| 4201 | 93.60 | 94.12 |
+| 4202 | 81.47 | 91.57 |
+| 4203 | 87.60 | 80.59 |
+| Total | 262.67 | 266.28 |
+
+Append `4` to the probe command for batched decoding. Group boundaries keep all prompt lengths equal.
