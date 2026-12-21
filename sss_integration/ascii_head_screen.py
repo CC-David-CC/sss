@@ -15,7 +15,8 @@ from types import SimpleNamespace
 import torch
 
 from sss.records import canonical, digest, file_sha256
-from sss.suites.ascii_school import equal_practice
+from sss.suites.ascii_school import equal_practice, path_practice
+from . import ascii_path_aux
 from sss.suites.ascii_school.attention import (
     ARMS,
     BATCH,
@@ -78,12 +79,12 @@ def reserve(args):
         and dest.stat().st_dev == shm.stat().st_dev
         and dest.stat().st_uid == os.getuid()
         and dest.stat().st_mode & 0o077 == 0
-        and set(args.arms) <= set(equal_practice.ARMS)
+        and set(args.arms) <= set(equal_practice.ARMS) | set(path_practice.ARMS)
         and any(
             line.split()[4] == str(shm) and " - tmpfs " in line
             for line in Path("/proc/self/mountinfo").read_text().splitlines()
         ),
-        "Private tmpfs equality output required",
+        "Private tmpfs study output required",
     )
     if not ram_only(Path("/proc/self/mountinfo").read_text()):
         require(shutil.disk_usage("/").free > 44 * 2**30, "Disk pressure")
@@ -168,7 +169,7 @@ def host(seed, arm, state):
     require(identity(h.net) == h.last["candidate_sha256"], "Wrong weights")
     h.net.to("cuda")
     h.net.eval_dtype = torch.float32
-    n = depth("A" if arm in POLICIES or arm in equal_practice.ARMS else arm)
+    n = depth("A" if arm in POLICIES or arm in equal_practice.ARMS or arm in path_practice.ARMS else arm)
     h.net.forward = partial(repeated, h.net, loops=n, backward=n)
     h.opt = make_opt(h.net, RATE)
     h.assignment = None
@@ -200,13 +201,26 @@ def host(seed, arm, state):
     return h
 
 
-def practice(h, arm, examples, root):
+def practice(h, arm, examples, root, targets=None):
     ids = [e["lesson_id"] for e in examples]
     req = {"lesson_ids": ids, "batch_size": BATCH, "steps": STEPS}
     torch.cuda.reset_peak_memory_stats()
-    if arm in POLICIES or arm in equal_practice.ARMS:
-        h.train(req, examples, root, h.last, None)
+    if arm in POLICIES or arm in equal_practice.ARMS or arm in path_practice.ARMS:
+        aux = None
+        if arm in path_practice.ARMS and arm.endswith("_aux"):
+            aux = ascii_path_aux.Address(h.net, targets)
+            handle = h.net.layers[3].register_forward_hook(aux.capture)
+            h.attention_loss = aux
+        try:
+            h.train(req, examples, root, h.last, None)
+        finally:
+            if aux is not None:
+                handle.remove()
+                h.attention_loss = None
         row = read(root / "training.json")
+        if aux is not None:
+            require(not aux.pending and aux.rows == len(ids), "Incomplete supervision")
+            row["address_nll"] = float(torch.stack(aux.losses).sum()) / (2 * len(ids))
         require(
             row["selection"] == digest(ids)
             and row["examples"] == BATCH * STEPS
@@ -385,7 +399,10 @@ def committed(root, config):
 def run(args, seed, arm, bank):
     check(args)
     planned, groups, key, frozen, panels = bank
-    if arm in POLICIES:
+    targets = [None] * HORIZON
+    if arm in path_practice.ARMS:
+        planned, targets = zip(*(path_practice.lessons(arm, n) for n in (1, 2)), strict=True)
+    elif arm in POLICIES:
         planned = mix(planned, arm, seed, set(frozen).union(*panels))
     elif arm in equal_practice.ARMS:
         ids = {k for k, _ in equal_practice.probes()}
@@ -408,8 +425,8 @@ def run(args, seed, arm, bank):
         "rate": RATE,
         "steps": STEPS,
         "batch": BATCH,
-        "weight": 0 if arm in POLICIES or arm in equal_practice.ARMS else WEIGHT,
-        "depth": depth("A" if arm in POLICIES or arm in equal_practice.ARMS else arm),
+        "weight": 0 if arm in POLICIES or arm in equal_practice.ARMS or arm in path_practice.ARMS else WEIGHT,
+        "depth": depth("A" if arm in POLICIES or arm in equal_practice.ARMS or arm in path_practice.ARMS else arm),
         "parent": LATE[seed],
         "hardware": torch.cuda.get_device_name(),
         "torch": str(torch.__version__),
@@ -420,6 +437,9 @@ def run(args, seed, arm, bank):
             for batch in planned
         ],
     }
+    if arm in path_practice.ARMS:
+        config.update(layer=3, weight=ascii_path_aux.WEIGHT if arm.endswith("_aux") else 0,
+                      path_version=path_practice.VERSION, addresses=digest(targets))
     if args.equal_replay:
         config["replay"] = "blocked5-v1" if args.block_replay else "other20-v1"
     if (root / "head.json").exists():
@@ -445,13 +465,17 @@ def run(args, seed, arm, bank):
             history[0]["call_choice"] = decisions(h.net, frozen)
         elif arm in equal_practice.ARMS:
             history[0]["equality"] = equal_practice.assess(h.net, score)
+        if arm in path_practice.ARMS:
+            history[0]["paths"] = ascii_path_aux.assess(h.net, score)
         atomic(root / "baseline.json", history[0])
     for i in range(len(history), args.until + 1):
         check(args)
         start = time.monotonic()
         d = root / f"trial-{i}"
-        train = practice(h, arm, planned[i - 1], d)
+        train = practice(h, arm, planned[i - 1], d, targets[i - 1])
         assessment = evaluate(h, frozen, panels[i], groups, history[-1]["passed"])
+        if arm in path_practice.ARMS:
+            assessment["paths"] = ascii_path_aux.assess(h.net, score)
         if arm in POLICIES:
             assessment["call_choice"] = decisions(h.net, frozen)
         elif arm in equal_practice.ARMS:
@@ -522,6 +546,8 @@ def main():
     p.add_argument("--revision", required=True)
     p.add_argument("--reserved-until", type=int, required=True)
     args = p.parse_args()
+    if args.arms in path_practice.ARMS or "," in args.arms:
+        args.arms = args.arms.split(",")
     require(not args.block_replay or args.equal_replay, "Blocking requires replay")
     require(
         not args.equal_replay or set(args.arms) <= set(equal_practice.ARMS),
@@ -539,6 +565,7 @@ def main():
         | set(ROW_ARMS)
         | set(CONTRAST_ARMS)
         | set(POLICIES)
+        | set(path_practice.ARMS)
         | set(equal_practice.ARMS)
         and len(args.arms) == len(set(args.arms)),
         "Unknown or repeated arm",
