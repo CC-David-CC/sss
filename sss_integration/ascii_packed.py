@@ -77,3 +77,38 @@ class PackedSums(LowState):
 
     def read(self, p, consume=False):
         return gradient_read(self.acc.pop(p) if consume else self.acc[p])
+
+
+def ternary(t):
+    if t.dtype != torch.float32 or t.shape[-1] % 32:
+        raise ValueError("Expected FP32 groups")
+    x = t.detach().reshape(-1, 32)
+    scale = x.abs().amax(1, keepdim=True).clamp_min(1e-20)
+    v = ((x / scale).round() + 1).byte()
+    b = v[:, ::2] | (v[:, 1::2] << 2)
+    return dict(data=b[:, ::2] | (b[:, 1::2] << 4), scale=scale, shape=list(t.shape))
+
+
+def expand_ternary(packet):
+    b = packet["data"]
+    if b.ndim != 2 or b.shape[1] != 8:
+        raise ValueError("Expected 32 ternary weights")
+    v = torch.stack((b & 3, (b >> 2) & 3, (b >> 4) & 3, b >> 6), -1).reshape(-1, 32)
+    return ((v.float() - 1) * packet["scale"]).view(packet["shape"])
+
+
+class Ternary(Q4):
+    def __init__(self, net, seed):
+        super().__init__(net, "q4-direct", seed)
+        self.mode = "q2-direct"
+
+    @torch.no_grad()
+    def encode(self, initial=False):
+        for k, p in self.params.items():
+            self.codes[k] = ternary(p)
+            p.data = p.new_empty(0)
+
+    @torch.no_grad()
+    def expand(self):
+        for k, p in self.params.items():
+            p.data = expand_ternary(self.codes[k])

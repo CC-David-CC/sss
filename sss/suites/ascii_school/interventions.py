@@ -4,10 +4,12 @@ from math import cos, pi
 from sss.records import digest
 
 TABLES = ("reuse", "independent")
-PACKED_SUMS = {"q4-sum8": 8, "q4-sum4": 4, "q1-sum4": 4}
+TERNARY = ("q2-bf16", "q2-sum4", "q2-sum8")
+PACKED_SUMS = {"q2-sum8": 8, "q2-sum4": 4, "q4-sum8": 8, "q4-sum4": 4, "q1-sum4": 4}
 BINARY = ("q1-bf16", "q1-sum4")
 LOW_STATE = {
     **dict.fromkeys(PACKED_SUMS, (False, True)),
+    "q2-bf16": (True, True),
     "q1-bf16": (True, True),
     "q4-recompute": (True, True),
     "q4-stream": (True, True),

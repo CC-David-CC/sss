@@ -174,3 +174,27 @@ done
 Use seeds 4201, 4202 and 4203 and increase LOOK to resume each independent directory. Generate the same plateau reports as for dense training. Direct and master use FP32 AdamW. Streaming uses BF16 sums and moment storage, which changes the arithmetic as well as the memory footprint. Direct versus master isolates the two matrix update designs including their different rounding methods. The block replay above isolates memory at fixed arithmetic.
 
 For the restart check on llm-60, seed 4201 ran q4-stream to round 2 continuously and separately to round 1 then round 2 in a fresh process. Both rounds matched on weight hashes, training loss, validation loss, fresh loss, exact scores, fresh scores and familiar scores. Both matched the unquantized balanced baseline on seed initialization, selected practice hashes, cumulative tokens and fresh panels. The first two streaming scores were 20 and 32 of 675. These are restart checks only.
+
+## Three-seed results and further comparisons
+
+[Experiment atlas](benchmarks/explorer/README.md) · [Rate chart](benchmarks/rates/comparison.svg) · [Six rate summaries](benchmarks/rates/summary.csv) · [Rate comparisons per round](benchmarks/rates/rounds.csv) · [Per-skill changes](benchmarks/rates/skills.csv) · [Three-seed memory receipts](benchmarks/q4-study/three-seed-phases.csv)
+
+The six-rate comparison gave the highest round 272 score to 0.00006875 in each seed, with 463, 447 and 409 correct. The average was 439.67 of 675. The smallest rate, 0.000034375, kept 374 answers consistently correct through all 16 rounds versus 359 with the eighth rate and 236 with the original rate. Quarter and eighth rates averaged 109.08 and 109.10 fresh answers of 168. The close fresh scores warrant further comparison at longer exposure. These are matched continuations, with no test of the optimal rate from initialization.
+
+All 48 checkpoint hashes agreed across whole-model BF16-state direct Q4, activation recomputation and streamed Q4. Maximum training allocations were 939.7, 505.3 and 401.7 MB respectively. Streaming still used up to 441.8 MB when including validation. The final three-seed scores were 457, 448 and 403 for each method.
+
+Use update_report with the six modes constant, half, quarter, eighth, sixteenth and double for each seed. Save results as rates4201.json through rates4203.json in OUT, then run the following.
+
+```sh
+python3 -m sss.suites.ascii_school.rate_report "$OUT" docs/benchmarks/rates
+python3 -m sss.suites.ascii_school.rate_chart
+python3 -m sss_integration.ascii_atlas
+```
+
+## Separating sign changes from scale changes
+
+[Seed 4201 training results](benchmarks/q4-study/packed4201.csv) · [Q4 sums](benchmarks/q4-study/q1-sum4-4201.json) · [BF16 sums](benchmarks/q4-study/q1-bf16-4201.json)
+
+Converting the 429-answer checkpoint directly to Q1 yielded 26 correct. After 16 rounds using Q4 gradient sums, only 70 out of 30,474,240 signs differed, while all 952,320 group magnitudes and 8,704 normalization weights differed. Swapping only the updated signs into the original conversion yielded 27 correct. Swapping only the updated magnitudes yielded 347. Updated magnitudes and normalization weights restored 422 with either set of signs. With BF16 sums the corresponding result was 418. Equal totals can mask different answers. This test uses a single seed and the known evaluation panel. It does not establish that a binary model learns well from scratch.
+
+For each terminal Q1 checkpoint use `python3 -m sss_integration.ascii_binary_split BANK PARENT TRIAL`. Each input checkpoint requires its SHA-256 sidecar. For Q2 runs, use the update modes q2-sum4, q2-sum8 and q2-bf16. Each uses the symmetric three-level projection and retains the same BF16 optimizer storage. Additional balanced research shapes are selected with `--dense-shape dense8`, `dense125` or `dense400`. The option `--start-packed` accepts the supported packed weight and gradient combinations.

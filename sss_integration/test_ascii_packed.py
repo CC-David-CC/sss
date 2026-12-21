@@ -66,3 +66,22 @@ class Packed(unittest.TestCase):
         for bits in (0, 9, False):
             with self.assertRaises(ValueError):
                 convert(x, bits)
+
+    def test_ternary(self):
+        from .ascii_packed import Ternary, ternary, expand_ternary
+        from .ascii_widths import convert
+
+        x = torch.randn(8, 32)
+        x[0] = 0
+        q = ternary(x)
+        self.assertEqual(q["data"].numel(), 64)
+        self.assertTrue(torch.equal(expand_ternary(q), convert(x, 2)[0]))
+        model = torch.nn.Linear(32, 8, bias=False)
+        state = Ternary(model, 42)
+        state.encode()
+        saved = state.save()
+        self.assertEqual(saved["master"], {})
+        state.restore(saved)
+        self.assertTrue(
+            torch.equal(model.weight, expand_ternary(saved["codes"]["weight"]))
+        )

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790" font-family="DejaVu Sans,sans-serif"><title>Learning rate and answer stability</title><rect width="1120" height="790" fill="#f5f9fc" rx="16"/>
+<text x="36" y="40" font-size="17" fill="#006d65" font-weight="700" text-anchor="start">ASCII SCHOOL    /    THREE SEEDS    /    ROUNDS 257–272</text>
+<text x="36" y="87" font-size="35" fill="#14374c" font-weight="700" text-anchor="start">What happens when the learning rate falls?</text>
+<text x="36" y="125" font-size="19" fill="#14374c" font-weight="400" text-anchor="start">Dots are individual seeds. Lines connect averages. Each panel has its own vertical scale.</text>
+<text x="38" y="177" font-size="21" fill="#006d65" font-weight="700" text-anchor="start">Final exact / 675</text>
+<circle cx="83" cy="323.36842105263156" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="89" cy="344.0" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="95" cy="372.0" r="4" fill="#006d65" opacity=".45"/>
+<text x="89" y="334.4561403508772" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">385.3</text>
+<text x="89" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">2×</text>
+<circle cx="167" cy="279.1578947368421" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="173" cy="274.7368421052632" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="179" cy="355.7894736842105" r="4" fill="#006d65" opacity=".45"/>
+<text x="173" y="291.2280701754386" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">414.7</text>
+<text x="173" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1×</text>
+<circle cx="251" cy="257.0526315789474" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="257" cy="270.3157894736842" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="263" cy="321.89473684210526" r="4" fill="#006d65" opacity=".45"/>
+<text x="257" y="271.08771929824564" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">428.3</text>
+<text x="257" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/2</text>
+<circle cx="335" cy="242.31578947368422" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="341" cy="261.4736842105263" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="347" cy="316.0" r="4" fill="#006d65" opacity=".45"/>
+<text x="341" y="261.2631578947368" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">435.0</text>
+<text x="341" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/4</text>
+<circle cx="419" cy="232.0" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="425" cy="255.57894736842104" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="431" cy="311.57894736842104" r="4" fill="#006d65" opacity=".45"/>
+<text x="425" y="254.38596491228066" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">439.7</text>
+<text x="425" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/8</text>
+<circle cx="503" cy="236.42105263157896" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="509" cy="258.5263157894737" r="4" fill="#006d65" opacity=".45"/>
+<circle cx="515" cy="333.6842105263158" r="4" fill="#006d65" opacity=".45"/>
+<text x="509" y="264.2105263157895" font-size="16" fill="#006d65" font-weight="700" text-anchor="middle">433.0</text>
+<text x="509" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/16</text>
+<polyline points="89,346.4561403508772 173,303.2280701754386 257,283.08771929824564 341,273.2631578947368 425,266.38596491228066 509,276.2105263157895" fill="none" stroke="#006d65" stroke-width="2.8"/>
+<text x="588" y="177" font-size="21" fill="#224c8d" font-weight="700" text-anchor="start">Correct all 16 rounds / 675</text>
+<circle cx="633" cy="342.3164556962025" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="639" cy="354.27848101265823" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="645" cy="372.0" r="4" fill="#224c8d" opacity=".45"/>
+<text x="639" y="344.19831223628694" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">114.7</text>
+<text x="639" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">2×</text>
+<circle cx="717" cy="294.0253164556962" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="723" cy="293.5822784810127" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="729" cy="319.72151898734177" r="4" fill="#224c8d" opacity=".45"/>
+<text x="723" y="290.44303797468353" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">236.0</text>
+<text x="723" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1×</text>
+<circle cx="801" cy="264.7848101265823" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="807" cy="261.24050632911394" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="813" cy="286.0506329113924" r="4" fill="#224c8d" opacity=".45"/>
+<text x="807" y="258.69198312236284" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">307.7</text>
+<text x="807" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/2</text>
+<circle cx="885" cy="252.82278481012656" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="891" cy="250.60759493670886" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="897" cy="269.65822784810126" r="4" fill="#224c8d" opacity=".45"/>
+<text x="891" y="245.69620253164555" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">337.0</text>
+<text x="891" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/4</text>
+<circle cx="969" cy="242.18987341772151" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="975" cy="241.30379746835442" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="981" cy="260.3544303797468" r="4" fill="#224c8d" opacity=".45"/>
+<text x="975" y="235.9493670886076" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">359.0</text>
+<text x="975" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/8</text>
+<circle cx="1053" cy="236.43037974683546" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="1059" cy="232.0" r="4" fill="#224c8d" opacity=".45"/>
+<circle cx="1065" cy="255.48101265822785" r="4" fill="#224c8d" opacity=".45"/>
+<text x="1059" y="229.30379746835442" font-size="16" fill="#224c8d" font-weight="700" text-anchor="middle">374.0</text>
+<text x="1059" y="402" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/16</text>
+<polyline points="639,356.19831223628694 723,302.44303797468353 807,270.69198312236284 891,257.69620253164555 975,247.9493670886076 1059,241.30379746835442" fill="none" stroke="#224c8d" stroke-width="2.8"/>
+<text x="38" y="462" font-size="21" fill="#803f93" font-weight="700" text-anchor="start">Mean fresh exact / 168</text>
+<circle cx="83" cy="604.5409836065573" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="89" cy="604.8688524590164" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="95" cy="657.0" r="4" fill="#803f93" opacity=".45"/>
+<text x="89" y="610.1366120218579" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">93.3</text>
+<text x="89" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">2×</text>
+<circle cx="167" cy="550.1147540983607" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="173" cy="544.2131147540983" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="179" cy="614.0491803278688" r="4" fill="#803f93" opacity=".45"/>
+<text x="173" y="557.4590163934427" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">103.4</text>
+<text x="173" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1×</text>
+<circle cx="251" cy="528.1475409836065" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="257" cy="523.8852459016393" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="263" cy="588.8032786885246" r="4" fill="#803f93" opacity=".45"/>
+<text x="257" y="534.9453551912568" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">107.7</text>
+<text x="257" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/2</text>
+<circle cx="335" cy="518.967213114754" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="341" cy="517.0" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="347" cy="582.5737704918033" r="4" fill="#803f93" opacity=".45"/>
+<text x="341" y="527.5136612021859" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">109.1</text>
+<text x="341" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/4</text>
+<circle cx="419" cy="520.2786885245902" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="425" cy="518.639344262295" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="431" cy="579.2950819672132" r="4" fill="#803f93" opacity=".45"/>
+<text x="425" y="527.4043715846994" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">109.1</text>
+<text x="425" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/8</text>
+<circle cx="503" cy="530.1147540983607" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="509" cy="520.9344262295082" r="4" fill="#803f93" opacity=".45"/>
+<circle cx="515" cy="583.8852459016393" r="4" fill="#803f93" opacity=".45"/>
+<text x="509" y="532.9781420765028" font-size="16" fill="#803f93" font-weight="700" text-anchor="middle">108.0</text>
+<text x="509" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/16</text>
+<polyline points="89,622.1366120218579 173,569.4590163934427 257,546.9453551912568 341,539.5136612021859 425,539.4043715846994 509,544.9781420765028" fill="none" stroke="#803f93" stroke-width="2.8"/>
+<text x="588" y="462" font-size="21" fill="#ac4819" font-weight="700" text-anchor="start">Mean lost per round</text>
+<circle cx="633" cy="535.0223880597015" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="639" cy="529.276119402985" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="645" cy="517.0" r="4" fill="#ac4819" opacity=".45"/>
+<text x="639" y="515.0995024875622" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">70.7</text>
+<text x="639" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">2×</text>
+<circle cx="717" cy="564.929104477612" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="723" cy="576.0298507462686" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="729" cy="571.1977611940299" r="4" fill="#ac4819" opacity=".45"/>
+<text x="723" y="558.7189054726368" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">49.9</text>
+<text x="723" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1×</text>
+<circle cx="801" cy="591.8320895522388" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="807" cy="601.1044776119403" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="813" cy="596.0111940298508" r="4" fill="#ac4819" opacity=".45"/>
+<text x="807" y="584.31592039801" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">37.6</text>
+<text x="807" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/2</text>
+<circle cx="885" cy="614.0335820895523" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="891" cy="623.9589552238806" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="897" cy="619.2574626865671" r="4" fill="#ac4819" opacity=".45"/>
+<text x="891" y="607.0833333333334" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">26.7</text>
+<text x="891" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/4</text>
+<circle cx="969" cy="635.0597014925373" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="975" cy="642.2425373134329" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="981" cy="639.8917910447761" r="4" fill="#ac4819" opacity=".45"/>
+<text x="975" y="627.0646766169154" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">17.1</text>
+<text x="975" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/8</text>
+<circle cx="1053" cy="650.6007462686567" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="1059" cy="657.0" r="4" fill="#ac4819" opacity=".45"/>
+<circle cx="1065" cy="654.9104477611941" r="4" fill="#ac4819" opacity=".45"/>
+<text x="1059" y="642.1703980099503" font-size="16" fill="#ac4819" font-weight="700" text-anchor="middle">9.9</text>
+<text x="1059" y="687" font-size="16" fill="#14374c" font-weight="400" text-anchor="middle">1/16</text>
+<polyline points="639,527.0995024875622 723,570.7189054726368 807,596.31592039801 891,619.0833333333334 975,639.0646766169154 1059,654.1703980099503" fill="none" stroke="#ac4819" stroke-width="2.8"/>
+<text x="38" y="748" font-size="17" fill="#14374c" font-weight="400" text-anchor="start">Original rate 0.00055. All runs began at the same checkpoint within each seed and used balanced practice.</text>
+<text x="38" y="774" font-size="16" fill="#14374c" font-weight="400" text-anchor="start">The fresh panel changes every round. Lost counts use the previous round on the fixed panel.</text>
+</svg>

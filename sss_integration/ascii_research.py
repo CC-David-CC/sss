@@ -16,6 +16,7 @@ from sss.records import canonical, digest
 from sss.suites.ascii_school.school import stream, verify
 from sss_integration.ascii_school_cuda import (
     Host,
+    DENSE_SHAPES,
     PROFILES,
     batches,
     identity,
@@ -115,6 +116,10 @@ def run(args):
     mode = getattr(args, "table_practice", None)
     update = getattr(args, "update_study", None)
     start_q4 = getattr(args, "start_q4", None)
+    if getattr(args, "dense_shape", None):
+        if args.profile != "small" or mode or update or not args.balanced:
+            raise ValueError("Separate balanced runs required")
+        contract = digest([contract, "dense-size-v1", args.dense_shape])
     if start_q4:
         if not args.balanced or mode or update or args.profile != "small":
             raise ValueError("Fresh Q4 requires independent balanced dense practice")
@@ -134,7 +139,11 @@ def run(args):
     pointer = root / "head.json"
     if (mode or update) and not pointer.exists():
         raise ValueError("Prepare a separate research fork first")
-    if precision in study.BINARY:
+    if precision in study.TERNARY:
+        from sss_integration.ascii_packed import Ternary
+
+        h.q4 = Ternary(h.net, args.seed)
+    elif precision in study.BINARY:
         from sss_integration.ascii_packed import Binary
 
         h.q4 = Binary(h.net, args.seed)
@@ -376,9 +385,24 @@ if __name__ == "__main__":
     p.add_argument(
         "--balanced", action="store_true", help="Uniform skill allocation control"
     )
+    p.add_argument("--dense-shape", choices=sorted(DENSE_SHAPES))
     p.add_argument("--profile", choices=sorted(PROFILES), default="small")
     p.add_argument("--table-practice", choices=study.TABLES)
-    p.add_argument("--start-q4", choices=("q4-direct", "q4-master", "q4-stream"))
+    p.add_argument(
+        "--start-q4",
+        "--start-packed",
+        choices=(
+            "q4-direct",
+            "q4-master",
+            "q4-stream",
+            *study.TERNARY,
+            "q4-sum8",
+            "q1-sum4",
+            "q1-bf16",
+            "q4-sum4",
+            "q4-both",
+        ),
+    )
     p.add_argument("--update-study", choices=study.UPDATES)
     p.add_argument("--scratch", type=Path)
     p.add_argument("--moments", type=Path)

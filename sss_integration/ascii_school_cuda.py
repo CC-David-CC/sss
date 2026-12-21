@@ -316,9 +316,18 @@ def batches(pairs, budget):
         yield batch
 
 
+DENSE_SHAPES = {
+    "dense8": (8, 256, 1024, 1, 1, 4, 2),
+    "dense125": (12, 768, 3904, 1, 1, 12, 2),
+    "dense400": (24, 1024, 4672, 1, 1, 16, 2),
+}
+
+
 def make_net(profile, seed=SEED):
     torch.manual_seed(seed)
     with torch.device("cuda"):
+        if profile in DENSE_SHAPES:
+            return Small(*DENSE_SHAPES[profile])
         return (Small if profile == "small" else Model)(*PROFILES[profile])
 
 
@@ -332,9 +341,14 @@ class Host:
     def __init__(self, args):
         self.args = args
         self.peak = 0.00055 if args.profile == "small" else 0.00015
+        profile = getattr(args, "dense_shape", None) or args.profile
+        if profile in DENSE_SHAPES and args.profile != "small":
+            raise ValueError("Independent dense shapes require the dense trainer")
         self.spec = dict(
-            profile=args.profile,
-            shape=PROFILES[args.profile],
+            profile=profile,
+            shape=DENSE_SHAPES[profile]
+            if profile in DENSE_SHAPES
+            else PROFILES[profile],
             codec="ascii-v2",
             seed=getattr(args, "seed", SEED),
             lr=self.peak,
@@ -351,7 +365,7 @@ class Host:
         self.last = None
         self.step = 0
         self.round = 0
-        self.net = make_net(args.profile, self.spec["seed"])
+        self.net = make_net(profile, self.spec["seed"])
         self.opt = make_opt(self.net, self.peak)
         self.initial = identity(self.net)
         log(
@@ -416,7 +430,7 @@ class Host:
                 nll += float(loss.detach())
                 del loss, out
             if hasattr(self, "low_state"):
-                if q4 is None or q4.mode not in ("q4-direct", "q1-direct"):
+                if q4 is None or q4.mode not in ("q4-direct", "q1-direct", "q2-direct"):
                     raise ValueError("Expected a directly packed weight representation")
                 self.low_state.step(
                     blocks if blocks is not None and blocks.stream else None
