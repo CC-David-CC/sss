@@ -47,3 +47,32 @@ class RateChartTests(unittest.TestCase):
                 self.assertEqual(
                     file_sha256(p), file_sha256(ROOT / "rate-jump-258" / p.name)
                 )
+
+    def test_rate_across_paths(self):
+        seen = {}
+        gains = {}
+        implementations = set()
+        for arm in ("jump", "stay", "ladder"):
+            source = ROOT / f"fixture-v1/rate-{arm}-v1.json"
+            packet = read(source)
+            rows = paired(packet, arm)
+            for item in packet["runs"]:
+                proof = (item["config"]["parent"], item["matching"])
+                self.assertEqual(seen.setdefault(item["seed"], proof), proof)
+                implementations.add(item["config"]["implementation"])
+            gains[arm] = [
+                quarter["fresh258"] - full["fresh258"]
+                for full, quarter in zip(rows[::2], rows[1::2], strict=True)
+            ]
+            with TemporaryDirectory() as d:
+                dst = Path(d) / "report"
+                render(source, arm, dst)
+                for p in dst.iterdir():
+                    self.assertEqual(
+                        file_sha256(p), file_sha256(ROOT / f"rate-{arm}-258" / p.name)
+                    )
+        self.assertEqual(len(implementations), 1)
+        self.assertEqual(
+            [a - b for a, b in zip(gains["jump"], gains["stay"], strict=True)],
+            [18, 25, 17, 60],
+        )

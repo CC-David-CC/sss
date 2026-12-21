@@ -1,0 +1,2595 @@
+{
+  "checks": [
+    "1cdd3433dacb68a806a64c2b06095f3df4e606fd9c4f6e43b8a20f77e63a8b99",
+    "e6d432900a552c7b7c9e28beb446e96cc0620ed671f8722cdc2cb8ed63476f41",
+    "1b173d27305825a03ac5bd53ef3e433bcd2dcba5b951a11fffc7c59e3829c409"
+  ],
+  "runs": [
+    {
+      "archive": "386fc2ae5845ea156519563de5d11041b34e5d280a4a33fc5574548e90f5b1ac",
+      "before": {
+        "candidate": "f35b224332880b5ea921a2b99c8997627bb3091dc81ca9a1ebe568378e8a2821",
+        "exact": 333,
+        "fresh": 77,
+        "fresh_loss": 0.33076447713876844,
+        "validation_loss": 0.3786044960090859
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "b7b66c2d78761a2a48ee7c723c36f801e7757f401134c6c2894ab42d4ebb374c",
+        "parent_round": 256,
+        "policy": "b8d4cac61750ab549e8f8439918f24a2727e4623bf945325a83af4dfdea6de2b",
+        "q2_rule": "nearest-refit",
+        "rate": 0.00055,
+        "seed": 4201,
+        "selection": "all seeds; no promotion",
+        "source": "a3802fcb13ef5ac8257f670c1b2306d14bb0f3cc2bb692f444daabd6e3eac15a",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "f35b224332880b5ea921a2b99c8997627bb3091dc81ca9a1ebe568378e8a2821",
+        "exact": 333,
+        "fresh": 77,
+        "fresh_loss": 0.33076447713876844,
+        "validation_loss": 0.3786044960090859
+      },
+      "first": {
+        "candidate": "48218f2da4efeb13a10398984949a71c2e04bef983ca829e492dcf9cb63ed2ad",
+        "exact": 334,
+        "fresh": 79,
+        "fresh_loss": 0.3302447385469611,
+        "validation_loss": 0.37818732631247876
+      },
+      "first_change": {
+        "changed": 30473568,
+        "from_zero": 0,
+        "scale_changes": 952299,
+        "sign_flips": 0,
+        "to_zero": 118394,
+        "zero": 118394
+      },
+      "matching": "a7a64703b749a37370d0e4b252bb0a4aca06d0cb5f4400698ae08f05db5bdc9d",
+      "original": 336,
+      "replayed": 333,
+      "rounds": [
+        {
+          "answer_digest": "c1d2cf17ea46b559aed591c6e598675b1e408923881ce79522fbd28523e9504b",
+          "candidate": "598567a8d5e750ac9c30e9eff20f07bbb342d69e94e0a1496a03e9290065108d",
+          "checkpoint_bytes": 133501733,
+          "code_bytes": 7618560,
+          "decode_tps": 192.0034039624015,
+          "evaluation_peak": 443511296,
+          "exact": 334,
+          "familiar": 115,
+          "familiar_loss": 0.11532940133694482,
+          "fresh": 79,
+          "fresh_loss": 0.3318963896207436,
+          "gained": 44,
+          "increased": 483227,
+          "lost": 43,
+          "median_scale": 1.0009211301803589,
+          "movement": {
+            "changed": 30474240,
+            "from_zero": 0,
+            "scale_changes": 952320,
+            "sign_flips": 1908,
+            "to_zero": 328424,
+            "zero": 328424
+          },
+          "net": -7,
+          "p95_scale": 1.2539427280426025,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 20,
+          "qualified": false,
+          "reference": {
+            "gained": 44,
+            "lost": 43,
+            "retained": 290
+          },
+          "retained": 290,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1804.6288538725348,
+          "sha256": "10f216498034d3f8e54806a6f94cba81ef92fbc3514f8725d40ee3e39917e55b",
+          "signed": -1.037037037037037,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 21,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 5,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 11,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 3,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 16,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "ac17bddfba05ea6c16cd099fdf32f5ab17693c6fd64f91ffe33cba086abe2b8f",
+          "tokens": 87857280,
+          "train_loss": 0.046801296127176734,
+          "training_peak": 973089280,
+          "training_tps": 27564.251616443697,
+          "validation_loss": 0.3718911532377793
+        },
+        {
+          "answer_digest": "95f6b4469066a22c975655b437583bd7c1b453b89a3c0b31f432223556c98132",
+          "candidate": "0a67413aeafe77a5dd977e13028e137e9ad80a62c2efe209693dc81024f85cc1",
+          "checkpoint_bytes": 133500965,
+          "code_bytes": 7618560,
+          "decode_tps": 217.5468239183398,
+          "evaluation_peak": 441479680,
+          "exact": 324,
+          "familiar": 120,
+          "familiar_loss": 0.10414769634506447,
+          "fresh": 87,
+          "fresh_loss": 0.37495640599176155,
+          "gained": 46,
+          "increased": 483867,
+          "lost": 56,
+          "median_scale": 1.0014152526855469,
+          "movement": {
+            "changed": 30147918,
+            "from_zero": 2102,
+            "scale_changes": 952320,
+            "sign_flips": 1351,
+            "to_zero": 148688,
+            "zero": 475010
+          },
+          "net": -27,
+          "p95_scale": 1.371904730796814,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 26,
+          "qualified": false,
+          "reference": {
+            "gained": 48,
+            "lost": 57,
+            "retained": 276
+          },
+          "retained": 278,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1816.138639361714,
+          "sha256": "0bcf5fde79b913e56bbed6847369acc04083d3fcf1307d0d1d0d68d935fe64f1",
+          "signed": -4.0,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 23,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 17,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 6,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 12,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 5,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 9,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 17,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "4d2fb5fbdf52bca5325405aba28698041c729c8ca8a7c687a8818cf54edae729",
+          "tokens": 88199460,
+          "train_loss": 0.04800696584529111,
+          "training_peak": 973089280,
+          "training_tps": 29729.48542974124,
+          "validation_loss": 0.3718706740003226
+        }
+      ],
+      "seed": 4201,
+      "treatment": "ladder-full-q4"
+    },
+    {
+      "archive": "74de1eb8603946c0c5dfa9aded108e32814009933cb9330426ec12ec72125a49",
+      "before": {
+        "candidate": "f35b224332880b5ea921a2b99c8997627bb3091dc81ca9a1ebe568378e8a2821",
+        "exact": 333,
+        "fresh": 77,
+        "fresh_loss": 0.33076447713876844,
+        "validation_loss": 0.3786044960090859
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "b7b66c2d78761a2a48ee7c723c36f801e7757f401134c6c2894ab42d4ebb374c",
+        "parent_round": 256,
+        "policy": "b8d4cac61750ab549e8f8439918f24a2727e4623bf945325a83af4dfdea6de2b",
+        "q2_rule": "nearest-refit",
+        "rate": 0.0001375,
+        "seed": 4201,
+        "selection": "all seeds; no promotion",
+        "source": "a3802fcb13ef5ac8257f670c1b2306d14bb0f3cc2bb692f444daabd6e3eac15a",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "f35b224332880b5ea921a2b99c8997627bb3091dc81ca9a1ebe568378e8a2821",
+        "exact": 333,
+        "fresh": 77,
+        "fresh_loss": 0.33076447713876844,
+        "validation_loss": 0.3786044960090859
+      },
+      "first": {
+        "candidate": "91656305b8333ee845b728dd982e1e57a14cb9cf5ed15fc69afb85189285afe6",
+        "exact": 331,
+        "fresh": 77,
+        "fresh_loss": 0.33039464680653696,
+        "validation_loss": 0.3782683554270409
+      },
+      "first_change": {
+        "changed": 30471712,
+        "from_zero": 0,
+        "scale_changes": 952241,
+        "sign_flips": 0,
+        "to_zero": 129,
+        "zero": 129
+      },
+      "matching": "a7a64703b749a37370d0e4b252bb0a4aca06d0cb5f4400698ae08f05db5bdc9d",
+      "original": 336,
+      "replayed": 333,
+      "rounds": [
+        {
+          "answer_digest": "b70fc38dfc8a3e07f246184d9ae470a788728bab42df43fe2747cbf5a8e9a4b9",
+          "candidate": "5abb3224d9d61336ca63a66dd8b4ea92b4f5bb1620197fee8d94797deff1f812",
+          "checkpoint_bytes": 133502821,
+          "code_bytes": 7618560,
+          "decode_tps": 205.28489289920003,
+          "evaluation_peak": 443511296,
+          "exact": 349,
+          "familiar": 119,
+          "familiar_loss": 0.09478158898990359,
+          "fresh": 74,
+          "fresh_loss": 0.32455904390365536,
+          "gained": 32,
+          "increased": 470684,
+          "lost": 16,
+          "median_scale": 0.9997782707214355,
+          "movement": {
+            "changed": 30474080,
+            "from_zero": 0,
+            "scale_changes": 952315,
+            "sign_flips": 58,
+            "to_zero": 20641,
+            "zero": 20641
+          },
+          "net": 23,
+          "p95_scale": 1.0640630722045898,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 21,
+          "qualified": false,
+          "reference": {
+            "gained": 32,
+            "lost": 16,
+            "retained": 317
+          },
+          "retained": 317,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1804.5377789327176,
+          "sha256": "0eb66c0b5f502d5ac3f2099a817d50234ef5947c7507deb3fa3463f9b50e55b2",
+          "signed": 3.4074074074074074,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 24,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 4,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 11,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 23,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 5,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 16,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "318e7479bfd48cf6c3e36f24fca17e936ccaf5423ef04b66e655bc5f4e6f7434",
+          "tokens": 87857280,
+          "train_loss": 0.04730622512436359,
+          "training_peak": 973089280,
+          "training_tps": 27768.12813008487,
+          "validation_loss": 0.3577540442690482
+        },
+        {
+          "answer_digest": "570fb67505a0e3a9be9d5b0e3f9e48c67a5b1dac33c5dbfeabb4cc582315f5ce",
+          "candidate": "61174554484c42601e29eb6df017c6e2cf855de25393ada0a461d0b726df64e4",
+          "checkpoint_bytes": 133503141,
+          "code_bytes": 7618560,
+          "decode_tps": 202.79718539503222,
+          "evaluation_peak": 441479680,
+          "exact": 353,
+          "familiar": 127,
+          "familiar_loss": 0.07592530768020582,
+          "fresh": 90,
+          "fresh_loss": 0.34981687130676925,
+          "gained": 28,
+          "increased": 467281,
+          "lost": 24,
+          "median_scale": 0.999472975730896,
+          "movement": {
+            "changed": 30453631,
+            "from_zero": 64,
+            "scale_changes": 952319,
+            "sign_flips": 109,
+            "to_zero": 24390,
+            "zero": 44967
+          },
+          "net": 31,
+          "p95_scale": 1.0965681076049805,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 21,
+          "qualified": false,
+          "reference": {
+            "gained": 41,
+            "lost": 21,
+            "retained": 312
+          },
+          "retained": 325,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1816.095111569739,
+          "sha256": "4b8318a876bcbbf86cd5ea5b979b559e2ab367af897ee6a760bf169ccad60a28",
+          "signed": 4.592592592592593,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 4,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 12,
+              "regressions": 12,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 23,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 4,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 18,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "ea951f9cfa2894200eb4244d6e9071de39b87f12c0157751138b0778b30f083d",
+          "tokens": 88199460,
+          "train_loss": 0.04877503682482278,
+          "training_peak": 973089280,
+          "training_tps": 29607.17760289284,
+          "validation_loss": 0.3566014768634772
+        }
+      ],
+      "seed": 4201,
+      "treatment": "ladder-quarter-q4"
+    },
+    {
+      "archive": "09b4f7e8d1c2f63db10c0f8779c6691d1fd5e8a5abfd5b0e775ec1a92dff5a54",
+      "before": {
+        "candidate": "1fa37fddf02da9ba34cc2bf21ebf3087450cf1315a7af57bb5bc329e0b540428",
+        "exact": 295,
+        "fresh": 74,
+        "fresh_loss": 0.33334439164149227,
+        "validation_loss": 0.3967541504510696
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "f433ee5313173d6ccb4517ac8ac18c93801d4639941a19acb718b8a9b8af7734",
+        "parent_round": 256,
+        "policy": "22ee97bc3a632883c8f7826fe2bcacd679aadace835038b7a4d83f9783f67f9b",
+        "q2_rule": "nearest-refit",
+        "rate": 0.00055,
+        "seed": 4202,
+        "selection": "all seeds; no promotion",
+        "source": "5a802ca9d8772f364c6fc7890476940ad820a8d300812eb47b4e67350d9c844b",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "1fa37fddf02da9ba34cc2bf21ebf3087450cf1315a7af57bb5bc329e0b540428",
+        "exact": 295,
+        "fresh": 74,
+        "fresh_loss": 0.33334439164149227,
+        "validation_loss": 0.3967541504510696
+      },
+      "first": {
+        "candidate": "d8418cd0f77fd4570af9910e5f61428df93fa707f2a93236d2d1b35f592112a7",
+        "exact": 292,
+        "fresh": 71,
+        "fresh_loss": 0.3315757451105879,
+        "validation_loss": 0.40093715392988605
+      },
+      "first_change": {
+        "changed": 30473600,
+        "from_zero": 0,
+        "scale_changes": 952300,
+        "sign_flips": 0,
+        "to_zero": 116000,
+        "zero": 116000
+      },
+      "matching": "b3614b9c448a76eace1827ae6eb5e886823c609e8620abefd03eea089b69bfa3",
+      "original": 295,
+      "replayed": 295,
+      "rounds": [
+        {
+          "answer_digest": "aebaeee0b5bb0a797e1ed664ea6f55552d9674c465e74fdf24dbb74a3f55b96c",
+          "candidate": "b9353697f708fb98f0657356b215a50f6a60878d8fa7e443be9c6d4a2fe9991f",
+          "checkpoint_bytes": 133498341,
+          "code_bytes": 7618560,
+          "decode_tps": 211.99918291462254,
+          "evaluation_peak": 443511296,
+          "exact": 303,
+          "familiar": 108,
+          "familiar_loss": 0.1452040564240065,
+          "fresh": 78,
+          "fresh_loss": 0.34634064621087945,
+          "gained": 54,
+          "increased": 482989,
+          "lost": 46,
+          "median_scale": 1.000884771347046,
+          "movement": {
+            "changed": 30474240,
+            "from_zero": 0,
+            "scale_changes": 952320,
+            "sign_flips": 2021,
+            "to_zero": 331041,
+            "zero": 331041
+          },
+          "net": -69,
+          "p95_scale": 1.2528407573699951,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 17,
+          "qualified": false,
+          "reference": {
+            "gained": 54,
+            "lost": 46,
+            "retained": 249
+          },
+          "retained": 249,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1818.1442522250582,
+          "sha256": "bdcb7e1ec15f953fd804820841220c0b639d620c8995041d3721591f8469b29a",
+          "signed": -10.222222222222221,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 24,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 12,
+              "regressions": 13,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 23,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 9,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 10,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 9,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "e7dcec777e0ab8ee09499c98ab078022f687f80de1fcac8fdfd8f354fd45bbb1",
+          "tokens": 87857280,
+          "train_loss": 0.052456292479394755,
+          "training_peak": 973089280,
+          "training_tps": 27879.926611034592,
+          "validation_loss": 0.38275375726514915
+        },
+        {
+          "answer_digest": "5530056117bdacdc5258eb95ac405522a0105412d4c66021def7574774826dc6",
+          "candidate": "0d0b149d4d6c7ce4574fcd9129cd46cef5690a09548b8ca81f2754a607a0207e",
+          "checkpoint_bytes": 133497573,
+          "code_bytes": 7618560,
+          "decode_tps": 215.27837207911983,
+          "evaluation_peak": 441479680,
+          "exact": 293,
+          "familiar": 112,
+          "familiar_loss": 0.1209325816653816,
+          "fresh": 81,
+          "fresh_loss": 0.39606636212875856,
+          "gained": 53,
+          "increased": 483709,
+          "lost": 63,
+          "median_scale": 1.0013583898544312,
+          "movement": {
+            "changed": 30145338,
+            "from_zero": 2171,
+            "scale_changes": 952319,
+            "sign_flips": 1233,
+            "to_zero": 147073,
+            "zero": 475943
+          },
+          "net": -89,
+          "p95_scale": 1.3650116920471191,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 15,
+          "qualified": false,
+          "reference": {
+            "gained": 53,
+            "lost": 55,
+            "retained": 240
+          },
+          "retained": 240,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1829.5665910539683,
+          "sha256": "ebb5452e8579b9772204338c96acc7bb761a0da9c18fafce7b56f0e4773da845",
+          "signed": -13.185185185185185,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 23,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 10,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 10,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "cd628d0d23583412ceced81e12a276bd9bd59aba1f5ea178d0518a2e91174256",
+          "tokens": 88199460,
+          "train_loss": 0.057634847277464964,
+          "training_peak": 973089280,
+          "training_tps": 29957.08717149384,
+          "validation_loss": 0.3952007329326354
+        }
+      ],
+      "seed": 4202,
+      "treatment": "ladder-full-q4"
+    },
+    {
+      "archive": "7e1277739cdf0778e067451806970dcde1883187ebfb045bbea56c292bb4aa41",
+      "before": {
+        "candidate": "1fa37fddf02da9ba34cc2bf21ebf3087450cf1315a7af57bb5bc329e0b540428",
+        "exact": 295,
+        "fresh": 74,
+        "fresh_loss": 0.33334439164149227,
+        "validation_loss": 0.3967541504510696
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "f433ee5313173d6ccb4517ac8ac18c93801d4639941a19acb718b8a9b8af7734",
+        "parent_round": 256,
+        "policy": "22ee97bc3a632883c8f7826fe2bcacd679aadace835038b7a4d83f9783f67f9b",
+        "q2_rule": "nearest-refit",
+        "rate": 0.0001375,
+        "seed": 4202,
+        "selection": "all seeds; no promotion",
+        "source": "5a802ca9d8772f364c6fc7890476940ad820a8d300812eb47b4e67350d9c844b",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "1fa37fddf02da9ba34cc2bf21ebf3087450cf1315a7af57bb5bc329e0b540428",
+        "exact": 295,
+        "fresh": 74,
+        "fresh_loss": 0.33334439164149227,
+        "validation_loss": 0.3967541504510696
+      },
+      "first": {
+        "candidate": "3b50fd567a334493edc51cca7ac949b6c90f93773d2d6dafe015244f8df94ca1",
+        "exact": 294,
+        "fresh": 74,
+        "fresh_loss": 0.33294357063116287,
+        "validation_loss": 0.39717579594533714
+      },
+      "first_change": {
+        "changed": 30471584,
+        "from_zero": 0,
+        "scale_changes": 952237,
+        "sign_flips": 0,
+        "to_zero": 178,
+        "zero": 178
+      },
+      "matching": "b3614b9c448a76eace1827ae6eb5e886823c609e8620abefd03eea089b69bfa3",
+      "original": 295,
+      "replayed": 295,
+      "rounds": [
+        {
+          "answer_digest": "7cf50ea524ccd8d086ea6d1485c22ad47cccf689d7a30ae19aba3835c91c70b5",
+          "candidate": "7e75990def37e8674f3abf721f0f3e37fb0719172ec47fa52a1c689b6f92ac14",
+          "checkpoint_bytes": 133499045,
+          "code_bytes": 7618560,
+          "decode_tps": 216.2567338932319,
+          "evaluation_peak": 443511296,
+          "exact": 313,
+          "familiar": 115,
+          "familiar_loss": 0.10846619061275588,
+          "fresh": 77,
+          "fresh_loss": 0.328681980854195,
+          "gained": 36,
+          "increased": 470776,
+          "lost": 18,
+          "median_scale": 0.9997803568840027,
+          "movement": {
+            "changed": 30474240,
+            "from_zero": 0,
+            "scale_changes": 952320,
+            "sign_flips": 54,
+            "to_zero": 21217,
+            "zero": 21217
+          },
+          "net": -49,
+          "p95_scale": 1.064434289932251,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 15,
+          "qualified": false,
+          "reference": {
+            "gained": 36,
+            "lost": 18,
+            "retained": 277
+          },
+          "retained": 277,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1818.0819585719146,
+          "sha256": "9f493896b7b8d868de4a28c6c4ec4ac9e893514871790bcb59b19b3ea0b52ff9",
+          "signed": -7.2592592592592595,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 11,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 9,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 12,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "2ad94e802c9e0ce87de0c5743851a3020924a7d1920a120731d151963efe1fef",
+          "tokens": 87857280,
+          "train_loss": 0.051374243798657,
+          "training_peak": 973089280,
+          "training_tps": 28022.262401399297,
+          "validation_loss": 0.3722222277669189
+        },
+        {
+          "answer_digest": "c369918c5b85e799254f7691976bb2f0f099a9f0025baf960d482a74e8c200f9",
+          "candidate": "22db0e1a606d98dc4410538bff715bb510b7777f4d0702f7e8c0ec9cb86b7085",
+          "checkpoint_bytes": 133499109,
+          "code_bytes": 7618560,
+          "decode_tps": 190.16707273378762,
+          "evaluation_peak": 441479680,
+          "exact": 314,
+          "familiar": 122,
+          "familiar_loss": 0.083846534699551,
+          "fresh": 80,
+          "fresh_loss": 0.3851187716815095,
+          "gained": 20,
+          "increased": 467694,
+          "lost": 19,
+          "median_scale": 0.9995045065879822,
+          "movement": {
+            "changed": 30453002,
+            "from_zero": 43,
+            "scale_changes": 952318,
+            "sign_flips": 96,
+            "to_zero": 24060,
+            "zero": 45234
+          },
+          "net": -47,
+          "p95_scale": 1.0947113037109375,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 14,
+          "qualified": false,
+          "reference": {
+            "gained": 44,
+            "lost": 25,
+            "retained": 270
+          },
+          "retained": 294,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1829.7145521598868,
+          "sha256": "1be73fbaa8b508d7b8daaf00c2f8151f3bd24436e6db3f8413170f61eb833bf2",
+          "signed": -6.962962962962963,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 10,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 10,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 16,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "f76cb26ef2c66e6211b025d87fdd1f4f3c3185b97a2c6509dd27262ab684e905",
+          "tokens": 88199460,
+          "train_loss": 0.04917937903831314,
+          "training_peak": 973089280,
+          "training_tps": 29415.624074910047,
+          "validation_loss": 0.38092989232197216
+        }
+      ],
+      "seed": 4202,
+      "treatment": "ladder-quarter-q4"
+    },
+    {
+      "archive": "76462e053e261a01a57db62795dc586f1416f1abc4fbd19c25016c9362b5051a",
+      "before": {
+        "candidate": "f41dc87b377d966e74f14da12d423cee4b0bf806a6e2cf9227e5619a2c41618a",
+        "exact": 332,
+        "fresh": 80,
+        "fresh_loss": 0.32521706651707,
+        "validation_loss": 0.3906645764457665
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "ca0c00c1d081cc2e19a982fabcb8fb4c9752e74fb540ecff1086cc0c4f83e6e9",
+        "parent_round": 256,
+        "policy": "5b5fc58919f725b68c288f1b9756494e913223b80c6e4c2e86276bb21711dc8a",
+        "q2_rule": "nearest-refit",
+        "rate": 0.00055,
+        "seed": 4203,
+        "selection": "all seeds; no promotion",
+        "source": "422cec2a7bcb8a132732df2bf0d76509abfa2a576e822ba0d6ce96c74e05a441",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "f41dc87b377d966e74f14da12d423cee4b0bf806a6e2cf9227e5619a2c41618a",
+        "exact": 332,
+        "fresh": 80,
+        "fresh_loss": 0.32521706651707,
+        "validation_loss": 0.3906645764457665
+      },
+      "first": {
+        "candidate": "9d7e4f094d55e9130a871edfba4c9a94e11d21036fbe6b9b51a7b926dd06a78c",
+        "exact": 330,
+        "fresh": 79,
+        "fresh_loss": 0.3217266874147257,
+        "validation_loss": 0.392619553246129
+      },
+      "first_change": {
+        "changed": 30473728,
+        "from_zero": 0,
+        "scale_changes": 952304,
+        "sign_flips": 0,
+        "to_zero": 115109,
+        "zero": 115109
+      },
+      "matching": "1a059620f1ca2e17324e71c2cd22b764a866882bf2e10c2ce93909526cebb443",
+      "original": 331,
+      "replayed": 332,
+      "rounds": [
+        {
+          "answer_digest": "960218dc87c215428e9db79fa4024f8cf6e2155d225321471588684c92726b18",
+          "candidate": "c4812e9f8522f55a4fa927c81a0bcf714b2d911ce7899ce71683e4c0f95f054a",
+          "checkpoint_bytes": 133499237,
+          "code_bytes": 7618560,
+          "decode_tps": 215.09839778362576,
+          "evaluation_peak": 443511296,
+          "exact": 310,
+          "familiar": 117,
+          "familiar_loss": 0.12250394527319673,
+          "fresh": 86,
+          "fresh_loss": 0.3311251420933207,
+          "gained": 37,
+          "increased": 481668,
+          "lost": 59,
+          "median_scale": 1.00072181224823,
+          "movement": {
+            "changed": 30474208,
+            "from_zero": 0,
+            "scale_changes": 952319,
+            "sign_flips": 1866,
+            "to_zero": 325256,
+            "zero": 325256
+          },
+          "net": -55,
+          "p95_scale": 1.2583750486373901,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 17,
+          "qualified": false,
+          "reference": {
+            "gained": 37,
+            "lost": 59,
+            "retained": 273
+          },
+          "retained": 273,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1579.6757646559272,
+          "sha256": "7ecd5062a9017fb7e55fd3409e6961cb9b570c34dad540ea7a164209c15a7ec0",
+          "signed": -8.148148148148149,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 11,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 24,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 12,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 9,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "87d8f92feaadd0d8f46af33f0e6cd9e89800c557378f19eb738ea269010cdab9",
+          "tokens": 87857280,
+          "train_loss": 0.046521006998057675,
+          "training_peak": 973089280,
+          "training_tps": 27958.942574900408,
+          "validation_loss": 0.3908827578107187
+        },
+        {
+          "answer_digest": "2093c79850ee4487197107806d7ba86c4a8cb8677bb2624de5c79f9185d7695c",
+          "candidate": "92ac1e8fd85e5585d32639c3982a607a9248ac79f0860f5fd0ef872f612479f0",
+          "checkpoint_bytes": 133499045,
+          "code_bytes": 7618560,
+          "decode_tps": 181.92721096165752,
+          "evaluation_peak": 441479680,
+          "exact": 308,
+          "familiar": 116,
+          "familiar_loss": 0.10350533707127559,
+          "fresh": 77,
+          "fresh_loss": 0.4213964892987564,
+          "gained": 51,
+          "increased": 482074,
+          "lost": 53,
+          "median_scale": 1.0010963678359985,
+          "movement": {
+            "changed": 30150953,
+            "from_zero": 1969,
+            "scale_changes": 952320,
+            "sign_flips": 1125,
+            "to_zero": 148504,
+            "zero": 471791
+          },
+          "net": -59,
+          "p95_scale": 1.376658320426941,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 12,
+          "qualified": false,
+          "reference": {
+            "gained": 36,
+            "lost": 60,
+            "retained": 272
+          },
+          "retained": 257,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1591.2614229049068,
+          "sha256": "b052ba2488ff4b4b935e15a1e30a05ad4c809243e33488ec05dd5bb549a52d0e",
+          "signed": -8.74074074074074,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 24,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 3,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 19,
+              "regressions": 6,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 8,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 27,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "22d60f9f61616a2eb0e9be1d9350393315f292fcc6efa9fdda2119961d90546d",
+          "tokens": 88199460,
+          "train_loss": 0.04467087538380708,
+          "training_peak": 973089280,
+          "training_tps": 29534.7914332047,
+          "validation_loss": 0.3775781851113328
+        }
+      ],
+      "seed": 4203,
+      "treatment": "ladder-full-q4"
+    },
+    {
+      "archive": "b1db8c0618dc08b34e32ddc2204399ab22fd04139d97844ae38099430447918d",
+      "before": {
+        "candidate": "f41dc87b377d966e74f14da12d423cee4b0bf806a6e2cf9227e5619a2c41618a",
+        "exact": 332,
+        "fresh": 80,
+        "fresh_loss": 0.32521706651707,
+        "validation_loss": 0.3906645764457665
+      },
+      "config": {
+        "arm": "ladder",
+        "bank": "11640f0e2a20f4aaa7096d9aae7b1df73db49c4d618fab740121fcf23cadcef7",
+        "batch": 32,
+        "device": "NVIDIA GeForce RTX 3070",
+        "diagnostic": "paired fresh whole answers at round 258",
+        "examples": 2048,
+        "implementation": "6e3de0c820c3bdc53a410b51bbed0b7d8fb2d6fcb24fc92e69b11a19d1ac374e",
+        "moments": "BF16",
+        "outcome": "mean fresh whole answers in 289-304",
+        "parent": "ca0c00c1d081cc2e19a982fabcb8fb4c9752e74fb540ecff1086cc0c4f83e6e9",
+        "parent_round": 256,
+        "policy": "5b5fc58919f725b68c288f1b9756494e913223b80c6e4c2e86276bb21711dc8a",
+        "q2_rule": "nearest-refit",
+        "rate": 0.0001375,
+        "seed": 4203,
+        "selection": "all seeds; no promotion",
+        "source": "422cec2a7bcb8a132732df2bf0d76509abfa2a576e822ba0d6ce96c74e05a441",
+        "stage_length": 16,
+        "steps": 64,
+        "sums": "Q4",
+        "torch": "2.7.1+cu118",
+        "uniform": true,
+        "version": "q1-transfer-v2",
+        "warmup": false,
+        "widths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "conversion": {
+        "changed": 0,
+        "from_zero": 0,
+        "scale_changes": 0,
+        "sign_flips": 0,
+        "to_zero": 0,
+        "zero": 0
+      },
+      "converted": {
+        "candidate": "f41dc87b377d966e74f14da12d423cee4b0bf806a6e2cf9227e5619a2c41618a",
+        "exact": 332,
+        "fresh": 80,
+        "fresh_loss": 0.32521706651707,
+        "validation_loss": 0.3906645764457665
+      },
+      "first": {
+        "candidate": "b47ec42ba695e86889d2ec64dbcddbca0852f6724817c715a07ce6d3c75c8eb6",
+        "exact": 332,
+        "fresh": 80,
+        "fresh_loss": 0.32476415969809874,
+        "validation_loss": 0.3911483536765457
+      },
+      "first_change": {
+        "changed": 30471328,
+        "from_zero": 0,
+        "scale_changes": 952229,
+        "sign_flips": 0,
+        "to_zero": 186,
+        "zero": 186
+      },
+      "matching": "1a059620f1ca2e17324e71c2cd22b764a866882bf2e10c2ce93909526cebb443",
+      "original": 331,
+      "replayed": 332,
+      "rounds": [
+        {
+          "answer_digest": "52f63d21d577a96afaf4c856650e6476d1dd2298243fa89dc31f904c29d4ca4d",
+          "candidate": "9fc717e94f85d25daf8513596a20ee699c051023dd5655060f59dfa71c9faecb",
+          "checkpoint_bytes": 133500261,
+          "code_bytes": 7618560,
+          "decode_tps": 217.54346349289693,
+          "evaluation_peak": 443511296,
+          "exact": 324,
+          "familiar": 121,
+          "familiar_loss": 0.09668311453697373,
+          "fresh": 85,
+          "fresh_loss": 0.3171661073825875,
+          "gained": 30,
+          "increased": 469002,
+          "lost": 38,
+          "median_scale": 0.9997062683105469,
+          "movement": {
+            "changed": 30474208,
+            "from_zero": 0,
+            "scale_changes": 952319,
+            "sign_flips": 59,
+            "to_zero": 20881,
+            "zero": 20881
+          },
+          "net": -27,
+          "p95_scale": 1.0658143758773804,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 15,
+          "qualified": false,
+          "reference": {
+            "gained": 30,
+            "lost": 38,
+            "retained": 294
+          },
+          "retained": 294,
+          "round": 257,
+          "scale_bytes": 3809280,
+          "seconds": 1579.6789194648154,
+          "sha256": "aec57ad686303cca14cb3dd2dfa5af654908ef0e0cffed4a47d6fdffc91b7c06",
+          "signed": -4.0,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 31,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 3,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 16,
+              "regressions": 9,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 25,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 11,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 2,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": false,
+              "passed": 26,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "426017087aa1918b49a5b2138ccd47da8f1923fd66cf1987604c54f9870d0058",
+          "tokens": 87857280,
+          "train_loss": 0.04963231453550196,
+          "training_peak": 973089280,
+          "training_tps": 27951.7318651482,
+          "validation_loss": 0.37290387191276747
+        },
+        {
+          "answer_digest": "12fb1e9ea95638325de3788770df4d8d76dcedbcd630760c197f225331432f9e",
+          "candidate": "e35330db1050f8edaa67102d40258786ae6b78ce00d6b6db00db39ba7eec0ef3",
+          "checkpoint_bytes": 133500517,
+          "code_bytes": 7618560,
+          "decode_tps": 217.77122505763498,
+          "evaluation_peak": 441479680,
+          "exact": 328,
+          "familiar": 123,
+          "familiar_loss": 0.07314472488924746,
+          "fresh": 78,
+          "fresh_loss": 0.39794995252705256,
+          "gained": 35,
+          "increased": 465204,
+          "lost": 31,
+          "median_scale": 0.9993475079536438,
+          "movement": {
+            "changed": 30453364,
+            "from_zero": 69,
+            "scale_changes": 952318,
+            "sign_flips": 103,
+            "to_zero": 24666,
+            "zero": 45478
+          },
+          "net": -19,
+          "p95_scale": 1.0966217517852783,
+          "peak": 973089280,
+          "peak_reserved": 1042284544,
+          "protected_lost": 14,
+          "qualified": false,
+          "reference": {
+            "gained": 36,
+            "lost": 40,
+            "retained": 292
+          },
+          "retained": 293,
+          "round": 258,
+          "scale_bytes": 3809280,
+          "seconds": 1591.222021860769,
+          "sha256": "e18dbea6fe4bb27e5ca23f732ed122df2c22f9fcee397f0f318dac8ece1b8f4d",
+          "signed": -2.814814814814815,
+          "skills": {
+            "ascii.alphabet": {
+              "meets_requirement": true,
+              "passed": 30,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.brackets": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.copy": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.count": {
+              "meets_requirement": false,
+              "passed": 4,
+              "regressions": 3,
+              "total": 32
+            },
+            "ascii.equal": {
+              "meets_requirement": false,
+              "passed": 14,
+              "regressions": 8,
+              "total": 32
+            },
+            "ascii.list_item": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.lookup": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.math": {
+              "meets_requirement": false,
+              "passed": 0,
+              "regressions": 2,
+              "total": 32
+            },
+            "ascii.needle": {
+              "meets_requirement": false,
+              "passed": 1,
+              "regressions": 0,
+              "total": 35
+            },
+            "ascii.path_check": {
+              "meets_requirement": false,
+              "passed": 6,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.prefix_suffix": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.primer": {
+              "meets_requirement": false,
+              "passed": 5,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.read": {
+              "meets_requirement": false,
+              "passed": 10,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.repeat": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.revision": {
+              "meets_requirement": false,
+              "passed": 15,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.story": {
+              "meets_requirement": false,
+              "passed": 3,
+              "regressions": 1,
+              "total": 32
+            },
+            "ascii.tool_box": {
+              "meets_requirement": false,
+              "passed": 28,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.tool_pair": {
+              "meets_requirement": true,
+              "passed": 32,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.variable": {
+              "meets_requirement": false,
+              "passed": 7,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.weather": {
+              "meets_requirement": true,
+              "passed": 29,
+              "regressions": 0,
+              "total": 32
+            },
+            "ascii.wildcard": {
+              "meets_requirement": false,
+              "passed": 13,
+              "regressions": 0,
+              "total": 32
+            }
+          },
+          "state": "8ffd826dbf14cdc06a217f9a020620dfc37cfd2f57c80bf134633f737fd7b8c6",
+          "tokens": 88199460,
+          "train_loss": 0.046021241564414506,
+          "training_peak": 973089280,
+          "training_tps": 29643.67708632212,
+          "validation_loss": 0.36548704127989834
+        }
+      ],
+      "seed": 4203,
+      "treatment": "ladder-quarter-q4"
+    }
+  ],
+  "seeds": [
+    4201,
+    4202,
+    4203
+  ],
+  "version": "switch-audit-v1"
+}

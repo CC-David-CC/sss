@@ -2,6 +2,22 @@
 
 Does reducing the step size help a trained Q1 model switch formats? The [first comparison](switch-258/README.md) changed the rate once, after round 256, even on the Q1 control. Every path then used 0.0001375. That isolates training paths at one rate. The paired study below measures the effect of the rate change.
 
+## How much did the rate change matter?
+
+The quarter rate took effect on the first optimizer update after round 256. The choice of weight format never changed it automatically. Three paired seeds were evaluated after 64 and 128 updates using the [same SSS driver](../../sss_integration/ascii_precision_path.py). Each table link includes signed outcomes and all three seed pairs.
+
+| Path | Frozen full / 2,025 | Frozen quarter | Fresh full / 504 | Fresh quarter | Quarter advantage on fresh |
+|---|---:|---:|---:|---:|---:|
+| [Stay at Q1](rate-stay-258/README.md) | 937 | 996 | 244 | 251 | +1.39 pp |
+| [Switch to Q4](rate-jump-258/README.md) | 180 | 486 | 49 | 116 | +13.29 pp |
+| [Switch to refitted Q2](rate-ladder-258/README.md) | 925 | 995 | 245 | 248 | +0.60 pp |
+
+The quarter rate helped the direct Q4 switch more than it helped Q1. At 128 updates the extra benefit was 18, 25 and 17 fresh answers per seed, or 60 of 504 combined (11.90 percentage points). The same Q1 parent, ordered lessons, token masks, probe IDs and optimizer steps were verified within seed. These are three paired replicates. Shared questions and repetitions do not create extra independent seeds.
+
+Use the quarter rate as a working comparison setting. Neither this result nor the original Q1 scores establish the best possible rate. A change in effective weight movement can also come from changing the scale or rounding code. The lower rate alone did not repair the original Q2 rule.
+
+The host prints its initialization rate of 0.00055 when constructing the optimizer, before restoring the saved state. The [continuation driver](../../sss_integration/ascii_precision_path.py) sets a constant schedule. The [training loop](../../sss_integration/ascii_school_cuda.py) applies it before each update. The [audit](../../tools/residual/path_receipt.py) checked the saved optimizer rate at both round boundaries for every run.
+
 ## Direct Q1 to Q4 at 128 updates
 
 [Graph and paired differences](rate-jump-258/README.md) · [Retention and signed scores](rate-jump-258/matrix.csv) · [Aggregate receipts](fixture-v1/rate-jump-v1.json)
@@ -30,3 +46,11 @@ Use the [existing driver](../../sss_integration/ascii_precision_path.py) with [t
 ## Further tests
 
 A sixteenth rate of 0.000034375 is available as a separate diagnostic. Gradient storage can be varied between Q4, Q8, BF16 and FP32 with fixed BF16 moments. The choice applies between microbatches. AdamW arithmetic stays FP32. Vary one factor at a time. A Q2-specific rule applies only while the staged model uses Q2. It cannot change Q3 or Q4 rounding. Keep the original [stage comparison](PRECISION-LADDER.md#matched-trial-plan) separate from results with this revised rule. Never resume a run under a changed treatment.
+
+## Continuing past the two-round diagnostic
+
+Keep all three seeds of each quarter-rate path. Resume from the original verified round-258 run, saving an independent copy of the two-round results first. Complete 14 more rounds per run through round 272 and measure retention, fresh counts, and loss over the entire 16-round first stage. This takes 126 additional rounds and 8,064 updates. At about 13–15 seconds per round the initial estimate is 27–32 minutes plus checks. Alternate the treatment order across seeds. Keep two rotating checkpoints per run and archive each stage separately. Enforce disk, GPU, host memory, contention and allocation limits.
+
+The next planned switch at round 273 takes the revised Q2 model to Q3. At 289 it moves to Q4. For the paired controls, Q1 stays at Q1 and direct Q4 stays at Q4. This follow-up uses the refitted Q2 representation, selected after inspecting the first diagnostic. Report it independently of the originally specified maximum-scale path. The later switches and the mean fresh comparison at rounds 289–304 are pending.
+
+For each completed rate path, replace `jump` in the audit and report commands above with `stay` or `ladder` and change the input and output names accordingly. Authenticate every replay against its own reference. The quarter-rate Q2 reference comes from the [refitted screen](TERNARY-SCREEN.md).
