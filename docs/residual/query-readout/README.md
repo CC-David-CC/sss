@@ -1,0 +1,33 @@
+# Can a separate reader identify the requested key?
+
+At the third block of the round-1536 model, a reader given a single prompt state selected the correct two-character key **324/864** times. Subtracting the mean state across six queries of the same table raised that to **862/864**. The second procedure has extra context. Neither measurement is the model's own lookup accuracy.
+
+| Round | Layer | Key with one prompt | Key with six-query centering |
+|---|---:|---:|---:|
+| 512 | 3 | 289/864 | 857/864 |
+| 1536 | 3 | 324/864 | 862/864 |
+
+At round 1536 the single-query counts were 110, 103 and 111 out of 288 for seeds 4201–4203. The six-query counts were 287, 288 and 287. By contrast the single-query reader predicting the **row position directly** scored 17.25% at layer three. The direct value-initial reader scored 16.90%. A uniform pick among six scores 16.67% in expectation.
+
+## Round 1536 by block
+
+| Block | Single key % | Centered key % | Single row % | Single value initial % |
+|---|---:|---:|---:|---:|
+| 1 | 25.00 | 96.64 | 16.55 | 16.72 |
+| 2 | 33.33 | 99.65 | 17.13 | 17.01 |
+| 3 | 37.50 | 99.77 | 17.25 | 16.90 |
+| 4 | 36.81 | 99.65 | 16.90 | 17.13 |
+| 5 | 30.79 | 99.31 | 15.97 | 16.38 |
+| 6 | 29.75 | 99.19 | 17.13 | 16.78 |
+| 7 | 26.85 | 99.31 | 16.78 | 16.20 |
+| 8 | 24.31 | 96.88 | 17.01 | 16.67 |
+
+## Interpretation and reproduction
+
+These descriptive comparisons use the same 48 six-row development tables on three seeds. Layer three was highlighted after examining the results. For each frozen model and layer, capture the last prompt state before the answer. Four folds hold out entire tables by index modulo four. Fit separate ridge regressions on 36 tables per fold with a penalty of one tenth the training Gram matrix's mean diagonal. Single mode subtracts the training-fold mean from every state. Centered mode subtracts each table's own six-query mean at fit and test time. Changing that preprocessing also changes the penalty scale.
+
+Each reader ranks six candidates from the table, with fractional credit for ties. Joint key ranking adds letter and digit scores for each candidate key. Duplicate digits limit digit-only credit to 227/288 even with perfect digit identification. The row reader receives no candidate key mapping. There is no training on the frozen suite or blind examples and no model update. Information visible after centering may be hard to use during one ordinary query. A linear probe cannot prove causal use or absence of information. Next test a fixed neutral query as a second pass to isolate shared table effects without enumerating the six real queries.
+
+Run `python -B -m tools.residual.query_readout ARCHIVE 1536` with or without `--single`. Repeat for 512. CPU FP32, frozen checkpoint digests and model identities verified. The CSV files include fractional hits on each fold.
+
+[Single 512](single512.csv) · [Single 1536](single1536.csv) · [Centered 512](512.csv) · [Centered 1536](1536.csv) · [Model behavior](../binding/README.md)
