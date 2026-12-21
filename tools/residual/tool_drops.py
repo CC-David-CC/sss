@@ -71,6 +71,7 @@ def replay(bank, path, p, end):
         materialize,
         new_model,
     )
+    from tools.residual.schema_key import exact
 
     torch.set_num_threads(1)
     require(file_sha256(bank / "manifest.json") == PIN, "Wrong bank")
@@ -86,6 +87,7 @@ def replay(bank, path, p, end):
         require(len(cases) == 32, "Bad coverage")
         counts = Counter()
         errors = Counter()
+        constrained = Counter()
         with torch.no_grad():
             for j in range(0, len(cases), 8):
                 batch = cases[j : j + 8]
@@ -102,6 +104,9 @@ def replay(bank, path, p, end):
                     "Score mismatch",
                 )
                 counts.update(results)
+                constrained.update(
+                    exact(pair, z) for pair, z in zip(batch, pred.tolist(), strict=True)
+                )
                 errors.update(((pred != y) & (y != -100)).sum(1).tolist())
         yield {
             "seed": seed,
@@ -109,6 +114,7 @@ def replay(bank, path, p, end):
             "skill": skill,
             "outcomes": counts,
             "wrong_tokens_per_item": errors,
+            "schema_key": constrained,
         }
 
 
