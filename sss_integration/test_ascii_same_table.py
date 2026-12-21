@@ -52,3 +52,27 @@ class SameTable(unittest.TestCase):
             self.assertTrue(oracle(group, width, offset))
             with self.assertRaises(ValueError):
                 oracle(group, width, 3 - offset)
+
+    def test_copy_control(self):
+        from sss.suites.ascii_school.displacement import tables
+
+        from .ascii_displacement import copies, replay_inputs
+        from .ascii_school_cuda import materialize
+
+        group = next(tables(1))[3]
+        dest = [2, 2, 2, 2, 2, 2]
+        replay = replay_inputs(group, dest)
+        for (data, mask), (new, _) in zip(group, replay, strict=True):
+            start = mask.index(1)
+            self.assertEqual(data[:start], new[:start])
+            self.assertEqual(new[start:], group[2][0][start:])
+        _, y = materialize(replay, "cpu")
+        out = torch.nn.functional.one_hot(y.clamp_min(0), 128).float()
+        from unittest.mock import patch
+
+        with patch("sss_integration.ascii_displacement.repeated", return_value=out):
+            exact = torch.arange(6) == 2
+            first = out[:, group[0][1].index(1) - 1]
+            self.assertEqual(copies(None, group, dest, first, exact), dest)
+            out[0, group[0][1].index(1)] = 0
+            self.assertEqual(copies(None, group, dest, first, exact), [-1] + dest[1:])

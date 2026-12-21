@@ -17,6 +17,39 @@ from .ascii_same_table import metrics, oracle
 from .ascii_school_cuda import identity, materialize
 
 
+def replay_inputs(group, chosen):
+    """Retain each question, substituting only the possible completion suffix."""
+    replay = []
+    for (data, mask), k in zip(group, chosen, strict=True):
+        if k == -1:
+            replay.append((data, mask))
+            continue
+        target, m = group[k]
+        start = mask.index(1)
+        if m != mask or not all(mask[start:]) or not 0 <= k < 6:
+            raise ValueError("Unaligned row target")
+        replay.append((data[:start] + target[start:], mask))
+    return replay
+
+
+@torch.no_grad()
+def copies(net, group, chosen, first_logits, exact):
+    """With distinct initials only one row could match a greedy continuation."""
+    x, y = materialize(replay_inputs(group, chosen), "cpu")
+    out = repeated(net, x, 1, 1)
+    if not torch.isfinite(out).all():
+        raise ValueError("Invalid alternative prediction")
+    j = group[0][1].index(1) - 1
+    torch.testing.assert_close(first_logits, out[:, j], atol=1e-4, rtol=1e-4)
+    if not torch.equal(first_logits.argmax(1), out[:, j].argmax(1)):
+        raise ValueError("Answer substitution altered the initial")
+    full = ((out.argmax(-1) == y) | (y == -100)).all(1).tolist()
+    result = [k if ok else -1 for k, ok in zip(chosen, full, strict=True)]
+    if [k == i for i, k in enumerate(result)] != exact.tolist():
+        raise ValueError("Wrong-row score disagrees with the original check")
+    return result
+
+
 @torch.no_grad()
 def measure(net, count=48):
     records = []
@@ -39,13 +72,16 @@ def measure(net, count=48):
         p = out[:, j].double().softmax(-1)
         counts = metrics(p, truth, exact)
         verify_measurement(counts)
+        chosen = responses(p.argmax(1).tolist(), truth.tolist(), offset)
+        matched = copies(net, group, chosen, out[:, j], exact)
         records.append(
             dict(
                 index=index,
                 width=width,
                 offset=offset,
                 panel=panel,
-                chosen=responses(p.argmax(1).tolist(), truth.tolist(), offset),
+                chosen=chosen,
+                copied=matched,
                 **counts,
             )
         )
