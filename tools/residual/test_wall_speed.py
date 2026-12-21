@@ -22,3 +22,19 @@ class Timing(unittest.TestCase):
                 intervals(bad)
         with self.assertRaises(ValueError):
             elapsed(intervals(lines), "pilot", [258], [])
+
+    def test_interrupted(self):
+        from .wall_speed import resumed
+
+        prefix = [{"round": i} for i in range(289, 297)]
+        lines = [
+            "START jump 304 Mon Dec 21 08:24:20 AM UTC 2026",
+            *[f'METRIC {{"round":{i}}}' for i in range(297, 305)],
+            "DONE jump 304 Mon Dec 21 08:26:20 AM UTC 2026",
+        ]
+        duration, rows = resumed(lines, prefix)["jump", 304]
+        self.assertIsNone(duration)
+        self.assertEqual(len(rows), 16)
+        for bad in (prefix[:-1], prefix + prefix):
+            with self.assertRaises(ValueError):
+                resumed(lines, bad)

@@ -78,3 +78,7 @@ The runner's cumulative seconds measure training. To include evaluation, startup
 | Refit Q2 | 229 / 235 / 233 | +2.28 / +0.93 / +1.00 |
 
 Run `python -BS -m tools.residual.wall_speed new.csv LOG_DIRECTORY docs/residual/transfer-272` with private launch logs, appending later stage directories in order. Each included round must match the verified trajectory on its number, cumulative tokens and seconds, fresh and frozen counts, transitions and losses. Interrupted intervals are excluded. The public CSV contains aggregates only.
+
+## Interrupted final stage
+
+Use `python -BS -m tools.residual.wall_speed --resume-last new.csv LOG_DIRECTORY STAGE272 STAGE288 STAGE304` for the split final run. The stage-304 invocation for seed 4203 direct Q4 ended after committing 296 when the resource guard fired. Invocation 9 resumed at 297. Reconcile metrics against the full verified trajectory, rejecting duplicate or missing rounds. Leave elapsed seconds and derived rates empty for this arm because invocation 8 lacks its completion timestamp. Report its outcome separately and restrict wall-rate contrasts involving that arm to the other two seeds.

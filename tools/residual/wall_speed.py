@@ -45,7 +45,7 @@ def elapsed(logs, name, ends, verified):
     wall = 0
     for n in ends:
         seconds, metrics = logs[name, n]
-        wall += seconds
+        wall = wall + seconds if wall is not None and seconds is not None else None
         rows.extend(metrics)
     fields = (
         "round",
@@ -70,6 +70,23 @@ def elapsed(logs, name, ends, verified):
     return wall
 
 
+def resumed(lines, previous):
+    """Require an exact contiguous split. No full elapsed time survives a missing DONE."""
+    lines = list(lines)
+    chunks = intervals(lines)
+    start = next(line for line in lines if line.startswith("START "))
+    _, name, n, _ = start.split(maxsplit=3)
+    key = name, int(n)
+    require(key in chunks and previous, "Missing continuation")
+    combined = previous + chunks[key][1]
+    require(
+        [m["round"] for m in combined] == list(range(key[1] - 15, key[1] + 1)),
+        "Bad restart boundary",
+    )
+    chunks[key] = (None, combined)
+    return chunks
+
+
 def report(logs, stages):
     index = {(s["seed"], s["arm"], s["end"]): s for stage in stages for s in stage}
     for row in cumulative(stages):
@@ -82,9 +99,10 @@ def report(logs, stages):
             wall = elapsed(
                 logs, f"{row['seed']}-{row['arm']}-quarter-q4", [258, *ends], verified
             )
-            extra = wall - row["seconds"]
-            require(extra >= 0, "Clock mismatch")
-            rate = (row["fresh"] - row["parent_fresh"]) / wall
+            if wall is not None:
+                extra = wall - row["seconds"]
+                require(extra >= 0, "Clock mismatch")
+                rate = (row["fresh"] - row["parent_fresh"]) / wall
         yield dict(
             **row,
             wall_seconds=wall,
@@ -94,13 +112,34 @@ def report(logs, stages):
 
 
 if __name__ == "__main__":
-    dest, folder, *dirs = map(Path, sys.argv[1:])
+    args = sys.argv[1:]
+    resume = args[0] == "--resume-last"
+    dest, folder, *dirs = map(Path, args[1:] if resume else args)
     require(not dest.exists(), "Use fresh destination")
     logs = {}
     for n in range(5, 6 + len(dirs)):
         with (folder / f"sss-heads-path{n}.log").open() as f:
             chunk = intervals(f)
         require(not logs.keys() & chunk.keys(), "Duplicate invocation")
+        logs.update(chunk)
+    if resume:
+        lines = (folder / f"sss-heads-path{5 + len(dirs)}.log").read_text().splitlines()
+        tail = next(
+            i for i in reversed(range(len(lines))) if lines[i].startswith("START ")
+        )
+        part = lines[tail:]
+        require(not intervals(part), "Already finished")
+        previous = [json.loads(line[7:]) for line in part if line.startswith("METRIC ")]
+        follow = (
+            (folder / f"sss-heads-path{6 + len(dirs)}.log").read_text().splitlines()
+        )
+        require(
+            next(line for line in follow if line.startswith("START ")).split()[:3]
+            == part[0].split()[:3],
+            "Different restart",
+        )
+        chunk = resumed(follow, previous)
+        require(not logs.keys() & chunk.keys(), "Duplicate restart")
         logs.update(chunk)
     stages = [
         [read(p) for p in d.glob(f"stage-*-{272 + i * 16}.json")]
