@@ -57,9 +57,24 @@ to choose practice or train a controller. Keep familiar, frozen, rotating fresh,
 repeated fresh and blind panels distinct. Specify uncertainty at the seed and
 table level, not by treating repeated rounds as independent seeds.
 
+For the proposed 16- and 64-round checkpoints, the primary efficiency measure
+is the number of panel items wrong at the parent, correct at round 16 and still
+correct at round 64, divided by the arm's cumulative elapsed cost through round
+64. This measures retention at two observations; it does not claim continuous
+correctness between them. The [retained-fresh reducer](../../sss/suites/ascii_school/retained_fresh.py)
+also reports parent answers retained at both checkpoints, net change, losses,
+and paired treatment-only and control-only gains for each skill. It requires
+complete boolean outcomes for all 168 items and a positive measured cost;
+missing assessments cannot become failures or passes. Show the three paired
+seed effects and an uncertainty interval, and report frozen losses and fresh
+accuracy on the other 20 skills alongside the primary measure. Continue both
+arms through the planned longer checkpoint even if the short screen or token
+loss is unfavorable; no research screen changes promotion criteria.
+
 Measure generation, selection, startup, training, assessment, saving and
-recovery for each arm; record archive time separately and report both training
-tokens and elapsed time. Retain a matched unchanged control through the longer
+recovery for each arm, including a documented allocation of shared setup costs;
+record archive time separately and report both training tokens and elapsed time.
+Retain a matched unchanged control through the longer
 window and do not infer a ceiling from slow progress or rising validation loss.
 The existing prompt guard can now check explicitly supplied generated lessons
 with `validate_lessons`, including protected prompt substrings anywhere in the
