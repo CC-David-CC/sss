@@ -31,6 +31,41 @@ rounds. The gap suggests a transfer problem but does not alone distinguish
 memorization from differences in panel difficulty. All 21 skills are in the
 [window table](windows.csv).
 
+## Lookup practice and query sensitivity
+
+The original practice bank contains 1,152 lookup lessons. In rounds
+3009–3072, seeds 4201, 4202 and 4203 used 8,846, 8,795 and 9,250 lookup
+presentations respectively. Each seed saw every lesson: individual lessons
+appeared seven or eight times in each of the first two seeds and eight or nine
+times in the third. [Practice exposure for all 21 skills](practice-exposure.csv)
+is reconciled to the training selection digests and source manifests. Reuse
+and the familiar–fresh gap motivate a matched diversity test; these descriptive
+counts do not show that repetition caused the gap.
+
+On the existing 48-table development panel, change only the requested key and
+score each of six queries. The following is a separate CPU FP32 replay of the
+three verified round-3072 checkpoints, not the official GPU assessment.
+
+| Seed | Tool declaration | Constant initial /48 tables | Correct initial /288 | Whole answer /288 |
+|---|---|---:|---:|---:|
+| 4201 | No | 41 | 17 | 17 |
+| 4202 | No | 40 | 26 | 24 |
+| 4203 | No | 39 | 29 | 23 |
+| 4201 | Yes | 46 | 24 | 24 |
+| 4202 | Yes | 43 | 26 | 24 |
+| 4203 | Yes | 46 | 22 | 17 |
+
+Without a declaration, the first prediction stayed constant for all six keys
+on 120/144 table–seed combinations. No table had six whole answers correct in
+either condition. The same tables are reused across seeds and checkpoints,
+and these aggregates do not supply an independent-seed significance test.
+The [round-1472 intervention](../binding/README.md) saw 117/144 constant
+initials without a declaration; these descriptive counts do not establish a
+change between checkpoints or identify the mechanism. The [round-784 query-pair
+training screen](../needle-784/README.md) already found fewer present-value
+retrievals in all three treatment seeds, so it should not be mistaken for an
+untested positive lead.
+
 ## Recovery and delayed learning
 
 Seed 4203's frozen paired-call score fell from 32/32 at round 2879 to 0/32 at
@@ -57,7 +92,8 @@ primary work and open comparisons.
 
 [Round aggregates](rounds.csv) · [Per-skill aggregates](skills.csv) ·
 [Training-time windows](speed.csv) · [Recent reconciled elapsed windows](recent-elapsed.csv) ·
-[Checkpoint and manifest digests](sources.json) · [Earlier decisions](decisions.json)
+[Checkpoint and manifest digests](sources.json) · [Earlier decisions](decisions.json) ·
+[Lookup replay](lookup.jsonl)
 
 The three heads and assessment records were checked against the existing
 runner and sidecars. Independent read-only copies contain the full set of
@@ -79,6 +115,8 @@ python -BS -m tools.residual.dense_speed "$NEW_OUTPUT/rounds.csv" > speed.csv
 python -BS -m tools.residual.dense_windows "$NEW_OUTPUT/skills.csv" windows.csv 3072
 python -BS -m tools.residual.zero_runs "$NEW_OUTPUT" 3072 > zero-runs.csv
 python -BS -m tools.residual.recent_elapsed "$NEW_OUTPUT/rounds.csv" < "$COMPLETED_FOLLOWUP_LOG" > recent-elapsed.csv
+python -BS -m tools.residual.practice_exposure "$BANK" "$SEALED_ROOT" "$NEW_OUTPUT/sources.json" 3072 64 > practice-exposure.csv
+python -B -m tools.residual.dense_lookup "$SEALED_ROOT" 3072 > lookup.jsonl
 ```
 
 The elapsed collector checks every logged round against the verified aggregate
