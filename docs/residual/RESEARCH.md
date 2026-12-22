@@ -2,6 +2,8 @@
 
 [A100 results, 22 December 2026](a100-20261222/README.md) · [30M learning curves](a100-20261222/learning.svg) · [115-category evidence matrix](a100-20261222/coverage.csv)
 
+[Dense continuation through round 3072](dense3072/README.md) · [Literature coverage](LITERATURE.md)
+
 [Delayed memory and perturbation probes](DELAYED-MEMORY.md)
 
 **How little information and computation can a model use to acquire, retain and generalize a skill?** Run a low-cost treatment beside a more informative reference. Charge both for all work, including search, preprocessing, rejected proposals, memory traffic and recovery. Use the same task, item order and paired starting state.

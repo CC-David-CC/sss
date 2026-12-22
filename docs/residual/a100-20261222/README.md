@@ -6,7 +6,7 @@
 
 ![The one-pass and two-pass models tied at 86 frozen answers. The one-pass model took 96.8 seconds on average versus 140.5 seconds for both passes.](learning.svg)
 
-These are early learning measurements. The [longer study](../PAUSE-20261221.md) remains paused at rounds 2,944, 2,880 and 2,880. The A100 work used a separate practice bank and separate starting weights. No model qualified for promotion, and three rounds cannot establish a learning ceiling.
+These are early learning measurements. The [historical pause](../PAUSE-20261221.md) recorded rounds 2,944, 2,880 and 2,880; the resumed [longer study](../dense3072/README.md) has since reached round 3,072 on all three seeds. The A100 work used a separate practice bank and separate starting weights. No model qualified for promotion in this screen, and three rounds cannot establish a learning ceiling.
 
 ## Where the tie came from
 
