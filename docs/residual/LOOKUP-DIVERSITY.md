@@ -116,8 +116,19 @@ contain independent new records and checkpoint files. Restore and verify it
 against the separately archived parent before relying on it for restart. Do
 not archive absolute history links as a substitute for the underlying data.
 
+The [fork preparation helper](../../sss_integration/lookup_fork.py) uses the
+existing checkpoint loader and writer, binds a sealed study contract and makes
+an independent checkpoint. It compares every copied model and optimizer value
+with the parent and checks the checkpoint sidecar, branch metadata, source
+history and disk reserve. Its parent-validation path verified all three real
+round-3072 parents. Separate small synthetic tests exercised creation, source
+independence and rejection of altered optimizer state or receipts; those tests
+mocked model reconstruction and historical scoring. No real study fork has yet
+been created, and the helper does not train or prove that the contract's panels
+were audited. A runner must reconstruct and verify the contract before use.
+
 The current preflight has no continuation runner, actual three-seed
-fresh-panel audit, verified split restart or tested three-seed delta archive.
+fresh-panel audit, real fork replay, verified split restart or tested three-seed delta archive.
 All are required before training. The caller must verify the declared source
 revision and each actual parent checkpoint; putting their digests in a receipt
 alone does not do so. Preserve existing promotion rules and keep blind tests
