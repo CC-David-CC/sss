@@ -51,3 +51,32 @@ class GuardedSegments(unittest.TestCase):
                       completion=' This quotes a blind question from the protected pack.')
         with self.assertRaisesRegex(ValueError, 'Evaluation prompt/token'):
             self.guard(lesson)._materialize(dict(lesson_ids=[]))
+
+    def test_generated_lessons_use_the_same_protected_substring_guard(self):
+        safe = dict(schema=1, skill_id='skill', prompt='Own practice?', completion=' Answer.')
+        guard = self.guard(safe)
+        guard.validate_lessons({'c'*64: safe})
+        for protected in ('PROTECTED QUESTION', 'BLIND QUESTION'):
+            changed = dict(schema=1, skill_id='skill', prompt='Fresh context: ' + protected,
+                           completion=' Answer.')
+            with self.assertRaisesRegex(ValueError, 'Evaluation prompt/token'):
+                guard.validate_lessons({'d'*64: changed})
+        with self.assertRaisesRegex(ValueError, 'wrong skill'):
+            guard.validate_lessons({'e'*64: dict(safe, skill_id='other')})
+
+    def test_generated_check_rejects_a_mutated_frozen_tree(self):
+        lesson = dict(schema=1, skill_id='skill', prompt='Own practice?', completion=' Answer.')
+        guard = self.guard(lesson)
+        guard.tree.cases.clear()
+        with self.assertRaisesRegex(ValueError, 'changed after freezing'):
+            guard.validate_lessons({'c'*64: lesson})
+
+    def test_additional_fresh_prompt_is_guarded_without_changing_tree(self):
+        lesson = dict(schema=1, skill_id='skill', prompt='Practice quotes FRESH QUESTION.',
+                      completion=' Answer.')
+        guard = self.guard(lesson)
+        original = guard.tree.identity
+        guard.validate_lessons({'c'*64: lesson})
+        with self.assertRaisesRegex(ValueError, 'Evaluation prompt/token'):
+            guard.validate_lessons({'c'*64: lesson}, extra_prompts=['Fresh question'])
+        self.assertEqual(guard.tree.identity, original)

@@ -1,9 +1,12 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from sss.records import digest
 from sss.suites.ascii_school.chat import text
-from sss.suites.ascii_school.exercises import question, rand
+from sss.suites.ascii_school.exercises import one, question, rand
 from sss.suites.ascii_school.lookup_diversity import vary
-from sss.suites.ascii_school.school import verify
+from sss.suites.ascii_school.school import School, prepare, verify
 
 
 class LookupDiversityTests(unittest.TestCase):
@@ -41,6 +44,21 @@ class LookupDiversityTests(unittest.TestCase):
             vary(self.lesson, 0, set())
         with self.assertRaises(ValueError):
             vary({**self.lesson, "row": {**self.lesson["row"], "id": "wrong"}}, 1, set())
+
+    def test_generated_lesson_passes_real_guard_and_embedded_fixture_is_rejected(self):
+        with TemporaryDirectory() as directory:
+            bank = Path(directory) / "synthetic"
+            prepare(bank, practice=8, checks=8)
+            school = School(bank, "a" * 64)
+            guard = school.guard(None, None, round_examples=42)
+            lessons, _ = guard._materialize({"lesson_ids": []})
+            source = next(v for v in lessons.values() if v["skill_id"] == "ascii.lookup")
+            generated = vary(source, 1, set(school.tree.cases))
+            guard.validate_lessons({digest(generated): generated})
+            protected = next(iter(school.tree.cases.values()))["prompt"]
+            attack = {"skill_id": "ascii.lookup", "row": one("lookup", "X" + protected, "x")}
+            with self.assertRaisesRegex(ValueError, "Evaluation prompt/token"):
+                guard.validate_lessons({digest(attack): attack})
 
 
 if __name__ == "__main__":

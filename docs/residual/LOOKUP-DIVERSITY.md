@@ -61,7 +61,49 @@ Measure generation, selection, startup, training, assessment, saving and
 recovery for each arm; record archive time separately and report both training
 tokens and elapsed time. Retain a matched unchanged control through the longer
 window and do not infer a ceiling from slow progress or rising validation loss.
-The current preflight has no continuation runner, blind-overlap guard, complete
-fresh-panel exclusion proof, verified restart or storage-safe three-seed
-archive. All are required before training. Preserve existing promotion rules
-and keep blind tests sealed.
+The existing prompt guard can now check explicitly supplied generated lessons
+with `validate_lessons`, including protected prompt substrings anywhere in the
+consumed transcript. This uses the host's frozen skill tree and existing
+checker, rather than an ID-only substitute. The original materialization path
+uses the same check. Synthetic tests cover both validation and blind fixture
+prompts; they do not evaluate the actual blind suite.
+
+The [schedule builder](../../sss/suites/ascii_school/lookup_plan.py) constructs
+both arms before scoring, keeps per-round cursor states for restart checks, and
+forms the union of all three seeds' practice exclusions. The optional
+[panel builder](../../sss_integration/lookup_panels.py) then creates one
+repeated fresh panel and disjoint rotating fresh panels from that union. It
+checks panel digests and applies the same transcript-substring guard to every
+planned lesson against the fresh questions, without passing their answers to
+training. A [contract helper](../../sss_integration/lookup_contract.py) seals
+the source revision, seed-specific parent identities, plan digests, exclusions
+and panel digests without storing examples in the receipt. It refuses overwrite
+and detects changes. The verifier reconstructs and audits the contract before a
+caller resumes. These components passed synthetic-bank tests; the actual
+three-seed plans have not been sealed and no training runner enforces them yet.
+
+## Storage preflight
+
+The [history-view helper](../../tools/residual/history_view.py) checks an
+independent, read-only parent manifest and creates links to its historical
+round directories plus a separate read-only baseline copy. It never links or
+copies a checkpoint. All three round-3072 parent views were checked against
+their manifests, and each view replayed the full history through the existing
+receipt reader with the expected final candidate. The three views occupied
+37,986,304 allocated bytes in the first preflight. The exact cost depends on
+the filesystem.
+
+A history view is a local convenience, **not** an independent archive or a
+complete training fork. A runner must recheck its view and parent, mount the
+parent read-only, save independent checkpoint files, and leave the original
+history untouched. A future delta archive must bind its parent manifest and
+contain independent new records and checkpoint files. Restore and verify it
+against the separately archived parent before relying on it for restart. Do
+not archive absolute history links as a substitute for the underlying data.
+
+The current preflight has no continuation runner, actual three-seed
+fresh-panel audit, verified split restart or tested three-seed delta archive.
+All are required before training. The caller must verify the declared source
+revision and each actual parent checkpoint; putting their digests in a receipt
+alone does not do so. Preserve existing promotion rules and keep blind tests
+sealed.

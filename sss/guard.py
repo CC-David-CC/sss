@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import copy
 import hashlib
+import itertools
 import json
 import math
 import re
@@ -168,12 +169,14 @@ class SkillGuardRunner:
             if self.read_lesson(identity)['lesson'].get('skill_id') not in self.tree.leaves:
                 raise ValueError('Tag each new lesson with a registered leaf skill_id')
 
-    def _materialize(self,request):
+    def validate_lessons(self,lessons,*,extra_prompts=()):
+        """Apply frozen and optional extra prompt guards to supplied lessons."""
         self.assert_frozen()
-        lessons={};pools={}
+        if type(lessons) is not dict:raise ValueError('Practice lessons must be an identity mapping')
         check_tokens={}
-        for case in self.tree.cases.values():
-            tokens=tuple(self.tokenize(case['prompt']))
+        for prompt in itertools.chain((case['prompt'] for case in self.tree.cases.values()),extra_prompts):
+            if type(prompt) is not str or not prompt:raise ValueError('Protected prompt must be nonempty text')
+            tokens=tuple(self.tokenize(prompt))
             if not tokens:raise ValueError('Protected prompt tokenization is empty')
             check_tokens.setdefault(len(tokens),set()).add(tokens)
         # Index protected prompts by a common prefix. A prefix hit still
@@ -183,6 +186,21 @@ class SkillGuardRunner:
         for size,group in check_tokens.items():
             for prompt in group:
                 prefix_sizes[prompt[:width]].add(size)
+        for identity,lesson in lessons.items():
+            if lesson.get('skill_id') not in self.tree.leaves:raise ValueError('Practice lesson has the wrong skill tag')
+            # Inspect admitted consumed tokens, including multi-turn schema-2
+            # context. A protected prompt cannot hide behind a role prefix.
+            example=self.make_example(lesson,identity)
+            tokens=tuple(example['tokens'])+(example['targets'][-1],)
+            if any(tokens[start:start+size] in check_tokens[size]
+                   for start in range(len(tokens)-width+1)
+                   for size in prefix_sizes.get(tokens[start:start+width],())):
+                raise ValueError('Evaluation prompt/token material cannot enter training')
+        self.assert_frozen()
+
+    def _materialize(self,request):
+        self.assert_frozen()
+        lessons={};pools={}
         for skill,node in self.tree.leaves.items():
             pools[skill]=list(node['practice_lesson_ids'])
             for identity in pools[skill]:
@@ -193,16 +211,7 @@ class SkillGuardRunner:
             lesson=copy.deepcopy(self.read_lesson(identity)['lesson']);lessons[identity]=lesson
             skill=lesson['skill_id']
             if identity not in pools[skill]:pools[skill].insert(0,identity)
-        for identity,lesson in lessons.items():
-            # Inspect admitted consumed tokens, including multi-turn schema-2
-            # context. A protected prompt cannot hide behind a role prefix.
-            example=self.make_example(lesson,identity)
-            tokens=tuple(example['tokens'])+(example['targets'][-1],)
-            if any(tokens[start:start+size] in check_tokens[size]
-                   for start in range(len(tokens)-width+1)
-                   for size in prefix_sizes.get(tokens[start:start+width],())):
-                raise ValueError('Evaluation prompt/token material cannot enter training')
-        self.assert_frozen()
+        self.validate_lessons(lessons)
         return lessons,pools
 
     def _select(self,pools,focus,cursors,required):
