@@ -1,6 +1,8 @@
+[A100 results, 22 December 2026](docs/residual/a100-20261222/README.md) · [30M learning curves](docs/residual/a100-20261222/learning.svg) · [115-category evidence matrix](docs/residual/a100-20261222/coverage.csv)
+
 [Signed learning curves and full results matrix, rounds 128–512](docs/residual/signed-long/README.md)
 
-[SSS research map and 30M experiments](docs/residual/README.md) · [All 86 categories](docs/residual/RESEARCH.md)
+[SSS research map and 30M experiments](docs/residual/README.md) · [All 115 categories](docs/residual/RESEARCH.md)
 
 [Recent ASCII School experiments, data and controls](docs/benchmarks/README.md)
 

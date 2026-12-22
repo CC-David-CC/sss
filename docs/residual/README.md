@@ -1,5 +1,7 @@
 # ASCII School experiment explorer
 
+[A100 results, 22 December 2026](a100-20261222/README.md) · [30M learning curves](a100-20261222/learning.svg) · [115-category evidence matrix](a100-20261222/coverage.csv)
+
 [First switches from Q1, signed scores and retention](PRECISION-LADDER.md)
 
 [Q2 scale and rounding results](TERNARY-SCREEN.md) · [Learning rate at a switch](TRANSFER-RATES.md)

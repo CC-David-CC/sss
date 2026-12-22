@@ -1,0 +1,116 @@
+id,section,category,previous_evidence,catalog,cpu,gpu,failed
+1,Dynamics,Learning dynamics,Archive,outside snapshot,,,
+2,Dynamics,Batch dynamics,Archive,outside snapshot,,,
+3,Matter,Numerical representation,CPU,outside snapshot,,,
+4,Geometry,Model geometry,Archive,outside snapshot,,,
+5,Geometry,Sparsity and MoE,Archive,outside snapshot,,,
+6,Knowledge,Curriculum and data,Archive,outside snapshot,,,
+7,Geometry,Attention and memory,CPU,outside snapshot,,,
+8,Matter,Hardware execution,Archive,outside snapshot,,,
+9,Matter,Measurement,Archive,outside snapshot,,,
+10,Dynamics,Experimental design,CPU,outside snapshot,,,
+11,Knowledge,Knowledge dynamics,CPU,outside snapshot,,,
+12,Dynamics,Parameter dynamics,CPU,outside snapshot,,,
+13,Matter,Quantization dynamics,CPU,outside snapshot,,,
+14,Geometry,Learning topology,CPU,outside snapshot,,,
+15,Dynamics,Training lifecycle,Planned,execution verified,1,1,1
+16,Knowledge,Mechanistic capability testing,CPU,outside snapshot,,,
+17,Matter,Alternative mathematical representations,Planned,execution verified,1,1,0
+18,Geometry,Frequency-domain neural networks,Planned,execution verified,1,1,0
+19,Geometry,Wave-mechanical neural networks,Planned,execution verified,4,1,0
+20,Geometry,Neural networks as dynamical systems,CPU,outside snapshot,,,
+21,Dynamics,Learning without conventional backpropagation,Planned,execution verified,1,1,0
+22,Matter,Analog and physically constrained learning,Planned,execution verified,1,0,0
+23,Knowledge,Structure discovery and adaptive recompression,CPU,outside snapshot,,,
+24,Knowledge,Germ equivalence and rare-rule discovery,CPU,outside snapshot,,,
+25,Knowledge,Falsified universes and lazy hypothesis elimination,CPU,outside snapshot,,,
+26,Geometry,Geometry-aware initialization,Planned,execution verified,0,3,6
+27,Geometry,Nonuniform and self-organizing neural geometry,Planned,execution verified,4,1,0
+28,Matter,Reversible computation,Planned,execution verified,1,4,0
+29,Matter,Compressed computation,Planned,execution verified,1,4,0
+30,Knowledge,Bayesian and alternative next-token prediction,CPU,outside snapshot,,,
+31,Agency,Future-state prediction and bicameral models,Planned,execution verified,4,0,0
+32,Knowledge,"Sleep, dreaming and offline consolidation",Planned,execution verified,1,6,3
+33,Agency,Observer-dependent and lazily evaluated worlds,Planned,execution verified,1,0,0
+34,Dynamics,Committor functions and learning trajectories,Planned,execution verified,1,6,3
+35,Knowledge,Mechanistic understanding versus correct answers,CPU,outside snapshot,,,
+36,Agency,Goal-directed information processing,Planned,execution verified,1,0,0
+37,Dynamics,Optimizer architecture,CPU,outside snapshot,,,
+38,Dynamics,Full-dataset geometric optimization,Planned,execution verified,3,15,3
+39,Dynamics,Gradient conflict and projection,CPU,outside snapshot,,,
+40,Dynamics,Candidate future evaluation,CPU,outside snapshot,,,
+41,Geometry,Multidimensional subspace optimization,CPU,outside snapshot,,,
+42,Dynamics,Curvature and second-order learning,Planned,execution verified,1,0,0
+43,Geometry,Per-example gradient geometry,CPU,outside snapshot,,,
+44,Geometry,Loss landscape exploration,CPU,outside snapshot,,,
+45,Dynamics,Parallel optimization trajectories,Planned,execution verified,1,3,3
+46,Knowledge,Constrained knowledge-preserving updates,CPU,outside snapshot,,,
+47,Matter,Gradient information compression,CPU,outside snapshot,,,
+48,Geometry,Principal subspace learning,CPU,outside snapshot,,,
+49,Geometry,PCA-directed JVP,CPU,outside snapshot,,,
+50,Knowledge,Direct weight synthesis,Planned,execution verified,1,6,3
+51,Knowledge,Weight observability,Planned,execution verified,1,3,3
+52,Agency,Weight controllability,CPU,outside snapshot,,,
+53,Matter,Precision superposition,Planned,execution verified,1,6,3
+54,Matter,Bit-plane specialization,Planned,execution verified,1,6,3
+55,Agency,Context-directed precision,Planned,execution verified,1,1,0
+56,Matter,Protected weight editing,CPU,outside snapshot,,,
+57,Agency,Recurrent precision refinement,Planned,execution verified,4,1,0
+58,Dynamics,Learned credit assignment,Planned,execution verified,1,1,0
+59,Geometry,Compositional weight systems,Planned,execution verified,1,1,0
+60,Knowledge,Direct behavioral compilation,Planned,execution verified,1,6,3
+61,Matter,Immutable bit-level weight protection,CPU,outside snapshot,,,
+62,Geometry,Direct neural circuit compilation,Planned,execution verified,1,6,3
+63,Knowledge,Progressive knowledge crystallization,Planned,execution verified,1,6,6
+64,Knowledge,Per-bit causal sensitivity,CPU,outside snapshot,,,
+65,Matter,Protected computational interfaces,CPU,outside snapshot,,,
+66,Agency,Learned routing to immutable capabilities,Planned,execution verified,1,3,3
+67,Matter,Dynamic allocation of writable precision,Planned,execution verified,1,6,6
+68,Knowledge,Verified behavior preservation,Planned,execution verified,1,6,3
+69,Dynamics,Bit-level knowledge interference,Planned,execution verified,1,6,3
+70,Agency,Hybrid programmed and learned intelligence,Planned,execution verified,1,6,3
+71,Geometry,Recurrent depth,P4,outside snapshot,,,
+72,Dynamics,Independent forward and backward depth,P4,outside snapshot,,,
+73,Dynamics,Single-loop gradient approximation,P4,outside snapshot,,,
+74,Dynamics,Randomized recurrent depth,Planned,execution verified,1,4,1
+75,Knowledge,Test-time depth extrapolation,CPU,outside snapshot,,,
+76,Agency,Adaptive halting,Planned,execution verified,1,0,0
+77,Geometry,Recurrent state representation,CPU,outside snapshot,,,
+78,Matter,Loop-specific KV memory,Planned,execution verified,1,1,1
+79,Matter,Precision scheduling across loops,Planned,execution verified,1,4,0
+80,Geometry,PCA-directed recurrent sensitivities,CPU,outside snapshot,,,
+81,Dynamics,Implicit differentiation,Planned,execution verified,1,1,1
+82,Dynamics,Intermediate supervision,Planned,execution verified,1,1,0
+83,Dynamics,Gradient truncation error,CPU,outside snapshot,,,
+84,Dynamics,Recurrent stability and convergence,CPU,outside snapshot,,,
+85,Knowledge,Learned iterative algorithms,CPU,outside snapshot,,,
+86,Agency,Reusable protected neural circuits,Planned,execution verified,1,6,3
+87,Dynamics,Compositional LoRA training,CPU,outside snapshot,,,
+88,Dynamics,LoRA subset training,Planned,execution verified,4,1,0
+89,Knowledge,Digit sum,CPU,outside snapshot,,,
+90,Geometry,LoRA composition across recurrent loops,Planned,execution verified,1,1,0
+91,Agency,Hot-swappable skill libraries,Planned,execution verified,1,0,0
+92,Dynamics,Attention-head cross-entropy supervision,RTX,outside snapshot,,,
+93,Knowledge,Attention entropy and concentration,RTX,outside snapshot,,,
+94,Knowledge,Inter-head divergence and redundancy,RTX,outside snapshot,,,
+95,Geometry,Attention-head specialization,RTX,outside snapshot,,,
+96,Dynamics,Independent QK and VO supervision,CPU,outside snapshot,,,
+97,Knowledge,Attention-head causal intervention,RTX,outside snapshot,,,
+98,Dynamics,Loop-specific attention supervision,RTX,outside snapshot,,,
+99,Geometry,Attention-specific LoRA composition,Planned,execution verified,1,6,3
+100,Dynamics,Learned attention credit assignment,RTX,outside snapshot,,,
+101,Matter,Raw GPU LUT instruction compilation,Planned,execution verified,0,2,0
+102,Dynamics,Differentiable logic gate training,Planned,execution verified,1,1,1
+103,Knowledge,Arithmetic circuit synthesis,CPU,outside snapshot,,,
+104,Geometry,Recurrent compiled neural networks,Planned,execution verified,1,0,0
+105,Knowledge,Immutable compiled knowledge,Planned,execution verified,0,1,1
+106,Geometry,Attention-head compilation,Planned,execution verified,1,3,3
+107,Matter,Persistent bit-sliced representations,Planned,execution verified,0,1,0
+108,Geometry,Neural circuit minimization,Planned,execution verified,1,0,0
+109,Matter,Instruction-cache-aware architecture,Planned,execution verified,0,2,0
+110,Matter,Register-pressure-aware architecture,Planned,execution verified,0,2,0
+111,Knowledge,Neural-to-Boolean distillation,Planned,execution verified,0,1,1
+112,Agency,Hot-swappable compiled skill modules,Planned,execution verified,1,0,0
+113,Matter,Hybrid LUT and Tensor Core execution,Planned,execution verified,0,2,0
+114,Knowledge,Compiled network equivalence verification,Planned,execution verified,0,7,0
+115,Matter,GPU co-residency with large language models,Planned,execution verified,1,4,4
