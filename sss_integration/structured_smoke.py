@@ -62,13 +62,15 @@ def restart(model, optimizer, schedule, device):
         with BytesIO() as ref:
             torch.save(state(2), ref)
             split.seek(0)
-            cursor = restore(torch.load(split, weights_only=True))
+            # Load snapshots on the host. load_state_dict copies live weights and
+            # optimizer buffers back to their devices. The comparison is on CPU.
+            cursor = restore(torch.load(split, weights_only=True, map_location="cpu"))
             train(model, optimizer, schedule[cursor])
             ref.seek(0)
-            if not full_match(state(cursor+1), torch.load(ref, weights_only=True)):
+            if not full_match(state(cursor+1), torch.load(ref, weights_only=True, map_location="cpu")):
                 raise ValueError("Restart mismatch")
         init.seek(0)
-        restore(torch.load(init, weights_only=True))
+        restore(torch.load(init, weights_only=True, map_location="cpu"))
         optimizer.zero_grad(set_to_none=True)
         return dict(split=cursor, step=cursor+1, model=expected)
 
