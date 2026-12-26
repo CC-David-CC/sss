@@ -112,3 +112,52 @@ for mode in repeat new; do
   python -Bu -m sss_integration.structured_execution "$OUT/$mode.json" "$mode" --root "$ROOT/7311/packet_on-$mode-main"
 done
 ```
+
+## CPU results
+
+**The loader change produced no difference in either update on this
+stack.** In all four cells, model and AdamW moment hashes, losses
+and gradient norms matched between indexed, packed and clean inputs
+and the duplicate. Changing order changed both updates in each
+initialization. These 16 runs took 99.82 seconds together on two
+CPU threads using PyTorch 2.7.1+cu118. The build includes CUDA
+support. These measurements used CPU execution throughout.
+
+| Initial | Order | Step two model prefix | Answer loss | Trace loss | Norm before clipping |
+|---:|---:|---|---:|---:|---:|
+|7310|7310|aefb944a5c11|3.3253|3.9496|30.3855|
+|7310|7311|70dad04d201d|3.0088|3.8122|28.6665|
+|7311|7310|39d627356d91|3.3945|3.8692|27.3398|
+|7311|7311|0613c6b05007|2.7795|3.6911|27.7052|
+
+At both evaluation batch sizes the Repeat reader solved 48/48
+complete development families and New solved zero. No answer,
+stop, auxiliary location or native top row changed. Both eight-item
+passes agreed bitwise. Between batch sizes the largest absolute
+second-token logit differences were 0.00002289 and 0.00001335,
+respectively. Answer logits and measured location scores agreed
+exactly at every stage. Comparing the two readers below illustrates
+the difference between location and use on these same 384 requests.
+
+| Reader | Correct symbols after blocks 2, 4, 6, 8 | Native top row | Helper top row | Final mean margin | Elapsed seconds |
+|---|---|---|---|---:|---:|
+|Repeat|34, 147, 235, 384|4, 342, 212, 223|384 at every stage|19.110|116.28|
+|New|28, 28, 28, 28|0, 191, 191, 191|384 at every stage|−0.039|115.36|
+
+Repeat solved all 144 relevant and 192 nuisance pairs with exactly
+144 relevant flips. New generated a single sequence, solving zero
+relevant and 16 nuisance pairs with no flips. Both scan controls
+solved all 48 groups. Constant, permuted and dynamic wrong controls
+solved zero. The frozen reader hashes were unchanged. A difference
+between earlier GPU executions remains unexplained.
+
+[Aggregate and state digests](execution1.json) ·
+[Runner 358c346](../../../sss_integration/structured_execution.py) ·
+[Checks](../../../sss_tests/test_structured_execution.py) ·
+[Audit](../../../tools/residual/structured_execution.py)
+
+```sh
+python -BS -m tools.residual.structured_execution "$RESULT" --source "$OUT"
+python -BS -m tools.residual.structured_execution docs/residual/structured-teaching/execution1.json
+python -BS -m unittest sss_tests.test_structured_execution
+```
