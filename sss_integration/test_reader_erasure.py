@@ -49,3 +49,19 @@ class Erase(unittest.TestCase):
                 torch.testing.assert_close(logits, raw)
         self.assertTrue(torch.equal(before, banks))
         self.assertFalse(any(m._forward_hooks for m in net.modules()))
+
+    def test_controls_and_signed_contrasts(self):
+        from .reader_erasure_run import ARMS, effects, evaluate
+        torch.manual_seed(7690)
+        net = Learner(True, 32, 64, 4, 8).eval()
+        data = batch(cases(panels(24, 24)["validation"][:2]), "cpu")
+        result = evaluate(net, *data[:3])
+        self.assertEqual(result["controls"]["scan"], 2)
+        self.assertEqual(set(result["scores"]), set(ARMS))
+        for row in result["scores"].values():
+            self.assertEqual(sum(row["by_request"]), row["answers"])
+        flags = {k: torch.full((48,), k == "zero") for k in ARMS}
+        changes = effects(flags)
+        self.assertEqual(changes["zero-single"]["low"], 48)
+        self.assertEqual(changes["dual-zero"]["high"], -48)
+        self.assertEqual(changes["zero-current"]["gained"], 48)

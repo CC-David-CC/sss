@@ -104,3 +104,14 @@ export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_
 python -BS -m unittest sss_tests.test_reader_erasure
 python -B -m unittest sss_integration.test_reader_erasure
 ```
+
+Use the [runner](../../../sss_integration/reader_erasure_run.py) once
+per reader with the same stream and four checkpoint argument sets as
+[limited writes](WRITE-BUDGET.md#local-reproduction). Use a new output
+directory. Each intervention reruns both generated positions. A cached
+value bank for each donor is shared across interventions. The first
+entry of `by_request` counts key changes, the second relation changes.
+
+```sh
+python -Bu -m sss_integration.reader_erasure_run "$ROOT" "$PACKED" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+```
