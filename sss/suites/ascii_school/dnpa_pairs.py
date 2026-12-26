@@ -25,7 +25,7 @@ class Table:
         header = f"{PREFIX}N{self.start:03d}. Relations: "
         header += " ".join(f"R{r}" for r in path) + "."
         lines = [f"N{s:03d} R{r} N{d:03d}" for s, r, d in self.facts]
-        expected = solve("\n".join([header, *lines]))
+        expected = solve("\n".join([header, *lines]), max_hops=5)
         if expected != f"N{self.facts[self.trace(path)[-1]][2]:03d}":
             raise ValueError("Trace and independent oracle disagree")
         return int(expected[1:])

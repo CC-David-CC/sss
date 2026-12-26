@@ -13,13 +13,13 @@ REL = re.compile(r"R[0-3]\Z")
 PREFIX = "Follow relations from "
 
 
-def solve(prompt):
+def solve(prompt, *, max_hops=3):
     """Independently parse and traverse the complete directed fact table."""
     header, *lines = prompt.split("\n")
     require(header.startswith(PREFIX) and ". Relations: " in header, "Bad query")
     start, relation_text = header[len(PREFIX):].split(". Relations: ", 1)
     relations = relation_text.rstrip(".").split(" ")
-    require(NODE.fullmatch(start) and 1 <= len(relations) <= 3
+    require(NODE.fullmatch(start) and max_hops in (3, 5) and 1 <= len(relations) <= max_hops
             and all(REL.fullmatch(r) for r in relations), "Bad path")
     graph = {}
     for line in lines:

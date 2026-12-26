@@ -158,7 +158,7 @@ def passes(model, data, mode):
     lengths = (data["paths"] >= 0).sum(-1)
     previous = torch.zeros_like(lengths, dtype=torch.bool)
     result = []
-    for depth in range(3):
+    for depth in range(routes.size(2)):
         active = lengths > depth
         partial = routes[:, :, depth] + .1 * routes[:, :, :depth].sum(2)
         reads = partial @ packet

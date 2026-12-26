@@ -54,7 +54,7 @@ def score(model, data, selector):
     right = ((routes.argmax(-1) == data["truth"]) | ~active).all(-1)
     return dict(nll=float(nll), correct=int(hits.sum()), both=int(hits.all(-1).sum()),
                 routes=int(right.sum()), count=hits.numel(),
-                by_hop=[int(hits[active.sum(-1) == h].sum()) for h in (1, 2, 3)]), hits
+                by_hop=[int(hits[active.sum(-1) == h].sum()) for h in range(1, active.size(-1) + 1)]), hits
 
 
 def schedule(seed, size, steps):

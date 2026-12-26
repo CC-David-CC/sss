@@ -12,11 +12,13 @@ WIDTH = 128
 
 
 def batch(tables, device):
+    width = max(3, max(len(p) for t in tables for p in t.paths))
+
     def tensor(x):
         return torch.tensor(x, dtype=torch.long, device=device)
 
     def pad(path):
-        return path + (-1,) * (3 - len(path))
+        return path + (-1,) * (width - len(path))
 
     return dict(
         facts=tensor([t.facts for t in tables]),
@@ -51,7 +53,7 @@ class Student(nn.Module):
         digits = torch.stack((values // 100, values // 10 % 10, values % 10), -1)
         return self.producer(self.digit(digits).flatten(-2))
 
-    def route(self, facts, start, paths, mode):
+    def route(self, facts, start, paths, mode, *, scores=None):
         src, rel, dest = facts.unbind(-1)
         node = start[:, None].expand(-1, paths.size(1))
         if mode == "ste":
@@ -69,7 +71,10 @@ class Student(nn.Module):
                 node = (w * dest[:, None]).sum(-1).long()
             else:
                 q = self.match(state + self.rel(relation.clamp_min(0)))
-                soft = (q @ keys.transpose(1, 2) / 8).softmax(-1)
+                logits = q @ keys.transpose(1, 2) / 8
+                if scores is not None:
+                    scores.append(logits)
+                soft = logits.softmax(-1)
                 hard = F.one_hot(soft.argmax(-1), src.size(1)).float()
                 w = (hard + (soft - soft.detach())) * active
                 state = w @ destinations
@@ -77,7 +82,7 @@ class Student(nn.Module):
         route = torch.stack(routes, 2)
         # A final read plus weaker earlier reads, shared by both queries.
         length = (paths >= 0).sum(-1, keepdim=True)
-        time = torch.arange(3, device=paths.device)
+        time = torch.arange(paths.size(-1), device=paths.device)
         mix = torch.where(time == length - 1, 1., .10)
         return route, (route * mix.unsqueeze(-1)).sum(2)
 
