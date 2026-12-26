@@ -30,3 +30,32 @@ class Retarget(unittest.TestCase):
             self.assertEqual(target.value, items[i ^ 6].value)
             self.assertEqual(other.rows[x.support()][-1], target.value)
             self.assertNotEqual(x.support(), other.support())
+
+    def test_locations(self):
+        from tools.residual.reader_retarget import locations
+        row = dict(current=700, previous=705, collisions=10, ordered=650, unordered=651, complete=30)
+        locations(row)
+        for change in (dict(ordered=635), dict(previous=711), dict(collisions=5), dict(complete=41),
+                       dict(unordered=715)):
+            with self.assertRaises(ValueError):
+                locations(row | change)
+
+    def test_pair_must_improve_over_single_and_offset(self):
+        from sss.suites.ascii_school.reader_retarget import comparisons
+        from tools.residual.reader_retarget import assess
+
+        def outcome(eligible, **extra):
+            groups = {k: 0 for k in ARMS}
+            groups.update(pair=48, helper_dual=46, native_single=44, **extra)
+            changes = {}
+            for a, b in comparisons():
+                x, y = groups[a], groups[b]
+                changes[a+"-"+b] = dict(delta=x-y, low=x-y, high=x-y, retained=min(x, y),
+                                         gained=max(x-y, 0), lost=max(y-x, 0))
+            return assess({k: dict(groups=v) for k, v in groups.items()}, changes, eligible)
+
+        self.assertTrue(outcome(True)["helper_dual"])
+        self.assertTrue(outcome(True)["native_single"])
+        self.assertFalse(any(outcome(False).values()))
+        for bad in (dict(helper_single=44), dict(helper_offset=45), dict(placebo=46)):
+            self.assertFalse(outcome(True, **bad)["helper_dual"])

@@ -96,3 +96,13 @@ python -B -m unittest sss_integration.test_reader_retarget sss_integration.test_
 python -BS -m unittest sss_tests.test_reader_retarget sss_tests.test_reader_recovery sss_tests.test_reader_refresh
 python -Bu -m sss_integration.reader_retarget "$ROOT" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
 ```
+
+The [audit](../../../tools/residual/reader_retarget.py) matches all four
+original checkpoints to their pinned training results and regenerates
+the panel. It checks both location marginals, collision counts, correct
+pairs and consistency with oracle rewrites when addresses coincide.
+
+```sh
+python -BS -m tools.residual.reader_retarget "$OUT/retarget1.json" --source "$OUT"
+python -BS -m tools.residual.reader_retarget "$OUT/retarget1.json"
+```
