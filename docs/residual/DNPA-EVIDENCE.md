@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V2 fixed-route regularization and optimizer drift](dnpa-v2/README.md) · [Protocol and generators](dnpa-v2/PROTOCOL.md) · [Public replay](../../tools/residual/audit_dnpa_v2.py)
+
 [Three-seed results and causal diagnostics](dnpa-v1/README.md) · [Aggregate curves](dnpa-v1/curves.jsonl)
 
 [Study overview](DNPA.md) · [30.48M parent study](dense3072/README.md)

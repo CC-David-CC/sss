@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 472" role="img">
+<title>Paired learning and diversity of value encodings</title>
+<rect width="980" height="472" fill="#f9faf7"/>
+<g font-family="system-ui,sans-serif" fill="#153143" font-size="14">
+<text x="36" y="42" text-anchor="start" font-size="26">Can the decoder still distinguish the values?</text>
+<text x="36" y="69" text-anchor="start" font-size="16">Oracle routing  ·  means across three seeds  ·  320 supervised tokens per update</text>
+<path d="M36 106 h26" stroke="#007766" stroke-width="3"/>
+<text x="70" y="111" text-anchor="start" font-size="14">Frozen</text>
+<path d="M190 106 h26" stroke="#214f9c" stroke-width="3"/>
+<text x="224" y="111" text-anchor="start" font-size="14">Exact</text>
+<path d="M344 106 h26" stroke="#724ea5" stroke-width="3"/>
+<text x="378" y="111" text-anchor="start" font-size="14">Dropout</text>
+<path d="M498 106 h26" stroke="#9a6313" stroke-width="3"/>
+<text x="532" y="111" text-anchor="start" font-size="14">Scaled exact</text>
+<path d="M652 106 h26" stroke="#b82e4a" stroke-width="3"/>
+<text x="686" y="111" text-anchor="start" font-size="14">Context DNI</text>
+<path d="M806 106 h26" stroke="#404751" stroke-width="3"/>
+<text x="840" y="111" text-anchor="start" font-size="14">Plain DNI</text>
+<text x="66" y="157" text-anchor="start" font-size="17">Complete edit groups</text>
+<path d="M66 376 h372" stroke="#ccd7da"/>
+<text x="57" y="381" text-anchor="end" font-size="13">0</text>
+<path d="M66 328 h372" stroke="#ccd7da"/>
+<text x="57" y="333" text-anchor="end" font-size="13">48</text>
+<path d="M66 280 h372" stroke="#ccd7da"/>
+<text x="57" y="285" text-anchor="end" font-size="13">96</text>
+<path d="M66 232 h372" stroke="#ccd7da"/>
+<text x="57" y="237" text-anchor="end" font-size="13">144</text>
+<path d="M66 184 h372" stroke="#ccd7da"/>
+<text x="57" y="189" text-anchor="end" font-size="13">192</text>
+<text x="66.0" y="401" text-anchor="middle" font-size="13">0</text>
+<text x="112.5" y="401" text-anchor="middle" font-size="13">48</text>
+<text x="159.0" y="401" text-anchor="middle" font-size="13">96</text>
+<text x="252.0" y="401" text-anchor="middle" font-size="13">192</text>
+<text x="438.0" y="401" text-anchor="middle" font-size="13">384</text>
+<polyline points="66.0,376.00 89.2,376.00 112.5,205.67 159.0,184.67 252.0,184.00 438.0,184.00" fill="none" stroke="#007766" stroke-width="3"/>
+<polyline points="66.0,376.00 89.2,376.00 112.5,274.33 159.0,207.67 252.0,187.00 438.0,190.33" fill="none" stroke="#214f9c" stroke-width="3"/>
+<polyline points="66.0,376.00 89.2,376.00 112.5,285.67 159.0,201.00 252.0,200.00 438.0,185.00" fill="none" stroke="#724ea5" stroke-width="3"/>
+<polyline points="66.0,376.00 89.2,376.00 112.5,258.00 159.0,200.67 252.0,187.00 438.0,184.00" fill="none" stroke="#9a6313" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="66.0,376.00 89.2,376.00 112.5,376.00 159.0,376.00 252.0,376.00 438.0,376.00" fill="none" stroke="#b82e4a" stroke-width="3"/>
+<polyline points="66.0,376.00 89.2,376.00 112.5,376.00 159.0,376.00 252.0,376.00 438.0,376.00" fill="none" stroke="#404751" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="551" y="157" text-anchor="start" font-size="17">Effective rank of 256 value encodings</text>
+<path d="M551 376 h372" stroke="#ccd7da"/>
+<text x="542" y="381" text-anchor="end" font-size="13">0</text>
+<path d="M551 328 h372" stroke="#ccd7da"/>
+<text x="542" y="333" text-anchor="end" font-size="13">6</text>
+<path d="M551 280 h372" stroke="#ccd7da"/>
+<text x="542" y="285" text-anchor="end" font-size="13">12</text>
+<path d="M551 232 h372" stroke="#ccd7da"/>
+<text x="542" y="237" text-anchor="end" font-size="13">18</text>
+<path d="M551 184 h372" stroke="#ccd7da"/>
+<text x="542" y="189" text-anchor="end" font-size="13">24</text>
+<text x="551.0" y="401" text-anchor="middle" font-size="13">0</text>
+<text x="597.5" y="401" text-anchor="middle" font-size="13">48</text>
+<text x="644.0" y="401" text-anchor="middle" font-size="13">96</text>
+<text x="737.0" y="401" text-anchor="middle" font-size="13">192</text>
+<text x="923.0" y="401" text-anchor="middle" font-size="13">384</text>
+<polyline points="551.0,193.73 574.2,193.73 597.5,193.73 644.0,193.73 737.0,193.73 923.0,193.73" fill="none" stroke="#007766" stroke-width="3"/>
+<polyline points="551.0,193.73 574.2,328.27 597.5,286.38 644.0,277.35 737.0,281.10 923.0,282.90" fill="none" stroke="#214f9c" stroke-width="3"/>
+<polyline points="551.0,193.73 574.2,331.01 597.5,289.49 644.0,278.07 737.0,275.91 923.0,276.81" fill="none" stroke="#724ea5" stroke-width="3"/>
+<polyline points="551.0,193.73 574.2,327.85 597.5,289.70 644.0,277.33 737.0,271.54 923.0,262.88" fill="none" stroke="#9a6313" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="551.0,193.73 574.2,271.27 597.5,324.50 644.0,342.59 737.0,361.03 923.0,359.39" fill="none" stroke="#b82e4a" stroke-width="3"/>
+<polyline points="551.0,193.73 574.2,272.73 597.5,297.55 644.0,307.08 737.0,339.42 923.0,363.24" fill="none" stroke="#404751" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="490" y="426" text-anchor="middle" font-size="14">Optimizer updates</text>
+<text x="36" y="454" text-anchor="start" font-size="14">Both DNI curves overlap at zero groups. Rank measures the spread of information across feature directions.</text>
+</g></svg>
