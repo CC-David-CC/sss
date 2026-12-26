@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Long structured training and paired copy controls](structured-teaching/delayed/README.md) · [Protocol](structured-teaching/delayed/PROTOCOL.md) · [Fine-tuning forks](structured-teaching/delayed/FORKS.md) · [Tests](../../sss_tests/test_structured_horizon.py)
+
 [Same-checkpoint location and neural use](structured-teaching/locator/README.md) · [Replay](../../sss_integration/structured_locator.py) · [Checks](../../sss_tests/test_structured_locator.py) · [Audit](../../tools/residual/audit_structured_locator.py)
 
 [Matched 30.45M structured teaching smoke](structured-teaching/README.md) · [Generator](../../sss/suites/ascii_school/structured_teaching.py) · [Tests](../../sss_integration/test_structured_teaching.py) · [Audit](../../tools/residual/structured_smoke.py)
