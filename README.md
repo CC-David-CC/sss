@@ -1,3 +1,5 @@
+[30.48M results and public checks through round 3072](docs/residual/dense3072/README.md) · [Packet lookup experiments, generators and tests](docs/residual/DNPA-EVIDENCE.md)
+
 [A100 results, 22 December 2026](docs/residual/a100-20261222/README.md) · [30M learning curves](docs/residual/a100-20261222/learning.svg) · [115-category evidence matrix](docs/residual/a100-20261222/coverage.csv)
 
 [Signed learning curves and full results matrix, rounds 128–512](docs/residual/signed-long/README.md)

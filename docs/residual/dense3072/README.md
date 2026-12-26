@@ -88,6 +88,29 @@ later improvement or that this trajectory proves a particular grokking
 mechanism. The [literature coverage log](../LITERATURE.md) records relevant
 primary work and open comparisons.
 
+## Check the published counts locally
+
+From the repository root, run these commands with Python 3.11 or newer.
+The check uses the standard library and the checked-in aggregate tables.
+It needs no weights, private records, network access or GPU.
+
+```sh
+python3 -BS -m tools.residual.audit_dense3072
+python3 -BS -m unittest tools.residual.test_audit_dense3072
+```
+
+The [audit](../../../tools/residual/audit_dense3072.py) sums the 21 skill
+rows at each of 9,216 seed–round pairs, reconciles gains and losses, and
+recalculates the two 64-round means, recent lookup counts and constant
+initials in the query replay. The [tests](../../../tools/residual/test_audit_dense3072.py)
+compare those numbers with the report and reject incomplete or inconsistent
+observations. The checks establish internal agreement of the public tables.
+They cannot rerun the original models or verify the private archive.
+
+The [packet lookup pilot](../DNPA-EVIDENCE.md) tests how changing a query
+or a fact affects a separate student. Its generated tasks and routing
+conditions differ from this study. Compare treatments within each study.
+
 ## Evidence and reproduction
 
 [Round aggregates](rounds.csv) · [Per-skill aggregates](skills.csv) ·
