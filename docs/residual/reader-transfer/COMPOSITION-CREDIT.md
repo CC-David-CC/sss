@@ -127,3 +127,27 @@ The dedicated checkpoint descriptor is optional.
 python -B -m unittest sss_integration.test_reader_ordered sss_integration.test_reader_compose
 python -Bu -m sss_integration.reader_ordered "$ROOT/$fold/$seed/$cell" --seed "$seed" --fold "$fold" --cell "$cell" --device cuda
 ```
+
+## Audit one omitted program at a time
+
+[Reducer](../../../tools/residual/reader_ordered.py) · [Rotation, repeated edges and dependency counts](../../../sss_tests/test_reader_ordered.py)
+
+Use eight rotations for the first BA comparison and 16 for the
+complete fold. Retain each seed's 48 table counts of successes shared
+by both final readings. Crossed draw totals have denominator 1,728
+per fold. Each seed difference has denominator 576. Audit checks
+the omitted program, training order, both shifted row collisions,
+joint collisions and repeated-edge rate by interval. It also checks
+the census of equal and changed answers under order reversal, the
+path partitions against both top-location marginals and scored
+answers, and the retained sum against turnover. This can reject
+inconsistencies in aggregates. Recomputing intersections requires
+the original readings. The printed control status covers the
+software and input controls only. Report learned positives separately
+using the same seeds from [address training](ADDRESS.md).
+
+```sh
+python -BS -m unittest sss_tests.test_reader_ordered sss_tests.test_reader_address_report sss_tests.test_reader_compose
+python -BS -m tools.residual.reader_ordered "$OUT/BA8.jsonl" --fold BA --rounds 8 --source "$ROOT"
+python -BS -m tools.residual.reader_ordered "$OUT/BA8.jsonl" --fold BA --rounds 8
+```

@@ -87,3 +87,18 @@ class Ordered(unittest.TestCase):
                 for counts in v["dependency"].values():
                     self.assertEqual(sum(c["exact"] for c in counts.values()), v["stages"][-1]["exact"])
                     self.assertEqual(sum(c["n"] for c in counts.values()), len(v["groups"]))
+
+    def test_reduced_panel(self):
+        from tools.residual.reader_compose import reduce
+        from tools.residual.reader_ordered import MEASURES, census, check_panel
+
+        with TemporaryDirectory() as d:
+            path = Path(d)
+            run(path/"packet_first", "packet_first", 7612, "BA", "cpu", True)
+            r = reduce(path, "packet_first")
+            self.assertEqual(r["design"]["metrics"], MEASURES)
+            dims = census({k: items[:2] for k, items in self.data.items()}, "BA")
+            a, b = r["rows"]
+            for split in dims:
+                check_panel(a["scores"][split], dims[split], None)
+                check_panel(b["scores"][split], dims[split], a["scores"][split])
