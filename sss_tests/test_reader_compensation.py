@@ -30,3 +30,15 @@ class Compensation(unittest.TestCase):
         self.assertFalse(any(result["leads"].values()))
         with self.assertRaises(ValueError):
             differences(dict(sham=same, four=dict(same, both=[1]*47)))
+
+    def test_aggregate_audit(self):
+        from tools.residual.reader_compensation import verify_summary
+        ok, partial = [1]*48, [0, 1]*24
+        same = dict(sham=ok, four=ok, six=partial, both=partial)
+        result = summarize(dict(sham=same, four=same), True)
+        verify_summary(result, result["counts"], True)
+        with self.assertRaises(ValueError):
+            verify_summary(result, result["counts"], False)
+        result["effects"]["primary"]["delta"] += 1
+        with self.assertRaises(ValueError):
+            verify_summary(result, result["counts"], True)

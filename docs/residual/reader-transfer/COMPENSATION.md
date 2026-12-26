@@ -77,3 +77,31 @@ The restoration contrast can be positive even if returning the
 read is harmless after adaptation, because the sham reader may
 still need it. Always give the absolute loss F−S in the adapted
 reader when interpreting this contrast.
+
+## Execution
+
+Use [replay and fixed intervention code](../../../sss_integration/reader_compensation.py)
+from `183c0b0` and the [recovery environment](RECOVERY.md#reproduction).
+Use the two histories sham and four for each of the four readers.
+Each source receipt digest identifies its complete six-policy
+recovery aggregate in the paired directory. The adapter verifies
+the archive identity, optimizer cursor, split, initial, 24-step
+and 96-step models, then checks both the original and the trained
+wiring scores against the earlier aggregate. It checks the original
+reader again after probing. Never use the development outcomes to
+update the clone. Keep the eight individual run files private.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_compensation sss_integration.test_reader_recovery
+python -BS -m unittest sss_tests.test_reader_compensation sss_tests.test_reader_recovery
+python -Bu -m sss_integration.reader_compensation "$ROOT" "$OUT/$reader-$history.json" "$reader" "$history" "$RECEIPT_SHA256"
+python -BS -m tools.residual.reader_compensation "$OUT/compensation-$reader.json" "$reader" --source "$OUT"
+python -BS -m tools.residual.reader_compensation "$OUT/compensation-$reader.json" "$reader"
+```
+
+The public audit regenerates the panels, checks the previous
+recovery records, validates aggregate transitions and recomputes
+point estimates and decisions. Reproducing the paired intervals
+requires the original within-family outcomes or a deterministic
+replay. The panel named recovery is the prior fresh panel.
