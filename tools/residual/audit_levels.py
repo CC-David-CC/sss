@@ -32,6 +32,7 @@ STUDIES = {
     "dnpa.v10": "120c818250dfcc3de1f06c44b35fc3b3d81ae5a06b3f9d20cd59a4894ce4c68e",
     "dnpa.v11": "f441f931f869804f8dcb83fed5ae0e4ae5bceae7aef0bd7d44eed18c4a38eaa2",
     "dnpa.v12": "e44d008451a069faf94ef77d63ecb6626318bad8541f56f52e54b4cdd7a91ff4",
+    "dnpa.v13": "3a51642618a0c4f113eb9dd2719b416c4c07347ea7ddf530051c1d273949cb83",
 }
 
 

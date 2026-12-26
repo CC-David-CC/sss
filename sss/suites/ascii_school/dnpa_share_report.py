@@ -8,7 +8,7 @@ from statistics import mean
 from sss.records import digest
 from .dnpa_comparison import paired
 from .dnpa_memory_report import alignment, turnover
-from . import dnpa_exposure, dnpa_share
+from . import dnpa_exposure, dnpa_quota, dnpa_share
 from .dnpa_share import MODES, SEEDS, STEPS, order
 
 
@@ -21,13 +21,13 @@ def window(events):
     return out
 
 
-def run(root, seed, arm, ids, pilot):
+def run(root, seed, arm, ids, pilot, schedule=order):
     path = root / f"{seed}-{arm}"
     train = json.loads((path / "curve.json").read_bytes())
     replay = json.loads((path / "replay.json").read_bytes())
     spec = train["spec"]
     if ((spec["seed"], spec["arm"]) != (seed, arm) or spec["pilot"] != digest(pilot)
-            or spec["order"] != digest(order(seed)) or spec["panels"] != pilot["panels"]
+            or spec["order"] != digest(schedule(seed)) or spec["panels"] != pilot["panels"]
             or spec["panels"] | {"heldout": replay["heldout"]} != ids
             or [e["step"] for e in train["events"]] != list(range(1, 97))):
         raise ValueError("Wrong practice or probe")
@@ -55,7 +55,17 @@ def run(root, seed, arm, ids, pilot):
     return rows, result, kept
 
 
-def contrasts(exposure):
+def contrasts(exposure, quota=False):
+    if quota:
+        pairs = [("oracle", "shuffle")]
+        for credit in ("exact", "ste", "reader"):
+            pairs.extend(("early_"+credit, s+"_"+credit) for s in ("free", "late", "alternating"))
+            for s in dnpa_quota.SCHEDULES:
+                controls = ["always", "oracle", "shuffle", "static"]
+                if credit == "reader":
+                    controls.extend(s+"_"+c for c in ("shift", "mean", "exact"))
+                pairs.extend((s+"_"+credit, c) for c in controls)
+        return pairs
     if not exposure:
         return [(a, b) for a in ("ste", "exact", "reader") for b in
                 ("always", "never", "oracle", "shuffle", "shift", "exact", "ste") if a != b]
@@ -72,16 +82,19 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("study", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--exposure", action="store_true")
+    version = p.add_mutually_exclusive_group()
+    version.add_argument("--exposure", action="store_true")
+    version.add_argument("--quota", action="store_true")
     args = p.parse_args()
-    protocol = dnpa_exposure if args.exposure else dnpa_share
+    protocol = dnpa_quota if args.quota else dnpa_exposure if args.exposure else dnpa_share
     arms = protocol.ARMS
     _, ids = protocol.generate(("practice", "validation", "heldout"))
     pilot = json.loads((args.study / "pilot.json").read_bytes())
     if (protocol.select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
             or pilot["panels"] != {k: ids[k] for k in ("practice", "validation")}):
         raise ValueError("Wrong calibration")
-    runs = {(s, a): run(args.study, s, a, ids, pilot) for s in SEEDS for a in arms}
+    schedule = dnpa_quota.order if args.quota else order
+    runs = {(s, a): run(args.study, s, a, ids, pilot, schedule) for s in SEEDS for a in arms}
     for s in SEEDS:
         if len({runs[s, a][0][0]["training"]["model"] for a in arms}) != 1:
             raise ValueError("Different starting weights")
@@ -90,7 +103,7 @@ def main():
                 raise ValueError("Zero gate update changed the control")
     results = {a: [runs[s, a][1] for s in SEEDS] for a in arms}
     effects = {}
-    for a, b in contrasts(args.exposure):
+    for a, b in contrasts(args.exposure, args.quota):
         effects[a+"-"+b] = paired([
             [x-y for x, y in zip(runs[s, a][2], runs[s, b][2], strict=True)]
             for s in SEEDS])

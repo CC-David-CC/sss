@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from sss.records import digest
-from sss.suites.ascii_school import dnpa_share
+from sss.suites.ascii_school import dnpa_quota, dnpa_share
 from sss.suites.ascii_school.dnpa_share import ARMS, MODES, SEEDS, STEPS, order
 from sss.suites.ascii_school.dnpa_share_report import contrasts
 from .audit_dnpa_v8 import check_change
@@ -53,12 +53,14 @@ def score(h, arm):
 def audit(root=ROOT, *, protocol=dnpa_share):
     arms = protocol.ARMS
     exposure = protocol is not dnpa_share
+    quota = protocol is dnpa_quota
+    schedule = dnpa_quota.order if quota else order
     summary = json.loads((root / "summary.json").read_bytes())
     pilot = summary["calibration"]
     _, ids = protocol.generate(("practice", "validation", "heldout"))
     if (summary["panels"] != ids or pilot["panels"] != {k: ids[k] for k in ("practice", "validation")}
             or protocol.select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
-            or pilot["order"] != digest(order(6199))
+            or pilot["order"] != digest(schedule(6199))
             or (pilot["restart"]["split"], pilot["restart"]["step"]) != (8, 16)):
         raise ValueError("Bad pilot or panel drift")
     parents = {r["seed"]: r["training"]["student"] for r in map(json.loads,
@@ -77,7 +79,7 @@ def audit(root=ROOT, *, protocol=dnpa_share):
         for arm in arms:
             stats = results[arm][i]
             spec = stats["spec"]
-            if ((spec["seed"], spec["arm"]) != (seed, arm) or spec["order"] != digest(order(seed))
+            if ((spec["seed"], spec["arm"]) != (seed, arm) or spec["order"] != digest(schedule(seed))
                     or spec["parent"] != parents[seed] or spec["pilot"] != digest(pilot)
                     or spec["panels"] != pilot["panels"]):
                 raise ValueError("Different practice or model")
@@ -110,7 +112,7 @@ def audit(root=ROOT, *, protocol=dnpa_share):
         for zero, always in zip(groups[seed, "zero"], groups[seed, "always"], strict=True):
             if any(zero[k] != always[k] for k in ("training", "practice")):
                 raise ValueError("Zero gate credit changed weights")
-    expected = {a+"-"+b for a, b in contrasts(exposure)}
+    expected = {a+"-"+b for a, b in contrasts(exposure, quota)}
     if set(summary["effects"]) != expected:
         raise ValueError("Missing comparison")
     for key, effect in summary["effects"].items():

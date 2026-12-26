@@ -60,6 +60,8 @@ BRANCHES = (
            "docs/residual/dnpa-v11/README.md"),
     Branch("dnpa.v12", "dnpa.v11", 2, "Early reader exposure", "held-out graphs", 192,
            "docs/residual/dnpa-v12/README.md"),
+    Branch("dnpa.v13", "dnpa.v12", 2, "Matched reader access", "held-out graphs", 192,
+           "docs/residual/dnpa-v13/README.md"),
 )
 
 
