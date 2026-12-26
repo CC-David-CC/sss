@@ -79,3 +79,20 @@ report both original practice regimes. Give logical and actual calls
 and CPU cost separately. Cache replay gives no neural latency estimate.
 This exploratory comparison uses repeated development data. A pass
 cannot qualify any learned routing or independent transfer claim.
+
+## Implementation
+
+[Construction, independent checks and execution](../../../sss/suites/ascii_school/reader_fanout.py) · [Cases, removals, invalid replies and permutations](../../../sss_tests/test_reader_fanout.py)
+
+A response with the wrong stop or a missing payload becomes invalid
+before composition. The permuted condition draws the partner from
+the same batch of upstream calls by adding one to the actual source
+key modulo 12 within its table, order, relation and view. This uses
+no extra inference. For the alternative path this rotates the new
+key after the relation change. A flip requires two valid answers.
+Report invalid pairs separately from valid pairs whose change status
+disagrees with the oracle.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_fanout sss_tests.test_reader_relay sss_tests.test_reader_chain
+```
