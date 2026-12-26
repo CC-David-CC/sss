@@ -76,3 +76,27 @@ Use crossing CPU FP32 settings, deterministic PyTorch 2.7.1+cu118,
 two threads per reader, batch eight, 45 minutes and 4 MB aggregate
 per model. Time all phases. This estimates sufficiency under a
 controlled replacement. No latency or training speed claim follows.
+
+## Reproduction
+
+Use `d61fd8a` with the four packet assignments from
+[crossing](paired/CROSSING.md), the original sealed inputs and an
+empty output directory. The reducer replays the checks on the
+preceding aggregate and requires exact agreement with the free,
+stale and same-request answers, source counts and edits. The stale
+header must reproduce the stale predictions even after an isolated
+rewrite. Timing covers the prediction pass once per model.
+Per-policy seconds include writing and generation.
+
+[Selective writer](../../../sss_integration/reader_refresh.py) ·
+[All 24 slots and reversal tests](../../../sss_integration/test_reader_refresh.py) ·
+[Audit](../../../tools/residual/reader_refresh.py) ·
+[Comparison tests](../../../sss_tests/test_reader_refresh.py)
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_refresh sss_integration.test_reader_crossing
+python -BS -m unittest sss_tests.test_reader_refresh sss_tests.test_reader_crossing
+python -Bu -m sss_integration.reader_refresh "$ROOT" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+python -BS -m tools.residual.reader_refresh "$OUT/summary.json" --source "$OUT"
+```
