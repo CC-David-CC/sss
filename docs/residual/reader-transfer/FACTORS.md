@@ -73,3 +73,29 @@ least five points over the matched shift in each cell and working
 controls. This criterion already failed for the packet diagonal.
 Do not infer reliability, causality of any individual parameter,
 or independent confirmation from a variance decomposition.
+
+## Execution
+
+[Assignment](../../../sss/suites/ascii_school/reader_factors.py) ·
+[Training](../../../sss_integration/reader_factors.py) ·
+[Restart and initialization checks](../../../sss_integration/test_reader_factors.py) ·
+[Reduction](../../../tools/residual/reader_factors.py) ·
+[Axis and interaction controls](../../../sss_tests/test_reader_factors.py)
+
+Use revision `72ff916` and the [address environment](ADDRESS.md#execution).
+For every triple from `schedule(8)` run one cell in a new directory.
+Use the same device per initialization as in address. The dense
+weight seed is recorded directly and the epoch permutation is
+identified by its digest, which the reducer independently rebuilds.
+Use the complete 30-run reference in rotation order. Earlier partial
+reductions must include a complete set of three starts per rotation
+and use the corresponding `--rounds` argument. The component interval
+is only available for a complete pair of grids.
+
+```sh
+python -B -m unittest sss_integration.test_reader_factors sss_integration.test_reader_address sss_integration.test_reader_credit
+python -BS -m unittest sss_tests.test_reader_factors sss_tests.test_reader_address_report sss_tests.test_reader_credit
+mkdir -p "$ROOT/$seed/$permutation"
+python -Bu -m sss_integration.reader_factors "$ROOT/$seed/$permutation/$cell" --seed "$seed" --permutation "$permutation" --cell "$cell" --device cuda
+python -BS -m tools.residual.reader_factors "$OUT/factors.jsonl" --reference "$OUT/address10.jsonl" --source "$ROOT"
+```
