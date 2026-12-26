@@ -96,3 +96,28 @@ class Comparisons(unittest.TestCase):
                         self.assertNotIn("private", x)
                         if name != "packet_route":
                             self.assertEqual(x["score"]["groups"], 0)
+
+    def test_repeat_retains_substitute_negative_at_ceiling(self):
+        import json
+        from sss.records import digest, file_sha256
+        from tools.residual.reader_exchange import ROOT
+        from tools.residual.reader_recovery import check, fingerprint, references
+
+        practice, panel = fresh()
+        ref, = [r for r in references() if r["seed"] == 7311 and r["mode"] == "repeat"]
+        path = ROOT/"recover-repeat.json"
+        self.assertEqual(file_sha256(path), "cf9944ec3f61ce4dd1a6adeb3e99a73b4399e05b5b1d23162b7848db9fc6b583")
+        data = json.loads(path.read_bytes())
+        result = check(data, "repeat", ref, digest([x.tokens() for x in practice]), fingerprint(panel))
+        for name in ("old", "fresh"):
+            self.assertEqual(result[name], dict(eligible=True, recovery=[], substitution=[]))
+            c = data["results"][name]["comparisons"]
+            self.assertEqual(c["substitute:0-permuted:0"]["retained"], 48)
+            self.assertEqual(c["substitute:96-permuted:96"]["retained"], 48)
+        c = data["results"]["fresh"]["comparisons"]
+        self.assertEqual(c["both:24-both:0"]["lost"], 8)
+        self.assertEqual(c["both:96-both:24"]["gained"], 8)
+        for r in data["runs"]:
+            for row in [*r["rows"], r["restored"]]:
+                for x in row["panels"].values():
+                    self.assertNotIn("private", x)

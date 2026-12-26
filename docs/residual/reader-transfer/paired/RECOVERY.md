@@ -104,7 +104,35 @@ both panels, setup, restart, input checks and restoration.
 | Substitute | 180.13 / 512.34 | 164.88 / 496.78 | 129.65 / 454.23 |
 | Permuted | 196.63 / 527.02 | 166.33 / 498.70 | 131.25 / 453.18 |
 
-The independent 7311 repeat parent is pending. Its first joint
-removal attempt terminated with exit 143 after the 24-update reading.
-The attempt has no complete receipt. Repeat all 96 updates from
-the same parent and check the available early counts separately.
+## Independent repeated-practice reader
+
+The [7311 repeat reader](recover-repeat.json) showed almost no
+immediate damage on fresh families. Neither substitution nor
+recovery qualified. Even the permuted replacement produced
+perfect scores. This panel cannot discriminate substitutions
+for this parent. Its different training history and seed prevent
+attributing the difference from 7611 to either one alone.
+
+| Policy | Fresh 0 → 24 → 96 → restored | Sustained | Original 0 → 24 → 96 → restored | Sustained | CPU train / total seconds |
+|---|---|---:|---|---:|---:|
+| Sham | 48 → 48 → 48 → 48 | 0 | 48 → 48 → 47 → 47 | 0 | 372.83 / 716.27 |
+| Remove four | 48 → 48 → 48 → 48 | 0 | 48 → 48 → 48 → 47 | 0 | 373.44 / 716.19 |
+| Remove six | 48 → 48 → 46 → 46 | 0 | 47 → 48 → 45 → 45 | 1 | 362.96 / 712.48 |
+| Remove both | 47 → 40 → 47 → 48 | 1 | 47 → 45 → 48 → 48 | 1 | 365.77 / 700.00 |
+| Substitute | 48 → 48 → 48 → 48 | 0 | 48 → 48 → 48 → 48 | 0 | 369.65 / 703.59 |
+| Permuted | 48 → 48 → 48 → 48 | 0 | 48 → 48 → 48 → 48 | 0 | 360.25 / 697.88 |
+
+For joint removal the immediate cost was one fresh family [0, 3].
+Another 24 updates lost eight families and gained one, a net
+change of −7 [−13, −2]. From 24 to 96 the reader gained eight
+and lost one, +7 [2, 13]. These trajectories occurred at 48/48
+practice fit at each reading. Relevant pairs both correct went
+144 → 135 → 143 of 144 and nuisance pairs 191 → 186 → 192 of
+192. The equal initial and final strict totals conceal turnover.
+
+All six completed clones passed the same split and control checks
+as above. The first joint removal attempt ended with exit 143
+after update 24. Its time is excluded. The complete retry from
+the same parent matched the recorded initial and 24-update counts
+on both panels. [Fixed-weight probes](COMPENSATION.md) distinguish
+changes during relearning from immediate changes at a common endpoint.
