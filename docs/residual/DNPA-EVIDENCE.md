@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V5 field readiness and demand reversal](dnpa-v5/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_fields.py) · [Tests](../../sss_integration/test_dnpa_fields.py) · [Audit](../../tools/residual/audit_dnpa_v5.py)
+
 [V4 partially available reader credit](dnpa-v4/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_readers.py) · [Tests](../../sss_integration/test_dnpa_readers.py) · [Audit](../../tools/residual/audit_dnpa_v4.py)
 
 [V3 route learning, copying and raw tokens](dnpa-v3/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_routes.py) · [Tests](../../sss_integration/test_dnpa_routes.py) · [Public audit](../../tools/residual/audit_dnpa_v3.py)
