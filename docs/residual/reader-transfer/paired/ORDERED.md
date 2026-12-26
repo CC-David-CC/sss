@@ -145,3 +145,54 @@ D=docs/residual/reader-transfer/paired
 cat "$D/BA2.jsonl" "$D/BA-rotation4.jsonl" > "$OUT/BA4.jsonl"
 python -BS -m tools.residual.reader_ordered "$OUT/BA4.jsonl" --fold BA --rounds 4
 ```
+
+## Through six rotations
+
+**Eighteen of 24 endpoints are now verified. All 18 still have
+zero complete groups on familiar practice.** Each of the six
+[additional readers](BA-rotation6.jsonl) produced a constant answer
+on BA. Every one scored 48/576 originals, zero both-correct
+relevant pairs out of 1,728, and 96/1,152 both-correct nuisance
+pairs. There were no flips. These failures prevent interpreting
+a difference in transfer to BA.
+
+| Seed | Objective | Model | Fit | Familiar | BA answer | First | Second | Joint |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+|7612|Both|Packet|192|144|48|29|53|6|
+|7612|Both|Sequence|192|144|48|0|54|0|
+|7613|Shift|Packet|192|144|48|1|11|0|
+|7613|Shift|Sequence|192|144|48|19|23|0|
+|7614|Answer|Packet|192|144|48|27|23|0|
+|7614|Answer|Sequence|192|144|48|26|22|0|
+
+Both 7612 readers located the first record on **all** 2,304
+familiar practice queries and 1,728 familiar validation queries.
+Second locations on practice were 213 and 200, and on validation
+158 and 150, packet then sequence. On BA, even the six requests
+where the packet reader located both rows gave zero correct
+answers. The near-perfect first location seen earlier on 7614
+with this objective did not recur on BA here. A first-operation
+diagnostic on familiar prompts cannot establish general access
+to that operation. The single-operation comparison also failed
+its packet learning threshold on this seed.
+
+| Seed | Model | Training | Elapsed | Save | Transport and verification |
+|---:|---|---:|---:|---:|---:|
+|7612|Packet|270.23|1,163.29|2.91|35|
+|7612|Sequence|210.23|1,116.80|2.98|34|
+|7613|Packet|269.62|1,163.57|3.08|36|
+|7613|Sequence|213.04|1,120.11|3.01|33|
+|7614|Packet|290.44|1,185.28|3.19|35|
+|7614|Sequence|216.44|1,125.45|3.26|35|
+
+All six passed the software controls, and every archive checksum
+matched. These times are seconds. The original 12 records matched
+the prefix of the new audit byte for byte.
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/BA2.jsonl" "$D/BA-rotation4.jsonl" "$D/BA-rotation6.jsonl" > "$OUT/BA6.jsonl"
+python -BS -m tools.residual.reader_ordered "$OUT/BA6.jsonl" --fold BA --rounds 6
+python -BS -m unittest sss_tests.test_reader_ordered
+python -B -m unittest sss_integration.test_reader_ordered
+```
