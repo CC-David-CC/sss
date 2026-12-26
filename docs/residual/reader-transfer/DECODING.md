@@ -58,3 +58,20 @@ If none pass, a nonlinear representation or poor probe fit is still
 possible. Report rank, regularization scale and cost. This diagnosis
 cannot prove causal use or distinguish pure retrieval from later
 computation. It uses development data after observing those failures.
+
+## Reproduction
+
+[Probe](../../../sss_integration/reader_decoding.py) · [Feature and control checks](../../../sss_integration/test_reader_decoding.py) · [Earlier training](CREDIT.md) · [Address replication](ADDRESS.md)
+
+Use the corresponding training directory and SHA-256 from the audited
+training row. Keep the original seven readings, manifest and sealed
+checkpoint. A separate `--source` can supply the identical endpoint
+as a file or stream. The program replays the practice order and
+checks the manifest, model and optimizer before fitting. Use a new
+output file for each invocation. For example, for the screen positive
+
+```sh
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+python -B -m unittest sss_integration.test_reader_decoding
+python -Bu -m sss_integration.reader_decoding "$ROOT/packet_route" 7611 packet_route "$PIN" "$OUT/7611-packet_route.json"
+```
