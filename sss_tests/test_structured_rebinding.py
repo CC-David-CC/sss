@@ -49,3 +49,37 @@ class Rebinding(unittest.TestCase):
             rows[3]["model"] = "2"*64
             with self.assertRaises(ValueError):
                 validate_arm(run, branch, "replay", before, reference)
+
+    def test_render_uses_retained_groups_and_elapsed(self):
+        from tools.residual.structured_rebinding_chart import points
+        rows = [dict(step=301056, elapsed=119.4, groups=48, groups_change=dict(retained=0)),
+                dict(step=307200, elapsed=210.1, groups=47, groups_change=dict(retained=47))]
+        self.assertEqual(points(rows, False), [(64, 48), (128, 47)])
+        self.assertEqual(points(rows, True), [(119.4, 0), (210.1, 47)])
+
+    def test_paired_layout_results(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.structured_rebinding import audit, parents
+        from tools.residual.structured_rebinding_chart import render
+
+        d = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/rebinding"
+        path, chart = d/"forks4.json", d/"forks4.svg"
+        self.assertEqual(file_sha256(path), "68d4488613fab649b45d6d77213dfeae92163d03c0fb6a7fd71e1d196cd6c363")
+        self.assertEqual(file_sha256(chart), "390df0f6cd24539e86d8e540f87442c61c915d3088196a4e07c6cbb8f45135c6")
+        data = json.loads(path.read_bytes())
+        runs = audit(data, parents())
+        for b, current in runs.items():
+            self.assertEqual([r["groups"] for r in current["replay"]["rows"]], [0]*8)
+            rows = current["order"]["rows"]
+            curve = [48]*8 if b == "continue" else [0, 4, 24, 37, 48, 48, 48, 48]
+            self.assertEqual([r["groups"] for r in rows], curve)
+            self.assertEqual(data["effects"][b]["order-replay"]["end"],
+                             dict(delta=48, gained=48, lost=0, low=48, high=48))
+            for run in current.values():
+                for row in run["rows"]:
+                    self.assertEqual(row["controls"]["oracle"]["groups"], 48)
+                    self.assertEqual(sum(c["groups"] for c in row["controls"].values()), 48)
+                self.assertTrue(all(min(r["transformed"], r["fit"]) >= 730 for r in run["rows"][-2:]))
+        self.assertEqual(render(data), chart.read_text())
