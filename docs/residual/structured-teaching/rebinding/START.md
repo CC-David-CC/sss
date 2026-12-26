@@ -75,3 +75,36 @@ without any spontaneous delayed change. These are reused tables.
 Before an independent replication reserve a new panel, including
 all negative arms. No shift to the fixed post-fit endpoints or
 exposure of the protected bank.
+
+## Reproduction
+
+Use [the schedule](../../../../sss/suites/ascii_school/structured_layout.py)
+and [trainer](../../../../sss_integration/structured_layout.py) from
+`6978f34`. The original panel builder uses the default counts
+and zero held-out groups. Each run pins the two panel digests,
+initialization, order of practice, split restart and final model.
+The order intervention uses the same deterministic practice transform
+as the post-fit experiment. Here fixed means the original tables
+throughout. Run in the [post-fit environment](PROTOCOL.md) with
+one allocated GPU, a private output tree and protected archive
+stream for each scheduled pair. Use a fresh process for each cell.
+
+```sh
+python -BS -m unittest sss_tests.test_structured_layout
+python -B -m unittest sss_integration.test_structured_layout sss_integration.test_structured_rebinding
+python -Bu -m sss_integration.structured_layout "$ROOT/results/$seed-$cell.jsonl" "$seed" "$cell" --checkpoint-fd "$FD"
+python -BS -m tools.residual.structured_layout "$REPORT" --source "$ROOT"
+python -BS -m tools.residual.structured_layout "$REPORT"
+```
+
+After independent archive readback, give the reducer a
+`$seed-$cell.archive` record of SHA-256, bytes and seconds for each
+endpoint. Keep the source measurements private. The [reducer](../../../../tools/residual/structured_layout.py)
+computes paired changes before removing family indicators. Each
+bootstrap draw samples three seeds, then 48 families, with replacement
+in original index order using Python choices. Apply the same family
+draw across all three sampled seeds. Report sorted indices 49 and
+1,949 of the 2,000 differences, in groups out of 144. Divide by 144
+for proportions. The aggregate audit checks transitions and bounds.
+Recomputing resampling limits requires the private masks or a replay.
+Only the taught packet contrast is primary.

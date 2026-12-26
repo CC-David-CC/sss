@@ -6,6 +6,7 @@ import unittest
 import torch
 
 from sss.suites.ascii_school.structured_teaching import panels
+from tools.residual.structured_layout import reading, reduce_reading
 from .structured_layout import CELLS, COPY, SEEDS, epoch, order, run, schedule
 from .structured_rebinding import transform
 from .structured_teaching import batch
@@ -52,7 +53,13 @@ class Layout(unittest.TestCase):
             self.assertEqual(state["cursor"], 96)
             self.assertTrue(all(int(v["step"]) == 96 for v in state["opt"]["state"].values()))
             self.assertEqual(state["taught"], "_on_" in cell)
-            for row in rows:
+            previous = None
+            for i, row in enumerate(rows):
+                # Only the GPU high-water mark is unavailable on this CPU fixture.
+                compact = reduce_reading(dict(row, peak=1), rows[i-1] if i else None)
+                reading(compact, previous, cell in COPY, "_on_" in cell, cell.endswith("_order"))
+                self.assertIsInstance(compact["groups"], int)
+                previous = compact
                 self.assertEqual(row["controls"]["oracle"]["groups"], 48)
                 if cell != "sequence_on_order":
                     self.assertEqual(row["fit"], row["transformed"])

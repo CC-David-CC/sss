@@ -49,7 +49,7 @@ def run(seed, cell, out, dest, *, mini=False):
     fixed = epoch(bank, ids, 0, False, device)
     current = epoch(bank, ids, 0, True, device) if change else fixed
     torch.manual_seed(seed)
-    net = Learner(cell.startswith("packet"), *((32, 64, 4, 4) if mini else ())).to(device)
+    net = Learner(cell.startswith("packet"), *((32, 64, 4, 8) if mini else ())).to(device)
     net.taught = "_on_" in cell
     opt = optimizer(net)
     info = dict(seed=seed, cell=cell, initial=identity(net), order=digest(ids),
