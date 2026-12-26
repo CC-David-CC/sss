@@ -115,3 +115,20 @@ python -BS -m unittest sss_tests.test_reader_coordination
 python -B -m unittest sss_integration.test_reader_coordination
 python -Bu -m sss_integration.reader_coordination "$ROOT" "$PACKED" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
 ```
+
+## Aggregate audit
+
+The [audit](../../../tools/residual/reader_coordination.py) checks
+each endpoint against the original reader and the exact practice
+summary against the [earlier allocation](paired/budget1.json).
+It checks slot counts, order consistency, paired turnover and
+hindsight limits. The two decisions can differ. The [tests](../../../sss_tests/test_reader_coordination_audit.py)
+include passing, failing and incomplete comparisons. Only the
+primary reader can support a lead. Recomputing the intervals and
+checking exact symbol agreement require the execution above.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_coordination_audit
+python -BS -m tools.residual.reader_coordination "$RESULT" --source "$OUT"
+python -BS -m tools.residual.reader_coordination "$RESULT"
+```
