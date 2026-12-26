@@ -47,3 +47,31 @@ python -BS -m tools.residual.reader_readback "$D/readback1.jsonl" "$D/ground1.js
 python -BS -m unittest sss_tests.test_reader_readback sss_tests.test_reader_grounding
 python -B -m unittest sss_integration.test_reader_readback sss_integration.test_reader_ports
 ```
+
+## Second rotation
+
+[Same-kind validation scores](readback2.jsonl) · [Model and control identities](ground2.jsonl) · [Mixed competition](MIXED.md#second-rotation)
+
+For the grounded 7511 packet reader, reusing its top row solved all
+48 additional-symbol groups but lost 94 of 192 familiar groups. Its
+helper solved all groups in both sets. On 7512, reversing the top
+choice beat the choice itself on additional symbols and the unexposed
+reader's familiar symbols. The unassisted answers, oracle and wrong
+aggregate checks matched GPU scores on both panels throughout.
+
+| Reader | Exposure | Base free | Hard kept / gained / lost | Extra hard / soft | Extra helper / oracle | Total s |
+|---|---|---:|---:|---:|---:|---:|
+|7511 packet taught|Yes|192|98 / 0 / 94|48 / 48|48 / 48|185.01|
+|7511 packet taught|No|192|120 / 0 / 72|0 / 0|0 / 0|194.64|
+|7512 sequence taught|Yes|64|18 / 55 / 46|0 / 0|29 / 29|172.59|
+|7512 sequence taught|No|192|0 / 0 / 192|0 / 0|0 / 0|182.51|
+|7513 sequence answer only|Yes|108|0 / 0 / 108|0 / 0|0 / 6|180.84|
+|7513 sequence answer only|No|180|36 / 6 / 144|0 / 0|0 / 0|191.93|
+
+All six scored zero strict on the 48 additional validation groups
+without intervention. Under hard selection the grounded readers
+got both switches right in 48, eight and zero pairs. Reversal solved
+four additional groups on grounded 7512 and 180 familiar groups in
+its control. Wrong forced reads and constant first scored zero throughout.
+Repeat the commands above on the [second rotation](GROUNDING.md#second-rotation)
+with `--block 2`, `readback2.jsonl` and `ground2.jsonl`.

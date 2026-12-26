@@ -42,3 +42,34 @@ python -BS -m tools.residual.reader_mixed "$OUT/mixed1.jsonl" "$D/ground1.jsonl"
 python -BS -m tools.residual.reader_mixed "$D/mixed1.jsonl" "$D/ground1.jsonl" --block 1
 python -BS -m unittest sss_tests.test_reader_mixed sss_tests.test_reader_readback
 ```
+
+## Second rotation
+
+[Six additional frozen measurements](mixed2.jsonl) · [Same-kind pairs](READBACK.md#second-rotation) · [Regression](../../../../sss_tests/test_reader_readback.py)
+
+The grounded 7511 endpoint is the first to solve any complete mixed
+groups in ordinary generation. Reusing its own top choice increased
+strict success from 38 to 117 of 192. It retained 28, gained 89
+and lost ten. Additional originals rose from 58 to 96 of 96 while
+familiar originals fell from 88 to 76. Reusing the helper solved all
+192 groups. There is no license to choose an intervention per item.
+
+| Reader | Exposure | Free base / extra | Hard base / extra | Free strict | Hard strict | Soft strict | Helper strict | Oracle strict | Total s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|7511 packet taught|Yes|88 / 58|76 / 96|38|117|112|192|192|185.29|
+|7511 packet taught|No|96 / 0|80 / 0|0|0|0|0|0|180.39|
+|7512 sequence taught|Yes|96 / 0|83 / 44|0|32|0|186|186|159.35|
+|7512 sequence taught|No|96 / 0|48 / 0|0|0|0|0|0|176.53|
+|7513 sequence answer only|Yes|96 / 0|40 / 32|0|0|0|0|8|171.73|
+|7513 sequence answer only|No|96 / 0|83 / 0|0|0|0|0|0|177.97|
+
+On the three grounded models, hard selection solved both directions of
+152, 86 and zero switches. Irrelevant changes flipped 23, 79 and 99
+answers. Reordering flipped 16, 50 and 192. The 7513 intervention
+introduced extreme order sensitivity. Reversed choices passed three
+groups on grounded 7512 and zero elsewhere. Equal mixtures, reversed
+helpers, first row and forced wrong all passed zero. None of the six
+met the primary hard-selection gate. The two exposed taught models
+both show a helper advantage, still exploratory on this reused panel.
+Repeat the commands above for the [second rotation](GROUNDING.md#second-rotation)
+with `--block 2`, `ground2.jsonl` and `mixed2.jsonl`.
