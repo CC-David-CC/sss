@@ -111,3 +111,35 @@ class Rebinding(unittest.TestCase):
             for estimate in data["effects"][branch]["binding-replay"].values():
                 self.assertEqual(estimate, dict(delta=48, gained=48, lost=0, low=48, high=48))
         self.assertEqual(render(data), (base/"forks6.svg").read_text())
+
+    def test_joint_retention_and_earlier_receipts(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.structured_rebinding import audit, parents
+        from tools.residual.structured_rebinding_chart import render
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/rebinding"
+        path = root/"forks8.json"
+        self.assertEqual(file_sha256(path), "e5f8d5d667d27a6c84ad5d268e995b3636ccbab40b32bcae7b18d4c4499f1838")
+        data = json.loads(path.read_bytes())
+        self.assertEqual(data["runs"][:6], json.loads((root/"forks6.json").read_bytes())["runs"])
+        for branch, arms in audit(data, parents()).items():
+            rows = arms["joint"]["rows"]
+            self.assertEqual([r["groups"] for r in rows], [48 if branch == "continue" else 47]+[48]*7)
+            self.assertEqual(sum(r["groups_change"]["lost"] for r in rows), 0)
+            for k, v in dict(rows=393323, codes=393621, support=16282, answer=32833, both=1298).items():
+                self.assertEqual(sum(r["unchanged"][k] for r in rows), v)
+            for arm, run in arms.items():
+                for row in run["rows"]:
+                    self.assertEqual(row["controls"]["oracle"]["groups"], 48)
+                    self.assertEqual(sum(c["groups"] for c in row["controls"].values()), 48)
+                for row in run["rows"][-2:]:
+                    self.assertGreaterEqual(min(row["fit"], row["transformed"]), 730)
+            for comparator in ("replay", "order", "binding"):
+                n = 48 if comparator == "replay" else 0
+                contrast = data["effects"][branch]["joint-"+comparator]
+                self.assertEqual(contrast["end"], dict(delta=n, gained=n, lost=0, low=n, high=n))
+                if comparator == "replay":
+                    self.assertTrue(all(x == contrast["end"] for x in contrast.values()))
+        self.assertEqual(render(data), (root/"forks8.svg").read_text())

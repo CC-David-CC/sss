@@ -1,5 +1,7 @@
 # Shuffling practice records restored complete answers on seed 7310
 
+[Completed eight-arm comparison](JOINT.md) · [All curves](forks8.svg)
+
 [Follow-up with fixed row positions and changing values](RECODING.md) · [Six measured arms](forks6.json)
 
 **Both histories retained 48/48 complete groups with shuffling
