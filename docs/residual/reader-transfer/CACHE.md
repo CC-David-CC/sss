@@ -152,3 +152,19 @@ location. Scan uses supplied addresses computed independently of
 the current and prior location scores. Count numerical replay
 failures even when the top token agrees. Sham requires token
 agreement. Retain its logit deviations for inspection too.
+
+## Verification
+
+The [aggregate checks](../../../tools/residual/reader_cache.py)
+compare each reader with its frozen identity, check call, family,
+address and timing totals and recompute the two decisions.
+[Tests](../../../sss_tests/test_reader_cache_audit.py) include
+agreement failures and a renewal that fails to establish the
+benefit of a second address. Numerical agreement and resampling
+require the original execution to reproduce.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_cache_audit
+python -BS -m tools.residual.reader_cache "$RESULT" --source "$OUT"
+python -BS -m tools.residual.reader_cache "$RESULT"
+```
