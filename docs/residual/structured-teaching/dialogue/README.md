@@ -1,5 +1,7 @@
 # Do answers survive when explanation training ends?
 
+[Follow all three seeds through 49,152 updates, including the answer-only controls](EXTENSION.md)
+
 **In this pilot, both models retained every group they could already answer. Both then learned many more locations while losing the ability to explain them.** When training explanations stopped at update 640, the sequence model could already answer 7 of 48 groups and the packet model 1 of 48. At 1,152 they solved 36 and 38. The original seven and one were all correct again at the endpoint. The packet model briefly lost its one success at 644. These small starting counts limit what we can infer about retention.
 
 [Protocol and external sources](PROTOCOL.md) · [Measurements](measures.json) · [Generator](../../../../sss/suites/ascii_school/move_dialogue.py) · [Trainer](../../../../sss_integration/move_dialogue.py) · [Audit](../../../../tools/residual/dialogue_audit.py) · [Tests](../../../../sss_tests/test_dialogue_results.py)
