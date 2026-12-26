@@ -9,9 +9,20 @@ from sss.suites.ascii_school.structured_schedule import STEPS, indices
 from .audit_structured_replication import check_eval, reduce_eval, require
 from .structured_horizon import PUBLIC, sustained, verify as verify_copy
 
-WAVE = ((7311, "packet_on", "repeat"), (7312, "sequence_on", "new"), (7313, "packet_on", "new"))
+ROTATION = (("packet_on", "repeat"), ("sequence_on", "new"), ("packet_on", "new"),
+            ("sequence_on", "repeat"), ("packet_off", "repeat"), ("sequence_off", "new"),
+            ("packet_off", "new"), ("sequence_off", "repeat"))
 PANEL = "985c9037d7c84064d54247e16e05ad36ceef34d9563157b69cab4b242981e1c3"
 VALIDATION = "11d04d227f314a05237bd09409edcae9a3b7e5831ad212e69f8cbde9c2882821"
+
+
+def schedule(number):
+    if number not in range(1, 9):
+        raise ValueError("Unknown block")
+    return tuple((7311+j, *ROTATION[(j+number-1) % 8]) for j in range(3))
+
+
+WAVE = schedule(1)
 
 
 def reduce(train, confirmation, seed, cell, mode):
@@ -79,26 +90,27 @@ def validate(run, key, control):
             == rows[3]["stages"][-1]["groups"], "Wrong retention")
 
 
-def audit(runs):
+def audit(runs, number=1):
     controls = {(r["design"]["seed"], r["design"]["cell"]): r
                 for r in verify_copy(json.loads(PUBLIC.read_bytes()))}
-    for key, run in zip(WAVE, runs, strict=True):
+    for key, run in zip(schedule(number), runs, strict=True):
         validate(run, key, controls[key[0], key[1].split("_")[0]+"_copy"])
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
+    p.add_argument("--block", type=int, default=1, choices=range(1, 9))
     p.add_argument("--sources", type=Path, nargs=2)
     args = p.parse_args()
     if args.sources:
-        runs = [reduce(*args.sources, *key) for key in WAVE]
-        audit(runs)
+        runs = [reduce(*args.sources, *key) for key in schedule(args.block)]
+        audit(runs, args.block)
         with args.path.open("x") as f:
             for r in runs:
                 print(json.dumps(r, allow_nan=False, separators=(",", ":")), file=f)
     runs = list(map(json.loads, args.path.read_bytes().splitlines()))
-    audit(runs)
+    audit(runs, args.block)
     print(file_sha256(args.path))
     for r in runs:
         print(r["design"]["seed"], r["sustained"], r["fresh"]["stages"][-1]["groups"])

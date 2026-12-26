@@ -2,7 +2,7 @@
 
 [Fixed design](PROTOCOL.md) · [Full fine-tuning forks](FORKS.md) · [Generator](../../../../sss/suites/ascii_school/structured_schedule.py) · [Independent oracle](../../../../sss/suites/ascii_school/structured_teaching.py) · [Runner](../../../../sss_integration/structured_horizon.py) · [Restart tests](../../../../sss_integration/test_structured_horizon.py) · [Control data](copy.json) · [Audit](../../../../tools/residual/structured_horizon.py) · [Regression](../../../../sss_tests/test_structured_horizon.py)
 
-**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The first three main endpoints are below. The remaining 21 and the fine-tuning forks are pending in this snapshot. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
+**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The first six main endpoints are below. The remaining 18 and the fine-tuning forks are pending in this snapshot. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
 
 ## Easy controls
 
@@ -81,5 +81,35 @@ do
 done
 python -BS -m tools.residual.structured_wave "$CONF/wave.jsonl" --sources "$ROOT" "$CONF"
 python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/delayed/wave.jsonl
+python -BS -m unittest sss_tests.test_structured_wave
+```
+
+## Second block at 12,288
+
+[Second block curves and fresh assessment](wave2.jsonl) · [Fixed fresh generator](CONFIRMATION.md) · [Checks](../../../../sss_tests/test_structured_wave.py)
+
+**Two readers located every fresh row and each emitted a single response on all 768 prompts.** The third fit both practice windows, then changed its response on 257 of 384 fresh nuisance pairs. None solved a strict development group at any reading or retained a gain. All had teaching throughout.
+
+| Seed and learner | Stream | First / recent practice windows, each of 48 | Development originals /48 | Fresh originals /96 | Strict fresh /96 | Strict trace extraction /96 | Strict neural output forcing oracle row /96 |
+|---|---|---:|---:|---:|---:|---:|---:|
+|7311 sequence|New|8 / 2|4|8|0|96|0|
+|7312 packet|New|2 / 4|4|8|0|96|0|
+|7313 sequence|Repeat|48 / 48|3|14|0|0|0|
+
+On new data neither learner fit even its latest practice window. Each solved 0/288 relevant and 32/384 nuisance pairs, with zero flips of either kind. Reading out the trace row directly solved 288/288 and 384/384. On seed 7312 the sequence model in block one used the same initialization, practice order, validation and fresh panel. It located 74 complete fresh groups to the packet model's 96 and also solved zero strict groups. Improved auxiliary location alone did not produce useful answers in this pair.
+
+For 7313 the repeat windows rose from 14 / 13 at 3,072 to 41 / 40 at 6,144 and 46 / 48 at 9,216. These are samples of practice. On fresh inputs it gave 13 distinct responses. It changed 106 answers on relevant edits, solved one relevant pair and solved 19 nuisance pairs. The trace located 21 original rows but no complete group. Forcing the correct row yielded eight correct originals. The 7311 repeat success and 7313 repeat failure are on different seeds. The remaining matched runs are needed. Solver, blind, permuted and changing-wrong controls scored 96, 0, 0 and 0 strict fresh groups in each run.
+
+| Seed | Update s | Development probe s | Save s | Fresh assessment s |
+|---|---:|---:|---:|---:|
+|7311|1192.6|272.1|149.3|71.5|
+|7312|1536.9|346.3|187.0|100.9|
+|7313|1242.7|289.9|205.1|127.0|
+
+Timing conventions and revisions are as in block one. Use the same replay loop with `'7311 sequence_on new' '7312 packet_on new' '7313 sequence_on repeat'`. The saved parent at 768, resumed optimizer and frozen final model were verified separately. Reduce and check using
+
+```sh
+python -BS -m tools.residual.structured_wave "$CONF/wave2.jsonl" --block 2 --sources "$ROOT" "$CONF"
+python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/delayed/wave2.jsonl --block 2
 python -BS -m unittest sss_tests.test_structured_wave
 ```

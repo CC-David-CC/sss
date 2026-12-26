@@ -2,10 +2,18 @@ import json
 import unittest
 
 from sss.records import file_sha256
-from tools.residual.structured_wave import PUBLIC, audit
+from tools.residual.structured_wave import PUBLIC, audit, schedule
 
 
 class FrozenWave(unittest.TestCase):
+    def test_whole_rotation(self):
+        cells = [cell for block in range(1, 9) for cell in schedule(block)]
+        self.assertEqual(len(set(cells)), 24)
+        for seed in (7311, 7312, 7313):
+            self.assertEqual(sum(x[0] == seed for x in cells), 8)
+        with self.assertRaises(ValueError):
+            schedule(9)
+
     def test_confirmation_and_binding(self):
         path = PUBLIC.with_name("wave.jsonl")
         self.assertEqual(file_sha256(path), "7628ad19ef2c8af4344353507175c7e74903e12a11c7877e34f88967959d5ea8")
@@ -38,3 +46,22 @@ class FrozenWave(unittest.TestCase):
         svg = plot()
         ElementTree.fromstring(svg)
         self.assertEqual(PUBLIC.with_name("seed-7311.svg").read_text(), svg)
+
+    def test_second_block_and_matched_new_stream(self):
+        path = PUBLIC.with_name("wave2.jsonl")
+        self.assertEqual(file_sha256(path), "029cd203614ccb1ee7663dd625b9854a38ae64e39c3fa42269694b8ccc3b0399")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        audit(runs, 2)
+        first = list(map(json.loads, PUBLIC.with_name("wave.jsonl").read_bytes().splitlines()))
+        audit(first)
+        for name in ("seed", "initial", "order", "practice", "mode", "validation", "parameters"):
+            self.assertEqual(first[1]["design"][name], runs[1]["design"][name])
+        points = [r["fresh"] for r in runs]
+        self.assertEqual([p["stages"][-1]["exact"] for p in points], [8, 8, 14])
+        self.assertEqual([p["stages"][-1]["groups"] for p in points], [0, 0, 0])
+        self.assertEqual([p["locator"][-1]["locations"]["trace"]["all_rows"] for p in points],
+                         [96, 96, 0])
+        self.assertEqual([p["stages"][-1]["common"]["most_common"] for p in points],
+                         [768, 768, 126])
+        with self.assertRaisesRegex(ValueError, "Wrong design"):
+            audit(runs)
