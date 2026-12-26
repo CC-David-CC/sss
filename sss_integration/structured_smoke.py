@@ -46,6 +46,10 @@ def restart(model, optimizer, schedule, device):
                     cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state() if device == "cuda" else None)
 
     def restore(data):
+        # The old step is already serialized. Avoid overlapping two complete
+        # AdamW histories while moving the saved buffers back to the learner.
+        optimizer.zero_grad(set_to_none=True)
+        optimizer.state.clear()
         model.load_state_dict(data["net"])
         optimizer.load_state_dict(data["opt"])
         torch.set_rng_state(data["cpu"])
@@ -72,6 +76,8 @@ def restart(model, optimizer, schedule, device):
         init.seek(0)
         restore(torch.load(init, weights_only=True, map_location="cpu"))
         optimizer.zero_grad(set_to_none=True)
+        if device == "cuda":
+            torch.cuda.empty_cache()
         return dict(split=cursor, step=cursor+1, model=expected)
 
 
