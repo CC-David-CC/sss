@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V4 partially available reader credit](dnpa-v4/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_readers.py) · [Tests](../../sss_integration/test_dnpa_readers.py) · [Audit](../../tools/residual/audit_dnpa_v4.py)
+
 [V3 route learning, copying and raw tokens](dnpa-v3/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_routes.py) · [Tests](../../sss_integration/test_dnpa_routes.py) · [Public audit](../../tools/residual/audit_dnpa_v3.py)
 
 [V2 fixed-route regularization and optimizer drift](dnpa-v2/README.md) · [Protocol and generators](dnpa-v2/PROTOCOL.md) · [Public replay](../../tools/residual/audit_dnpa_v2.py)
@@ -139,3 +141,13 @@ initial student and predictor identities checked across treatments.
   threshold. Instrumented time adds the recorded training-window wall time
   and per-snapshot probe time. It omits process launch and panel construction.
   Cold compilation and diagnostic costs preclude deployment speed claims.
+
+## Independent reference packet machine
+
+The controller reported that the optional
+[RPM examples/check_sss.py cross-check](https://github.com/CC-David-CC/reference-packet-machine/blob/23d2d501e2680d78505beea0ca3acbc742cfa3e165310e7052f42c59ae4c57a4/examples/check_sss.py)
+at `23d2d501e2680d78505beea0ca3acbc742cfa3e165310e7052f42c59ae4c57a4`
+agreed with [SSS at c4ae706f458d5f93468fff5bc11678058815ea59](https://github.com/CC-David-CC/sss/commit/c4ae706f458d5f93468fff5bc11678058815ea59)
+on all 4,224 original v3 queries under two schedules, 2,304 additional
+edits and fact provenance. This checks execution and provenance independently
+of neural training. SSS requires no RPM installation.
