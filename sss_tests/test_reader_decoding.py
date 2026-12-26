@@ -1,0 +1,48 @@
+from copy import deepcopy
+import unittest
+
+from sss.records import file_sha256
+from tools.residual.reader_decoding import (
+    ROOT, agreement, check, read, references, replication, tables,
+)
+
+
+class FrozenProbes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.refs = references([ROOT/"address1.jsonl"])
+        cls.paths = [ROOT/"decode0.jsonl", ROOT/"decode1.jsonl"]
+        cls.probes = read(cls.paths)
+        cls.counts = [agreement(tables()), agreement(replication())]
+
+    def test_seals_controls_and_results(self):
+        self.assertEqual([file_sha256(path) for path in self.paths], [
+            "aa45a8f8d98010d83a8bbbc15143ac46292247b1efff89ba2176f98b2177186e",
+            "af28a4f8468179bc833081d6cd58963477d2271a5f1673ceed47a87507eede85"])
+        self.assertEqual([x["shift"] for x in self.counts], [8, 16])
+        self.assertEqual([x["shuffle"] for x in self.counts], [131, 118])
+        for i, (ref, p) in enumerate(zip(self.refs, self.probes, strict=True)):
+            self.assertEqual(check(ref, p, self.counts[i >= 4]), dict(replay=True, controls=True, leads=[]))
+        self.assertEqual([p["free"]["strict"] for p in self.probes], [0, 0, 1144, 0, 1, 0, 0])
+        self.assertEqual([p["probes"]["block8"]["scores"]["practice"]["strict"] for p in self.probes],
+                         [0, 0, 1144, 0, 1, 0, 0])
+
+    def test_reject_unmatched_and_inconsistent(self):
+        ref, p = self.refs[2], self.probes[2]
+        for change in (dict(cell="packet_baseline"), dict(model="0"*64), dict(checkpoint="1"*64),
+                       dict(agreements=self.counts[1]), dict(total_s=1801), dict(batch=1)):
+            with self.assertRaises(ValueError):
+                check(ref, dict(p, **change), self.counts[0])
+        for key in ("decoder", "shift", "shuffle"):
+            bad = deepcopy(p)
+            bad["probes"]["block4"]["compare"][key]["delta"] += 1
+            with self.assertRaises(ValueError):
+                check(ref, bad, self.counts[0])
+
+    def test_keep_replay_mismatch(self):
+        p = deepcopy(self.probes[2])
+        p["free"]["common"]["constant"] += 1
+        with self.assertRaises(ValueError):
+            check(self.refs[2], p, self.counts[0])
+        p["cpu_match"]["common"] = False
+        self.assertFalse(check(self.refs[2], p, self.counts[0])["replay"])

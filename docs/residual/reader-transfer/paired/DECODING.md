@@ -1,0 +1,88 @@
+# Location can succeed without a linearly readable answer
+
+The earlier packet reader with row supervision solved 1,144 of 1,152
+five-view groups. On the same model a linear decoder fitted on
+practice states could already distinguish 1,137 groups at block four.
+The first packet replication located 1,148 original support rows at
+that block, yet only **one** complete symbol group was linearly
+recoverable there. At block eight the new probe and existing decoder
+each solved one. A replacement linear readout at this checkpoint has
+little support as a remedy.
+
+[Design, feature definitions and commands](../DECODING.md) ·
+[Earlier screen](CREDIT.md) · [First address rotation](ADDRESS.md) ·
+[Four screen probes](decode0.jsonl) · [Three replication probes](decode1.jsonl) ·
+[Audit](../../../../tools/residual/reader_decoding.py) ·
+[Checks](../../../../sss_tests/test_reader_decoding.py)
+
+## Complete groups at the frozen endpoint
+
+Free counts generated symbol and stop. The remaining columns count
+only first symbols across all five views, out of 1,152. The read
+column uses only the projected attention contribution at block four.
+The numbered columns use normalized prompt states. Probe fitting
+does not update or replace any weights in the reader.
+
+| Seed | Model and target | Free | Read | 2 | 4 | 6 | 8 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7611|Packet baseline|0|0|0|0|0|0|
+|7611|Sequence baseline|0|0|0|0|0|0|
+|7611|Packet row|1,144|1,032|440|1,137|1,140|1,144|
+|7611|Sequence row|0|0|0|0|0|0|
+|7612|Packet row|1|2|0|1|1|1|
+|7613|Sequence row|0|0|0|0|0|0|
+|7614|Sequence payload|0|0|1|0|0|0|
+
+At block four the successful packet model's existing decoder got
+91 groups. The probe gained 1,046 [1,026, 1,064] over it. The gap
+fell to 783 [761, 808] at six and zero [0, 0] at eight. The first
+failed packet replication showed an endpoint difference of zero
+[−3, 3]. Its one group under each decoder was a different group.
+Intervals resample 48 whole validation tables in 2,000 paired draws.
+They describe within-model variation on development tables. No
+failed reader met the preregistered lead criterion.
+
+## Block-eight probe
+
+Fit is correct practice symbols out of 1,536. Original validation,
+correct key-change pairs and correct reordering pairs each have
+denominator 1,152. Rank is numerical rank of the centered Gram
+matrix before regularization. Seconds include input checks and all
+probes on two CPU cores.
+
+| Seed | Model and target | Fit | Original | Key | Order | Rank | Ridge | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+|7611|Packet baseline|328|87|7|20|512|0.00641|366.9|
+|7611|Sequence baseline|189|98|8|24|509|0.00204|409.2|
+|7611|Packet row|1,534|1,151|1,150|1,147|512|1.52532|372.6|
+|7611|Sequence row|311|103|13|16|512|0.01983|388.0|
+|7612|Packet row|348|198|34|109|415|1.05253|367.6|
+|7613|Sequence row|264|92|6|20|512|0.00270|394.2|
+|7614|Sequence payload|238|95|6|31|512|0.00262|417.9|
+
+Every software positive solved 1,152 groups. Constant and query-only
+features solved zero. Shifted and shuffled labels solved zero on all
+learned features. Those label controls matched 8 and 131 practice
+labels by chance in the screen, 16 and 118 on the new panel.
+CPU free validation aggregates agreed with GPU on all recorded checks.
+These checks do not compare every prediction. The probe measures
+linear access. Causal use remains open. Weak practice fit leaves
+nonlinear representations and poor conditioning open. Different
+contents and seeds prevent attribution to either factor alone.
+
+## Reproduction
+
+Use the training receipts linked above, PyTorch 2.7.1+cu118 and the
+[probe commands](../DECODING.md#reproduction) at `3cf8765`. These first
+seven ran the same computation before the change to close a stream
+immediately after reading. All checkpoint and model identities matched.
+The audit regenerates accidental agreements independently and binds
+the scores to the two training reports. To regenerate, provide a new
+destination and add `--source "$OUT"` containing the per-model results.
+Supply the existing screen file first when adding replication rows.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m unittest sss_tests.test_reader_decoding sss_tests.test_reader_address_report sss_tests.test_reader_credit
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" --address "$D/address1.jsonl"
+```
