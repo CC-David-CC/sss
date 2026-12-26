@@ -35,3 +35,30 @@ python -BS -m tools.residual.reader_compose "$OUT/positives.jsonl" --positives -
 python -BS -m tools.residual.reader_compose docs/residual/reader-transfer/paired/positives.jsonl --positives
 python -BS -m unittest sss_tests.test_reader_compose_report sss_tests.test_reader_compose
 ```
+
+## Completed two-operation comparison
+
+[All eight trajectories, including the two unchanged controls](compose8.jsonl)
+
+Seed 7610 omits BA in practice. All six two-operation cells failed every strict validation group at all four readings. Final practice strict was also zero in both strata for every learner. The table counts original whole answers at 576. Familiar programs are AA, AB and BB. The omitted program on validation requires both new content and new composition.
+
+| Learner and row hints | Practice familiar /2304 | Practice BA /768 | Validation familiar /1728 | Validation BA /576 | Updates / probes / total s |
+|---|---:|---:|---:|---:|---:|
+|Packet off|192|64|144|48|90.8 / 561.3 / 659.5|
+|Sequence off|192|64|144|48|49.5 / 508.7 / 566.1|
+|Packet correct|187|64|142|49|63.8 / 501.7 / 573.0|
+|Sequence correct|192|64|144|48|50.6 / 509.9 / 568.2|
+|Packet shuffled|192|64|144|48|67.7 / 503.1 / 602.8|
+|Sequence shuffled|192|64|144|48|51.0 / 510.5 / 569.4|
+
+At 96 and 288 all six gave a single response within each validation stratum. At 576 the packet model with correct hints gave three distinct replies in each. On BA it flipped 322 of 1,728 relevant pairs and solved just two. It flipped 222 of 1,152 nuisance pairs and solved 77. The last helper selection matched the first and second required rows 14 and zero times on 576 BA originals, versus 633 and 155 on 1,728 familiar originals. The last top attention row matched neither target on any BA original. The other five models still gave one response per stratum. The change in diversity did not yield a complete answer group. Even familiar practice remained near the one-in-twelve constant score. These results cannot isolate failure to compose familiar skills.
+
+The solver passed all 576 BA groups. Identity, constant, first-only, last-only, fixed program, blind and shifted-table controls passed zero. Reversing the program passed four. All strict validation gains, losses and retentions from 288 to 576 were zero. The two-operation packet and sequence runs peaked at 1,091,910,144 and 1,065,515,520 allocated bytes respectively. Each architecture pair shared a P4 within hint setting. Probe overhead dominates. There is no three-seed estimate or time advantage. Other omitted programs remain unmeasured.
+
+Run the six remaining [commands](../COMPOSE.md) at the same revision and use the full reducer without the positives flag. The regression also checks equality of the original control reports.
+
+```sh
+python -BS -m tools.residual.reader_compose "$OUT/compose8.jsonl" --source "$ROOT"
+python -BS -m tools.residual.reader_compose docs/residual/reader-transfer/paired/compose8.jsonl
+python -BS -m unittest sss_tests.test_reader_compose_report sss_tests.test_reader_compose
+```

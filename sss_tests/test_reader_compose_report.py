@@ -40,3 +40,25 @@ class CompositionEvidence(unittest.TestCase):
         case["change"]["lost"] += 1
         with self.assertRaisesRegex(ValueError, "turnover"):
             audit(runs, CELLS[:2])
+
+    def test_eight_pinned_runs(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_compose import audit
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired"
+        path = root/"compose8.jsonl"
+        self.assertEqual(file_sha256(path), "0019365805d80355a611c7e43ea79c15474d9d2480a8d3ed402fbeff7952f48b")
+        rows = list(map(json.loads, path.read_bytes().splitlines()))
+        self.assertEqual(rows[:2], list(map(json.loads, (root/"positives.jsonl").read_bytes().splitlines())))
+        audit(rows)
+        for run in rows[2:]:
+            for panel in run["rows"][-1]["scores"].values():
+                self.assertTrue(all(c["stages"][-1]["strict"] == 0 for c in panel["cells"].values()))
+        novel = rows[4]["rows"][-1]["scores"]["validation"]["cells"]["omitted"]["stages"][-1]
+        self.assertEqual(novel["helper"], [14, 0])
+        self.assertEqual(novel["common"]["relevant"], dict(pairs=1728, flips=322, both=2))
+        rows[4]["design"]["omitted"] = [0, 1]
+        with self.assertRaisesRegex(ValueError, "Design mismatch"):
+            audit(rows)
