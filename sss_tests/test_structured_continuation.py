@@ -89,3 +89,21 @@ class Resume(unittest.TestCase):
                 self.assertEqual(anchor[0]["milestones"]["first_fit"], 12288)
             with self.assertRaisesRegex(ValueError, "lineage"):
                 chain(paths[1:])
+
+    def test_archived_pair_147456(self):
+        from pathlib import Path
+        from tools.residual.structured_continuation import chain
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        runs, pin = chain([root/"pair147456.json"])
+        self.assertEqual(pin, "8c6033a2ce0b94dd77a14f0f49d6a7e8697c3a8ff38c2a0279abcd6312e296b4")
+        for run, expected, location in zip(runs, ([4, 4, 6, 3, 3, 3, 5, 1], [2, 2, 4, 3, 1, 4, 2, 3]),
+                                           (48, 0), strict=True):
+            self.assertEqual(len(run["rows"]), 36)
+            self.assertFalse(any(row["groups"] for row in run["rows"]))
+            last = run["rows"][-8:]
+            self.assertEqual([row["exact"] for row in last], expected)
+            self.assertEqual([row["trace_groups"] for row in last], [location]*8)
+            self.assertEqual(last[-1]["fit"], 768)
+            for edit in ("key", "relation", "needed", "order"):
+                self.assertEqual(last[-1]["edits"][edit]["both"], 0)
