@@ -52,3 +52,30 @@ python -Bu -m sss_integration.structured_continuation "$OUT/results/$arm.jsonl" 
 # After both branches and archive checks
 python -BS -m tools.residual.structured_continuation "$OUT/pair196608.json" --source "$OUT" --earlier "$EARLIER" --previous "$PAIR147456"
 ```
+
+## 3,072, 3,584 and 4,096 epochs
+
+Further fixed comparison after the taught arm reached 245,760 with
+zero strict validation groups, before its full-tuning counterpart.
+Finish the locked pair first. Register three more paired horizons
+at 294,912, 344,064 and 393,216 updates. Both branches run each
+49,152-update block in full, keeping all preceding measurements.
+Each arm adds 39,321,600 input positions per block. Keep the same
+30-minute and 400 MB limits per arm per block, schedule, exact
+state restore, causal and nuisance edits, scoring, software controls
+and [crossing rules](../../../../tools/residual/audit_structured_delayed.py).
+No stopping on validation, training fit or location. A capacity
+interruption remains a separate attempt. Preserve results independently
+of the fresh-content comparisons. No selection on these 48 families.
+
+Use the commands above with the next paired endpoint and its immediate
+predecessor. For training supply all reports from 147,456 up to but
+excluding the immediate predecessor after `--previous`, oldest first.
+For the audit include the predecessor as well. For example the
+294,912 training arm uses the 245,760 pair, digest and private history
+with `--previous "$PAIR147456" "$PAIR196608"`. Its audit adds
+`"$PAIR245760"` to that list. Verify the paired aggregate and both
+archive seals before each subsequent block. Give additional compute
+and wall time from each incremental measurement, including restart
+and transfer costs. A development crossing would still need a separate
+fresh confirmation.

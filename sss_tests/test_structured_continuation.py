@@ -46,9 +46,9 @@ class Resume(unittest.TestCase):
     def test_only_locked_extensions(self):
         from tools.residual.structured_continuation import next_steps
 
-        for start in (98304, 147456, 196608):
+        for start in (98304, 147456, 196608, 245760, 294912, 344064):
             self.assertEqual(next_steps(start), tuple(start+6144*i for i in range(1, 9)))
-        for start in (92160, 100000, 245760):
+        for start in (92160, 100000, 239616, 251904, 393216):
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 next_steps(start)
 
