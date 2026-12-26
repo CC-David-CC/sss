@@ -54,7 +54,7 @@ def reduce(root, path):
                 pairs=PAIRS_TO_RUN, results=results, setup_s=prepared-start, eval_s=perf_counter()-prepared)
 
 
-def check_result(result):
+def check_result(result, wiring=None):
     scores = result["commands"]
     require(set(scores) == {"00", "01", "10", "11"}, "Missing command")
     for record in [result, *scores.values()]:
@@ -64,7 +64,8 @@ def check_result(result):
     for i, n in enumerate(result["quartets"]):
         values = [record["quartets"][i] for record in scores.values()]
         require(sum(values)-3*576 <= n <= min(values), "Impossible intersection")
-    for cmd, r in scores.items():
+    for label, r in scores.items():
+        cmd = label if wiring is None else wiring[label]
         u, d, c = (r[k] for k in ("upstream", "downstream", "complete"))
         require(0 <= u <= N and 0 <= d <= N and max(0, u+d-N) <= c <= min(u, d)
                 and 0 <= r["strict"] <= c and r["strict"] <= r["all_outputs"] <= d
