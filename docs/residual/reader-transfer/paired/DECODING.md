@@ -107,3 +107,19 @@ shifted row was outside the planned probe set.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl"
 ```
+
+## Third rotation
+
+The [7612 sequence payload probe](decode3.jsonl) completes this
+condition across three seeds. All three block-eight probes gave
+zero strict groups. The new one fit 257/1,536 practice symbols and
+111/1,152 original validation symbols versus 92 with shifted labels
+and 101 shuffled. Only 10 key pairs and 31 order pairs were both
+correct. Rank was 484, ridge 0.000633 and elapsed 387.0 seconds.
+The GPU comparison and controls passed. None of the other features
+gave a strict success on this reader.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl"
+```

@@ -101,3 +101,40 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" > "$OUT/address2.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address2.jsonl" --rounds 2
 ```
+
+## Third rotation
+
+[New readings](rotation3.jsonl) · [Frozen readout](DECODING.md#third-rotation)
+
+All three seeds have now received sequence payload supervision.
+The block-four native row was correct on 839, 220 and 723 of
+1,152 originals respectively, yet all three got zero complete groups
+at all seven readings. The 7612 target change from row to payload
+added 530 correct locations while losing one original answer.
+On 7613 it lost 774 correct locations and three originals. This is
+a failed three-seed retention test. The complete set of paired
+controls remains in progress.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence payload|127|839|867|95|0|2|
+|7613|Packet shifted row|129|2|1,152|95|0|2|
+|7614|Sequence shifted row|128|102|104|96|0|1|
+
+Settings and denominators are unchanged. All checks passed. On
+2,304 relevant pairs the three runs flipped 316, 88 and zero times,
+getting both right on two, zero and zero pairs. On 2,304 nuisance
+pairs they flipped 277, 72 and zero times and got both right on
+167, 183 and 192. Nine runs have zero retained groups.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|218.70|678.57|4.87|36|
+|7613|267.04|721.88|4.90|38|
+|7614|226.99|688.49|3.49|33|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" > "$OUT/address3.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address3.jsonl" --rounds 3
+```

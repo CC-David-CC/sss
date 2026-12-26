@@ -63,3 +63,17 @@ class FrozenProbes(unittest.TestCase):
         self.assertFalse(any(sum(r["retention"]) for r in runs))
         s = runs[-1]["rows"][-1]["scores"]["validation"]["cells"]["familiar"]["stages"]
         self.assertEqual([s[1]["native"][0], s[-1]["helper"][0], s[-1]["strict"]], [121, 1152, 0])
+
+    def test_third_rotation(self):
+        paths = [ROOT/k for k in ("address1.jsonl", "rotation2.jsonl", "rotation3.jsonl")]
+        path = ROOT/"decode3.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "56fbb1f16a8d815e2ee9c8ccff409e7c330722d1975230f24c409c06d2aac2c6")
+        self.assertEqual(file_sha256(path), "dbdce76e22a2825893872f00e799be09c6d770c746d582cd6dd07cfb992dabf6")
+        refs = references(paths)
+        self.assertEqual(len(refs), 10)
+        p, = read([path])
+        self.assertEqual(check(refs[-1], p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+        self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], 111)
+        payload = [r for r in read(paths) if r["design"]["cell"] == "sequence_payload"]
+        self.assertEqual({r["design"]["seed"] for r in payload}, {7612, 7613, 7614})
+        self.assertFalse(any(sum(r["retention"]) for r in payload))
