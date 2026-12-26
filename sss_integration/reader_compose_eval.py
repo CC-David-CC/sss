@@ -11,7 +11,7 @@ from sss.suites.ascii_school.structured_teaching import MASK, STOP
 from .reader_compose import encode, take
 
 
-def prepare(data, single):
+def prepare(data, single, omitted=OMIT):
     """Materialize each operation once per table, row order and key."""
     sets = SINGLE if single else PROGRAMS
     out = {}
@@ -23,7 +23,7 @@ def prepare(data, single):
         controls = [shortcuts(r) for r in calls]
         predictions = {k: torch.tensor([[s[k], STOP] for s in controls]) for k in controls[0]}
         strata = {}
-        for name, programs in (("familiar", program_set(single)), ("omitted", (OMIT,))):
+        for name, programs in (("familiar", program_set(single, omitted)), ("omitted", (omitted,))):
             if single and name == "omitted":
                 continue
             groups = [views(pair, key, ops) for pair in pairs for ops in programs for key in KEYS]
@@ -110,8 +110,20 @@ def stages(result, y, loc, names, idx, single):
     return rows, flags
 
 
+def dependency(results, y, loc, original):
+    """Separate a wrong first location from a second failure after a right first read."""
+    correct = (results["outputs"][original, -1] == y[original]).all(-1)
+    where = results["route"][original, 1:3].argmax(-1)
+    out = {}
+    for name, choices in (("native", where), ("helper", results["helper"][original, 1:3])):
+        a, b = (choices == loc[original]).unbind(1)
+        groups = {"first_miss": ~a, "second_miss": a & ~b, "both": a & b}
+        out[name] = {k: dict(n=int(m.sum()), exact=int((m & correct).sum())) for k, m in groups.items()}
+    return out
+
+
 @torch.inference_mode()
-def evaluate(net, prepared, device, size=32):
+def evaluate(net, prepared, device, size=32, *, trace_dependency=False):
     net.eval()
     out = {}
     for split, (bank, strata, forward, controls, n) in prepared.items():
@@ -132,6 +144,8 @@ def evaluate(net, prepared, device, size=32):
             rows, flags = stages(results, y, loc, names, idx, op is None)
             probes = {k: score(y[idx], p[idx], names)[0] for k, p in negatives.items()}
             block["cells"][name] = dict(stages=rows, groups=flags, controls=probes)
+            if trace_dependency:
+                block["cells"][name]["dependency"] = dependency(results, y, loc, idx[:, 0])
         if forward is not None:
             block["order"] = ordering(y[forward], generated[forward])
         out[split] = block

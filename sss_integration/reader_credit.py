@@ -11,7 +11,7 @@ import torch
 from torch.nn import functional as F
 
 from sss.records import digest
-from sss.suites.ascii_school.reader_compose import schedule, tables, training
+from sss.suites.ascii_school.reader_compose import OMIT, schedule, tables, training
 from .dnpa_probe import identity
 from .dnpa_regularization import full_match
 from .reader_compose import Composer, encode, loss, take
@@ -96,12 +96,15 @@ def run(folder, cell, device, mini=False, stream=None):
 
 
 def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, metrics,
-          *, readings=STEPS, draws=None):
-    """Common one-call optimizer, replay, measurements and restart state."""
+          *, readings=STEPS, draws=None, omitted=None):
+    """Common optimizer, replay, measurements and restart state."""
     arch, signal = cell.split("_", 1)
     steps = (0, 2) if mini else readings
-    cases = training(data, True)
-    if len(ids) != 8*readings[-1] or len(cases) != 1536 or (draws is not None and len(draws) != len(ids)):
+    single = omitted is None
+    fold = OMIT if single else omitted
+    cases = training(data, single, fold)
+    if (len(ids) != 8*readings[-1] or len(cases) != (1536 if single else 2304)
+            or (draws is not None and len(draws) != len(ids))):
         raise ValueError("Wrong practice budget")
     ids = ids[:8*steps[-1]]
     if device == "cuda":
@@ -114,7 +117,7 @@ def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, m
         example = take(bank, idx)
         return example if labels is None else (*example, labels[i])
 
-    prepared = prepare({k: v[:2] for k, v in data.items()} if mini else data, True)
+    prepared = prepare({k: v[:2] for k, v in data.items()} if mini else data, single, fold)
     torch.manual_seed(seed)
     net = Composer(arch == "packet", *((32, 64, 4, 8) if mini else ())).to(device)
     opt = optimizer(net)
@@ -129,6 +132,8 @@ def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, m
                   metrics=["answer", "helper", "gradient", "answer_overlap", "row_overlap", *metrics])
     if draws is not None:
         design["draws"] = digest(draws[:len(ids)])
+    if not single:
+        design["omitted"] = list(fold)
     record = dict(design=design, setup_s=clock(device)-begin, rows=[])
     folder.mkdir()
     cursor, trained = 0, 0.
@@ -139,7 +144,8 @@ def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, m
         start = clock(device)
         cursor = step
         model = identity(net)
-        row = dict(step=step, model=model, train_s=trained, scores=evaluate(net, prepared, device),
+        row = dict(step=step, model=model, train_s=trained,
+                   scores=evaluate(net, prepared, device, trace_dependency=not single),
                    interval=torch.stack(events).mean(0).tolist() if events else None)
         if identity(net) != model or any(p.grad is not None for p in net.parameters()):
             raise ValueError("Changed model")

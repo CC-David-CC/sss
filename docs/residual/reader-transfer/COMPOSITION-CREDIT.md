@@ -107,3 +107,23 @@ familiar performance motivates a changed order representation.
 Failure under recoding or editing despite high original accuracy
 motivates targeted evidence substitutions. A positive result still
 requires a new independent confirmation and withdrawal of training help.
+
+## Execution
+
+[Fold and schedule](../../../sss/suites/ascii_school/reader_ordered.py) · [Learner and objectives](../../../sss_integration/reader_ordered.py) · [Assessment](../../../sss_integration/reader_compose_eval.py) · [Tests](../../../sss_integration/test_reader_ordered.py)
+
+Use the address environment, one GPU per seed and a new directory for
+each fold. Within each four-arm half rotate packet/sequence pairs by
+one arm per successive seed. The two halves stay separate. Run
+`rotation(seed)` in that order. Native and helper first misses count
+block-four top locations on originals. Second misses require correct
+first location and wrong block-six top location. Both means both
+locations correct. Each group includes its final correct count.
+These associations cannot establish causal use. Aggregate changed
+inputs separately with the original [composition grader](COMPOSE.md).
+The dedicated checkpoint descriptor is optional.
+
+```sh
+python -B -m unittest sss_integration.test_reader_ordered sss_integration.test_reader_compose
+python -Bu -m sss_integration.reader_ordered "$ROOT/$fold/$seed/$cell" --seed "$seed" --fold "$fold" --cell "$cell" --device cuda
+```
