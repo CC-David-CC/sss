@@ -65,3 +65,14 @@ class Teaching(unittest.TestCase):
                 self.assertEqual(event["negative"]["blind"]["groups"], 0)
                 self.assertEqual(len(event["stages"]), 2)
                 self.assertEqual(event["controls"]["dynamic_wrong"]["edits"]["needed"]["flips"], 24)
+
+    def test_diversity_schedule(self):
+        from .structured_calibration import order
+        a, b = [order(7310, flag) for flag in (False, True)]
+        self.assertEqual(a[:768], b[:768])
+        self.assertEqual(a, [i % 768 for i in b])
+        self.assertEqual(sorted(b), list(range(6144)))
+        data = panels(24, 24, extra=24)
+        self.assertEqual(data["practice"][:24], self.groups["practice"])
+        self.assertEqual(data["validation"], self.groups["validation"])
+        self.assertEqual(len(data["practice"]), 48)

@@ -80,15 +80,18 @@ def variants(graph, codes, index):
     return rows
 
 
-def panels(practice=768, validation=48, heldout=0):
+def panels(practice=768, validation=48, heldout=0, *, extra=0):
     seen, data = set(), {}
-    for split, n in (("practice", practice), ("validation", validation), ("heldout", heldout)):
+    # Reserve the original validation families before extending practice.
+    for name, n in (("practice", practice), ("validation", validation), ("extra", extra), ("heldout", heldout)):
         if n < 0 or n % 24:
             raise ValueError("Use complete placement blocks")
         if n == 0:
             continue
         groups = []
-        for i in range(n):
+        split = "practice" if name == "extra" else name
+        start = practice if name == "extra" else 0
+        for i in range(start, start+n):
             for attempt in range(100):
                 graph, codes = graph_at(split, i, attempt)
                 try:
@@ -104,7 +107,7 @@ def panels(practice=768, validation=48, heldout=0):
             seen.update(keys)
             groups.append(variants(graph, codes, i) if split != "practice"
                           else {"original": encode(graph, codes)})
-        data[split] = groups
+        data.setdefault(split, []).extend(groups)
     return data
 
 
