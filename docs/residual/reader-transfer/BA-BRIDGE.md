@@ -143,3 +143,27 @@ in second hits without a gain in correct free answers motivates
 a downstream use test. A gain only under oracle injection leaves
 independent composition unresolved. This plan does not alter the
 [long training decisions](BA-LONG.md).
+
+## Design checks before checkpoint use
+
+The [oracle fixture](../../../sss_tests/test_reader_ba_bridge.py)
+enumerated every key and program on all 112 tables and all six
+views. Each correct and wrong key code occurred once per view
+per table and program. Wrong changed the second oracle answer
+in all 32,256 calls. These are deterministic checks with repeated
+requests across views.
+
+The [miniature fixture](../../../sss_integration/test_reader_ba_bridge.py)
+uses random untrained packet and sequential models. On CPU the
+header vector after block four matched the dummy-suffix lookup
+exactly on both symbol and stop passes. Sham preserved every
+stage. The wrong code changed only position zero at the boundary,
+and native replay after removing the hook preserved the logits
+and weight digest. Generate separate lookup banks for the two
+sequence lengths. Repeat the isolation and sham checks on every
+actual checkpoint before interpreting an intervention.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_ba_bridge
+python -B -m unittest sss_integration.test_reader_ba_bridge
+```
