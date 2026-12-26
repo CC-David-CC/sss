@@ -99,3 +99,28 @@ each block even if a preceding block already met a crossing criterion.
 Varying practice and teaching on other seeds remain independent
 lines of evidence. A persistent zero here has no implication for
 their achievable performance.
+
+### Lower-memory rollback option
+
+The initial 540,672 taught attempts yielded before recording a
+reading. The first guard did not identify the resource. On the
+second, available host memory fell below its reserve during startup.
+Keep both as interruptions. Use the same restart test on both arms,
+with an optional second read of the identical, sealed parent instead
+of holding an extra rollback snapshot. No changes to training,
+scoring, clocks or stopping rules. The second read counts against
+split-check time and the same per-arm time limit.
+
+For this option, append `--repeat-parent` to the training command.
+On the source descriptor supply two copies of the same checkpoint
+in sequence followed by EOF. For a local source, replace the input
+redirection with `8< <(cat "$PARENT_PT" "$PARENT_PT")` in Bash.
+The runner checks each byte count and digest before decoding.
+After one probe update, serialize and decode the split and compare
+it in full. Compare the replayed second update with the uninterrupted
+reference including all weights, optimizer buffers and RNG states.
+Discard the probe state. Restore the original cursor, order and
+model from the second frame before any measured training. The
+[tests](../../../../sss_integration/test_structured_continuation.py)
+compare both branches with the original restart and reject missing,
+truncated, altered and oversized rollback frames.

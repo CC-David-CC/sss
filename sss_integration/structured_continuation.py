@@ -26,6 +26,58 @@ from .structured_teaching import Learner, batch
 STEPS = next_steps(PREVIOUS[-1])
 
 
+def read_parent(source, receipt, *, last):
+    size = receipt["size"]
+    data = source.read(size + int(last))
+    if len(data) != size or sha256(data).hexdigest() != receipt["sha256"]:
+        raise ValueError("Changed archive")
+    return torch.load(BytesIO(data), weights_only=True, map_location="cpu")
+
+
+def host_copy(value):
+    """Detach the reference from live AdamW counters as well as device tensors."""
+    if isinstance(value, torch.Tensor):
+        return value.detach().to("cpu", copy=True)
+    if isinstance(value, dict):
+        return type(value)((k, host_copy(v)) for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return type(value)(host_copy(v) for v in value)
+    return value
+
+
+def check_split(net, opt, schedule, device):
+    """Destructive split probe. The caller must reload the sealed parent afterward."""
+    def state(cursor):
+        return dict(cursor=cursor, net=net.state_dict(), opt=opt.state_dict(),
+                    cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state() if device == "cuda" else None)
+
+    train(net, opt, schedule[0])
+    with BytesIO() as buffer:
+        torch.save(state(1), buffer)
+        buffer.seek(0)
+        saved = torch.load(buffer, weights_only=True, map_location="cpu")
+    if not full_match(saved, state(1)):
+        raise ValueError("Bad split snapshot")
+    train(net, opt, schedule[1])
+    expected = identity(net)
+    reference = host_copy(state(2))
+    opt.zero_grad(set_to_none=True)
+    opt.state.clear()
+    net.load_state_dict(saved["net"])
+    opt.load_state_dict(saved["opt"])
+    torch.set_rng_state(saved["cpu"])
+    if device == "cuda":
+        torch.cuda.set_rng_state(saved["gpu"])
+    cursor = saved["cursor"]
+    del saved
+    train(net, opt, schedule[cursor])
+    if not full_match(state(cursor+1), reference):
+        raise ValueError("Restart mismatch")
+    opt.zero_grad(set_to_none=True)
+    opt.state.clear()
+    return dict(split=cursor, step=cursor+1, model=expected)
+
+
 def restore(net, state, design, current, device):
     offset = 0 if design["branch"] == "continue" else 768
     if (state["cursor"] != current or state["next_example"] != current*8
@@ -60,7 +112,7 @@ def measure(net, val, fixed, device):
     return row
 
 
-def run(branch, parent, pin, history, source, dest, output, previous=()):
+def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_parent=False):
     device = "cuda"
     start = clock(device)
     if file_sha256(parent) != pin:
@@ -74,14 +126,14 @@ def run(branch, parent, pin, history, source, dest, output, previous=()):
     if verified != pin or str(torch.__version__) != head["torch"]:
         raise ValueError("Wrong previous history")
     receipt = prior["receipt"]
-    data = source.read(receipt["size"]+1)
-    if len(data) != receipt["size"] or sha256(data).hexdigest() != receipt["sha256"]:
-        raise ValueError("Changed archive")
-    state = torch.load(BytesIO(data), weights_only=True, map_location="cpu")
-    del data
+    state = read_parent(source, receipt, last=not repeat_parent)
     cursor = receipt["cursor"]
     steps = next_steps(cursor)
     ids = order(SEED, False, steps[-1]//96)
+    if repeat_parent:
+        # Share Python integers across epochs while preserving the list and its digest.
+        vocabulary = tuple(range(768))
+        ids = [vocabulary[i] for i in ids]
     groups = panels()
     val = groups["validation"]
     entries = [g["original"] for g in groups["practice"]]
@@ -100,7 +152,14 @@ def run(branch, parent, pin, history, source, dest, output, previous=()):
     if any(old[k] != v for k, v in anchor.items()):
         raise ValueError("Endpoint replay mismatch")
     checked = clock(device)
-    split = restart(net, opt, [minibatch(bank, ids, cursor+j) for j in range(2)], device)
+    probe = [minibatch(bank, ids, cursor+j) for j in range(2)]
+    if repeat_parent:
+        split = check_split(net, opt, probe, device)
+        torch.cuda.empty_cache()
+        opt = restore(net, read_parent(source, receipt, last=True), head, cursor, device)
+    else:
+        split = restart(net, opt, probe, device)
+    del probe
     if identity(net) != old["model"] or (split["split"], split["step"]) != (1, 2):
         raise ValueError("Bad split")
     ready = clock(device)
@@ -136,6 +195,8 @@ def main():
     p.add_argument("history", type=Path)
     p.add_argument("--previous", type=Path, nargs="+", default=[])
     p.add_argument("--source-fd", type=int, required=True)
+    p.add_argument("--repeat-parent", action="store_true",
+                   help="Read two identical consecutive parent frames to reduce split-check RAM")
     p.add_argument("--checkpoint-fd", type=int, required=True)
     a = p.parse_args()
     if torch.cuda.device_count() != 1:
@@ -144,7 +205,7 @@ def main():
     torch.cuda.set_per_process_memory_fraction(.035)
     torch.cuda.reset_peak_memory_stats()
     with a.out.open("x") as stream, open(a.source_fd, "rb") as src, open(a.checkpoint_fd, "wb") as dest:
-        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream, a.previous)
+        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream, a.previous, a.repeat_parent)
     with a.out.with_suffix(".receipt.json").open("x") as f:
         print(json.dumps(receipt, allow_nan=False), file=f)
     print(receipt, flush=True)
