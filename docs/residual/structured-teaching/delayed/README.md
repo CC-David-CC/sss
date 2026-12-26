@@ -2,7 +2,7 @@
 
 [Fixed design](PROTOCOL.md) · [Full fine-tuning forks](FORKS.md) · [Generator](../../../../sss/suites/ascii_school/structured_schedule.py) · [Independent oracle](../../../../sss/suites/ascii_school/structured_teaching.py) · [Runner](../../../../sss_integration/structured_horizon.py) · [Restart tests](../../../../sss_integration/test_structured_horizon.py) · [Control data](copy.json) · [Audit](../../../../tools/residual/structured_horizon.py) · [Regression](../../../../sss_tests/test_structured_horizon.py)
 
-**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The main 24-record runs and full fine-tuning forks are pending. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
+**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The first three main endpoints are below. The remaining 21 and the fine-tuning forks are pending in this snapshot. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
 
 ## Easy controls
 
@@ -40,4 +40,44 @@ python -BS -m tools.residual.structured_horizon --source "$ROOT" --result "$ROOT
 python -BS -m tools.residual.structured_horizon
 python -BS -m unittest sss_tests.test_structured_horizon sss_tests.test_structured_schedule
 python -B -m unittest sss_integration.test_structured_horizon
+```
+
+## First three long endpoints
+
+**One taught packet reader solved all 96 fresh families.** These are the first scheduled runs, with different seeds and practice streams. They cannot identify a curriculum or architecture effect. All three used the fixed 12,288 updates. The [fresh follow-up](CONFIRMATION.md) was specified after seeing interim development results. We assessed the frozen endpoints on a separate panel after training. Each group requires free generation through stop on the original, three relevant changes and four nuisance changes.
+
+[Aggregate curves](wave.jsonl) · [Endpoint audit](../../../../tools/residual/structured_wave.py) · [Regression checks](../../../../sss_tests/test_structured_wave.py)
+
+| Seed and taught learner | Practice | Strict development /48 at 768, 1536, 3072, 6144, 9216, 12288 | Fresh originals /96 | Strict fresh /96 | Trace location all views /96 |
+|---|---|---|---:|---:|---:|
+|7311 packet|Repeat|0, 0, 21, 47, 46, 48|96|96|96|
+|7312 sequence|New|0, 0, 0, 0, 0, 0|8|0|74|
+|7313 packet|New|0, 0, 0, 0, 0, 0|8|0|96|
+
+At 1,536, 3,072 and 6,144, the repeat learner answered 8, 46 and 48 of the first 48 practice prompts and 8, 45 and 48 of the most recent 48. Validation rose during acquisition. There is no demonstrated long wait after practice fit. Of 48 groups wrong at 768, 46 passed both final readings and two passed only the last of those two. On the fresh panel it solved 288/288 relevant pairs and 384/384 nuisance pairs with no nuisance flips. Final native attention selected the correct row on just 50/96 originals. Forcing the oracle or trace row gave 55 strict groups each, forcing native top attention gave one, and wrong, shifted or permuted rows gave zero. Forcing a single row can disrupt a working computation.
+
+Both new-stream runs failed to fit even the recent practice window (4 and 2 correct respectively at the endpoint). On 768 fresh prompts the sequence learner returned one response 766 times and the packet learner returned one response 768 times. Neither solved a relevant pair. The packet trace still located every row, and directly extracting from that row solved 96 groups. Even forcing the correct row in the network solved zero. This is output collapse with a working auxiliary locator. It leaves open where information is lost or how to restore use. Blind and permuted evidence yielded zero strict groups in all three runs. The learned copy checks above passed. Failed behavioral gates preclude ranking.
+
+| Seed | Update s | Development probe s | Save s | Fresh assessment s |
+|---|---:|---:|---:|---:|
+|7311|1536.90|294.23|126.15|81.4|
+|7312|1160.18|245.59|110.43|71.2|
+|7313|1669.67|347.81|121.55|93.6|
+
+Interval sums exclude setup, external verification, generation of practice, launch and archive time. The repeat run gained 0.030 sustained groups per update second and 0.023 per second including probes, saves and fresh assessment. Both others gained zero. Hardware was shared across independent jobs, one P4 per seed, with pressure waits. Use the paired design for comparisons.
+
+Use the same practice and environment as above at training revision `b7d32a2`. The recorded runs split after 768 via `run(..., until=768)` and resumed with `--resume PATH SHA256` from the verified parent. The following replays the full schedule without that pause. Run the assessment at `4f19917` after checking the generator fingerprints per its protocol. Use the audit at this report revision.
+
+```sh
+for spec in '7311 packet_on repeat' '7312 sequence_on new' '7313 packet_on new'
+do
+  set -- $spec
+  run="$ROOT/$1/$2-$3-main"
+  mkdir -p "$CONF/$1"
+  python -Bu -m sss_integration.structured_horizon "$run" "$ROOT/practice.bin" --device cuda --seed "$1" --cell "$2" --mode "$3"
+  python -Bu -m sss_integration.structured_confirmation "$run" "$CONF/$1/$2-$3-main.json" --device cuda --seed "$1" --cell "$2" --mode "$3"
+done
+python -BS -m tools.residual.structured_wave "$CONF/wave.jsonl" --sources "$ROOT" "$CONF"
+python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/delayed/wave.jsonl
+python -BS -m unittest sss_tests.test_structured_wave
 ```
