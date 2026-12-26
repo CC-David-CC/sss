@@ -152,3 +152,45 @@ python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/first6.jsonl"
 python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/first12.jsonl" \
   --source "$BLOCK" --rotations 4 --prefix "$OUT/first6.jsonl"
 ```
+
+## Handoff from 12,288 to 24,576
+
+The [handoff check](../../../sss_integration/reader_ba_handoff.py)
+independently replays all 24 assignments, including the unfinished
+epoch at update 12,288. Each seed has seen 42 full permutations
+and 1,536 of the next 2,304 queries. Resume with its remaining
+768 queries before the next permutation. The first two updates
+after the boundary must use the same 16 ordered queries across
+all eight arms on that seed. Probes remain fixed at 15,360,
+18,432, 21,504 and 24,576.
+
+The [software test](../../../sss_integration/test_reader_ba_handoff.py)
+exercises all 24 combinations on CPU using miniature readers.
+Give each reader one update on the final pre-boundary batch, then
+test the split using the actual next two batches. Compare parameters,
+nonempty AdamW state and RNG before and after rollback, then repeat
+the two updates and check the model digest. These are software
+checks only. The 30M runs must still verify their own complete
+histories, split and native scores on their original device.
+
+With a verified paired prefix, preview checks the available
+parents against the original reference, independent readback,
+archive acknowledgment, final model and order. The remaining
+assignments are marked pending. Preview never authorizes training.
+For the complete check supply **all 24** collected runs. Require
+a successful exit and a final line beginning `complete 24 of 24`
+before opening the next block. Check the incoming bytes against
+the matching archive digest again at each launch.
+
+```sh
+python -B -m unittest sss_integration.test_reader_ba_handoff
+python -B -m sss_integration.reader_ba_handoff "$BLOCK12288" "$OUT/BA8.jsonl" "$OUT/ba12288-6.jsonl" --preview
+python -B -m sss_integration.reader_ba_handoff "$BLOCK12288" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl"
+```
+
+Here `$BLOCK12288` contains the private seed and cell directories.
+At later boundaries use the latest such directory and append all
+completed aggregate blocks after the reference in chronological
+order. Give the [new checkpoint readback](../../../sss_integration/reader_ba_readback.py)
+the same ordered list of earlier blocks. Keep every assignment,
+including the two 7613 Trace readers in the first two rotations.
