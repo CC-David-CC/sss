@@ -68,3 +68,23 @@ requested row during practice is unnecessary in this setting.
 A successful sparse arm need not imply that two writes suffice for
 inference. Require follow-up on independent seeds and fresh content
 before generalizing.
+
+## Reproduction
+
+Use the [same command and environment](PROTOCOL.md#execution)
+with `move`, `distractors`, `stationary` or `fixed` and a new
+output directory. Start from the original parent each time.
+[Practice generation](../../../../sss_integration/structured_rebinding.py) ·
+[Independent permutations and optimizer replay](../../../../sss_integration/test_structured_position.py)
+
+The fields `placed_0` through `placed_23` count new support
+positions in each interval. The field `partner_answer` counts
+displaced non-support records carrying the answer. There is one
+such distractor per table before requiring displacement. Either
+of two swapped distractors can carry it. In Move the only candidate
+is the record exchanged with the requested row. Fixed reuses the
+first Order layout so the first two updates must replay it exactly.
+
+```sh
+python -B -m unittest sss_integration.test_structured_position sss_integration.test_structured_rebinding sss_integration.test_structured_continuation
+```

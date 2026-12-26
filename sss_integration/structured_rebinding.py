@@ -24,23 +24,50 @@ from .structured_switch import minibatch
 from .structured_teaching import Learner, batch
 
 ARMS = ("replay", "order", "binding", "joint")
+POSITION = ("move", "distractors", "stationary", "fixed")
+
+
+def placement(drawn, support, arm):
+    """Change only practice rows. The two sparse arms share a and b."""
+    n, width = drawn.shape
+    if width != 24 or support.shape != (n,) or arm not in POSITION:
+        raise ValueError("Wrong practice placement")
+    i = torch.arange(n)
+    if arm == "fixed":
+        return drawn
+    if arm == "stationary":
+        result = drawn.clone()
+        position = (drawn == support[:, None]).long().argmax(1)
+        result[i, position] = drawn[i, support]
+        result[i, support] = support
+        return result
+    other = drawn[drawn != support[:, None]].view(n, width-1)
+    a, b = other[:, 0], other[:, 1]
+    partner = support if arm == "move" else b
+    result = torch.arange(width).repeat(n, 1)
+    result[i, a] = partner
+    result[i, partner] = a
+    return result
 
 
 def transform(bank, arm, epoch):
     """Use two independent epoch streams in canonical table order before minibatching."""
     tokens, targets, support, _ = bank
     n = len(tokens)
-    if (arm not in ARMS or not 0 <= epoch < 512 or tokens.shape != (n, 99)
+    if (arm not in ARMS+POSITION or not 0 <= epoch < 512 or tokens.shape != (n, 99)
             or tokens.device.type != "cpu"):
         raise ValueError("Invalid practice transform")
 
     def draw(name, width, enabled):
-        rng = Random(f"rebinding-1/{name}/{epoch}")
+        which = 0 if arm == "fixed" and name == "order" else epoch
+        rng = Random(f"rebinding-1/{name}/{which}")
         ids = range(width)
         drawn = torch.tensor([rng.sample(ids, width) for _ in range(n)])
         return drawn if enabled else torch.arange(width).expand_as(drawn)
 
-    order = draw("order", 24, arm in ("order", "joint"))
+    order = draw("order", 24, arm in ("order", "joint")+POSITION)
+    if arm in POSITION:
+        order = placement(order, support, arm)
     codes = draw("value", VALUES, arm in ("binding", "joint"))
     x, y = tokens.clone(), targets.clone()
     source = tokens[:, 2:-1].view(n, 24, 4)
@@ -59,6 +86,12 @@ def transform(bank, arm, epoch):
     counts = dict(rows=int((order == torch.arange(24)).sum()),
                   codes=int((codes == torch.arange(VALUES)).sum()),
                   support=int(same.sum()), answer=int(answer.sum()), both=int((same & answer).sum()))
+    if arm in POSITION:
+        counts.update({f"placed_{j}": int(v) for j, v in enumerate(index.bincount(minlength=24))})
+        # Count another row with the same answer among displaced distractors.
+        moved = order != torch.arange(24)
+        counts["partner_answer"] = int((moved & (order != support[:, None])
+                                        & (rows[:, :, 3] == targets[:, :1])).sum())
     return (x, y, index, matches), counts
 
 
@@ -172,7 +205,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("branch", choices=("continue", "full_ft"))
-    p.add_argument("arm", choices=ARMS)
+    p.add_argument("arm", choices=ARMS+POSITION)
     p.add_argument("pin")
     p.add_argument("history", type=Path)
     p.add_argument("baseline", type=Path)
