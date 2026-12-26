@@ -1,5 +1,7 @@
 # Can a 30M model ask for information and use the result?
 
+[Which operations occur on the second read?](ROLES.md)
+
 [Transfer at 100,000 lessons](TRANSFER.md) · [Learning curves](through100k.svg)
 
 [First 10,000 lessons across all six readers](FIRST.md) · [Aggregate measurements](first.csv)
