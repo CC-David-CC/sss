@@ -62,3 +62,37 @@ class Comparisons(unittest.TestCase):
         result["recovered"]["six"] = 1
         with self.assertRaises(ValueError):
             assess(result, totals, True)
+
+    def test_sealed_7611_readers(self):
+        import json
+        from pathlib import Path
+        from sss.records import digest, file_sha256
+        from tools.residual.reader_recovery import check, fingerprint, references
+
+        practice, panel = fresh()
+        pins = digest([x.tokens() for x in practice]), fingerprint(panel)
+        refs = {r["cell"]: r for r in references() if r["seed"] == 7611}
+        root = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired"
+        seals = {
+            "packet_route": "e8dcb222bdaea9f3f68bc2d2d08a9fd8d31dd770dfbd51b4162bc5eb7ad6237b",
+            "packet_baseline": "83ce0f64227e4f8f1f57d06b636bf1a1f53e8904f99760d433f3bee22aaf50a7",
+            "sequence_route": "9af711af816e655382cce871f804b1f52fb85e8a81597d6c5cc8c20e3395cc72",
+        }
+        for name, seal in seals.items():
+            path = root/f"recover-{name}.json"
+            self.assertEqual(file_sha256(path), seal)
+            data = json.loads(path.read_bytes())
+            result = check(data, name, refs[name], *pins)
+            for panel in ("old", "fresh"):
+                self.assertEqual(result[panel], dict(eligible=name == "packet_route", recovery=[],
+                                                     substitution=[]))
+            if name == "packet_route":
+                fresh_result = data["results"]["fresh"]
+                self.assertEqual(fresh_result["recovered"]["four"], 18)
+                self.assertEqual(fresh_result["comparisons"]["four:restored-four:96"]["lost"], 12)
+            for r in data["runs"]:
+                for row in [*r["rows"], r["restored"]]:
+                    for x in row["panels"].values():
+                        self.assertNotIn("private", x)
+                        if name != "packet_route":
+                            self.assertEqual(x["score"]["groups"], 0)
