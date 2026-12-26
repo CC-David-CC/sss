@@ -1,5 +1,7 @@
 # Shuffling practice records restored complete answers on seed 7310
 
+[Follow-up with fixed row positions and changing values](RECODING.md) · [Six measured arms](forks6.json)
+
 **Both histories retained 48/48 complete groups with shuffling
 and 0/48 without.** Both controls still fit all 768 practice
 answers at the end, as did both shuffled runs. This comparison

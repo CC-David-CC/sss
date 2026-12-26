@@ -83,3 +83,31 @@ class Rebinding(unittest.TestCase):
                     self.assertEqual(sum(c["groups"] for c in row["controls"].values()), 48)
                 self.assertTrue(all(min(r["transformed"], r["fit"]) >= 730 for r in run["rows"][-2:]))
         self.assertEqual(render(data), chart.read_text())
+
+    def test_recoding_at_fixed_locations(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.structured_rebinding import audit, parents
+        from tools.residual.structured_rebinding_chart import render
+
+        base = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/rebinding"
+        path = base/"forks6.json"
+        self.assertEqual(file_sha256(path), "703ff4f248bb10ab85b1a7fa39761e6c6f03ebab1b43af88bd1ae153ed1386ab")
+        data = json.loads(path.read_bytes())
+        previous = json.loads((base/"forks4.json").read_bytes())
+        self.assertEqual(data["runs"][:4], previous["runs"])
+        runs = audit(data, parents())
+        for branch, current in runs.items():
+            rows = current["binding"]["rows"]
+            self.assertEqual([r["groups"] for r in rows], [48 if branch == "continue" else 43]+[48]*7)
+            self.assertEqual([r["groups_change"]["lost"] for r in rows], [0]*8)
+            for key, expected in (("rows", 9437184), ("codes", 393621), ("answer", 32833), ("support", 393216)):
+                self.assertEqual(sum(r["unchanged"][key] for r in rows), expected)
+            for row in rows:
+                self.assertEqual(row["controls"]["oracle"]["groups"], 48)
+                self.assertEqual(sum(c["groups"] for c in row["controls"].values()), 48)
+            self.assertTrue(all(min(r["fit"], r["transformed"]) == 768 for r in rows[-2:]))
+            for estimate in data["effects"][branch]["binding-replay"].values():
+                self.assertEqual(estimate, dict(delta=48, gained=48, lost=0, low=48, high=48))
+        self.assertEqual(render(data), (base/"forks6.svg").read_text())
