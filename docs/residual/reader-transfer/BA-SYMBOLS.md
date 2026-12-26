@@ -97,3 +97,120 @@ new metric. A mismatch fails the assessment. Keep raw responses
 in memory only and restore RNG state. Save aggregate counts and
 timing separately. No replay performance enters the training
 clocks. This plan supplies no new trained evidence.
+
+## What the existing summaries establish
+
+The [locked plan](BA-SYMBOLS.md#locked-offline-diagnostic) is
+commit `5b77731`. The [aggregate audit](../../../tools/residual/reader_ba_symbols.py)
+uses the files through `fd136b0` without loading any model.
+At block eight, **163 of 168 original panels** identify all four
+cells. A panel here means one reader at one step, split and
+program group. They share tables, so these are not 168 independent
+experiments. There has been no new trained checkpoint replay.
+
+For each panel of N originals, let E be exact and S be correct
+stop. Both is E and stop only is S − E. Symbol only and neither
+sum to N − S. This gives E through E + N − S correct symbols.
+Only when every original stopped does that interval automatically
+collapse to E. A missing stop says nothing by itself about the
+first symbol.
+
+### Both hints, seed 7613
+
+Block eight on repeated validation tables. Familiar has 1,728
+originals, BA has 576. The first four counts partition originals.
+The last five count changes of the first symbol regardless of
+stop, one pair per original. Key, first and second are relevant.
+Alternative and order preserve the target. These are directed
+comparisons by original program, including [crossing edits](paired/BA-INSTRUCTIONS.md).
+
+|Step|Reader|Group|Both|Stop only|Symbol only|Neither|Key|First|Second|Alternative|Order|
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|12,288|Packet|Familiar|134|1594|0|0|607|497|499|586|unknown|
+|12,288|Packet|BA|48|528|0|0|98|189|77|182|unknown|
+|12,288|Sequence|Familiar|180|1548|0|0|1226|960|1014|1463|unknown|
+|12,288|Sequence|BA|53|523|0|0|533|330|80|523|unknown|
+|24,576|Packet|Familiar|177|1551|0|0|1443|1488|1398|1558|unknown|
+|24,576|Packet|BA|48|528|0|0|332|504|494|536|unknown|
+|24,576|Sequence|Familiar|155|1573|0|0|1444|unknown|unknown|unknown|unknown|
+|24,576|Sequence|BA|3|118|unknown|unknown|unknown|unknown|unknown|unknown|unknown|
+
+For packet BA the first-symbol count stayed at 48/576 (8.3%)
+and stop at 576/576. This does not identify individual retention.
+At 24,576 that reader flipped symbols more often for alternative
+paths (536/576) than for any relevant edit, with only 5/576
+alternative pairs both exact. Sequence BA fell from 576 to 121
+correct stops (21.0%). Its 53/576 correct symbols at 12,288
+became **between 3 and 458** at 24,576. Even the sign of that
+change remains unknown. The 118 stop-only errors exclude perfect
+symbol accuracy. They cannot tell us what happened on the other
+455 failures.
+
+The audit checks that key changes permute the same original
+requests and that first, second and alternative edits pair each
+BA request with exactly one familiar original in each direction.
+If all familiar originals stop, each missing BA stop forces one
+response flip per such edit in each direction. Removing these
+455 guaranteed flips leaves 119, 119 and 118 symbol flips among
+the 121 BA pairs with both stops correct. At 18,432 there were
+zero such pairs. Row reordering uses separate calls with no
+saved stop marginal. A whole-response flip there cannot identify
+a symbol change. Zero response flips always imply zero symbol
+flips.
+
+### Matched controls and remaining gaps
+
+At 24,576 the 7613 Trace readers got 41 packet and 49 sequence
+symbols right on BA validation, with 520 and 451 key flips.
+Shift got 41 and 51 right with 488 and 510 key flips. All four
+stopped on all 576 originals. At 12,288 the Shift packet and
+Answer sequence readers both got 48 right and changed no symbols
+on any BA edit. The 7613 Answer pair at 24,576 falls outside
+the registered snapshot. These controls show why changes alone
+do not measure successful use of evidence.
+
+Beyond 7613 Both BA validation, four panels lack a full partition.
+Its BA practice-table counterpart had 1 both, 169 stop only and
+598 unresolved. Familiar originals each had one unresolved case
+for 7614 sequence Shift on validation at 12,288 and practice at
+24,576, and 7613 sequence Trace on validation at 24,576.
+The aggregate command below emits all seeds and controls at all
+four blocks for the readers and at the final readout for software
+controls. It includes the known counts, conservative bounds and
+explicit unknowns on both splits. The 2,184 data rows have CSV
+SHA-256 including header and LF endings
+`2b3a76ae8545b832ffa4e745fd4c0e60003c9a27a0c1b50f9c86db9482fe8e3b`.
+
+```sh
+python -BS -m tools.residual.reader_ba_symbols > "$OUT/ba-symbol-bounds.csv"
+python -BS -m unittest sss_tests.test_reader_ba_symbols
+python -B -m unittest sss_integration.test_reader_ba_symbols sss_integration.test_reader_ba_frozen sss_integration.test_reader_ba_bridge
+```
+
+### Pending free decoding
+
+The [offline scorer](../../../sss_integration/reader_ba_symbols.py)
+uses the [existing archive verifier](../../../sss_integration/reader_ba_frozen.py)
+and the [native free calls](../../../sss_integration/reader_compose_eval.py).
+The [fixtures](../../../sss_integration/test_reader_ba_symbols.py)
+use small untrained readers on generated practice inputs. They
+test two distinct wrong endings as well as correct stops. In the
+output, `symbol_flips` counts changes of the first token including
+when both changed. `changed_symbol_only` excludes simultaneous
+second-token changes. `both_symbols` counts pairs with both
+symbols correct regardless of termination.
+
+All 42 full assessments await spare resources. Follow the order
+above. Before each invocation check the signed-off archive receipt
+against the endpoint, enforce the external one-hour limit and
+resource guards, and supply its verified byte stream on standard
+input. Use a new private output path. If an arm fails, record it
+and leave the pair unscored. Reconcile both sides with their
+published summaries before any paired comparison.
+
+```sh
+python -B -m sss_integration.reader_ba_symbols "$OUTFILE" "$SEED" "$CELL" "$STEP" "$SHA256" "$BYTES" "$MODEL"
+```
+
+No intermediate weights or missing per-request trajectories can
+be recovered by this procedure. No change to training or grading.
