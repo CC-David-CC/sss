@@ -69,3 +69,26 @@ class FrozenWave(unittest.TestCase):
                          [768, 768, 126])
         with self.assertRaisesRegex(ValueError, "Wrong design"):
             audit(runs)
+
+    def test_third_block_and_curriculum_pairs(self):
+        by_arm = {}
+        for b, name in enumerate(("wave.jsonl", "wave2.jsonl", "wave3.jsonl"), 1):
+            path = PUBLIC.with_name(name)
+            runs = list(map(json.loads, path.read_bytes().splitlines()))
+            audit(runs, b)
+            by_arm.update(zip(schedule(b), runs, strict=True))
+        self.assertEqual(file_sha256(path), "94c410002a40b25efcbbec25955bfd71c40f0aefe8803ec119f9d21385f274d8")
+        for seed, cell in ((7311, "packet_on"), (7312, "sequence_on")):
+            a, b = [by_arm[seed, cell, mode] for mode in ("repeat", "new")]
+            for k in ("practice", "initial", "validation"):
+                self.assertEqual(a["design"][k], b["design"][k])
+            self.assertEqual(a["rows"][1]["model"], b["rows"][1]["model"])
+            self.assertNotEqual(a["rows"][2]["model"], b["rows"][2]["model"])
+        for seed in (7311, 7312, 7313):
+            p = by_arm[seed, "packet_on", "new"]["fresh"]
+            self.assertEqual(p["locator"][-1]["locations"]["trace"]["all_rows"], 96)
+            self.assertEqual(p["stages"][-1]["common"]["most_common"], 768)
+            self.assertEqual(p["stages"][-1]["groups"], 0)
+        self.assertEqual([r["fresh"]["stages"][-1]["exact"] for r in runs], [8, 8, 5])
+        self.assertEqual([r["fresh"]["stages"][-1]["common"]["nuisance"]["flips"] for r in runs],
+                         [0, 257, 152])

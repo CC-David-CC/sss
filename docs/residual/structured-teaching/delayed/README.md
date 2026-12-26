@@ -2,7 +2,7 @@
 
 [Fixed design](PROTOCOL.md) · [Full fine-tuning forks](FORKS.md) · [Generator](../../../../sss/suites/ascii_school/structured_schedule.py) · [Independent oracle](../../../../sss/suites/ascii_school/structured_teaching.py) · [Runner](../../../../sss_integration/structured_horizon.py) · [Restart tests](../../../../sss_integration/test_structured_horizon.py) · [Control data](copy.json) · [Audit](../../../../tools/residual/structured_horizon.py) · [Regression](../../../../sss_tests/test_structured_horizon.py)
 
-**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The first six main endpoints are below. The remaining 18 and the fine-tuning forks are pending in this snapshot. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
+**All six learned one-record controls passed 48/48 validation groups at 96 updates.** This verifies that the two learners can generate the displayed payload and stop, change their answer after a payload edit and keep it under a rename. Each group requires all three. The first nine main endpoints are below. The remaining 15 and the fine-tuning forks are pending in this snapshot. No architecture ranking or held-out claim follows from this control. The [separate fresh-family replication](../replication/PROTOCOL.md) has its own panels and measurements.
 
 ## Easy controls
 
@@ -111,5 +111,35 @@ Timing conventions and revisions are as in block one. Use the same replay loop w
 ```sh
 python -BS -m tools.residual.structured_wave "$CONF/wave2.jsonl" --block 2 --sources "$ROOT" "$CONF"
 python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/delayed/wave2.jsonl --block 2
+python -BS -m unittest sss_tests.test_structured_wave
+```
+
+## Third block and the first curriculum pairs
+
+[Curves and separate fresh scores](wave3.jsonl) · [Locked contrast](CONFIRMATION.md) · [Audit](../../../../tools/residual/structured_wave.py) · [Tests](../../../../sss_tests/test_structured_wave.py)
+
+**On packet seed 7311, repeated practice yielded 96/96 strict fresh groups and new practice yielded 0/96.** Both models located the right row with the helper on every fresh view. They had identical model digests after the common 96 updates and diverged by 384. In the new stream the model gave a single response to all 768 fresh prompts. All three taught packet seeds on new practice now show that combination of perfect helper location and constant output. The other two matched repeat endpoints are pending. Do not estimate the three-seed effect from this first contrast or rank at a behavioral floor.
+
+The taught sequence pair on 7312 also had identical weights through 96. Both later solved zero strict fresh groups. Repeating practice improved fit and gave more varied responses, including 257 unwanted changes on 384 nuisance pairs. All three runs below scored zero strict groups throughout development. The untaught packet model on 7313 went from 48 / 48 correct in its two practice windows at 9,216 to 47 / 48 at 12,288.
+
+| Seed, learner, teaching | Stream | First / recent out of 48 each | Development originals /48 | Fresh originals /96 | Relevant both / flips out of 288 | Nuisance both / flips out of 384 | Strict helper location /96 |
+|---|---|---:|---:|---:|---:|---:|---:|
+|7311 packet on|New|4 / 4|4|8|0 / 0|32 / 0|96|
+|7312 sequence on|Repeat|47 / 48|3|8|3 / 165|10 / 257|0|
+|7313 packet off|Repeat|47 / 48|5|5|0 / 52|13 / 152|0|
+
+Every neural forced-read condition, including the correct row, gave zero strict fresh groups in all three runs. The independent solver gave 96/96 in each. Constant, dynamic wrong, permutation, masked and permuted evidence gave zero. The earlier one-record controls passed. The first and recent practice windows are samples. They cannot establish whole-bank fit.
+
+| Seed | Update s | Development probe s | Save s | Fresh assessment s |
+|---|---:|---:|---:|---:|
+|7311|1604.2|298.1|200.0|75.2|
+|7312|1219.5|356.4|210.7|71.4|
+|7313|1656.7|389.0|191.8|80.4|
+
+Each run added zero sustained groups per second. Same timing exclusions, software and locked schedule as block one. Replay the loop with `'7311 packet_on new' '7312 sequence_on repeat' '7313 packet_off repeat'`. The saved 768 boundary was verified and resumed in all three runs. The untaught branch used its restart file. Use this revision for the reducer.
+
+```sh
+python -BS -m tools.residual.structured_wave "$CONF/wave3.jsonl" --block 3 --sources "$ROOT" "$CONF"
+python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/delayed/wave3.jsonl --block 3
 python -BS -m unittest sss_tests.test_structured_wave
 ```
