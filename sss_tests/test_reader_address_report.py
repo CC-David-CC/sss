@@ -33,3 +33,20 @@ class AddressAudit(unittest.TestCase):
         rows = [[1]*48]*3
         self.assertEqual(contrasts({"packet_route": rows}), {})
         self.assertEqual(len(contrasts(dict.fromkeys(CELLS, rows))), 9)
+
+    def test_first_rotation(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_address import audit, controls_pass
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/address1.jsonl"
+        self.assertEqual(file_sha256(path), "d1b95bd3b8d74b712af7ae41974ebbc21ad16029d348538b151e2011ddf6be07")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        self.assertEqual(audit(runs, 1), {})
+        self.assertTrue(all(map(controls_pass, runs)))
+        self.assertEqual([sum(r["retention"]) for r in runs], [0, 0, 0])
+        stages = [r["rows"][-1]["scores"]["validation"]["cells"]["familiar"]["stages"] for r in runs]
+        self.assertEqual([s[1]["native"][0] for s in stages], [1148, 994, 723])
+        self.assertEqual([s[-1]["exact"] for s in stages], [190, 99, 94])
+        self.assertEqual([s[-1]["strict"] for s in stages], [1, 0, 0])
