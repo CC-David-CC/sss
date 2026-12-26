@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Matched 30.45M structured teaching smoke](structured-teaching/README.md) · [Generator](../../sss/suites/ascii_school/structured_teaching.py) · [Tests](../../sss_integration/test_structured_teaching.py) · [Audit](../../tools/residual/structured_smoke.py)
+
 [V13 matched access](dnpa-v13/README.md) · [Protocol](../../sss/suites/ascii_school/dnpa_quota.py) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_share.py) · [Tests](../../sss_integration/test_dnpa_quota.py) · [Audit](../../tools/residual/audit_dnpa_v13.py)
 
 [V12 early access and free sharing](dnpa-v12/README.md) · [Protocol](../../sss/suites/ascii_school/dnpa_exposure.py) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_share.py) · [Tests](../../sss_integration/test_dnpa_exposure.py) · [Audit](../../tools/residual/audit_dnpa_v12.py)
