@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Continued teaching and full fine-tuning](structured-teaching/full-tuning/README.md) · [Learning curves](structured-teaching/full-tuning/learning.svg) · [Audit](../../tools/residual/audit_structured_delayed.py)
+
 [Long structured training and paired copy controls](structured-teaching/delayed/README.md) · [Protocol](structured-teaching/delayed/PROTOCOL.md) · [Fine-tuning forks](structured-teaching/delayed/FORKS.md) · [Tests](../../sss_tests/test_structured_horizon.py)
 
 [Same-checkpoint location and neural use](structured-teaching/locator/README.md) · [Replay](../../sss_integration/structured_locator.py) · [Checks](../../sss_tests/test_structured_locator.py) · [Audit](../../tools/residual/audit_structured_locator.py)

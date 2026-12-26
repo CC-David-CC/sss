@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching"
 STEPS = (0, 96, 384, 768, 1152, 1536, 2304, 3072, 4608, 6144, 9216, 12288)
 BRANCHES = ("continue", "full_ft", "loss_only", "restart_taught", "packet_off", "sequence_off")
 FORK = 768
+POST_FIT = STEPS + (15360, 18432, 21504, 24576, 30720, 36864, 43008, 49152)
 
 
 def optimizer(net):
@@ -62,13 +63,35 @@ def check_prefix(row, prior):
         raise ValueError("Different calibration prefix")
 
 
-def run(branch, device, stream):
+def extension_parent(branch, indices):
+    if branch not in ("continue", "full_ft"):
+        raise ValueError("The extension compares the two main trajectories")
+    path = ROOT/"full-tuning"/"runs.jsonl"
+    d, = [a for a in map(json.loads, path.read_bytes().splitlines()) if a["branch"] == branch]
+    if digest(indices[:STEPS[-1]*8]) != d["order"] or tuple(r["step"] for r in d["rows"]) != STEPS:
+        raise ValueError("Changed 12,288-step schedule")
+    return d["rows"]
+
+
+def check_extension(row, parent):
+    final = row["stages"][-1]
+    if (any(row[k] != parent[k] for k in ("step", "model", "practice", "fit", "trace",
+                                         "trace_groups", "taught", "patches"))
+            or any(final[k] != parent[k] for k in ("exact", "groups", "stop", "unique", "top_row"))
+            or any(final["edits"][k][f] != v[f] for k, v in parent["edits"].items()
+                   for f in ("flips", "both", "correct"))):
+        raise ValueError("Changed post-fit parent")
+
+
+def run(branch, device, stream, *, post_fit=False):
     start = clock(device)
     ref = reference(branch)
     groups = panels()
     entries = [g["original"] for g in groups["practice"]]
     val = groups["validation"]
-    indices = order(SEED, False, STEPS[-1]//96)
+    steps = POST_FIT if post_fit else STEPS
+    indices = order(SEED, False, steps[-1]//96)
+    parent = extension_parent(branch, indices) if post_fit else None
     if (digest(indices[:6144]) != ref["order"]
             or digest([asdict(entries[i]) for i in indices[:6144]]) != ref["practice"]
             or digest([{k: asdict(v) for k, v in g.items()} for g in val]) != ref["validation"]):
@@ -92,11 +115,11 @@ def run(branch, device, stream):
         raise ValueError("Invalid starting state")
     info = dict(branch=branch, seed=SEED, records=24, parameters=count,
                 initial=initial, restart=check, validation=ref["validation"], order=digest(indices),
-                practice=ref["practice"], schedule=list(STEPS), train_tokens=STEPS[-1]*800,
+                practice=ref["practice"], schedule=list(steps), train_tokens=steps[-1]*800,
                 torch=str(torch.__version__))
     print(json.dumps(info), file=stream, flush=True)
     seen = trained = 0
-    for i, t in enumerate(STEPS):
+    for i, t in enumerate(steps):
         if seen == FORK:
             opt = branch_at_fork(net, opt, branch)
         begin = clock(device)
@@ -114,6 +137,8 @@ def run(branch, device, stream):
                    practice=torch.stack(events).mean(0).tolist() if events else None)
         if t <= FORK:
             check_prefix(row, ref["rows"][i])
+        if parent is not None and t <= STEPS[-1]:
+            check_extension(row, parent[i])
         if identity(net) != state:
             raise ValueError("Evaluation changed the model")
         row["elapsed"] = clock(device)-start
@@ -129,6 +154,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("branch", choices=BRANCHES)
     p.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    p.add_argument("--post-fit", action="store_true", help="Replay the pilot and continue to update 49152")
     a = p.parse_args()
     torch.use_deterministic_algorithms(True)
     if a.device == "cuda":
@@ -137,7 +163,7 @@ def main():
         torch.cuda.set_per_process_memory_fraction(.035)
         torch.cuda.reset_peak_memory_stats()
     with a.out.open("x") as stream:
-        run(a.branch, a.device, stream)
+        run(a.branch, a.device, stream, post_fit=a.post_fit)
 
 
 if __name__ == "__main__":

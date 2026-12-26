@@ -59,3 +59,21 @@ class DelayedTraining(unittest.TestCase):
         net.layers[0].qkv.weight.requires_grad_(False)
         with self.assertRaisesRegex(ValueError, "trainable"):
             optimizer(net)
+
+    def test_extension_keeps_prefix_and_rejects_drift(self):
+        from .structured_delayed import POST_FIT, check_extension, extension_parent
+        self.assertEqual(POST_FIT[:len(STEPS)], STEPS)
+        self.assertEqual(POST_FIT[-1], 49152)
+        ids = order(7310, False, 512)
+        for branch in ("continue", "full_ft"):
+            previous = extension_parent(branch, ids)
+            self.assertEqual(len(previous), 12)
+            ref = previous[-1]
+            row = dict(ref, stages=[ref])
+            check_extension(row, ref)
+            for field in ("model", "fit", "trace_groups", "practice", "patches"):
+                with self.assertRaisesRegex(ValueError, "post-fit"):
+                    check_extension(dict(row, **{field: None}), ref)
+        for branch, schedule in (("loss_only", ids), ("full_ft", ids[1:])):
+            with self.assertRaises(ValueError):
+                extension_parent(branch, schedule)
