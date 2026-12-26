@@ -146,3 +146,25 @@ the all-two counterfactual for those calls. Swapped state preserves
 the chosen request type except where tied scores span types.
 Report such ties and use the *same* permutation of the tiebreaker
 as of the swapped states so that type counts stay exactly paired.
+
+## Local reproduction
+
+Start with generator `d745e63` and [runner](../../../sss_integration/reader_budget_run.py)
+`b3cb9a8`. Use [the four checkpoint arguments](REFRESH.md#reproduction)
+with an empty output directory. Set `PACKED` to the verified stream
+above. Run the inference command once per reader. Then run the
+[audit](../../../tools/residual/reader_budget.py) once with all four
+results and again on the aggregate alone.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -BS -m unittest sss_tests.test_reader_budget
+python -B -m unittest sss_integration.test_reader_budget
+python -Bu -m sss_integration.reader_budget_run "$ROOT" "$PACKED" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+python -BS -m tools.residual.reader_budget "$OUT/budget1.json" --source "$OUT"
+python -BS -m tools.residual.reader_budget "$OUT/budget1.json"
+```
+
+The audit checks gains against realized answer changes, matched
+allocations, bootstrap decisions and the independent controls.
+It cannot reproduce logits or refit the rule from aggregate data.
