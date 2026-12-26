@@ -60,3 +60,51 @@ python -BS -m tools.residual.reader_grounding docs/residual/reader-transfer/pair
 python -BS -m unittest sss_tests.test_reader_grounding sss_tests.test_reader_ports
 python -B -m unittest sss_integration.test_reader_ports
 ```
+
+## Second rotation
+
+[Six more matched endpoints](ground2.jsonl) · [Checks](../../../../sss_tests/test_reader_grounding.py)
+
+**Every grounded learner answered all 48 additional-symbol cases in the
+one-row probe at both final readings. None retained a single additional
+two-row group.** Each count below uses the confirmation panel. Base
+retained requires all seven views at both 1,728 and 2,304 out of 192.
+The remaining accuracy columns are out of 48 on additional values
+at 2,304. Free counts original answers. Helper and native directly
+extract the selected payload in software. Forced supplies the true
+row to the neural reader. All three require every view. None of the
+six learners got both directions of any instruction switch correct.
+Wrong forced reads passed zero groups.
+
+| Seed and learner | Exposure | Base retained | Extra copy | Free | Helper | Native | Forced | Train / probe / save / total s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|7511 packet taught|Yes|192|48|24|48|36|48|230.07 / 104.67 / 10.52 / 351.03|
+|7511 packet taught|No|192|0|0|48|48|0|276.72 / 126.26 / 10.44 / 418.85|
+|7512 sequence taught|Yes|18|48|23|48|0|0|177.03 / 91.39 / 32.81 / 306.86|
+|7512 sequence taught|No|192|0|0|48|0|0|180.75 / 81.97 / 39.21 / 307.43|
+|7513 sequence answer only|Yes|14|48|0|0|0|0|192.69 / 88.70 / 34.50 / 322.43|
+|7513 sequence answer only|No|81|0|0|0|0|0|195.99 / 119.76 / 42.28 / 364.38|
+
+On 7511, the grounded reader never changed its free answer when the
+requested side switched despite the perfect forced result. On 7512
+free generation changed twice and on 7513 it changed 36 times. The
+latter fell from 27 correct additional originals to zero while base
+originals rose from 155 to 156. All six failed even one-row copying
+on unsupported symbols. The exposure control substitutes more familiar
+copy practice, so the two base retention drops of 174 and 67 groups
+do not isolate interference from reduced familiar exposure. The packet
+reader showed no such drop on this seed. Half the 24 runs remain.
+There is no admission or architecture comparison yet.
+
+Repeat the same [commands](#reproduction) with the assignments below,
+a fresh output per pair, `--block 2` and `ground2.jsonl` for both
+reductions. Use the original timing and endpoint definitions. Every
+endpoint and its seven readings passed separate readback verification.
+
+```sh
+case "$seed" in
+  7511) cell=packet_on; modes="control grounded" ;;
+  7512) cell=sequence_on; modes="control grounded" ;;
+  7513) cell=sequence_off; modes="grounded control" ;;
+esac
+```

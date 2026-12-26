@@ -37,3 +37,16 @@ class Grounding(unittest.TestCase):
         self.assertEqual(progress(point, 2, 3, 48, False), (3, 4))
         with self.assertRaises(ValueError):
             progress(point, 2, 2, 48, False)
+
+    def test_second_rotation(self):
+        p = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/ground2.jsonl"
+        self.assertEqual(file_sha256(p), "0ab4bfd32f15ac4c801b988de1e328b5f31fe41a3e159df35e8ab9cb488d6fbf")
+        runs = list(map(json.loads, p.read_bytes().splitlines()))
+        audit(runs, 2)
+        self.assertEqual([gate(r, "base")["retained"] for r in runs], [192, 192, 18, 192, 14, 81])
+        self.assertEqual([gate(r, "extra")["copy"] for r in runs], [48, 0, 48, 0, 48, 0])
+        self.assertFalse(any(gate(r, "extra")["retained"] for r in runs))
+        extra = [r["rows"][-1]["confirmation"]["extra"] for r in runs]
+        self.assertEqual([v["stages"][-1]["exact"] for v in extra], [24, 0, 23, 0, 0, 0])
+        self.assertEqual([v["patches"]["oracle"]["strict"] for v in extra], [48, 0, 0, 0, 0, 0])
+        self.assertFalse(any(v["stages"][-1]["edits"]["switch"]["both"] for v in extra))
