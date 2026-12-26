@@ -33,7 +33,7 @@ class Frozen(unittest.TestCase):
                 restore(net, data[:-1], run)
 
     def test_full_panel_no_updates(self):
-        net = Learner(True, 32, 64, 4, 4).eval()
+        net = Learner(True, 32, 64, 4, 8).eval()
         pin = identity(net)
         groups = transfer()
         with self.assertRaises(ValueError):
@@ -41,7 +41,11 @@ class Frozen(unittest.TestCase):
         result = evaluate(net, groups, "cpu")
         self.assertEqual(result["model"], pin)
         self.assertEqual(result["single"]["controls"]["oracle"]["groups"], 96)
+        from tools.residual.reader_chain import check_execution
+        from tools.residual.structured_rebinding_transfer import single
+        single({k: v for k, v in result["single"].items() if k not in ("groups", "correct")})
         for block in result["blocks"]:
+            check_execution(block, 2304)
             self.assertEqual(block["one"]["calls"], 2304)
             self.assertEqual([r["depth"] for r in block["rows"]], [1, 2, 3, 4, 8])
             self.assertEqual(block["rows"][-1]["controls"]["solver"]["strict"], 576)

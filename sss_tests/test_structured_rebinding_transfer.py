@@ -28,3 +28,22 @@ class FreshTransfer(unittest.TestCase):
                 self.assertEqual(x.rows, block[i]["order" if order else "original"].rows)
                 self.assertEqual(x.query, (key, 12+relation))
                 self.assertEqual(x.value, x.rows[x.support()][3])
+
+    def test_pairing_and_thresholds(self):
+        from tools.residual.structured_rebinding_transfer import compare, contrast, reuse
+
+        hit = [1]*87+[0]*9
+        zero = [0]*96
+        delta = contrast(hit, zero)
+        self.assertTrue(compare(delta, 87, 0))
+        self.assertFalse(compare(dict(delta, low=0), 87, 0))
+        self.assertFalse(compare(contrast(hit, hit), 87, 87))
+        with self.assertRaises(ValueError):
+            compare(dict(delta, shared=1), 87, 0)
+        with self.assertRaises(ValueError):
+            contrast(hit, zero[:-1])
+        controls = {k: dict(strict=0) for k in ("shift", "shuffle", "zero")}
+        block = dict(rows=[dict(strict_path=519, controls=controls)])
+        self.assertTrue(reuse(block))
+        controls["shift"]["strict"] = 491
+        self.assertFalse(reuse(block))

@@ -103,3 +103,22 @@ token to key conversion from the original composition protocol.
 python -B -m unittest sss_integration.test_structured_rebinding_transfer sss_integration.test_reader_chain
 python -Bu -m sss_integration.structured_rebinding_transfer "$FORKS" "$DIGEST" "$branch" "$arm" "$OUT/$branch-$arm.json" --source-fd 8
 ```
+
+## Aggregate audit
+
+[Reducer](../../../../tools/residual/structured_rebinding_transfer.py) ·
+[Execution accounting](../../../../tools/residual/reader_chain.py) ·
+[Paired tests](../../../../sss_tests/test_structured_rebinding_transfer.py)
+
+The reducer verifies all eight identities against the complete
+fork report, removes the individual outcome arrays and checks
+turnover. Verify the aggregate independently with the last command.
+The `reuse` field is per endpoint and requires working single-call
+controls and both depth-eight blocks. The `order` field concerns
+only one-hop transfer across both histories.
+
+```sh
+python -BS -m unittest sss_tests.test_structured_rebinding_transfer sss_tests.test_reader_chain
+python -BS -m tools.residual.structured_rebinding_transfer "$FORKS" "$RESULT" --source "$OUT"
+python -BS -m tools.residual.structured_rebinding_transfer "$FORKS" "$RESULT"
+```
