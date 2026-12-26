@@ -18,6 +18,11 @@ from tools.residual.audit_levels import check_public
 
 
 class History(unittest.TestCase):
+    def test_forecast_branch(self):
+        forecast = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v7")
+        self.assertEqual((forecast["parent"], forecast["level"], forecast["unit"], forecast["size"]),
+                         ("dnpa.v6", 2, "held-out graphs", 192))
+
     def test_public_snapshots(self):
         summary = check_public()
         self.assertEqual(summary["seed_rounds"], 9216)

@@ -10,9 +10,13 @@ from sss.suites.ascii_school.dnpa_binding import ARMS, BUDGETS, SEEDS, STEPS, bi
 ROOT = Path(__file__).resolve().parents[2] / "docs/residual/dnpa-v6"
 
 
-def audit(root=ROOT):
+def audit(root=ROOT, *, forecast=False):
+    if forecast:
+        from sss.suites.ascii_school.dnpa_forecast import ARMS as arms
+    else:
+        arms = ARMS
     d = json.loads((root / "summary.json").read_text())
-    data, ids = binding_data(("practice", "validation", "heldout"))
+    data, ids = binding_data(("practice", "validation", "heldout"), forecast=forecast)
     pilot = d["calibration"]
     if ids != d["panels"] or pilot["panels"] != {k: ids[k] for k in ("practice", "validation")}:
         raise ValueError("Wrong panels")
@@ -43,10 +47,10 @@ def audit(root=ROOT):
             if not h["groups"] <= edit["both"] <= min(limit, h["correct"], edit["correct"]):
                 raise ValueError("Invalid edit")
         rows[key] = x
-    if set(rows) != {(s,b,a,t) for s in SEEDS for b in BUDGETS for a in ARMS for t in STEPS}:
+    if set(rows) != {(s,b,a,t) for s in SEEDS for b in BUDGETS for a in arms for t in STEPS}:
         raise ValueError("Incomplete block")
     for i, s in enumerate(SEEDS):
-        if len({rows[s,b,a,0]["training"]["model"] for b in BUDGETS for a in ARMS}) != 1:
+        if len({rows[s,b,a,0]["training"]["model"] for b in BUDGETS for a in arms}) != 1:
             raise ValueError("Changed initialization")
         balanced = schedule(s, "balanced")
         for b in BUDGETS:
@@ -60,7 +64,7 @@ def audit(root=ROOT):
                         or e["order"] != balanced[t]["order"] or sum(e["query"][:16]) != 8
                         or sorted(e["permutation"]) != list(range(16))):
                     raise ValueError("Coverage mismatch")
-            for a in ARMS:
+            for a in arms:
                 run = d["results"][b][a][i]
                 spec = run["spec"]
                 if (spec["pilot"] != digest(pilot) or spec["seed"] != s or spec["parent"] != parents[s]
@@ -79,7 +83,11 @@ def audit(root=ROOT):
                         raise ValueError("Retention or timing mismatch")
     for b, effects in d["effects"].items():
         for label, e in effects.items():
-            a, other, c = label.split("-")
+            if forecast:
+                a, c = label.split("-")
+                other = b
+            else:
+                a, other, c = label.split("-")
             changes = [x["groups"]-y["groups"] for x,y in
                        zip(d["results"][b][a], d["results"][other][c], strict=True)]
             if e["counts"] != changes or abs(e["effect"]-sum(changes)/576)>1e-10:

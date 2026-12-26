@@ -46,6 +46,8 @@ BRANCHES = (
            "docs/residual/dnpa-v5/README.md"),
     Branch("dnpa.v6", "dnpa.v5", 2, "Query and tag binding", "held-out graphs", 192,
            "docs/residual/dnpa-v6/README.md"),
+    Branch("dnpa.v7", "dnpa.v6", 2, "Forecasting delayed reader use", "held-out graphs", 192,
+           "docs/residual/dnpa-v7/README.md"),
 )
 
 

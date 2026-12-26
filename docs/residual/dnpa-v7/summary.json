@@ -1,0 +1,2973 @@
+{
+  "calibration": {
+    "curves": {
+      "exact": [
+        {
+          "model": "470e622c0e34eead14e884ec8ad876e11e303582a6a86142af7005c796eb89d3",
+          "step": 0,
+          "validation": {
+            "correct": 3,
+            "gate": 96,
+            "groups": 0,
+            "nll": 3.6005637645721436,
+            "nll_fields": [
+              3.6341285705566406,
+              3.5669987201690674
+            ],
+            "ready": 4
+          }
+        },
+        {
+          "model": "cca2c4266606b08ff82ad4c1d2c938c733b6752849d570cd1874d196f658693e",
+          "step": 8,
+          "validation": {
+            "correct": 11,
+            "gate": 192,
+            "groups": 0,
+            "nll": 1.1769804954528809,
+            "nll_fields": [
+              1.165897250175476,
+              1.1880639791488647
+            ],
+            "ready": 53
+          }
+        },
+        {
+          "model": "7d22c728a65a2c3d607d415f58e7bf5d3894cbaa54a2c5c14e3f25edef36ffe0",
+          "step": 16,
+          "validation": {
+            "correct": 94,
+            "gate": 192,
+            "groups": 9,
+            "nll": 0.3600703179836273,
+            "nll_fields": [
+              0.3474772274494171,
+              0.3726634681224823
+            ],
+            "ready": 188
+          }
+        },
+        {
+          "model": "0a375a470c9427a30e15cec42857a63b2a6735162cc0c267f1c6649268c9b0e8",
+          "step": 24,
+          "validation": {
+            "correct": 163,
+            "gate": 192,
+            "groups": 115,
+            "nll": 0.08866274356842041,
+            "nll_fields": [
+              0.08127778768539429,
+              0.09604771435260773
+            ],
+            "ready": 190
+          }
+        },
+        {
+          "model": "340ada010d5dbb44a3369afad8a7bd43656fb0cf7df4374fb1640c9e350920e7",
+          "step": 32,
+          "validation": {
+            "correct": 180,
+            "gate": 192,
+            "groups": 165,
+            "nll": 0.033408310264348984,
+            "nll_fields": [
+              0.04516031593084335,
+              0.021656302735209465
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "6da184fb8778bed7cce6f81bb85e51d28c3011d8aced14cdbd1c55e1a10cc48e",
+          "step": 48,
+          "validation": {
+            "correct": 190,
+            "gate": 192,
+            "groups": 180,
+            "nll": 0.008385943248867989,
+            "nll_fields": [
+              0.004149639047682285,
+              0.012622246518731117
+            ],
+            "ready": 192
+          }
+        }
+      ],
+      "query": [
+        {
+          "model": "470e622c0e34eead14e884ec8ad876e11e303582a6a86142af7005c796eb89d3",
+          "step": 0,
+          "validation": {
+            "correct": 3,
+            "gate": 96,
+            "groups": 0,
+            "nll": 3.6005637645721436,
+            "nll_fields": [
+              3.6341285705566406,
+              3.5669987201690674
+            ],
+            "ready": 4
+          }
+        },
+        {
+          "model": "b2908cb626b12ecf51ee1451b5ecc0a72672b07b4f87e4753e95fecc0e9ffb35",
+          "step": 8,
+          "validation": {
+            "correct": 9,
+            "gate": 96,
+            "groups": 0,
+            "nll": 1.531549096107483,
+            "nll_fields": [
+              1.4863027334213257,
+              1.5767954587936401
+            ],
+            "ready": 53
+          }
+        },
+        {
+          "model": "6c5dc87d4c042eaf2a605d978a0b39ffa728035cfe0d57fa4382c6672afdbb94",
+          "step": 16,
+          "validation": {
+            "correct": 14,
+            "gate": 96,
+            "groups": 0,
+            "nll": 1.3038958311080933,
+            "nll_fields": [
+              1.4665864706039429,
+              1.1412055492401123
+            ],
+            "ready": 186
+          }
+        },
+        {
+          "model": "4034847222ffa798cc8d78e6c60044412ca2d4dd8cbde0f131d5f9431d6344c7",
+          "step": 24,
+          "validation": {
+            "correct": 15,
+            "gate": 96,
+            "groups": 0,
+            "nll": 1.1568515300750732,
+            "nll_fields": [
+              1.140149474143982,
+              1.1735533475875854
+            ],
+            "ready": 190
+          }
+        },
+        {
+          "model": "2925ee21759e7f8cd5330aedcc637cf21d59630a9d15005d9c291ba3cd8069a0",
+          "step": 32,
+          "validation": {
+            "correct": 24,
+            "gate": 96,
+            "groups": 0,
+            "nll": 1.1530882120132446,
+            "nll_fields": [
+              1.2400766611099243,
+              1.0660995244979858
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "9caf61e1381c3430df9373190f338fa360a7dd5e231552392c7d0e622af96a96",
+          "step": 48,
+          "validation": {
+            "correct": 38,
+            "gate": 96,
+            "groups": 0,
+            "nll": 0.9961652755737305,
+            "nll_fields": [
+              1.325796365737915,
+              0.6665342450141907
+            ],
+            "ready": 192
+          }
+        }
+      ],
+      "uniform": [
+        {
+          "model": "470e622c0e34eead14e884ec8ad876e11e303582a6a86142af7005c796eb89d3",
+          "step": 0,
+          "validation": {
+            "correct": 3,
+            "gate": 96,
+            "groups": 0,
+            "nll": 3.6005637645721436,
+            "nll_fields": [
+              3.6341285705566406,
+              3.5669987201690674
+            ],
+            "ready": 4
+          }
+        },
+        {
+          "model": "7d0450b125a8b1896cd068b16b413d4cc53489fd7bff660cd0c7f9873ce06767",
+          "step": 8,
+          "validation": {
+            "correct": 5,
+            "gate": 96,
+            "groups": 0,
+            "nll": 3.1339948177337646,
+            "nll_fields": [
+              3.3968982696533203,
+              2.87109112739563
+            ],
+            "ready": 60
+          }
+        },
+        {
+          "model": "045314e57a5d047ee3478945f3489c0a087f23241ba8605a190647d451caa64c",
+          "step": 16,
+          "validation": {
+            "correct": 23,
+            "gate": 192,
+            "groups": 0,
+            "nll": 1.6156997680664062,
+            "nll_fields": [
+              1.787359595298767,
+              1.4440401792526245
+            ],
+            "ready": 185
+          }
+        },
+        {
+          "model": "dd6d714e76db37add200ec4c1ccf0a6be1d51b50e1337e5bf4d9368adafd7f5d",
+          "step": 24,
+          "validation": {
+            "correct": 16,
+            "gate": 0,
+            "groups": 0,
+            "nll": 1.9047842025756836,
+            "nll_fields": [
+              2.1527533531188965,
+              1.656815528869629
+            ],
+            "ready": 190
+          }
+        },
+        {
+          "model": "a78dfcfd7aad9a5eb938265f469f72c745346c6676e4548e9a4b3f4b190ade35",
+          "step": 32,
+          "validation": {
+            "correct": 48,
+            "gate": 192,
+            "groups": 0,
+            "nll": 1.0953097343444824,
+            "nll_fields": [
+              1.0428204536437988,
+              1.1477991342544556
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "88963ebebc259463c19a189102a63764d698ca4c15033a49a84c354f557e0ba5",
+          "step": 48,
+          "validation": {
+            "correct": 47,
+            "gate": 144,
+            "groups": 0,
+            "nll": 1.1330714225769043,
+            "nll_fields": [
+              1.2652199268341064,
+              1.0009227991104126
+            ],
+            "ready": 192
+          }
+        }
+      ]
+    },
+    "middle": 24,
+    "panels": {
+      "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+      "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+    },
+    "passed": true
+  },
+  "panels": {
+    "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+    "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710",
+    "heldout": "a657f442a6adb19b786cea4f7efa5f2a49bdc4e1c48c1b1363eb75038079a615"
+  },
+  "results": {
+    "balanced": {
+      "ready": [
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3549188961042091,
+          "probes": 0.15094068797770888,
+          "step_s": 0.003649852728509965,
+          "lead_s": 0.0004957193862840844,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.6040229425610355,
+            "actual": 2.6040229425610355
+          }
+        },
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3656063589733094,
+          "probes": 0.15195643797051162,
+          "step_s": 0.003771034724195488,
+          "lead_s": 0.0005072241692687385,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.155528233076135,
+            "actual": 2.155528233076135
+          }
+        },
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35128450102638453,
+          "probes": 0.15273043815977871,
+          "step_s": 0.0036094455451044873,
+          "lead_s": 0.0004951649243594147,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.025150756817311,
+            "actual": 2.025150756817311
+          }
+        }
+      ],
+      "exact": [
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3593084890162572,
+          "probes": 0.15306494594551623,
+          "step_s": 0.0036959509840623164,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 164,
+          "answers_per_s": 320.0790454958609,
+          "answers_lost": 2,
+          "groups": 86,
+          "groups_per_s": 167.84632873563436,
+          "groups_lost": 5,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.7971718224974799,
+            "actual": 0.7971718224974799
+          }
+        },
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35551708401180804,
+          "probes": 0.15131748281419277,
+          "step_s": 0.003654238913441077,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 150,
+          "answers_per_s": 295.9545575972837,
+          "answers_lost": 1,
+          "groups": 81,
+          "groups_per_s": 159.81546110253322,
+          "groups_lost": 2,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.704361805152684,
+            "actual": 0.704361805152684
+          }
+        },
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35122077097184956,
+          "probes": 0.15175056084990501,
+          "step_s": 0.003610300028716059,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 128,
+          "answers_per_s": 254.48766540308756,
+          "answers_lost": 4,
+          "groups": 41,
+          "groups_per_s": 81.51558032442648,
+          "groups_lost": 3,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.6817105325293275,
+            "actual": 0.6817105325293275
+          }
+        }
+      ],
+      "rule": [
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35091986507177353,
+          "probes": 0.151401607086882,
+          "step_s": 0.003614830660808366,
+          "lead_s": 0.0004968149902803513,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 147,
+          "answers_per_s": 292.6412828189253,
+          "answers_lost": 0,
+          "groups": 54,
+          "groups_per_s": 107.5008794028705,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.2119480471204345,
+            "actual": 1.215475029441941
+          }
+        },
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35332995001226664,
+          "probes": 0.15315917297266424,
+          "step_s": 0.003641927006052962,
+          "lead_s": 0.000496827153256163,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 150,
+          "answers_per_s": 296.1564092748796,
+          "answers_lost": 0,
+          "groups": 51,
+          "groups_per_s": 100.69317915345906,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.17160927655641,
+            "actual": 1.177430058423348
+          }
+        },
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3548283929703757,
+          "probes": 0.1524808828253299,
+          "step_s": 0.0036598146083027436,
+          "lead_s": 0.0005031330777759043,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 139,
+          "answers_per_s": 273.9945958645857,
+          "answers_lost": 0,
+          "groups": 37,
+          "groups_per_s": 72.93381328769547,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.1261445426256007,
+            "actual": 1.1308889632730876
+          }
+        }
+      ],
+      "uniform": [
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3503740429878235,
+          "probes": 0.15116739796940237,
+          "step_s": 0.0036037471678961688,
+          "lead_s": 0.0004962617070608152,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 24,
+          "answers_per_s": 47.852476465742036,
+          "answers_lost": 6,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.7555626422933224,
+            "actual": 2.7721834269635792
+          }
+        },
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35331961000338197,
+          "probes": 0.15153861185535789,
+          "step_s": 0.0036457525735992626,
+          "lead_s": 0.0004994817451612713,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 12,
+          "answers_per_s": 23.769049369582454,
+          "answers_lost": 19,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.7010310238207844,
+            "actual": 2.718470253200394
+          }
+        },
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3515789119992405,
+          "probes": 0.1517129089916125,
+          "step_s": 0.0036133962445698367,
+          "lead_s": 0.0004943010571878403,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 6,
+          "answers_per_s": 11.921513026354239,
+          "answers_lost": 6,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.514720621809829,
+            "actual": 2.5321855256934214
+          }
+        }
+      ],
+      "query": [
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35272729804273695,
+          "probes": 0.1518786041997373,
+          "step_s": 0.0036306364127085544,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 11,
+          "answers_per_s": 21.799190122659837,
+          "answers_lost": 10,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.1204144348206078,
+            "actual": 2.1204144348206078
+          }
+        },
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3531629409408197,
+          "probes": 0.15235553099773824,
+          "step_s": 0.003629041340900585,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 8,
+          "answers_per_s": 15.82533664758415,
+          "answers_lost": 10,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.8873148039565422,
+            "actual": 1.8873148039565422
+          }
+        },
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3564213920617476,
+          "probes": 0.1540841971291229,
+          "step_s": 0.0036909111149725504,
+          "lead_s": null,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 7,
+          "answers_per_s": 13.7118968885232,
+          "answers_lost": 8,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.5581700195616577,
+            "actual": 1.5581700195616577
+          }
+        }
+      ],
+      "learned": [
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3507947949692607,
+          "probes": 0.15155694098211825,
+          "step_s": 0.003602353227809848,
+          "lead_s": 0.0004988779134388702,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 150,
+          "answers_per_s": 298.59556415371486,
+          "answers_lost": 0,
+          "groups": 56,
+          "groups_per_s": 111.47567728405355,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.1588433965710767,
+            "actual": 1.157162515883719
+          }
+        },
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3515587829751894,
+          "probes": 0.15122285077814013,
+          "step_s": 0.003609706208711335,
+          "lead_s": 0.0004954623824839169,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 162,
+          "answers_per_s": 322.20747363154294,
+          "answers_lost": 0,
+          "groups": 91,
+          "groups_per_s": 180.99308703994078,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.1132136875045642,
+            "actual": 1.1139791348195005
+          }
+        },
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3511995420558378,
+          "probes": 0.1510643339715898,
+          "step_s": 0.003608985607570503,
+          "lead_s": 0.0004958210702170618,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 143,
+          "answers_per_s": 284.7108996391193,
+          "answers_lost": 0,
+          "groups": 43,
+          "groups_per_s": 85.61236842295196,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006398398269976984,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.0979827475869872,
+            "actual": 1.0981509135713459
+          }
+        }
+      ],
+      "shuffle": [
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35063669306691736,
+          "probes": 0.15194349805824459,
+          "step_s": 0.0036092650188948028,
+          "lead_s": 0.0004937994526699185,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 17,
+          "answers_per_s": 33.825447759771215,
+          "answers_lost": 9,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.48288236453267763,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 370,
+            "correction": 2.7366431207822948,
+            "actual": 2.753706090593757
+          }
+        },
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35513948602601886,
+          "probes": 0.15189025201834738,
+          "step_s": 0.00365234520965411,
+          "lead_s": 0.0004988795359774182,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 10,
+          "answers_per_s": 19.722709043793753,
+          "answers_lost": 2,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.47857307568572793,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 374,
+            "correction": 2.8079199535616985,
+            "actual": 2.830980126748235
+          }
+        },
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3510027169249952,
+          "probes": 0.1514556799083948,
+          "step_s": 0.0036087219147399687,
+          "lead_s": 0.0004961579228014065,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 2,
+          "answers_per_s": 3.980429051647791,
+          "answers_lost": 20,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.4786643853691641,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 374,
+            "correction": 2.565134479547851,
+            "actual": 2.5840927942318026
+          }
+        }
+      ],
+      "lag8": [
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35401410900522023,
+          "probes": 0.1509761039633304,
+          "step_s": 0.003653526070896381,
+          "lead_s": 0.0005047693945622692,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 149,
+          "answers_per_s": 295.05522319752225,
+          "answers_lost": 0,
+          "groups": 48,
+          "groups_per_s": 95.05134707034274,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.2565693935224165,
+            "actual": 1.2504818272590965
+          }
+        },
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3707227190025151,
+          "probes": 0.15118466783314943,
+          "step_s": 0.003931589946053767,
+          "lead_s": 0.000540697539690882,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 163,
+          "answers_per_s": 312.3159474485932,
+          "answers_lost": 0,
+          "groups": 69,
+          "groups_per_s": 132.20736425737994,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.2130706177655763,
+            "actual": 1.2093551442400168
+          }
+        },
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3524788989452645,
+          "probes": 0.1509812771109864,
+          "step_s": 0.0036204980642651208,
+          "lead_s": 0.0004993122250501377,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 126,
+          "answers_per_s": 250.26805692357718,
+          "answers_lost": 0,
+          "groups": 26,
+          "groups_per_s": 51.64261492073815,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.187474466918502,
+            "actual": 1.1819715957247114
+          }
+        }
+      ],
+      "wait": [
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35200728301424533,
+          "probes": 0.1521245709154755,
+          "step_s": 0.0036338913608536436,
+          "lead_s": 0.000497757866142843,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 32,
+          "answers_per_s": 63.475457364098645,
+          "answers_lost": 3,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 9,
+            "zero": 0,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.553323807088115,
+            "actual": 1.590445712788134
+          }
+        },
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3648052529897541,
+          "probes": 0.15206969319842756,
+          "step_s": 0.0038029182736257403,
+          "lead_s": 0.0005067090850132398,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 72,
+          "answers_per_s": 139.29868439354874,
+          "answers_lost": 2,
+          "groups": 2,
+          "groups_per_s": 3.869407899820798,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 9,
+            "zero": 0,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.1839182383652467,
+            "actual": 1.2004365793346399
+          }
+        },
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3528402269585058,
+          "probes": 0.15169441618490964,
+          "step_s": 0.003640785910344372,
+          "lead_s": 0.0004995386265457058,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 27,
+          "answers_per_s": 53.51466022586911,
+          "answers_lost": 3,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 9,
+            "zero": 0,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.1962860094208736,
+            "actual": 1.2292546264072353
+          }
+        }
+      ],
+      "abstain": [
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "balanced",
+            "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35457732097711414,
+          "probes": 0.15105748898349702,
+          "step_s": 0.003669407752264912,
+          "lead_s": 0.0004995472942634175,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 33,
+          "answers_per_s": 65.26449395873415,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 9,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.7377587797527667,
+            "actual": 1.7566313251650492
+          }
+        },
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "balanced",
+            "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.36327158007770777,
+          "probes": 0.15175727801397443,
+          "step_s": 0.003782622802342909,
+          "lead_s": 0.0005061133269919083,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 31,
+          "answers_per_s": 60.19080195790034,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 9,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.6121793448449655,
+            "actual": 1.6350537201359612
+          }
+        },
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "balanced",
+            "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35628601198550314,
+          "probes": 0.15131889912299812,
+          "step_s": 0.0037016669812146574,
+          "lead_s": 0.0005000321349749962,
+          "field_two": [
+            192,
+            192
+          ],
+          "answers": 37,
+          "answers_per_s": 72.89133574220128,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 9,
+            "forecast": 39,
+            "brier": 0.042852100792190956,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.5363757052158082,
+            "actual": 1.5580045845959436
+          }
+        }
+      ]
+    },
+    "skew": {
+      "ready": [
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3510961369611323,
+          "probes": 0.1517981787910685,
+          "step_s": 0.003607728901746062,
+          "lead_s": 0.0004945408096925045,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.5736748847023896,
+            "actual": 2.5736748847023896
+          }
+        },
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3614585710456595,
+          "probes": 0.1541822658618912,
+          "step_s": 0.003724978058016859,
+          "lead_s": 0.0005110647907713428,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.144448111221815,
+            "actual": 2.144448111221815
+          }
+        },
+        {
+          "spec": {
+            "arm": "ready",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35858876490965486,
+          "probes": 0.15220550703816116,
+          "step_s": 0.0037629089420079254,
+          "lead_s": 0.000498045286803972,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 48,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 2.0264916898837932,
+            "actual": 2.0264916898837932
+          }
+        }
+      ],
+      "exact": [
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3510076979873702,
+          "probes": 0.15109672176185995,
+          "step_s": 0.003607147911679931,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 138,
+          "answers_per_s": 274.8432289620601,
+          "answers_lost": 2,
+          "groups": 38,
+          "groups_per_s": 75.68146884462524,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.765229569190069,
+            "actual": 0.765229569190069
+          }
+        },
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35371554701123387,
+          "probes": 0.15321584383491427,
+          "step_s": 0.003647093864856288,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 131,
+          "answers_per_s": 258.41761304491405,
+          "answers_lost": 2,
+          "groups": 36,
+          "groups_per_s": 71.01552724898401,
+          "groups_lost": 1,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.7156334398429726,
+            "actual": 0.7156334398429726
+          }
+        },
+        {
+          "spec": {
+            "arm": "exact",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3604226999450475,
+          "probes": 0.15181070589460433,
+          "step_s": 0.003786616168023708,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 130,
+          "answers_per_s": 253.7905543019091,
+          "answers_lost": 0,
+          "groups": 16,
+          "groups_per_s": 31.235760529465736,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 0.6745126787638659,
+            "actual": 0.6745126787638659
+          }
+        }
+      ],
+      "rule": [
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3540164299774915,
+          "probes": 0.1516621810151264,
+          "step_s": 0.003646231307357084,
+          "lead_s": 0.0005010667931249676,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 128,
+          "answers_per_s": 253.125200903284,
+          "answers_lost": 0,
+          "groups": 11,
+          "groups_per_s": 21.75294695262597,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.2769226797342224,
+            "actual": 1.2893884498962762
+          }
+        },
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35616921610198915,
+          "probes": 0.15134638489689678,
+          "step_s": 0.003664381152096515,
+          "lead_s": 0.0005036775037297048,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 113,
+          "answers_per_s": 222.65325396420286,
+          "answers_lost": 0,
+          "groups": 9,
+          "groups_per_s": 17.73344500599846,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.2676792861166177,
+            "actual": 1.279447079058221
+          }
+        },
+        {
+          "spec": {
+            "arm": "rule",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3624729570001364,
+          "probes": 0.15265190810896456,
+          "step_s": 0.0038201814531930722,
+          "lead_s": 0.0005022320765419863,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 109,
+          "answers_per_s": 211.5991818350961,
+          "answers_lost": 0,
+          "groups": 8,
+          "groups_per_s": 15.530215180557512,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.0,
+            "winner_correct": 768,
+            "ties": 0,
+            "resolved_correct": 768,
+            "correction": 1.155312236995087,
+            "actual": 1.1642917073073258
+          }
+        }
+      ],
+      "uniform": [
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35095726198051125,
+          "probes": 0.1506701880134642,
+          "step_s": 0.0036105603406516216,
+          "lead_s": 0.0004960961038401971,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 22,
+          "answers_per_s": 43.85724904062611,
+          "answers_lost": 8,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.6483459789063395,
+            "actual": 2.664214933476027
+          }
+        },
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3515521480003372,
+          "probes": 0.15208602417260408,
+          "step_s": 0.003616116341921346,
+          "lead_s": 0.000496874728317683,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 10,
+          "answers_per_s": 19.855524367533764,
+          "answers_lost": 13,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.7092719409556594,
+            "actual": 2.7263926915287207
+          }
+        },
+        {
+          "spec": {
+            "arm": "uniform",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3604344310006127,
+          "probes": 0.15375213278457522,
+          "step_s": 0.0038073669396302043,
+          "lead_s": 0.0005057632491419403,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 5,
+          "answers_per_s": 9.724096956545239,
+          "answers_lost": 8,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.25,
+            "winner_correct": 768,
+            "ties": 768,
+            "resolved_correct": 0,
+            "correction": 2.53901032100354,
+            "actual": 2.5558849165190622
+          }
+        }
+      ],
+      "query": [
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35228387895040214,
+          "probes": 0.15201011509634554,
+          "step_s": 0.0036116882256465033,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 1,
+          "answers_per_s": 1.9829702748894937,
+          "answers_lost": 59,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.802259615683094,
+            "actual": 1.802259615683094
+          }
+        },
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3554748819442466,
+          "probes": 0.15163307904731482,
+          "step_s": 0.003647309660057848,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 1,
+          "answers_per_s": 1.9719666755865437,
+          "answers_lost": 53,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.6452095535836027,
+            "actual": 1.6452095535836027
+          }
+        },
+        {
+          "spec": {
+            "arm": "query",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35218100901693106,
+          "probes": 0.1528141781454906,
+          "step_s": 0.0036163224795018323,
+          "lead_s": null,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 1,
+          "answers_per_s": 1.9802168920044974,
+          "answers_lost": 46,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 48,
+            "zero": 0,
+            "forecast": 0,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.3435894628977014,
+            "actual": 1.3435894628977014
+          }
+        }
+      ],
+      "learned": [
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35110166599042714,
+          "probes": 0.15156753896735609,
+          "step_s": 0.0036046649790174947,
+          "lead_s": 0.0004968509577641574,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 137,
+          "answers_per_s": 272.5450428408599,
+          "answers_lost": 0,
+          "groups": 28,
+          "groups_per_s": 55.70263649302245,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.217334059930484,
+            "actual": 1.2229425977065347
+          }
+        },
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35475078190211207,
+          "probes": 0.15215233014896512,
+          "step_s": 0.0036445715886657126,
+          "lead_s": 0.0005054601933807135,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 127,
+          "answers_per_s": 250.54097515030264,
+          "answers_lost": 0,
+          "groups": 13,
+          "groups_per_s": 25.64592659018846,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.2120549815202442,
+            "actual": 1.219224374814164
+          }
+        },
+        {
+          "spec": {
+            "arm": "learned",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3848791130585596,
+          "probes": 0.15166266402229667,
+          "step_s": 0.0036187478787420937,
+          "lead_s": 0.0004975586028497977,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 114,
+          "answers_per_s": 212.4718053088722,
+          "answers_lost": 0,
+          "groups": 11,
+          "groups_per_s": 20.5016654245403,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.006498429969799774,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 752,
+            "correction": 1.1241946811205707,
+            "actual": 1.129232404965572
+          }
+        }
+      ],
+      "shuffle": [
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35123700299300253,
+          "probes": 0.15198070707265288,
+          "step_s": 0.003615551545711545,
+          "lead_s": 0.0004960029036737978,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 9,
+          "answers_per_s": 17.884903134322833,
+          "answers_lost": 78,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.33951166978120717,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 482,
+            "correction": 2.107157558823625,
+            "actual": 2.125966649226124
+          }
+        },
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3519400149816647,
+          "probes": 0.15229678305331618,
+          "step_s": 0.0036157165329010845,
+          "lead_s": 0.0004969640843531428,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 1,
+          "answers_per_s": 1.9831952049057435,
+          "answers_lost": 90,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.35214335233899835,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 472,
+            "correction": 2.186621984418404,
+            "actual": 2.2084607859533585
+          }
+        },
+        {
+          "spec": {
+            "arm": "shuffle",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.36205761693418026,
+          "probes": 0.1526384911267087,
+          "step_s": 0.0037468024529516697,
+          "lead_s": 0.0005009071392123587,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 0,
+          "answers_per_s": 0.0,
+          "answers_lost": 75,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.3618480551904967,
+            "winner_correct": 768,
+            "ties": 16,
+            "resolved_correct": 466,
+            "correction": 2.1323438453740287,
+            "actual": 2.156459503786323
+          }
+        }
+      ],
+      "lag8": [
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.351878585992381,
+          "probes": 0.15360704413615167,
+          "step_s": 0.003617180346433694,
+          "lead_s": 0.0004974113132144945,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 145,
+          "answers_per_s": 286.8528625890513,
+          "answers_lost": 0,
+          "groups": 48,
+          "groups_per_s": 94.9581889949963,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.2358979428051196,
+            "actual": 1.2328458675222693
+          }
+        },
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3568277480080724,
+          "probes": 0.15206051303539425,
+          "step_s": 0.003676798357143222,
+          "lead_s": 0.0005038680440823858,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 149,
+          "answers_per_s": 292.79512106346897,
+          "answers_lost": 0,
+          "groups": 50,
+          "groups_per_s": 98.25339633002314,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.2414522317170242,
+            "actual": 1.2410269415653665
+          }
+        },
+        {
+          "spec": {
+            "arm": "lag8",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35931540199089795,
+          "probes": 0.15103752200957388,
+          "step_s": 0.0036976145614365428,
+          "lead_s": 0.0004892814079842841,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 125,
+          "answers_per_s": 244.92854674010732,
+          "answers_lost": 0,
+          "groups": 22,
+          "groups_per_s": 43.107424226258885,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 0,
+            "forecast": 48,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.280757739591839,
+            "actual": 1.2835194548281945
+          }
+        }
+      ],
+      "wait": [
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35184228501748294,
+          "probes": 0.15489691274706274,
+          "step_s": 0.0036332458936764547,
+          "lead_s": 0.0004953032743336784,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 71,
+          "answers_per_s": 140.11152149510616,
+          "answers_lost": 2,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 11,
+            "zero": 0,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.3021764771741193,
+            "actual": 1.3248038404960407
+          }
+        },
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3629368580877781,
+          "probes": 0.15215255902148783,
+          "step_s": 0.003759201499633491,
+          "lead_s": 0.0005106518699510678,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 70,
+          "answers_per_s": 135.8987346174711,
+          "answers_lost": 3,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 11,
+            "zero": 0,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.3846333306864835,
+            "actual": 1.4068650956363917
+          }
+        },
+        {
+          "spec": {
+            "arm": "wait",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3683029670501128,
+          "probes": 0.1527564760763198,
+          "step_s": 0.003884149295724152,
+          "lead_s": 0.0005008640850113856,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 48,
+          "answers_per_s": 92.1200078670353,
+          "answers_lost": 1,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 11,
+            "zero": 0,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.2377267346115939,
+            "actual": 1.2677027005313637
+          }
+        }
+      ],
+      "abstain": [
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "skew",
+            "order": "b3ea4143a6160af60b4fe5b512fb9fb9f1241145513d00ddb8b50525bf83b1e4",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6201,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.35196445789188147,
+          "probes": 0.15560801629908383,
+          "step_s": 0.003634280787082389,
+          "lead_s": 0.000495835418405477,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 19,
+          "answers_per_s": 37.433077966421756,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 11,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.9277848255781767,
+            "actual": 1.9539390625587776
+          }
+        },
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "skew",
+            "order": "3744fcc0baa1eeb1ec061113c5c2acbfccb013c5655dc570ae344b3dad914616",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6202,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3619008349487558,
+          "probes": 0.15214622812345624,
+          "step_s": 0.0037504515809511454,
+          "lead_s": 0.0005110994995144816,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 21,
+          "answers_per_s": 40.852290594742634,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 11,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.7519753764936468,
+            "actual": 1.7817685298637456
+          }
+        },
+        {
+          "spec": {
+            "arm": "abstain",
+            "budget": "skew",
+            "order": "6f8813b2836df60fecfe5523a949f2fe65428312c343a2c0baa82e581b992c28",
+            "panels": {
+              "practice": "f0c0f8dd1d115db6f36b85c6e9d7119abad7480b9221242611a79b526fd89db0",
+              "validation": "f63973eac375a6c9f9e525b216b01a174419d124675a69962325118f529b0710"
+            },
+            "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+            "pilot": "1fb062731d00f923859580606ae0945a3cb05fe7f8458c455bd9e071f20c6ba0",
+            "seed": 6203,
+            "torch": "2.14.0+cu132"
+          },
+          "seconds": 0.3660986659815535,
+          "probes": 0.1513461300637573,
+          "step_s": 0.003829780369414948,
+          "lead_s": 0.000510226103263752,
+          "field_two": [
+            96,
+            288
+          ],
+          "answers": 18,
+          "answers_per_s": 34.786319502233056,
+          "answers_lost": 0,
+          "groups": 0,
+          "groups_per_s": 0.0,
+          "groups_lost": 0,
+          "feedback": {
+            "steps": 48,
+            "wait": 0,
+            "zero": 11,
+            "forecast": 37,
+            "brier": 0.04298931198467196,
+            "winner_correct": 768,
+            "ties": 128,
+            "resolved_correct": 640,
+            "correction": 1.7887832497848042,
+            "actual": 1.8259859277684285
+          }
+        }
+      ]
+    }
+  },
+  "effects": {
+    "balanced": {
+      "learned-exact": {
+        "counts": [
+          -30,
+          10,
+          2
+        ],
+        "effect": -0.031249999999999997,
+        "graph_interval": [
+          -0.0798611111111111,
+          0.01909722222222222
+        ]
+      },
+      "learned-rule": {
+        "counts": [
+          2,
+          40,
+          6
+        ],
+        "effect": 0.08333333333333333,
+        "graph_interval": [
+          0.05902777777777777,
+          0.10763888888888888
+        ]
+      },
+      "learned-shuffle": {
+        "counts": [
+          56,
+          91,
+          43
+        ],
+        "effect": 0.3298611111111111,
+        "graph_interval": [
+          0.2951388888888889,
+          0.3680555555555555
+        ]
+      },
+      "lag8-learned": {
+        "counts": [
+          -8,
+          -22,
+          -17
+        ],
+        "effect": -0.08159722222222222,
+        "graph_interval": [
+          -0.11284722222222221,
+          -0.05034722222222222
+        ]
+      },
+      "wait-lag8": {
+        "counts": [
+          -48,
+          -67,
+          -26
+        ],
+        "effect": -0.24479166666666666,
+        "graph_interval": [
+          -0.28125,
+          -0.21006944444444442
+        ]
+      },
+      "wait-abstain": {
+        "counts": [
+          0,
+          2,
+          0
+        ],
+        "effect": 0.003472222222222222,
+        "graph_interval": [
+          0.0,
+          0.008680555555555554
+        ]
+      },
+      "wait-exact": {
+        "counts": [
+          -86,
+          -79,
+          -41
+        ],
+        "effect": -0.3576388888888889,
+        "graph_interval": [
+          -0.3975694444444444,
+          -0.3177083333333333
+        ]
+      }
+    },
+    "skew": {
+      "learned-exact": {
+        "counts": [
+          -10,
+          -23,
+          -5
+        ],
+        "effect": -0.06597222222222222,
+        "graph_interval": [
+          -0.09722222222222221,
+          -0.03125
+        ]
+      },
+      "learned-rule": {
+        "counts": [
+          17,
+          4,
+          3
+        ],
+        "effect": 0.041666666666666664,
+        "graph_interval": [
+          0.024305555555555552,
+          0.06076388888888889
+        ]
+      },
+      "learned-shuffle": {
+        "counts": [
+          28,
+          13,
+          11
+        ],
+        "effect": 0.09027777777777778,
+        "graph_interval": [
+          0.06597222222222222,
+          0.11631944444444443
+        ]
+      },
+      "lag8-learned": {
+        "counts": [
+          20,
+          37,
+          11
+        ],
+        "effect": 0.11805555555555555,
+        "graph_interval": [
+          0.08680555555555554,
+          0.14930555555555555
+        ]
+      },
+      "wait-lag8": {
+        "counts": [
+          -48,
+          -50,
+          -22
+        ],
+        "effect": -0.20833333333333331,
+        "graph_interval": [
+          -0.24305555555555555,
+          -0.1753472222222222
+        ]
+      },
+      "wait-abstain": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "wait-exact": {
+        "counts": [
+          -38,
+          -36,
+          -16
+        ],
+        "effect": -0.15625,
+        "graph_interval": [
+          -0.18923611111111108,
+          -0.12326388888888888
+        ]
+      }
+    }
+  }
+}

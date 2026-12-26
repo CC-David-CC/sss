@@ -45,6 +45,7 @@ identifier. It does not mean the model has reached Level 6.
 | 1 | [dnpa.v4](residual/dnpa-v4/README.md) | Does feedback from a second reader help? | 192 held-out graphs |
 | 2 | [dnpa.v5](residual/dnpa-v5/README.md) | Is a rarely used field ready when demand changes? | 192 held-out graphs |
 | 2 | [dnpa.v6](residual/dnpa-v6/README.md) | Does a query use the right evidence under matched coverage? | 192 held-out graphs |
+| 2 | [dnpa.v7](residual/dnpa-v7/README.md) | Can past feedback predict which field a delayed reader will use? | 192 held-out graphs |
 
 Within a packet study distinguish single answers from complete groups of
 edited inputs. The v6 group requires 11 correct answers. Its three seeds
