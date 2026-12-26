@@ -8,7 +8,7 @@
 
 [Execution stacks, practice input checks and separate learning curves](structured-teaching/EXECUTION.md)
 
-[First 24 two-step runs with BA omitted from practice](reader-transfer/paired/ORDERED.md) · [All 24 continuations through 49,152 updates](reader-transfer/BA-LONG.md) · [Which familiar groups require BA?](reader-transfer/paired/BA-VIEWS.md) · [First read, second read and answer use](reader-transfer/paired/BA-DIAGNOSTIC.md) · [Offline intermediate-key test](reader-transfer/BA-BRIDGE.md)
+[First 24 two-step runs with BA omitted from practice](reader-transfer/paired/ORDERED.md) · [All 24 continuations through 49,152 updates](reader-transfer/BA-LONG.md) · [Which familiar groups require BA?](reader-transfer/paired/BA-VIEWS.md) · [First read, second read and answer use](reader-transfer/paired/BA-DIAGNOSTIC.md) · [Offline intermediate-key test](reader-transfer/BA-BRIDGE.md) · [First three pairs at 12,288 updates](reader-transfer/paired/BA12288.md)
 
 [All 30 address runs and paired contrasts](reader-transfer/paired/ADDRESS-RESULTS.md) · [Learning curves](reader-transfer/paired/address.svg) · [All 22 linear probes](reader-transfer/paired/DECODING.md#tenth-rotation)
 
