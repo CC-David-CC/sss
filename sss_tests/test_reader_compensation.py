@@ -42,3 +42,27 @@ class Compensation(unittest.TestCase):
         result["effects"]["primary"]["delta"] += 1
         with self.assertRaises(ValueError):
             verify_summary(result, result["counts"], True)
+
+    def test_sealed_compensation(self):
+        import json
+        from sss.records import file_sha256
+        from tools.residual.reader_compensation import ROOT, audit
+        pins = {
+            "packet_route": "17be8de3e94d30d0e96b922cf6e2f4b86531fbc45f186d47914085a709adf4e1",
+            "packet_baseline": "79bee6085e02a950e646843d638e4ad605eecf79063d3086e35bfccec00a21c1",
+            "sequence_route": "abcb8ddd2defed172005900957a7327c85fd0f8ed6c92eece6741d0bb74b4516",
+        }
+        fresh = fingerprint(panel())
+        for reader, seal in pins.items():
+            path = ROOT/f"compensation-{reader}.json"
+            parent = ROOT/f"recover-{reader}.json"
+            self.assertEqual(file_sha256(path), seal)
+            data = json.loads(path.read_bytes())
+            audit(data, reader, json.loads(parent.read_bytes()), file_sha256(parent), fresh)
+            for s in data["summary"].values():
+                self.assertEqual(s["eligible"], reader == "packet_route")
+                self.assertEqual(s["leads"], dict(primary=False, restoration_cost=reader == "packet_route"))
+                if reader == "packet_route":
+                    self.assertEqual(s["effects"]["primary"], dict(delta=-1, low=-5, high=2))
+                else:
+                    self.assertFalse(any(n for h in s["counts"].values() for n in h.values()))
