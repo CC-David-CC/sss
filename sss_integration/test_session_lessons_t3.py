@@ -28,3 +28,28 @@ class SessionAdapter(unittest.TestCase):
         with patch("sss_integration.session_lessons_t3.repeated", tied):
             result = recognize(None, "tied")
         self.assertEqual((result["ties"], result["passed"]), (32, 0))
+
+    def test_explicit_round_and_legacy_default(self):
+        import json
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from . import session_lessons_t3 as adapter
+
+        for number, extra in ((16, []), (32, ["--round", "32"])):
+            out = StringIO()
+            with patch("sys.argv", ["probe", "copies", "--k", "2", "--choice", *extra]), \
+                    patch.object(adapter, "load", return_value=(None, "a", "b")) as load, \
+                    patch.object(adapter, "recognize", return_value=dict(model="a")), \
+                    patch.object(adapter, "file_sha256", return_value="b"), \
+                    patch.object(torch, "set_num_threads"), patch.object(torch, "use_deterministic_algorithms"), \
+                    redirect_stdout(out):
+                adapter.main()
+            rows = list(map(json.loads, out.getvalue().splitlines()))
+            self.assertEqual([x["seed"] for x in rows], [5211, 5212, 5213])
+            self.assertEqual([c.kwargs["round_number"] for c in load.call_args_list], [number]*3)
+            for row in rows:
+                if number == 32:
+                    self.assertEqual((row["round"], row["step"]), (32, 2048))
+                else:
+                    self.assertNotIn("round", row)
+                    self.assertNotIn("step", row)

@@ -69,7 +69,16 @@ def evaluate(net, loops, pairs, device):
                 edits=edits, mask=hits.all(1).int().tolist())
 
 
-def load(source, seed, k):
+def endpoint(round_number):
+    if type(round_number) is not int or round_number not in (16, 32):
+        raise ValueError("Unsupported endpoint")
+    return dict(round=round_number, step=64*round_number)
+
+
+def load(source, seed, k, *, round_number=16):
+    expected = endpoint(round_number)
+    if seed not in INITIAL or k not in (1, 2, 3):
+        raise ValueError("Unknown seed or credit length")
     sig = source.with_suffix(".sha256")
     if any(p.is_symlink() or p.stat().st_nlink != 1 or p.stat().st_mode & 0o222 for p in (source,sig)):
         raise ValueError("Require read-only copies")
@@ -79,9 +88,18 @@ def load(source, seed, k):
     state = load_checkpoint(source)
     meta = state["meta"]
     spec = meta["depth_screen"]
-    if (meta["initial"] != INITIAL[seed] or meta["round"] != 16 or meta["step"] != 1024 or spec["forward"] != 3
-            or spec["backward"] != k or spec["precision"] != "fp32"):
+    if (meta["initial"] != INITIAL[seed] or any(meta[key] != value for key, value in expected.items())
+            or spec["forward"] != 3 or spec["backward"] != k or spec["precision"] != "fp32"
+            or spec["physical"] != 8 or spec.get("scope", "full") != "full"):
         raise ValueError("Wrong treatment")
+    if round_number == 32:
+        # Bind the continuation to the independent training receipt at seal time.
+        pin = source.with_name("endpoint.json")
+        if (pin.is_symlink() or not pin.is_file() or pin.stat().st_nlink != 1
+                or pin.stat().st_mode & 0o222 or json.loads(pin.read_bytes()) != dict(
+                    expected, seed=seed, k=k, checkpoint=checksum,
+                    candidate=meta["candidate"]["candidate_sha256"])):
+            raise ValueError("Wrong or missing endpoint pin")
     model = new_model(seed)
     model.load_state_dict(state["weights"])
     model.eval_dtype = torch.float32
@@ -97,6 +115,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--seed", type=int, choices=(5211,5212,5213), required=True)
     p.add_argument("--k", type=int, choices=(1, 2, 3), required=True)
+    p.add_argument("--round", type=int, choices=(16, 32), default=16)
     p.add_argument("--device", choices=("cpu","cuda"), default="cpu")
     p.add_argument("--split", choices=("validation","heldout"), required=True)
     args = p.parse_args()
@@ -108,7 +127,7 @@ def main():
         if torch.cuda.device_count() != 1:
             raise ValueError("Expected one allocated GPU")
         torch.cuda.set_per_process_memory_fraction(.55)
-    net,candidate,checksum = load(args.source, args.seed, args.k)
+    net,candidate,checksum = load(args.source, args.seed, args.k, round_number=args.round)
     net.to(args.device)
     start = time.monotonic()
     results = {}
@@ -123,7 +142,8 @@ def main():
     with args.out.open("x") as f:
         json.dump(dict(seed=args.seed,k=args.k,split=args.split,device=args.device,
                        candidate=candidate,checkpoint=checksum,results=results,
-                       seconds=time.monotonic()-start), f, allow_nan=False)
+                       seconds=time.monotonic()-start,
+                       **(endpoint(args.round) if args.round != 16 else {})), f, allow_nan=False)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ from sss.session_lessons import panel, report, choices, choice_report
 from sss.suites.ascii_school.chat import message, transcript, BOS, USER, EOM, ASSISTANT, chars
 from .ascii_recurrent import repeated
 from .ascii_school_cuda import materialize
-from .ascii_t3_lookup import load
+from .ascii_t3_lookup import endpoint, load
 
 
 @torch.no_grad()
@@ -62,17 +62,19 @@ def main():
     parser.add_argument("copies", type=Path)
     parser.add_argument("--k", type=int, choices=(1, 2, 3), nargs="+", default=[1, 2, 3])
     parser.add_argument("--choice", action="store_true")
+    parser.add_argument("--round", type=int, choices=(16, 32), default=16)
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     for k in args.k:
         for seed in (5211, 5212, 5213):
             source = args.copies / f"{seed}-{k}" / "slot0.pt"
-            net, candidate, checksum = load(source, seed, k)
+            net, candidate, checksum = load(source, seed, k, round_number=args.round)
             result = (recognize if args.choice else evaluate)(net, candidate)
             if file_sha256(source) != checksum:
                 raise ValueError("Checkpoint changed")
-            print(json.dumps(dict(result, seed=seed, k=k, checkpoint=checksum)), flush=True)
+            stamp = endpoint(args.round) if args.round != 16 else {}
+            print(json.dumps(dict(result, seed=seed, k=k, checkpoint=checksum, **stamp)), flush=True)
 
 
 if __name__ == "__main__":
