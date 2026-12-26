@@ -122,3 +122,25 @@ includes transformations and minibatch construction. Update time
 includes optimization only. Elapsed also includes restart and probes.
 Require the same practice loss, model digest, validation measurements
 and exact family outcomes for replay. Timing and allocation may differ.
+
+## Paired reduction
+
+[Reducer](../../../../tools/residual/structured_rebinding.py) ·
+[Checks](../../../../sss_tests/test_structured_rebinding.py)
+
+Use a new output file after each complete pair. The source directory
+contains the results subdirectory of raw readings and the matching
+archive receipts named by branch and intervention. The earlier
+directory contains the original readings through 294,912. Use
+`--count 2` for the two identity controls, then 4, 6 and 8 in
+preregistered order. Verification includes the pinned 344,064
+history. Time contrasts use wall time through each completed probe
+within its own run. The terminal contrasts always use both final
+readings irrespective of the time cutoffs. Paired intervals are
+conditional on the fixed histories.
+
+```sh
+python -BS -m unittest sss_tests.test_structured_rebinding
+python -BS -m tools.residual.structured_rebinding "$OUT/forks$count.json" --source "$FORKS" --earlier "$BEFORE" --count "$count"
+python -BS -m tools.residual.structured_rebinding "$OUT/forks$count.json"
+```
