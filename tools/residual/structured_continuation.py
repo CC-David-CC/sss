@@ -16,9 +16,9 @@ PIN = "0bdd3aad7e39913e19e71c27b82d8fdeaaab9f94b73207a0bf23a0460d369595"
 STEPS = tuple(range(104448, 147457, 6144))
 
 
-def order():
+def order(end=STEPS[-1]):
     rng = Random(7310)
-    return digest([v for _ in range(STEPS[-1]//96) for v in rng.sample(range(768), 768)])
+    return digest([v for _ in range(end//96) for v in rng.sample(range(768), 768)])
 
 
 def parents():
@@ -38,24 +38,27 @@ def paired(before, after):
     return [x*y for x, y in zip(a, b, strict=True)]
 
 
-
 def history(path, prior):
+    schedule = tuple(prior["schedule"])
     header, original = read(path)
     require(header == {k: v for k, v in prior.items() if k not in ("rows", "receipt", "milestones")}
-            and tuple(r["step"] for r in original) == OLD, "Wrong source history")
-    for i, (r, public) in enumerate(zip(original, prior["rows"], strict=True)):
+            and tuple(r["step"] for r in original) == schedule, "Wrong source history")
+    for i, (r, public) in enumerate(zip(original, prior["rows"][-len(schedule):], strict=True)):
         present(r, "correct")
         present(r, "groups")
+        if not i and schedule[0] != 0:
+            # Only the preceding segment has the masks needed for this first transition.
+            public = {k: v for k, v in public.items() if k not in ("exact_change", "groups_change")}
         require(compact(r, original[i-1] if i else None) == public, "Source observation changed")
     return original[-1]
 
 
-def reduce_one(source, earlier, prior):
+def reduce_one(source, earlier, prior, steps=STEPS):
     name = prior["branch"]
     last = history(earlier/"results"/f"{name}.jsonl", prior)
     path = source/"results"/f"{name}.jsonl"
     info, raw = read(path)
-    require(tuple(r["step"] for r in raw) == STEPS, "Incomplete resume")
+    require(tuple(r["step"] for r in raw) == steps, "Incomplete resume")
     receipt = json.loads(path.with_suffix(".receipt.json").read_bytes())
     checksum, size, seconds = (source/f"{name}.archive").read_text().split()
     require((checksum, int(size)) == (receipt["sha256"], receipt["size"]), "Archive mismatch")
@@ -69,18 +72,18 @@ def reduce_one(source, earlier, prior):
     return dict(info, rows=rows, milestones=milestones(prior["rows"]+rows), receipt=receipt), paired(*raw[-2:])
 
 
-def validate(run, prior, expected):
+def validate(run, prior, expected, pin=PIN, steps=STEPS):
     rows, seal, proof = run["rows"], run["receipt"], run["split"]
     start = prior["rows"][-1]
-    require(run["parent"] == PIN and run["model"] == start["model"]
+    require(run["parent"] == pin and run["model"] == start["model"]
             and run["checkpoint"] == prior["receipt"]["sha256"]
             and all(run[k] == prior[k] for k in ("seed", "branch", "torch"))
-            and run["order"] == expected and tuple(run["schedule"]) == STEPS
-            and tuple(r["step"] for r in rows) == STEPS and run["train_tokens"] == 39321600,
+            and run["order"] == expected and tuple(run["schedule"]) == steps
+            and tuple(r["step"] for r in rows) == steps and run["train_tokens"] == 39321600,
             "Resume lineage changed")
     require((proof["split"], proof["step"]) == (1, 2) and len(bytes.fromhex(proof["model"])) == 32
             and proof["model"] != run["model"], "Bad split")
-    require(seal["cursor"] == STEPS[-1] and seal["model"] == rows[-1]["model"]
+    require(seal["cursor"] == steps[-1] and seal["model"] == rows[-1]["model"]
             and len(bytes.fromhex(seal["sha256"])) == 32 and seal["sha256"] != run["checkpoint"]
             and 365000000 < seal["size"] < 400000000, "Wrong endpoint")
     startup = [run[k] for k in ("restore_s", "check_s", "split_s")]
@@ -96,11 +99,18 @@ def validate(run, prior, expected):
     require(run["milestones"] == milestones(prior["rows"]+rows), "Changed milestone")
 
 
-def verify(data):
+def next_steps(cursor):
+    require(cursor in (OLD[-1], 147456, 196608), "Unregistered horizon")
+    return tuple(range(cursor+6144, cursor+49153, 6144))
+
+
+def verify(data, earlier=None, pin=PIN):
     runs, p = data["runs"], data["paired"]
-    expected = order()
-    for run, prior in zip(runs, parents(), strict=True):
-        validate(run, prior, expected)
+    earlier = parents() if earlier is None else earlier
+    steps = next_steps(earlier[0]["receipt"]["cursor"])
+    expected = order(steps[-1])
+    for run, prior in zip(runs, earlier, strict=True):
+        validate(run, prior, expected, pin, steps)
     a, b = [r["rows"][-1]["groups_change"]["retained"] for r in runs]
     both, left, right, neither = [p[k] for k in ("both", "continue_only", "full_ft_only", "neither")]
     require(all(type(n) is int and n >= 0 for n in (both, left, right, neither))
@@ -109,20 +119,34 @@ def verify(data):
     return data
 
 
+def chain(paths):
+    """Verify every pair in order and retain prior rows for cumulative milestones."""
+    runs, pin = parents(), PIN
+    for path in paths:
+        data = verify(json.loads(path.read_bytes()), runs, pin)
+        runs = [dict(new, rows=old["rows"]+new["rows"])
+                for old, new in zip(runs, data["runs"], strict=True)]
+        pin = file_sha256(path)
+    return runs, pin
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("report", type=Path)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--earlier", type=Path)
+    parser.add_argument("--previous", type=Path, nargs="+", default=[])
     a = parser.parse_args()
     if bool(a.source) != bool(a.earlier):
         parser.error("Supply both private directories together")
+    prior, pin = chain(a.previous)
+    steps = next_steps(prior[0]["receipt"]["cursor"])
     if a.source:
-        runs, flags = zip(*(reduce_one(a.source, a.earlier, r) for r in parents()), strict=True)
-        data = verify(dict(runs=runs, paired=contrast(*flags)))
+        runs, flags = zip(*(reduce_one(a.source, a.earlier, r, steps) for r in prior), strict=True)
+        data = verify(dict(runs=runs, paired=contrast(*flags)), prior, pin)
         with a.report.open("x") as stream:
             print(json.dumps(data, allow_nan=False, separators=(",", ":")), file=stream)
-    result = verify(json.loads(a.report.read_bytes()))
+    result = verify(json.loads(a.report.read_bytes()), prior, pin)
     print(file_sha256(a.report), result["paired"])
     for run in result["runs"]:
         print(run["branch"], run["milestones"])

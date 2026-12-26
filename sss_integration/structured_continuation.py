@@ -11,8 +11,8 @@ import torch
 
 from sss.records import digest, file_sha256
 from sss.suites.ascii_school.structured_teaching import panels
-from tools.residual.audit_structured_delayed import read
-from tools.residual.structured_extension import STEPS as PREVIOUS, verify
+from tools.residual.structured_continuation import PIN, PRIOR, chain, history as checked_history, next_steps
+from tools.residual.structured_extension import STEPS as PREVIOUS
 from .dnpa_probe import identity
 from .dnpa_regularization import full_match
 from .structured_calibration import order, practice_fit
@@ -23,7 +23,7 @@ from .structured_smoke import SEED, clock, restart, train
 from .structured_switch import minibatch
 from .structured_teaching import Learner, batch
 
-STEPS = tuple(range(104448, 147457, 6144))
+STEPS = next_steps(PREVIOUS[-1])
 
 
 def restore(net, state, design, current, device):
@@ -60,32 +60,35 @@ def measure(net, val, fixed, device):
     return row
 
 
-def run(branch, parent, pin, history, source, dest, output):
+def run(branch, parent, pin, history, source, dest, output, previous=()):
     device = "cuda"
     start = clock(device)
     if file_sha256(parent) != pin:
         raise ValueError("Wrong pair")
-    prior, = [r for r in verify(json.loads(parent.read_bytes()))["runs"] if r["branch"] == branch]
-    head, raw = read(history)
-    if (head != {k: prior[k] for k in head} or tuple(r["step"] for r in raw) != PREVIOUS
-            or [r["model"] for r in raw] != [r["model"] for r in prior["rows"]]
-            or str(torch.__version__) != head["torch"]):
+    if pin == PIN and previous:
+        raise ValueError("Unexpected predecessor")
+    runs, verified = chain([] if pin == PIN else [*previous, parent])
+    prior, = [r for r in runs if r["branch"] == branch]
+    old = checked_history(history, prior)
+    head = {k: v for k, v in prior.items() if k not in ("rows", "milestones", "receipt")}
+    if verified != pin or str(torch.__version__) != head["torch"]:
         raise ValueError("Wrong previous history")
-    old = raw[-1]
     receipt = prior["receipt"]
     data = source.read(receipt["size"]+1)
     if len(data) != receipt["size"] or sha256(data).hexdigest() != receipt["sha256"]:
         raise ValueError("Changed archive")
     state = torch.load(BytesIO(data), weights_only=True, map_location="cpu")
     del data
-    cursor = PREVIOUS[-1]
-    ids = order(SEED, False, STEPS[-1]//96)
+    cursor = receipt["cursor"]
+    steps = next_steps(cursor)
+    ids = order(SEED, False, steps[-1]//96)
     groups = panels()
     val = groups["validation"]
     entries = [g["original"] for g in groups["practice"]]
+    original, = [r for r in json.loads(PRIOR.read_bytes())["runs"] if r["branch"] == branch]
     if (digest(ids[:cursor*8]) != head["order"] or state["model"] != old["model"]
-            or digest([asdict(entries[i]) for i in ids[:6144]]) != head["practice"]
-            or digest([{k: asdict(v) for k, v in g.items()} for g in val]) != head["validation"]):
+            or digest([asdict(entries[i]) for i in ids[:6144]]) != original["practice"]
+            or digest([{k: asdict(v) for k, v in g.items()} for g in val]) != original["validation"]):
         raise ValueError("Changed practice, order, model or validation")
     bank = batch(entries, device)
     fixed = [minibatch(bank, ids, i) for i in range(96)]
@@ -102,12 +105,12 @@ def run(branch, parent, pin, history, source, dest, output):
         raise ValueError("Bad split")
     ready = clock(device)
     info = dict(branch=branch, parent=pin, model=old["model"], checkpoint=receipt["sha256"],
-                seed=SEED, order=digest(ids), schedule=list(STEPS), torch=head["torch"],
+                seed=SEED, order=digest(ids), schedule=list(steps), torch=head["torch"],
                 split=split, restore_s=restored-start, check_s=checked-restored, split_s=ready-checked,
-                train_tokens=(STEPS[-1]-cursor)*800)
+                train_tokens=(steps[-1]-cursor)*800)
     print(json.dumps(info), file=output, flush=True)
     trained = 0.
-    for step in STEPS:
+    for step in steps:
         begin = clock(device)
         events = []
         for offset in range(cursor, step, 96):
@@ -131,6 +134,7 @@ def main():
     p.add_argument("parent", type=Path)
     p.add_argument("pin")
     p.add_argument("history", type=Path)
+    p.add_argument("--previous", type=Path, nargs="+", default=[])
     p.add_argument("--source-fd", type=int, required=True)
     p.add_argument("--checkpoint-fd", type=int, required=True)
     a = p.parse_args()
@@ -140,7 +144,7 @@ def main():
     torch.cuda.set_per_process_memory_fraction(.035)
     torch.cuda.reset_peak_memory_stats()
     with a.out.open("x") as stream, open(a.source_fd, "rb") as src, open(a.checkpoint_fd, "wb") as dest:
-        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream)
+        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream, a.previous)
     with a.out.with_suffix(".receipt.json").open("x") as f:
         print(json.dumps(receipt, allow_nan=False), file=f)
     print(receipt, flush=True)

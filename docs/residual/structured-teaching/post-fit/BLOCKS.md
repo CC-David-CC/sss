@@ -1,0 +1,54 @@
+# Fixed follow-up after 1,536 epochs
+
+This is a separate development extension of [the previous continuation](CONTINUATION.md).
+Locked during the first 147,456-step arm, after seeing zero strict through
+141,312. Keep the full 147,456 comparison unchanged. Exercise the same
+two 7310 branches for a further 49,152 updates through 196,608 (2,048 epochs)
+and then another 49,152 through 245,760 (2,560 epochs). Run both arms
+at each budget. These additional steps give time for late changes after
+both models first reached perfect practice accuracy. Neither a loss
+increase nor an isolated rise shortens a block.
+
+The same 768 original tables repeat with the same continuing seeded
+shuffle. Batch eight, FP32, unchanged AdamW state and objective, 800
+input positions per update. Each new block adds 39,321,600 positions.
+Use the same eight readings at multiples of 6,144, same controls, edits,
+criterion and denominator of 48 validation families. Keep the entire
+history, every regression and first and sustained crossing. Report
+how many high-fit readings precede the crossing, retained strict at
+the last two readings per arm, paired exclusive groups and useful
+retention per position and second. A zero numerator is a measured zero.
+Neither model has access to any extra evaluation labels. Do not inspect
+protected data or tune the next block on this panel.
+
+Require the complete verified preceding pair before each block.
+Pin every prior aggregate and incoming checkpoint, and recheck
+the prior final measurement and split restart before new training.
+Use the original RNG, optimizer counters, model hash, next example,
+validation and schedule prefix. Check archive size and SHA256 on each
+new endpoint. Budget 30 minutes and 400 MB of checkpoint transfer
+out per arm plus one input checkpoint read. Preserve partial attempts
+at a resource stop. This does not substitute for the multi-seed study,
+the separate copy checks or a fresh replication.
+
+## Replay
+
+[Training](../../../../sss_integration/structured_continuation.py) · [Chain verification](../../../../tools/residual/structured_continuation.py) · [Checks](../../../../sss_tests/test_structured_continuation.py)
+
+Use the [same environment](EXTENDED.md) and a new private directory
+for each budget. Supply the preceding verified pair, its SHA256 and
+that segment's original branch history. Stream the preceding verified
+state on descriptor 8 and use a fresh archive sink on descriptor 7.
+The example below is for 196,608. For 245,760 give the 196,608 files
+as the immediate parents, add `--previous "$PAIR147456"` to the
+training command, and pass both earlier reports in increasing order
+after `--previous` in the audit command. Reduction requires the
+same independent archive receipts as the earlier extension.
+
+```sh
+python -BS -m unittest sss_tests.test_structured_continuation sss_tests.test_structured_extension
+python -B -m unittest sss_integration.test_structured_continuation
+python -Bu -m sss_integration.structured_continuation "$OUT/results/$arm.jsonl" "$arm" "$PAIR147456" "$PIN" "$EARLIER/results/$arm.jsonl" --source-fd 8 --checkpoint-fd 7
+# After both branches and archive checks
+python -BS -m tools.residual.structured_continuation "$OUT/pair196608.json" --source "$OUT" --earlier "$EARLIER" --previous "$PAIR147456"
+```
