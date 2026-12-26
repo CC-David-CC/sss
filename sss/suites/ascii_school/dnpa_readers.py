@@ -6,10 +6,7 @@ from .dnpa_routes import routing_panels
 
 
 def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=False,
-                  compose=False, interference=False, sharing=False, exposure=False):
-    sharing = sharing or exposure
-    interference = interference or sharing
-    compose = compose or interference
+                  compose=False, interference=False, sharing=False, exposure=False, quota=False):
     seen = set()
     # Include the prior studies even when an edited graph is the only collision.
     from .dnpa_generalization import independent_panels
@@ -18,27 +15,12 @@ def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=F
         for split, rows in prior.items():
             for i, row in enumerate(rows):
                 seen.update(family(row, i, split != "practice"))
-    previous = fresh(seen, 36000)
-    if binding or forecast or recurrent or compose:
-        fresh(seen, 48000)
-        bound = fresh(seen, 60000)
-        if recurrent or compose:
-            fresh(seen, 72000)
-            if compose:
-                fresh(seen, 84000)
-                if interference:
-                    fresh(seen, 96000)
-                    if sharing:
-                        fresh(seen, 108000)
-                        if exposure:
-                            fresh(seen, 120000)
-                            return fresh(seen, 132000)
-                        return fresh(seen, 120000)
-                    return fresh(seen, 108000)
-                return fresh(seen, 96000)
-            return fresh(seen, 84000)
-        return fresh(seen, 72000) if forecast else bound
-    return fresh(seen, 48000) if next_wave else previous
+    # Visit all earlier waves in order so edited families remain disjoint.
+    waves = (True, next_wave, binding, forecast, recurrent, compose, interference, sharing, exposure, quota)
+    last = max(i for i, enabled in enumerate(waves) if enabled)
+    for i in range(last):
+        fresh(seen, 36000 + 12000*i)
+    return fresh(seen, 36000 + 12000*last)
 
 
 def fresh(seen, offset):

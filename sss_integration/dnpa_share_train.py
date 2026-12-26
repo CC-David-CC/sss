@@ -7,9 +7,9 @@ from pathlib import Path
 import torch
 
 from sss.records import digest
-from sss.suites.ascii_school import dnpa_exposure, dnpa_share
+from sss.suites.ascii_school import dnpa_exposure, dnpa_quota, dnpa_share
 from sss.suites.ascii_school.dnpa_share import SEEDS, STEPS, order as schedule
-from .dnpa_share import ExposureRun, Run, encode, evaluate, panel
+from .dnpa_share import ExposureRun, QuotaRun, Run, encode, evaluate, panel
 from .dnpa_context import clock
 from .dnpa_probe import identity
 from .dnpa_readers import ROUTERS, frozen
@@ -37,7 +37,7 @@ def trajectory(run, order, practice, valid, held=None):
 
 
 def restart(args, net, order, practice, ids):
-    arm = "open_reader" if args.exposure else "reader"
+    arm = "early_reader" if args.quota else "open_reader" if args.exposure else "reader"
     spec = dict(arm=arm, seed=6199, panels=ids, order=digest(order), parent=ROUTERS[6201])
     def new():
         return args.runner(net, 6199, arm, args.device)
@@ -58,7 +58,7 @@ def restart(args, net, order, practice, ids):
 
 def pilot(args, ids, practice, valid):
     args.root.mkdir()
-    order = schedule(6199)
+    order = args.schedule(6199)
     net = frozen(args.v2, args.v3, 6201, args.device)
     split = restart(args, net, order, practice, ids)
     print("restart", split)
@@ -82,9 +82,14 @@ def main():
     p.add_argument("--seed", type=int, choices=SEEDS)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--reserve", type=int, required=True)
-    p.add_argument("--exposure", action="store_true", help="Use the v12 practice exposure study")
+    version = p.add_mutually_exclusive_group()
+    version.add_argument("--exposure", action="store_true", help="Use the v12 practice exposure study")
+    version.add_argument("--quota", action="store_true", help="Use the v13 equal access study")
     args = p.parse_args()
     args.protocol, args.runner = (dnpa_exposure, ExposureRun) if args.exposure else (dnpa_share, Run)
+    args.schedule = schedule
+    if args.quota:
+        args.protocol, args.runner, args.schedule = dnpa_quota, QuotaRun, dnpa_quota.order
     if args.reserve < 0 or (args.mode == "pilot" and args.seed is not None):
         p.error("Invalid pilot or reserve")
     torch.use_deterministic_algorithms(True)
@@ -111,7 +116,7 @@ def main():
         if args.seed is not None and seed != args.seed:
             continue
         net = frozen(args.v2, args.v3, seed, args.device)
-        order = schedule(seed)
+        order = args.schedule(seed)
         arms = args.protocol.ARMS
         offset = len(arms)//3*i
         for arm in arms[offset:] + arms[:offset]:

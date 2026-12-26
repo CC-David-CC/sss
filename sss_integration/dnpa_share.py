@@ -6,7 +6,7 @@ from torch.nn import functional as F
 
 from sss.suites.ascii_school.chat import END_TURN
 from sss.suites.ascii_school.dnpa_compose import bits, resolve
-from sss.suites.ascii_school import dnpa_exposure
+from sss.suites.ascii_school import dnpa_exposure, dnpa_quota
 from sss.suites.ascii_school.dnpa_share import ARMS, MODES, masks
 from .dnpa_compose import read
 from .dnpa_context import clock, step_optimizer
@@ -99,6 +99,9 @@ class Run:
             opened = torch.ones_like(logit)
         return opened, logit.sigmoid()
 
+    def gate_loss(self, signal, probability):
+        return (signal*probability).mean()
+
     def update(self, data):
         p, net = self.policy, self.net
         self.opt.zero_grad(set_to_none=True)
@@ -124,7 +127,7 @@ class Run:
         # Only the observed branch teaches digit choice. Gate credit is a
         # separate derivative, including the same marginal cost in learned arms.
         charge = .01 if self.credit in signals else 0.
-        objective = cost.mean()+((signal.detach()+charge)*probability).mean()
+        objective = cost.mean()+self.gate_loss(signal.detach()+charge, probability)
         objective.backward()
         step_optimizer(self.opt, p.parameters())
         with torch.no_grad():
@@ -159,6 +162,39 @@ class Run:
 class ExposureRun(Run):
     arms = dnpa_exposure.ARMS
     exposure = dnpa_exposure.OPEN
+
+
+class QuotaRun(ExposureRun):
+    arms = dnpa_quota.ARMS
+
+    def __init__(self, net, seed, arm, device):
+        super().__init__(net, seed, arm, device)
+        self.schedule = "free"
+        if "_" in arm:
+            self.schedule, self.credit = arm.split("_")
+        self.allocations = self.policy.gates.new_tensor(dnpa_quota.PAIRS)
+
+    def gate_loss(self, signal, probability):
+        # In a balanced batch each role has a fixed expected access count.
+        # Remove a constant per role so uniform credit gives exactly zero.
+        return ((signal-signal[:1])*probability).mean()
+
+    def decide(self, data, tag, features, practice):
+        # Enumerate the six two-context subsets separately for each role.
+        # Each read depends only on that role's table and its own context.
+        if practice and not (features.sum(0) == 4).all():
+            raise ValueError("Retrieved contexts violate practice quota")
+        scores = self.policy.gates @ self.allocations.T
+        hard = self.allocations[scores.argmax(-1)]
+        soft = scores.softmax(-1) @ self.allocations
+        gate = (hard*features).sum(-1)
+        marginal = (soft*features).sum(-1)
+        oracle = (data["operation"] ^ tag).float()
+        fixed = {"always": torch.ones_like(gate), "zero": torch.ones_like(gate),
+                 "never": torch.zeros_like(gate), "oracle": oracle, "shuffle": permute(oracle, practice)}
+        forced = dnpa_quota.override(self.schedule, self.step) if practice else None
+        opened = fixed.get(self.arm, gate) if forced is None else torch.full_like(gate, float(forced))
+        return opened, marginal
 
 
 @torch.no_grad()

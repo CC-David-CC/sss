@@ -44,8 +44,8 @@ def masks(pair, tag, operations):
     return tuple(result)
 
 
-def generate(splits, *, exposure=False):
-    data, _ = base.generate(splits, assignment=assign, sharing=True, exposure=exposure)
+def generate(splits, *, exposure=False, quota=False):
+    data, _ = base.generate(splits, assignment=assign, sharing=True, exposure=exposure, quota=quota)
     for split, variants in data.items():
         for i, row in enumerate(variants["original"]):
             _, _, op = design(split, i//192)[i % 192]

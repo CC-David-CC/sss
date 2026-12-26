@@ -38,9 +38,10 @@ def resolve(pair, query, tag):
     return tuple(p[x ^ tag] for p, x in zip(pair, bits(query), strict=True))
 
 
-def generate(splits, *, assignment=None, sharing=False, exposure=False):
+def generate(splits, *, assignment=None, sharing=False, exposure=False, quota=False):
     data = {}
-    panels = reader_panels(compose=True, interference=assignment is not None, sharing=sharing, exposure=exposure)
+    panels = reader_panels(compose=True, interference=assignment is not None, sharing=sharing,
+                           exposure=exposure, quota=quota)
     for split, tables in panels.items():
         if split not in splits:
             continue
