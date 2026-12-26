@@ -217,3 +217,27 @@ class Resume(unittest.TestCase):
             for key in ("key", "relation", "needed", "order"):
                 self.assertEqual(rows[-1]["edits"][key]["both"], 0)
             self.assertIsNone(run["milestones"]["first_transfer"])
+
+    def test_archived_pair_442368(self):
+        from pathlib import Path
+        from tools.residual.structured_continuation import chain
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        runs, pin = chain([root/f"pair{s}.json" for s in range(147456, 442369, 49152)])
+        self.assertEqual(pin, "4b3cf5124bb4fb9a84d0d21c93fb09c00fd04a2c8067cc36d679429e760f22a6")
+        for run, exact, retained, fit, locations, key in zip(
+            runs, ([5, 4, 5, 4, 6, 4, 4, 5], [4, 4, 1, 3, 2, 1, 1, 3]),
+            ([5, 4, 2, 3, 2, 4, 3, 4], [3, 2, 1, 1, 0, 0, 1, 0]), (72, 74), (48, 0), (0, 1), strict=True
+        ):
+            rows = run["rows"]
+            self.assertEqual(len(rows), 84)
+            self.assertFalse(any(row["groups"] for row in rows))
+            self.assertEqual(sum(row["fit"] >= 730 for row in rows), fit)
+            self.assertEqual([row["exact"] for row in rows[-8:]], exact)
+            self.assertEqual([row["exact_change"]["retained"] for row in rows[-8:]], retained)
+            self.assertEqual([row["trace_groups"] for row in rows[-8:]], [locations]*8)
+            self.assertEqual(rows[-1]["fit"], 768)
+            self.assertEqual(rows[-1]["edits"]["key"]["both"], key)
+            for name in ("relation", "needed", "order"):
+                self.assertEqual(rows[-1]["edits"][name]["both"], 0)
+            self.assertIsNone(run["milestones"]["first_transfer"])
