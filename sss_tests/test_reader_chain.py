@@ -86,3 +86,19 @@ class FrozenChains(unittest.TestCase):
         runs[0]["model"] = runs[1]["model"]
         with self.assertRaisesRegex(ValueError, "Wrong endpoint"):
             audit(runs, 2)
+
+    def test_third_three(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_chain import audit
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/chain3.jsonl"
+        self.assertEqual(file_sha256(path), "e98d3e1aa30357fdbc303360da2f62ab5df4553d63c7d45e91a2bd2397b596d1")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        audit(runs, 3)
+        self.assertTrue(all(not r["strict_path"] for run in runs for r in run["rows"]))
+        self.assertEqual([r["rows"][1]["recovered"] for r in runs], [42, 43, 45])
+        self.assertEqual(runs[1]["rows"][-1]["teacher_effect"], dict(delta=2, low=0, high=5))
+        self.assertEqual(runs[0]["one"]["stages"][-1]["helper"], 2304)
+        self.assertEqual(runs[0]["one"]["stages"][-1]["symbol"], 192)
