@@ -40,6 +40,10 @@ class FrozenWave(unittest.TestCase):
                          [0, 96, 384, 768, 1536, 3072, 6144, 9216, 12288])
         self.assertEqual([r["stages"][-1]["groups"] for r in run["rows"]],
                          [0, 0, 0, 0, 0, 21, 47, 46, 48])
+        self.assertEqual([r["location"][-1]["trace"]["strict"] for r in run["rows"]],
+                         [0, 0, 48, 48, 48, 48, 48, 48, 48])
+        self.assertEqual([r["stages"][-1]["exact"] for r in run["rows"]],
+                         [0, 4, 4, 1, 5, 45, 48, 48, 48])
         self.assertEqual([r["first"] for r in run["rows"]], [0, 5, 4, 5, 8, 46, 48, 48, 48])
         self.assertEqual([run["fresh"]["controls"][k]["groups"]
                           for k in ("oracle", "blind", "permuted")], [96, 0, 0])
