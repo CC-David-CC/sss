@@ -9,7 +9,7 @@ and 0/48 without.** Both controls still fit all 768 practice
 answers at the end, as did both shuffled runs. This comparison
 isolates the effect of varying record positions during further
 practice on this seed. The validation families are familiar.
-Independent content and seed replications are pending.
+The [independent assessment](TRANSFER-RESULTS.md) now covers fresh tables and repeated calls. Seed replication remains open.
 
 ![Complete development groups by epoch and retained groups by elapsed time for both histories](forks4.svg)
 
@@ -50,9 +50,8 @@ Each history's two arms had the same questions and answers in
 the same order. Across 393,216 shuffled examples the requested
 row stayed at its original position 16,282 times. Of 9,437,184
 row placements, 393,323 stayed fixed. The counts matched between
-histories. Independent permutation of payloads and the joint
-change are pending. This is the registered layout contrast. The
-primary joint contrast remains open.
+histories. The [full comparison](JOINT.md) adds independent payload
+permutations and joint changes to this registered layout contrast.
 
 ## When did the answers change?
 

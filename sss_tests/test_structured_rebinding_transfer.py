@@ -47,3 +47,43 @@ class FreshTransfer(unittest.TestCase):
         self.assertTrue(reuse(block))
         controls["shift"]["strict"] = 491
         self.assertFalse(reuse(block))
+
+    def test_execution_on_eight_frozen_endpoints(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.structured_rebinding_transfer import audit, check, parents
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/rebinding"
+        source = root/"forks8.json"
+        path = root/"transfer1.json"
+        self.assertEqual(file_sha256(path), "422de1644f6c5c0e03b6dba17a227c8ef0854f9ba6f77321deeff48388738fb1")
+        data = json.loads(path.read_bytes())
+        refs = audit(json.loads(source.read_bytes()), parents())
+        results = check(data, refs, file_sha256(source))
+        self.assertTrue(results["order"] and all(results["controls"].values()))
+        self.assertTrue(all(results["contrasts"].values()))
+        for row in data["rows"]:
+            b, a = row["branch"], row["intervention"]
+            changed = a != "replay"
+            self.assertEqual(results["reuse"][b, a], changed)
+            single = row["single"]
+            self.assertEqual(single["stages"][-1]["groups"], 96 if changed else 0)
+            self.assertEqual(single["trace_groups"], 96 if b == "continue" else 0)
+            if changed:
+                self.assertEqual(data["effects"][b][a], dict(delta=96, gained=96, lost=0,
+                                                              low=96, high=96, shared=0))
+            for block in row["blocks"]:
+                if changed:
+                    self.assertEqual(block["one"]["stages"][-1]["symbol"], 2304)
+                    self.assertEqual(block["one"]["malformed"], 0)
+                for depth in block["rows"]:
+                    self.assertEqual(depth["strict_path"], 576 if changed else 0)
+                last = block["rows"][-1]
+                for name in ("zero", "shift", "shuffle"):
+                    self.assertEqual(last["controls"][name]["strict"], 0)
+                self.assertEqual(last["controls"]["helper"]["strict"],
+                                 576 if changed and b == "continue" else 0)
+        data["rows"][0]["single"]["correct"] = []
+        with self.assertRaises(ValueError):
+            check(data, refs, file_sha256(source))
