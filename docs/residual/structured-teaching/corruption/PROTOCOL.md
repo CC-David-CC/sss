@@ -24,3 +24,5 @@ for arm in clean blind shuffled reorder; do
   python -Bu -m sss_integration.structured_corruption "$OUT/$arm" packet 7311 7311 "$arm" --device cuda
 done
 ```
+
+[First matched packet results and CPU controls](RESULTS.md)

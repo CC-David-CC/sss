@@ -13,3 +13,5 @@ The primary score is scenes with three correct answers through the stop marker. 
 [Generator](../../../sss/suites/ascii_school/requested_color.py) · [Runner](../../../sss_integration/evidence_numbers.py) · [Local tests](../../../sss_integration/test_requested_color.py)
 
 Use the [same parent commands](SELECTION.md) with separate output folders and `--colors red` or `--colors varied`. Leave `--condition taught` in both. Run `python -B -m unittest sss_integration.test_requested_color` locally.
+
+[Full results through 12,288 updates, paired curves and controls](RESULTS.md)
