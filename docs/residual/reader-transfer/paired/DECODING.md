@@ -196,3 +196,18 @@ the registered probe set.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl"
 ```
+
+## Eighth rotation
+
+The [7612 sequence baseline](decode8.jsonl) passed replay and
+controls. The block-eight practice probe fit 258/1,536 and scored
+89/1,152 original validation symbols, compared with 90 shifted
+and 101 shuffled. Six key and 17 order pairs were both correct.
+Rank was 512, ridge 0.0000729 and CPU elapsed 394.0 seconds.
+No learned feature solved a complete group. This completes the
+baseline probes. Neither relation treatment is in the probe set.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" "$D/decode8.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl"
+```

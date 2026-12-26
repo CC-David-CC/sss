@@ -127,3 +127,17 @@ class FrozenProbes(unittest.TestCase):
             self.assertEqual(check(ref, p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
             self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], n)
         self.assertFalse(any(sum(r["retention"]) for r in read(paths)))
+
+    def test_rotation_8(self):
+        paths = [ROOT/"address1.jsonl", *(ROOT/f"rotation{i}.jsonl" for i in range(2, 9))]
+        path = ROOT/"decode8.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "b53d78eef23b51441400e4d4b8c0ade112f2c1700e27941c4a0dce9904b055c3")
+        self.assertEqual(file_sha256(path), "3cb879e2682464fc005e7471c9de8a47e8a9b19f9a41f5b918df4b2929b83fd7")
+        refs = references(paths)
+        self.assertEqual(len(refs), 19)
+        for ref, p, n in zip(refs[-1:], read([path]), [89], strict=True):
+            self.assertEqual(check(ref, p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+            self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], n)
+        baselines = [r for r in read(paths) if r["design"]["cell"].endswith("_baseline")]
+        self.assertEqual(len(baselines), 6)
+        self.assertFalse(any(sum(r["retention"]) for r in baselines))

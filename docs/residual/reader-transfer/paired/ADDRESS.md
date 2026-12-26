@@ -270,3 +270,37 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" > "$OUT/address7.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address7.jsonl" --rounds 7
 ```
+
+## Eighth rotation
+
+[Three sequence runs](rotation8.jsonl) complete the six baselines
+and the first paired relation comparison. For 7614 the aligned
+[relation hint](rotation7.jsonl) located 1,115 more rows than
+shifted supervision but answered seven fewer originals correctly.
+The 7613 reader also located every row with the aligned hint.
+None of these readers fit practice. The 24 runs through this
+rotation retained zero groups. Later rotations include the other
+two packet row arms.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence baseline|128|65|654|96|0|1|
+|7613|Sequence relation|138|1,152|1,152|101|0|3|
+|7614|Sequence shifted relation|130|37|1,074|97|0|3|
+
+Relevant edits changed zero, 1,073 and 295 of 2,304 responses,
+with zero, 13 and zero both correct. Nuisance edits changed
+zero, 1,212 and 526, with 192, 102 and 153 both correct.
+All controls passed.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|225.14|685.28|4.37|35|
+|7613|229.03|690.47|4.40|35|
+|7614|226.40|688.04|3.40|35|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" > "$OUT/address8.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address8.jsonl" --rounds 8
+```
