@@ -4,7 +4,7 @@ Can the same computation act on new content? We trained two 30,451,712
 parameter readers from scratch on the same explicit left and right
 requests. A request names a logical side. The records can appear in
 either order. [Protocol and open questions](PROTOCOL.md) ·
-[Aggregate smoke curves](smoke.jsonl) · [Checks](../../../sss_tests/test_reader_evidence.py)
+[Three-seed results and routing admission](paired/README.md) · [Aggregate smoke curves](smoke.jsonl) · [Checks](../../../sss_tests/test_reader_evidence.py)
 
 ## Validation smoke, seed 7410
 

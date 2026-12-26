@@ -1,0 +1,246 @@
+{
+  "pairs": {
+    "cells": {
+      "sequence_on": {
+        "seeds": [
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 24,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 42,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "packet_on": {
+        "seeds": [
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 128,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 192,
+            "passed": true
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 66,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "sequence_off": {
+        "seeds": [
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "packet_off": {
+        "seeds": [
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 160,
+            "passed": false
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 192,
+            "passed": true
+          },
+          {
+            "copy": 192,
+            "worst_negative": 0,
+            "retained": 192,
+            "passed": true
+          }
+        ],
+        "passed": false
+      }
+    },
+    "effects": {
+      "packet_on-sequence_on": {
+        "total": 576,
+        "delta": 320,
+        "low": 70,
+        "high": 576
+      },
+      "packet_off-sequence_off": {
+        "total": 576,
+        "delta": 544,
+        "low": 448,
+        "high": 576
+      },
+      "packet_on-packet_off": {
+        "total": 576,
+        "delta": -158,
+        "low": -354,
+        "high": 0
+      },
+      "sequence_on-sequence_off": {
+        "total": 576,
+        "delta": 66,
+        "low": 0,
+        "high": 162
+      }
+    }
+  },
+  "atoms": {
+    "cells": {
+      "sequence_on": {
+        "seeds": [
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "packet_on": {
+        "seeds": [
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "sequence_off": {
+        "seeds": [
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "packet_off": {
+        "seeds": [
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          },
+          {
+            "copy": 0,
+            "worst_negative": 0,
+            "retained": 0,
+            "passed": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    "effects": {
+      "packet_on-sequence_on": {
+        "total": 144,
+        "delta": 0,
+        "low": 0,
+        "high": 0
+      },
+      "packet_off-sequence_off": {
+        "total": 144,
+        "delta": 0,
+        "low": 0,
+        "high": 0
+      },
+      "packet_on-packet_off": {
+        "total": 144,
+        "delta": 0,
+        "low": 0,
+        "high": 0
+      },
+      "sequence_on-sequence_off": {
+        "total": 144,
+        "delta": 0,
+        "low": 0,
+        "high": 0
+      }
+    }
+  }
+}

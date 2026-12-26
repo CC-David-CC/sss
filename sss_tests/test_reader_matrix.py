@@ -21,3 +21,22 @@ class Retention(unittest.TestCase):
             interval(a[:2], b)
         with self.assertRaises(ValueError):
             summary([])
+
+
+class RecordedReaders(unittest.TestCase):
+    def test_no_admission(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired"
+        curves = root/"curves.jsonl"
+        self.assertEqual(file_sha256(curves), "69fc0c6a8dc70e6d0ee27a60db3c2290fc6a0187bfeae81ee8963d7dd0126aae")
+        runs = list(map(json.loads, curves.read_bytes().splitlines()))
+        report = summary(runs)
+        self.assertEqual(report, json.loads((root/"summary.json").read_bytes()))
+        for group in report.values():
+            self.assertFalse(any(c["passed"] for c in group["cells"].values()))
+        runs[2]["rows"][-1]["confirmation"]["pairs"]["transition"]["lost"] += 1
+        with self.assertRaisesRegex(ValueError, "transitions"):
+            summary(runs)

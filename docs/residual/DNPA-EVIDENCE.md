@@ -4,7 +4,7 @@
 
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
 
-[Explicit reader transfer and switched instructions](reader-transfer/README.md) · [Protocol](reader-transfer/PROTOCOL.md) · [Generator and oracle](../../sss/suites/ascii_school/reader_transfer.py) · [Measurements](reader-transfer/smoke.jsonl) · [Audit](../../tools/residual/reader_evidence.py)
+[Paired reader results](reader-transfer/paired/README.md) · [Copy grounding protocol](reader-transfer/PORTS.md) · [Explicit reader transfer and switched instructions](reader-transfer/README.md) · [Protocol](reader-transfer/PROTOCOL.md) · [Generator and oracle](../../sss/suites/ascii_school/reader_transfer.py) · [Measurements](reader-transfer/smoke.jsonl) · [Audit](../../tools/residual/reader_evidence.py)
 
 [First three fresh endpoints](structured-teaching/delayed/README.md#first-three-long-endpoints) · [Curves](structured-teaching/delayed/wave.jsonl) · [Fresh continuation assessment design](structured-teaching/delayed/CONFIRMATION.md) · [Teaching switch design](structured-teaching/switch/PROTOCOL.md) · [Readout tests](../../sss_integration/test_structured_switch.py)
 
