@@ -23,7 +23,7 @@ Each of the three alternative training conditions also scored zero full groups o
 
 The clean reader ended with 48/48 on the 24-record development groups, 19/48 on the four-record selection task and 0/48 on the one-record copy task. It located all 48 in each case. The smaller tasks also change input format and which edits apply. This is a transfer failure. The comparison cannot isolate table size alone.
 
-The 30,451,712-parameter models practiced 768 repeated graphs through 12,288 updates. The test measures lookup, independent of [the text and numerical lessons](../../transfer/RESULTS.md). The new graph panel excludes both earlier confirmation panels. This first comparison gives no estimate of the probability of eventual success. The separate cross of initial weights and order needs all four matched runs.
+The 30,451,712-parameter models practiced 768 repeated graphs through 12,288 updates. The test measures lookup, independent of [the text and numerical lessons](../../transfer/RESULTS.md). The new graph panel excludes both earlier confirmation panels. This first comparison gives no estimate of the probability of eventual success. The [complete comparison of initialization and order](CROSS.md) adds all four matched runs and two further packet seeds.
 
 ## Local checks
 

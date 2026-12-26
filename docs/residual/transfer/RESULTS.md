@@ -2,7 +2,7 @@
 
 **Changing which color the question asks about changed what the model learned.** With red-only practice, two 30M packet readers could each answer every red question. Neither passed even one of 48 new scenes when we required correct red, blue and green counts for the same list. Giving all three colors turns during practice raised both readers to **48/48 scenes**. The counts were different within every scene, so repeating one answer could never pass.
 
-[All selection measurements](selection.csv) · [All arithmetic measurements](numbers.csv) · [CPU replay](endpoint-replay.json) · [Tests](../../../sss_tests/test_packet_number_results.py) · [Separate record lookup experiment](../structured-teaching/corruption/RESULTS.md)
+[Three seeds, both starts and withdrawal curves](ROW-REPLICATION.md) · [All selection measurements](selection.csv) · [All arithmetic measurements](numbers.csv) · [CPU replay](endpoint-replay.json) · [Tests](../../../sss_tests/test_packet_number_results.py) · [Separate record lookup experiment](../structured-teaching/corruption/RESULTS.md)
 
 ![Selection and answer learning at both initializations, varied color transfer and paired numerical endpoints](number-results.svg)
 
