@@ -14,18 +14,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def codes(tokens, second, first_trace):
+def codes(tokens, second, first_trace=None):
     """Use the request and the frozen first trace only. No second row or answer labels."""
     n = len(tokens)
     require(n > 0 and n % VALUES == 0 and tokens.shape == (n, 99)
-            and second.shape == first_trace.shape == (n,), "Incomplete table/program")
+            and second.shape == (n,), "Incomplete table/program")
     k = tokens[:, 0]
     blocks = tokens.reshape(-1, VALUES, 99)
     ops = second.reshape(-1, VALUES)
     require(torch.equal(k, torch.arange(VALUES).repeat(n//VALUES))
             and (blocks[:, :, 1:] == blocks[:, :1, 1:]).all() and (ops == ops[:, :1]).all(),
             "Expected all keys in order on identical tables and instructions")
-    require(((first_trace >= 0) & (first_trace < 24)).all(), "Invalid trace location")
     rows = tokens[:, 2:98].reshape(n, 24, 4)
     match = (rows[:, :, :2] == tokens[:, None, :2]).all(-1)
     require((match.sum(-1) == 1).all(), "Ambiguous first row")
@@ -33,6 +32,9 @@ def codes(tokens, second, first_trace):
     require(((payload >= 0) & (payload < VALUES)).all(), "Invalid payload")
     z = payload[match]
     require(torch.equal(z.reshape(-1, VALUES).sort(1).values.flatten(), k), "Unbalanced keys")
+    if first_trace is None:
+        return dict(correct=z, wrong=(z+1) % VALUES)
+    require(first_trace.shape == (n,) and ((first_trace >= 0) & (first_trace < 24)).all(), "Invalid trace location")
     predicted = payload[torch.arange(n), first_trace]
     shifted = predicted.reshape(-1, VALUES).roll(1, 1).flatten()
     return dict(sham=k, correct=z, wrong=(z+1) % VALUES, predicted=predicted, shifted=shifted)
@@ -85,11 +87,11 @@ def read(net, tokens, second, *, key=None, banks=None):
     require(not net.training and len(net.layers) == 8, "Expected a frozen eight-block reader")
     n = len(tokens)
     require(n > 0 and n % 32 == 0 and tokens.shape == (n, 99)
-            and second.shape == (n,) and ((tokens[:, 0] >= 0) & (tokens[:, 0] < VALUES)).all(),
+            and (second is None or second.shape == (n,)) and ((tokens[:, 0] >= 0) & (tokens[:, 0] < VALUES)).all(),
             "Expected complete batches of 32")
     require((key is None) == (banks is None), "Need both codes and banks")
     if key is not None:
-        require(key.shape == (n,) and key.dtype == torch.long and ((key >= 0) & (key < VALUES)).all(),
+        require(second is not None and key.shape == (n,) and key.dtype == torch.long and ((key >= 0) & (key < VALUES)).all(),
                 "Invalid intervention key")
     device = next(net.parameters()).device
     before = identity(net)
@@ -97,7 +99,8 @@ def read(net, tokens, second, *, key=None, banks=None):
     gpu = torch.cuda.get_rng_state(device) if device.type == "cuda" else None
     chunks = []
     for i in range(0, n, 32):
-        x, op = tokens[i:i+32].to(device), second[i:i+32].to(device)
+        x = tokens[i:i+32].to(device)
+        op = None if second is None else second[i:i+32].to(device)
         if key is None:
             result = infer(net, x, op)
         else:

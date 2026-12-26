@@ -218,3 +218,48 @@ admission decisions remain pending.
 python -B -m unittest sss_integration.test_reader_ba_bridge sss_integration.test_reader_compose
 python -BS -m unittest sss_tests.test_reader_ba_bridge sss_tests.test_reader_ba_access
 ```
+
+## Read-only endpoint runner
+
+The [runner](../../../sss_integration/reader_ba_frozen.py) binds
+one input stream to a seed, objective, step, archive size and SHA-256.
+It checks the published aggregate, the entire private score history,
+its reduction and retained counts, and the parameter digest. It
+requires an unchanged native replay in each split. Individual masks
+are used inside the check only. Supply the same isolated P4 and
+deterministic environment as training. Use the existing external
+resource and service guards, an empty output path and a verified
+stream. No training slot may be displaced.
+
+For an external one-step call the runner replaces **only the
+request header** with the supplied key and second instruction.
+Every resulting prompt must be present in the single-operation
+bank including the original record order. Both conditions must
+use each single-operation prompt exactly twice across the full
+four-program bank. The runner actually executes the new batches
+and requires their symbols and stops at all four stages to match
+the corresponding single-operation calls. It scores both against
+the original two-step answers, then records agreement with the
+wrong key's own oracle separately. The access count check and the
+original learned retention gate are distinct. A shifted-teaching
+reader is always a negative control.
+
+Rebuild the two-operation reference and [full paired block
+files](BA-LONG.md#reproduction) before using a continuation.
+Supply no block for 2,304, the complete first block for 12,288
+and all four chronological blocks for 49,152. Use one invocation
+per verified endpoint. The two examples require different receipts
+and input streams.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+timeout 3600 python -B -m sss_integration.reader_ba_frozen "$ACCESS_OUT" 7613 packet_route 2304 "$ACCESS_SHA" "$ACCESS_BYTES" < "$ACCESS_STREAM"
+timeout 3600 python -B -m sss_integration.reader_ba_frozen "$READ_OUT" 7613 packet_trace 12288 "$READ_SHA" "$READ_BYTES" --blocks "$BLOCK12288" < "$READ_STREAM"
+python -B -m unittest sss_integration.test_reader_ba_frozen sss_integration.test_reader_ba_bridge sss_integration.test_reader_compose
+```
+
+The [CPU tests](../../../sss_integration/test_reader_ba_frozen.py)
+checked both reference families, rejected byte and history
+changes in miniature archive fixtures and ran the direct calls
+on two practice tables with untrained weights. Neither the
+30M device gate nor a trained rescue has been measured here.
