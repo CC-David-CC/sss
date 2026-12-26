@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Seed 7311 at 16 times the original training budget](structured-teaching/delayed/UPDATE-7311.md) · [Learning curve](structured-teaching/delayed/seed-7311.svg)
+
 [Search the 30M comparisons, generators, controls and branch evidence](SEARCH-30M.md)
 
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)

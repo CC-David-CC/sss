@@ -20,3 +20,21 @@ class FrozenWave(unittest.TestCase):
         points[0]["model"] = points[2]["model"]
         with self.assertRaisesRegex(ValueError, "fresh assessment"):
             audit(runs)
+
+
+    def test_early_zero_and_late_transfer(self):
+        from xml.etree import ElementTree
+        from tools.residual.structured_wave_plot import plot
+
+        runs = list(map(json.loads, PUBLIC.with_name("wave.jsonl").read_bytes().splitlines()))
+        run = next(r for r in runs if r["design"]["seed"] == 7311)
+        self.assertEqual([r["step"] for r in run["rows"]],
+                         [0, 96, 384, 768, 1536, 3072, 6144, 9216, 12288])
+        self.assertEqual([r["stages"][-1]["groups"] for r in run["rows"]],
+                         [0, 0, 0, 0, 0, 21, 47, 46, 48])
+        self.assertEqual([r["first"] for r in run["rows"]], [0, 5, 4, 5, 8, 46, 48, 48, 48])
+        self.assertEqual([run["fresh"]["controls"][k]["groups"]
+                          for k in ("oracle", "blind", "permuted")], [96, 0, 0])
+        svg = plot()
+        ElementTree.fromstring(svg)
+        self.assertEqual(PUBLIC.with_name("seed-7311.svg").read_text(), svg)

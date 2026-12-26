@@ -44,6 +44,8 @@ python -B -m unittest sss_integration.test_structured_horizon
 
 ## First three long endpoints
 
+[Why CC-David-CC extended training to 16 times the original budget, with the research and verification notes](UPDATE-7311.md)
+
 **One taught packet reader solved all 96 fresh families.** These are the first scheduled runs, with different seeds and practice streams. They cannot identify a curriculum or architecture effect. All three used the fixed 12,288 updates. The [fresh follow-up](CONFIRMATION.md) was specified after seeing interim development results. We assessed the frozen endpoints on a separate panel after training. Each group requires free generation through stop on the original, three relevant changes and four nuisance changes.
 
 [Aggregate curves](wave.jsonl) · [Endpoint audit](../../../../tools/residual/structured_wave.py) · [Regression checks](../../../../sss_tests/test_structured_wave.py)
