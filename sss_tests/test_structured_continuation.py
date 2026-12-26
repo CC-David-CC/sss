@@ -320,3 +320,32 @@ class Resume(unittest.TestCase):
             patch = rows[-1]["patches"]["support"]
             self.assertEqual((patch["rescued"], patch["lost"]), (rescue, lost))
             self.assertIsNone(run["milestones"]["first_transfer"])
+
+    def test_archived_pair_638976(self):
+        self.check_postfit_report(
+            638976, "c45a9c702b9ea6c8abb9ac4f43aacd286f2104829450fec82c21e48aeafb18ec",
+            116, (104, 106), (5, 0), (3, 3),
+        )
+        self.check_transition_report(638976)
+
+    def check_transition_report(self, end):
+        import json
+        from pathlib import Path
+        from tools.residual.structured_continuation import transitions
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        prior, runs = [json.loads((root/f"pair{step}.json").read_bytes())["runs"] for step in (end-49152, end)]
+        report = (root/f"FIT{end//96}.md").read_text().splitlines()
+        for name, parent, run in zip(("Teaching", "Full tuning"), prior, runs, strict=True):
+            totals = transitions(parent["rows"][-1], run["rows"])
+            self.assertEqual(list(totals["groups"].values()), [0, 0, 0])
+            counts = [totals["exact"][k] for k in ("retained", "lost", "gained")]
+            counts += [totals["forced_exact"][k] for k in ("support", "wrong")]
+            counts += [totals["flips"][k] for k in ("key", "order")]
+            self.assertIn("|"+name+"|"+"|".join(map(str, counts))+"|", report)
+        for label, source, key in (("Restore", None, "restore_s"), ("Boundary", None, "check_s"),
+                                   ("Split and rollback", None, "split_s"), ("Updates", "last", "train_s"),
+                                   ("Elapsed through probe", "last", "elapsed"), ("Prepare", "receipt", "prepare_s"),
+                                   ("Stream write", "receipt", "write_s"), ("Archive and verify", "receipt", "archive_s")):
+            records = [r["rows"][-1] if source == "last" else r[source] if source else r for r in runs]
+            self.assertIn("|"+label+"|"+"|".join(f"{r[key]:.3f}" for r in records)+"|", report)
