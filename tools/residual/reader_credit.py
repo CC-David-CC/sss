@@ -22,11 +22,14 @@ BLOCKS = dict(baseline=1, route=3, early=5, later=7)
 
 def design():
     """Independently count accidental shifted-label matches by interval."""
-    data = tables()
+    return practice_design(tables(), SEED)
+
+
+def practice_design(data, seed):
     cases = training(data, True)
     require(len(cases) == 1536, "Wrong practice census")
     targets = [(case.answer(), case.trace()[0]) for case in cases]
-    rng = Random(SEED)
+    rng = Random(seed)
     order = [i for _ in range(12) for i in rng.sample(range(len(cases)), len(cases))]
     overlaps = []
     for start, stop in zip(STEPS[:-1], STEPS[1:], strict=True):
@@ -98,9 +101,13 @@ def check_panel(panel, n, previous):
 
 
 def check(run, cell, reference, overlaps):
+    check_run(run, cell, reference, overlaps, SEED, METRICS)
+
+
+def check_run(run, cell, reference, overlaps, seed, expected_metrics):
     d, rows = run["design"], run["rows"]
-    require(d["cell"] == cell and d["seed"] == SEED and d["device"] == "cuda"
-            and d["parameters"] == 30451712 and d["tokens"] == 1843200 and d["metrics"] == METRICS
+    require(d["cell"] == cell and d["seed"] == seed and d["device"] == "cuda"
+            and d["parameters"] == 30451712 and d["tokens"] == 1843200 and d["metrics"] == expected_metrics
             and d["initial"] == rows[0]["model"] and all(d[k] == v for k, v in reference.items())
             and tuple(d["steps"]) == tuple(r["step"] for r in rows) == STEPS
             and d["restart"]["split"] == 1 and d["restart"]["step"] == 2
@@ -115,7 +122,7 @@ def check(run, cell, reference, overlaps):
                 and row["train_s"]+row["probe_s"] <= row["elapsed"] <= run["elapsed"]
                 and (row["train_s"] >= 0 and metrics is None if i == 0 else
                      row["train_s"] > last["train_s"] and row["elapsed"] > last["elapsed"]
-                     and len(metrics) == len(METRICS) and all(isfinite(x) and x >= 0 for x in metrics)
+                     and len(metrics) == len(expected_metrics) and all(isfinite(x) and x >= 0 for x in metrics)
                      and all(abs(a-b) < 1e-6 for a, b in zip(metrics[3:5], overlaps[i-1], strict=True))),
                 "Interval mismatch")
         for split, n in (("practice", 1536), ("validation", 1152)):

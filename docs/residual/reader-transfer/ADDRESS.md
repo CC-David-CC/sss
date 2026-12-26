@@ -129,3 +129,22 @@ python -BS -m unittest sss_tests.test_reader_address sss_tests.test_reader_credi
 python -B -m unittest sss_integration.test_reader_address sss_integration.test_reader_credit sss_integration.test_reader_compose
 python -Bu -m sss_integration.reader_address "$ROOT/$seed/$cell" --seed "$seed" --cell "$cell" --device cuda
 ```
+
+## Paired reduction
+
+[Reducer](../../../tools/residual/reader_address.py) · [Rotation and resampling tests](../../../sss_tests/test_reader_address_report.py)
+
+Supply complete rotations only. For example, `--rounds 3` includes the
+first three scheduled cells of each seed. Show paired intervals only
+when every contrasted cell exists on all three seeds. Keep incomplete
+and interrupted cells separately. Each draw samples three seeds and
+48 table indices independently with replacement and uses every crossing
+once, including repeated draws. Report the three per-seed differences
+in retained groups and the 50th and 1,950th sorted totals out of 3,456.
+Control failures disqualify a gain even if its interval is positive.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_address_report sss_tests.test_reader_credit
+python -BS -m tools.residual.reader_address "$OUT/address.jsonl" --source "$ROOT" --rounds 10
+python -BS -m tools.residual.reader_address "$OUT/address.jsonl" --rounds 10
+```
