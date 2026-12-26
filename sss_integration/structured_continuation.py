@@ -1,6 +1,7 @@
 """Resume the fixed 7310 pair from archived model, AdamW, RNG and order state."""
 
 import argparse
+from copy import deepcopy
 from dataclasses import asdict
 import gc
 from hashlib import sha256
@@ -27,13 +28,15 @@ from .structured_teaching import Learner, batch
 STEPS = next_steps(PREVIOUS[-1])
 
 
-def read_parent(source, receipt, *, last):
+def read_parent(source, receipt, *, last, original_devices=False):
+    if original_devices and not last:
+        raise ValueError("Use the host for the initial verification")
     size = receipt["size"]
     data = source.read(size + int(last))
     if len(data) != size or sha256(data).hexdigest() != receipt["sha256"]:
         raise ValueError("Changed archive")
     with BytesIO(data) as frame:
-        return torch.load(frame, weights_only=True, map_location="cpu")
+        return torch.load(frame, weights_only=True, map_location=None if original_devices else "cpu")
 
 
 def host_copy(value):
@@ -99,7 +102,7 @@ def check_split(net, opt, schedule, device):
     return dict(split=cursor, step=cursor+1, model=expected)
 
 
-def restore(net, state, design, current, device):
+def restore(net, state, design, current, device, *, independent=False):
     offset = 0 if design["branch"] == "continue" else 768
     if (state["cursor"] != current or state["next_example"] != current*8
             or state["design"] != design or state["taught"] != (offset == 0)
@@ -109,7 +112,9 @@ def restore(net, state, design, current, device):
     net.load_state_dict(state["net"])
     net.taught = state["taught"]
     opt = optimizer(net)
-    opt.load_state_dict(state["opt"])
+    # Same-device loads may alias AdamW tensors. Keep the decoded reference
+    # independent until the complete optimizer, model and RNG comparison.
+    opt.load_state_dict(deepcopy(state["opt"]) if independent else state["opt"])
     torch.set_rng_state(state["cpu"])
     if device == "cuda":
         torch.cuda.set_rng_state(state["gpu"])
@@ -133,7 +138,10 @@ def measure(net, val, fixed, device):
     return row
 
 
-def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_parent=False):
+def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_parent=False,
+        device_rollback=False):
+    if device_rollback and not repeat_parent:
+        raise ValueError("Device rollback requires a second verified frame")
     device = "cuda"
     start = clock(device)
     if file_sha256(parent) != pin:
@@ -180,8 +188,12 @@ def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_
         split = check_split(net, opt, probe, device)
         gc.collect()
         torch.cuda.empty_cache()
-        opt = restore(net, read_parent(source, receipt, last=True), head, cursor, device)
+        rollback = read_parent(source, receipt, last=True, original_devices=device_rollback)
+        opt = restore(net, rollback, head, cursor, device, independent=device_rollback)
+        del rollback
         gc.collect()
+        if device_rollback:
+            torch.cuda.empty_cache()
     else:
         split = restart(net, opt, probe, device)
     del probe
@@ -222,6 +234,8 @@ def main():
     p.add_argument("--source-fd", type=int, required=True)
     p.add_argument("--repeat-parent", action="store_true",
                    help="Read two identical consecutive parent frames to reduce split-check RAM")
+    p.add_argument("--device-rollback", action="store_true",
+                   help="Decode only the second verified frame on the original devices")
     p.add_argument("--checkpoint-fd", type=int, required=True)
     a = p.parse_args()
     if torch.cuda.device_count() != 1:
@@ -230,7 +244,8 @@ def main():
     torch.cuda.set_per_process_memory_fraction(.035)
     torch.cuda.reset_peak_memory_stats()
     with a.out.open("x") as stream, open(a.source_fd, "rb") as src, open(a.checkpoint_fd, "wb") as dest:
-        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream, a.previous, a.repeat_parent)
+        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream, a.previous,
+                      a.repeat_parent, a.device_rollback)
     with a.out.with_suffix(".receipt.json").open("x") as f:
         print(json.dumps(receipt, allow_nan=False), file=f)
     print(receipt, flush=True)

@@ -108,3 +108,38 @@ class Continued(unittest.TestCase):
             saved["next_example"] += 8
             with self.assertRaises(ValueError):
                 restore(other, saved, design, cursor, "cpu")
+
+    def test_device_rollback_keeps_independent_moments(self):
+        from unittest.mock import patch
+        from .structured_continuation import run
+
+        with self.assertRaisesRegex(ValueError, "second verified frame"):
+            run(None, None, None, None, None, None, None, device_rollback=True)
+        calls = panels(24, 24)["practice"]
+        batches = [batch([g["original"] for g in calls[i:i+8]], "cpu") for i in (0, 8)]
+        for branch, cursor in (("continue", 1), ("full_ft", 769)):
+            with self.subTest(branch=branch), torch.random.fork_rng(devices=[]):
+                torch.manual_seed(7310)
+                net = Learner(True, 32, 64, 4, 4)
+                net.taught = branch == "continue"
+                opt = optimizer(net)
+                train(net, opt, batches[0])
+                buf = BytesIO()
+                head = dict(branch=branch)
+                receipt = write_state(net, opt, cursor, head, "cpu", buf)
+                data = buf.getvalue()
+                train(net, opt, batches[1])
+                expected = host_copy((net.state_dict(), opt.state_dict(), torch.get_rng_state()))
+                with self.assertRaisesRegex(ValueError, "initial verification"):
+                    read_parent(BytesIO(data), receipt, last=False, original_devices=True)
+                with patch.object(torch, "load", wraps=torch.load) as load:
+                    with self.assertRaisesRegex(ValueError, "Changed archive"):
+                        read_parent(BytesIO(data[:-1]), receipt, last=True, original_devices=True)
+                    load.assert_not_called()
+                    state = read_parent(BytesIO(data), receipt, last=True, original_devices=True)
+                    self.assertIsNone(load.call_args.kwargs["map_location"])
+                snapshot = host_copy(state)
+                opt = restore(net, state, head, cursor, "cpu", independent=True)
+                train(net, opt, batches[1])
+                self.assertTrue(full_match(expected, (net.state_dict(), opt.state_dict(), torch.get_rng_state())))
+                self.assertTrue(full_match(snapshot, state))

@@ -243,3 +243,34 @@ and key versus record-order flips over the same eight readings.
 These repeated transition counts share examples and adjacent
 readings. They do not increase the number of independent families
 or modify the primary final-two-reading test.
+
+## Second parent placement at 688,128
+
+Teaching completed. During the first full-tuning restart the
+host memory guard yielded at 50 seconds with 15,944,816 kB
+available against the 16,000,000 kB reserve. There was no
+new reading or endpoint. Keep that attempt intact.
+
+For the retry add `--device-rollback` to `--repeat-parent`.
+Keep the initial CPU decode, split test, both archive reads
+and both byte and digest checks unchanged. Only the second
+verified frame may restore tensors directly to their original
+devices. This avoids holding a complete decoded copy of the
+device tensors in host RAM alongside the serialized frame at
+rollback. It can require more temporary device memory. Keep
+the existing allocator cap and separate live memory guards.
+An early exit remains an interruption.
+
+Clone the optimizer state before loading it on the same device
+so comparison to the decoded state remains independent. Compare
+all moments and counters, the model digest and the CPU and GPU
+random states. Release the temporary reference before training.
+The [test](../../../../sss_integration/test_structured_continuation.py)
+rejects an altered rollback before decoding and checks that
+the next update matches exactly for both branches with nonempty
+AdamW state while leaving the reference unchanged.
+
+Record the implementation difference with the restart costs.
+If verified, use this placement for both branches of later
+blocks on the same device. No change to the original schedules,
+updates, labels, observations or stopping rules.
