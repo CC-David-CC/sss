@@ -243,3 +243,70 @@ class PairedContinuation(unittest.TestCase):
         self.assertEqual(changes, [("7613", "Packet", 21504, "practice", "familiar", gain),
                                    ("7613", "Packet", 24576, "practice", "familiar", loss),
                                    ("7614", "Sequence", 24576, "practice", "familiar", gain)])
+
+    def test_second_six_24576(self):
+        from hashlib import sha256
+        from tools.residual.reader_ba_diagnostic import describe
+        from tools.residual.reader_ba_instructions import measurements
+
+        earlier = [r for suffix in ("6", "rotation4", "rotation6", "rotation8")
+                   for r in load(ROOT/f"ba12288-{suffix}.jsonl")]
+        paths = [ROOT/f"ba24576-rotation{j}.jsonl" for j in (2, 4)]
+        runs = [r for p in paths for r in load(p)]
+        lines = (ROOT/"BA24576-4.md").read_text().splitlines()
+        digest = sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
+        self.assertEqual(digest, "37edc8686a582b6c2cc77c0489eab35ef9b519eb8afcdafdfd0eed476f056e5c")
+        self.assertIn(f"`{digest}`.", lines)
+        root, retained = anchors()
+        self.assertEqual(chart(root, runs, [earlier]), paths[-1].with_suffix(".svg").read_text())
+        self.assertEqual(csv(runs[-6:], retained), paths[-1].with_suffix(".csv").read_bytes())
+        self.assertTrue(all(map(controls_pass, runs)))
+        strict = []
+        for p, r in zip(earlier[6:12], runs[6:], strict=True):
+            seed = str(r["design"]["seed"])
+            arch, signal = r["design"]["cell"].title().split("_")
+            last = r["rows"][-1]
+            self.assertEqual(sum(r["retention"]), 0)
+            counts = [str(last["scores"][s]["cells"][k]["stages"][-1]["exact"])
+                      for s in ("practice", "validation") for k in ("familiar", "omitted")]
+            self.assertIn("|"+"|".join([seed+" "+signal, arch, *counts])+"|", lines)
+            self.assertTrue(any(line.startswith(f"|{seed}|{arch}|{last['train_s']:.2f}|{r['elapsed']:.2f}|")
+                                for line in lines))
+            for label, group in (("Familiar", "familiar"), ("BA", "omitted")):
+                x = describe(last["scores"]["validation"]["cells"][group])
+                loc = ["/".join(str(x[a+"_"+b]) for b in ("first", "second", "both", "exact_both"))
+                       for a in ("native", "trace")]
+                edits = ["/".join(str(x[a+"_"+b]) for b in ("both", "flips")) for a in ("key", "order")]
+                self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
+            pairs = [f"{a['both']}/{b['both']}" for s, layer, _, a, b in
+                     measurements(last, {"practice": 768, "validation": 576}) if s == "validation" and layer == 8]
+            self.assertIn("|"+"|".join([seed, arch, *pairs])+"|", lines)
+            for t in r["rows"]:
+                for s, panel in t["scores"].items():
+                    for k, c in panel["cells"].items():
+                        if c["stages"][-1]["strict"]:
+                            strict.append((seed, arch, t["step"], s, k, c["stages"][-1]["strict"]))
+            if seed != "7613":
+                continue
+            for t in p["rows"][-1:]+r["rows"]:
+                cells = t["scores"]["validation"]["cells"]
+                f, b = (cells[k]["stages"][-1] for k in ("familiar", "omitted"))
+                edits = [f"{b['edits'][e]['both']}/{b['edits'][e]['flips']}"
+                         for e in ("first", "second", "alternative")]
+                self.assertIn(f"|{arch}|{t['step']:,}|{f['stop']}|{b['stop']}|{b['exact']}|"
+                              f"{b['margin']:.3f}|{b['loss']:.3f}|"+"|".join(edits)+"|", lines)
+                if arch == "Sequence":
+                    self.assertEqual(f["stop"], 1728)
+                    stages = [f"{z['stop']}/{z['exact']}" for z in cells["omitted"]["stages"]]
+                    self.assertIn(f"|{t['step']:,}|"+"|".join(stages)+"|", lines)
+                    if t["step"] == 18432:
+                        practice = t["scores"]["practice"]["cells"]
+                        self.assertEqual([practice[k]["stages"][-1]["stop"]
+                                          for k in ("familiar", "omitted")], [2304, 0])
+            if arch == "Sequence":
+                missing = 576-b["stop"]
+                self.assertEqual([b["edits"][k]["flips"]-missing
+                                  for k in ("first", "second", "alternative")], [119, 119, 118])
+            else:
+                self.assertEqual(last["scores"]["practice"]["cells"]["familiar"]["change"]["lost"], 1)
+        self.assertEqual(strict, [("7613", "Packet", 21504, "practice", "familiar", 1)])
