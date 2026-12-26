@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V10 reader interference](dnpa-v10/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_interference.py) · [Tests](../../sss_integration/test_dnpa_interference.py) · [Audit](../../tools/residual/audit_dnpa_v10.py)
+
 [V9 overlapping reader requests](dnpa-v9/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_compose.py) · [Tests](../../sss_integration/test_dnpa_compose.py) · [Audit](../../tools/residual/audit_dnpa_v9.py)
 
 [V8 follow-up on AdamW movements and representation drift](dnpa-v8-drift/README.md) · [Replay tests](../../sss_integration/test_dnpa_memory_drift.py)
@@ -16,7 +18,7 @@
 
 [V6 query binding with matched coverage](dnpa-v6/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_binding.py) · [Audit](../../tools/residual/audit_dnpa_v6.py)
 
-V3–v9 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
+V3–v10 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
 
 [V5 field readiness and demand reversal](dnpa-v5/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_fields.py) · [Tests](../../sss_integration/test_dnpa_fields.py) · [Audit](../../tools/residual/audit_dnpa_v5.py)
 

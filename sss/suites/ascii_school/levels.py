@@ -54,6 +54,8 @@ BRANCHES = (
            "docs/residual/dnpa-v8/README.md"),
     Branch("dnpa.v9", "dnpa.v8", 2, "Overlapping digit requests", "held-out graphs", 192,
            "docs/residual/dnpa-v9/README.md"),
+    Branch("dnpa.v10", "dnpa.v9", 2, "Reader interference", "held-out graphs", 192,
+           "docs/residual/dnpa-v10/README.md"),
 )
 
 

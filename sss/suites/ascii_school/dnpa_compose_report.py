@@ -11,7 +11,7 @@ from .dnpa_compose import ARMS, SEEDS, STEPS, generate, order, requests, select
 from .dnpa_memory_report import alignment, turnover
 
 
-def check_masks(obs, transfer):
+def check_masks(obs, transfer, pair=requests):
     groups, both = (obs.pop(k) for k in ("mask", "both_mask"))
     for mask, name in ((both, "both"), (groups, "groups")):
         if (len(mask) != 192 or any(type(x) is not int or x not in (0, 1) for x in mask)
@@ -19,7 +19,7 @@ def check_masks(obs, transfer):
             raise ValueError("Invalid mask")
     by = [[0, 0, 0] for _ in range(4)]
     for i, (g, b) in enumerate(zip(groups, both, strict=True)):
-        a, c = requests(i, transfer)
+        a, c = pair(i, transfer)
         counts = by[3-(a ^ c).bit_count()]
         if g > b:
             raise ValueError("Group missing original")
@@ -32,7 +32,9 @@ def check_masks(obs, transfer):
     return groups, both
 
 
-def collect(root, seed, arm, ids, pilot):
+def collect(root, seed, arm, ids, pilot, *, pair=requests, diagnostic=None):
+    if diagnostic is None:
+        diagnostic = arm in ("ste", "soft", "warm", "expected")
     path = root / f"{seed}-{arm}"
     run = json.loads((path / "curve.json").read_bytes())
     replay = json.loads((path / "replay.json").read_bytes())
@@ -53,10 +55,10 @@ def collect(root, seed, arm, ids, pilot):
             moments = [e["moments"] for e in window]
             practice = dict(updates=t-last, nll=mean(e["nll"] for e in window),
                             objective=mean(e["objective"] for e in window),
-                            ste=alignment(moments) if arm in ("ste", "soft", "warm", "expected") else None)
+                            ste=alignment(moments) if diagnostic else None)
         for key, obs in panels.items():
             elapsed += obs["probe_s"]
-            for name, mask in zip(("groups", "both"), check_masks(obs, key == "transfer"), strict=True):
+            for name, mask in zip(("groups", "both"), check_masks(obs, key == "transfer", pair), strict=True):
                 if t:
                     obs[name+"_change"] = turnover(masks[last, key, name], mask)
                 masks[t, key, name] = mask

@@ -35,7 +35,7 @@ def check_score(h, arm, key):
                 raise ValueError("Inconsistent intervention")
 
 
-def check_run(run, rows, middle):
+def check_run(run, rows, middle, diagnostics=("ste", "soft", "warm", "expected")):
     elapsed = 0
     old = None
     for t, row in zip(STEPS, rows, strict=True):
@@ -51,7 +51,7 @@ def check_run(run, rows, middle):
             work = row["practice"]
             diag = work["ste"]
             if (work["updates"] != t-old["training"]["step"]
-                    or (diag is not None) != (row["arm"] in ("ste", "warm", "expected", "soft"))
+                    or (diag is not None) != (row["arm"] in diagnostics)
                     or diag and (diag["relative_l2"] < 0 or diag["reference_sq"] <= 0
                                  or diag["cosine"] is not None and abs(diag["cosine"]) > 1.00001)):
                 raise ValueError("Invalid gradient observation")
@@ -69,7 +69,7 @@ def check_run(run, rows, middle):
                 raise ValueError("Impossible retention or rate")
 
 
-def audit(root=ROOT):
+def audit_membership(root, arms, generate, select, contrasts, diagnostics):
     summary = json.loads((root / "summary.json").read_text())
     pilot = summary["calibration"]
     _, ids = generate(("practice", "validation", "heldout"))
@@ -82,27 +82,27 @@ def audit(root=ROOT):
                (root.parent / "dnpa-v3/curves.jsonl").read_text().splitlines())
                if r["arm"] == "router" and r["step"] == 384}
     results = summary["results"]
-    if set(results) != set(ARMS) or any(len(v) != len(SEEDS) for v in results.values()):
+    if set(results) != set(arms) or any(len(v) != len(SEEDS) for v in results.values()):
         raise ValueError("Incomplete experiments")
     rows = list(map(json.loads, (root / "curves.jsonl").read_text().splitlines()))
-    expected = [(s, a, t) for s in SEEDS for a in ARMS for t in STEPS]
+    expected = [(s, a, t) for s in SEEDS for a in arms for t in STEPS]
     if [(r["seed"], r["arm"], r["training"]["step"]) for r in rows] != expected:
         raise ValueError("Changed trajectory order")
-    groups = {(s, a): [r for r in rows if (r["seed"], r["arm"]) == (s, a)] for s in SEEDS for a in ARMS}
+    groups = {(s, a): [r for r in rows if (r["seed"], r["arm"]) == (s, a)] for s in SEEDS for a in arms}
     for i, seed in enumerate(SEEDS):
-        if len({groups[seed, a][0]["training"]["model"] for a in ARMS}) != 1:
+        if len({groups[seed, a][0]["training"]["model"] for a in arms}) != 1:
             raise ValueError("Unmatched initial state")
-        for a in ARMS:
+        for a in arms:
             r = results[a][i]
             spec = r["spec"]
             if ((spec["seed"], spec["arm"]) != (seed, a) or spec["parent"] != parents[seed]
                     or spec["order"] != digest(order(seed))
                     or spec["pilot"] != digest(pilot) or spec["panels"] != pilot["panels"]):
                 raise ValueError("Wrong parent, pilot or schedule")
-            check_run(r, groups[seed, a], pilot["middle"])
+            check_run(r, groups[seed, a], pilot["middle"], diagnostics)
     for key in ("base", "transfer"):
         effects = summary["effects"][key]
-        if set(effects) != {a+"-ste" for a in ARMS if a != "ste"}:
+        if set(effects) != contrasts:
             raise ValueError("Missing contrast")
         for label, e in effects.items():
             a, b = label.split("-")
@@ -111,6 +111,11 @@ def audit(root=ROOT):
             if counts != e["counts"] or abs(sum(counts)/576-e["effect"]) > 1e-12:
                 raise ValueError("Wrong paired effect")
     return groups, summary
+
+
+def audit(root=ROOT):
+    return audit_membership(root, ARMS, generate, select, {a+"-ste" for a in ARMS if a != "ste"},
+                            {"ste", "soft", "warm", "expected"})
 
 
 if __name__ == "__main__":

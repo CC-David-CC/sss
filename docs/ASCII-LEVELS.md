@@ -49,6 +49,7 @@ identifier. It does not mean the model has reached Level 6.
 | 2 | [dnpa.v7](residual/dnpa-v7/README.md) | Can past feedback predict which field a delayed reader will use? | 192 held-out graphs |
 | 2 | [dnpa.v8](residual/dnpa-v8/README.md) | Can an early packet write serve a reader 64 steps later? | 192 held-out graphs |
 | 2 | [dnpa.v9](residual/dnpa-v9/README.md) | Can two readers compose overlapping digits on unseen request pairs? | 192 held-out graphs |
+| 2 | [dnpa.v10](residual/dnpa-v10/README.md) | Does seeing a sibling request interfere with transfer? | 192 held-out graphs |
 
 Within a packet study distinguish single answers from complete groups of
 edited inputs. The v6 group requires 11 correct answers. Its three seeds
