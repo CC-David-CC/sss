@@ -20,7 +20,7 @@ CELLS = tuple(f"{arch}_{name}" for name in ("single", "off", "correct", "shuffle
               for arch in ("packet", "sequence"))
 
 
-def restart(net, opt, data, condition, device):
+def restart(net, opt, data, condition, device, *, advance=update):
     def save(step):
         f = BytesIO()
         state = dict(net=net.state_dict(), opt=opt.state_dict(), cursor=step,
@@ -40,12 +40,12 @@ def restart(net, opt, data, condition, device):
         return state["cursor"]
 
     start = save(0)
-    update(net, opt, data[0], condition)
+    advance(net, opt, data[0], condition)
     split = save(1)
-    update(net, opt, data[1], condition)
+    advance(net, opt, data[1], condition)
     full = save(2)
     i = restore(split)
-    update(net, opt, data[i], condition)
+    advance(net, opt, data[i], condition)
     actual = save(i+1)
     if i != 1 or not full_match(torch.load(full, weights_only=True, map_location="cpu"),
                                 torch.load(actual, weights_only=True, map_location="cpu")):
