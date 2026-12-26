@@ -122,3 +122,26 @@ reader can learn when to issue those requests, how many writes
 to make, or how to share updates across future consumers remains
 open. The contrast between selectors uses one frozen network
 and provides no estimate of the benefit of teaching a helper.
+
+## Additional split audit
+
+The original exclusions used the first practice epoch shared by
+Repeat and New. The [full-stream check](../../../../tools/residual/reader_overlap.py)
+found **5 of 48** original graph topologies in later practice for
+New, zero in the shared epoch, and zero identical token inputs
+across the 768 calls and 98,304 practice examples. Topology here
+ignores row order, payloads and entity names. For New only, treat
+this as a mixed panel. It scored zero complete groups on both
+the 43 unseen and five overlapping graphs under every policy.
+All 768 ordered helper choices were right on that reader, including
+688/688 on unseen graphs. The other three readers never trained on
+the additional stream. This qualification leaves their original
+comparisons unchanged. The [budget follow-up](../WRITE-BUDGET.md)
+excludes the entire stream before inference.
+
+Use the [packed practice generator](../../structured-teaching/delayed/README.md#local-replay)
+then run the following check.
+
+```sh
+python -BS -m tools.residual.reader_overlap "$ROOT/practice.bin"
+```
