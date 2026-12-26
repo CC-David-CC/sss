@@ -89,3 +89,26 @@ do
   done
 done
 ```
+
+## Audit by completed comparison
+
+[Reducer](../../../tools/residual/reader_credit.py) · [Checks](../../../sss_tests/test_reader_credit.py)
+
+Use a new file per cumulative block. Baseline requires both initial
+controls. Route adds both native read interventions and both shifted
+versions. Early adds both early answer interventions and both shifts.
+Later completes the full set. Preserve all previous files and report
+unfinished cells separately. Each record keeps counts retained within
+each table. Preserve the table order across conditions when taking
+paired differences. A table contains all 24 operation and key pairs.
+The reducer reconstructs shifted-label collisions from the practice
+schedule. The step-zero timer includes the empty update loop.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_credit sss_tests.test_reader_compose_report
+python -BS -m tools.residual.reader_credit "$OUT/$block.jsonl" --block "$block" --source "$ROOT"
+python -BS -m tools.residual.reader_credit "$OUT/$block.jsonl" --block "$block"
+```
+
+The separate [read exchange](EXCHANGE.md) asks whether a particular
+attention output can change the generated answer on these same models.
