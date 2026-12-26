@@ -55,6 +55,9 @@ class Stream:
 
 
 def learn(net, opt, data, device):
+    # Release the previous batch before constructing the next forward graph.
+    # Each step already clears gradients before backward and never accumulates.
+    opt.zero_grad(set_to_none=True)
     sizes = (data != PAD).sum(1)
     length = int(sizes.max())
     z = torch.from_numpy(data[:, :length].astype(np.int64)).to(device)

@@ -11,7 +11,7 @@ from sss.suites.episodic_memory.lexicon import LABEL, WIDTH, PAD, packed
 from sss.suites.episodic_memory.game import lessons
 from sss.suites.episodic_memory.worlds import world
 from .dnpa_regularization import full_match
-from .episodic_memory import run, setup
+from .episodic_memory import learn, run, setup
 from .episodic_probe import Session, flags, interventions, panels, targets
 
 
@@ -48,6 +48,24 @@ class MemoryPolicy(unittest.TestCase):
             out = net(x)
             self.assertTrue(torch.equal(out[0, :pos], out[1, :pos]))
             self.assertEqual(len(flags(net, rows, "cpu")), len(rows))
+
+    def test_release_previous_step_before_forward(self):
+        # Two batches with unequal lengths exercise reuse of the same optimizer.
+        rows = [packed(t, "packet") for t in lessons(world("practice", 0))]
+        got = []
+        for arch in ("packet", "sequence"):
+            net, opt = setup(arch, 7701, "cpu", mini=True)
+
+            def check(model, args):
+                got.append(all(p.grad is None for p in model.parameters()))
+
+            with net.register_forward_pre_hook(check):
+                for batch in (rows[:8], rows[8:]):
+                    data = np.array([r+[PAD]*(WIDTH-len(r)) for r in batch])
+                    learn(net, opt, data, "cpu")
+                    self.assertTrue(any(p.grad is not None for p in net.parameters()))
+            self.assertTrue(all(int(state["step"]) == 2 for state in opt.state.values()))
+        self.assertEqual(got, [True]*4)
 
     def test_split_resume(self):
         class Fixture:
