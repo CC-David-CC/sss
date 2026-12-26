@@ -71,3 +71,16 @@ assessment and composition separately. Bound each assessment by
 preserve archive seals. Verify model identity before and after.
 Report failed or unavailable cells. Keep the unchanged post-fit
 histories independent.
+
+[Generator](../../../../sss/suites/ascii_school/structured_rebinding_transfer.py) ·
+[Overlap, balance and oracle tests](../../../../sss_tests/test_structured_rebinding_transfer.py)
+
+Panel SHA-256 `5297f7842d396c23c6673fa6c370a525bf5c0c25f8a031a54ef98785d3512315`.
+Check with `python -BS -m unittest sss_tests.test_structured_rebinding_transfer`.
+In order, the two sets of 2,304 calls have digests
+`1171141ff2236a1eadebeb53be45a27af59b03ecd261f31b727f07a577e5fd2e`
+and `805b66a84fa6ce4b0b6cd34be799077ddd155b1ec3f6d5dc8ada0e810a381eb6`.
+For the one-hop diagnostic the existing observer computes answer-loss
+gradients with respect to intermediate states after the free forward.
+This measures credit response only. No update, stored parameter
+gradient or feedback into predictions is permitted.
