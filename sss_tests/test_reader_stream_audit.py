@@ -40,3 +40,28 @@ class RepeatedReads(unittest.TestCase):
         row["edits"]["history"]["flips"] = 1
         with self.assertRaises(ValueError):
             score(row, row, 384)
+
+    def test_four_frozen_histories(self):
+        import json
+        from pathlib import Path
+
+        from sss.records import file_sha256
+        from tools.residual.reader_stream import check, references
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/history1.json"
+        self.assertEqual(file_sha256(path), "0125943af51f237d5b5f93fb5bd3e69a7cead9321efb4d831b0f5634f1944b15")
+        rows = json.loads(path.read_bytes())
+        refs = [r for r in references() if r["cell"].startswith("packet")]
+        results = [check(r, ref) for r, ref in zip(rows, refs, strict=True)]
+        self.assertEqual([r["eligible"] for r in results], [False, True, True, False])
+        for k in ("reuse", "second"):
+            self.assertEqual([r[k] for r in results], [False, False, True, False])
+        self.assertFalse(any(r["damage"] for r in results))
+        _, route, repeat, new = rows
+        clean = route["effects"]["clean"]
+        self.assertEqual((clean["delta"], clean["low"], clean["high"]), (16, 10, 23))
+        self.assertEqual(sum(repeat["scores"]["pair"]["disagreed"]), 0)
+        self.assertEqual(repeat["scores"]["pair"]["answers"], 6144)
+        self.assertEqual(repeat["drift"]["pair"][3::4], [768, 1536, 2304, 3072])
+        self.assertEqual(sum(new["locations"]["both"]), 6144)
+        self.assertEqual(new["scores"]["pair"]["edits"]["adjacent"]["flips"], 0)
