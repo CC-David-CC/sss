@@ -181,7 +181,7 @@ def select(curves):
     return 24, False
 
 
-def main():
+def main(run_type=Run, *, arms=ARMS, forecast=False):
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=("pilot", "train", "probe"))
     for name in ("v2", "v3", "root"):
@@ -197,7 +197,7 @@ def main():
     pilot = args.mode == "pilot"
     probe = args.mode == "probe"
     splits = ("practice", "validation") + (("heldout",) if probe else ())
-    data, ids = binding_data(splits)
+    data, ids = binding_data(splits, forecast=forecast)
     print(ids, flush=True)
     practice = tensors(data["practice"]["original"], args.device)
     def panel(key):
@@ -208,7 +208,7 @@ def main():
         net = frozen(args.v2, args.v3, 6201, args.device)
         curves = {}
         for arm in ("exact", "uniform", "query"):
-            run = Run(net, 6199, arm, args.device)
+            run = run_type(net, 6199, arm, args.device)
             rows = [r for r, _ in trajectory(run, practice, valid, schedule(6199, "balanced"))]
             curves[arm] = rows
             print(arm, [r["validation"]["groups"] for r in rows], flush=True)
@@ -227,18 +227,18 @@ def main():
         net = frozen(args.v2, args.v3, seed, args.device)
         for budget in BUDGETS:
             order = schedule(seed, budget)
-            for arm in ARMS[2*i:] + ARMS[:2*i]:
+            for arm in arms[2*i:] + arms[:2*i]:
                 path = args.root / f"{seed}-{budget}-{arm}"
                 spec = dict(arm=arm, budget=budget, seed=seed, parent=ROUTERS[seed], panels=ids,
                             order=digest(order), pilot=digest(calibration), torch=str(torch.__version__))
                 if not probe:
                     path.mkdir()
-                    warm = Run(net, seed, arm, args.device)
+                    warm = run_type(net, seed, arm, args.device)
                     for e in order[:2]:
                         warm.update(minibatch(practice, torch.tensor(e["order"], device=args.device)), e)
                     evaluate(warm, valid)
                     del warm
-                run = Run(net, seed, arm, args.device)
+                run = run_type(net, seed, arm, args.device)
                 start = clock(args.device)
                 rows, events, observations = [], [], []
                 for row, trace in trajectory(run, practice, valid, order):
@@ -257,9 +257,10 @@ def main():
                 else:
                     curve = json.loads((path / "curve.json").read_text())
                     trace = json.loads((path / "events.json").read_text())
+                    replay_keys = ("step", "fields", "use", "nll") + (("settled", "prediction", "decision", "actual", "correction") if forecast else ())
                     if (curve["spec"] != spec or rows != curve["rows"]
                             or any(a[k] != b[k] for a, b in zip(events, trace, strict=True)
-                                   for k in ("step", "fields", "use", "nll"))
+                                   for k in replay_keys)
                             or not full_match(run.state(spec), read(path / "end.pt", curve["checksum"]))):
                         raise ValueError("Practice replay mismatch")
                     write(path / "replay.json", dict(heldout=held_id, observations=observations))

@@ -18,7 +18,7 @@ def check_allocation(entry, event, arm):
         raise ValueError("Unmatched requests, write counts or chronology")
 
 
-def collect(root, ids, calibration, seed, budget, arm):
+def collect(root, ids, calibration, seed, budget, arm, *, validate=check_allocation):
     path = root / f"{seed}-{budget}-{arm}"
     def load(name):
         return json.loads((path / (name+".json")).read_text())
@@ -32,7 +32,7 @@ def collect(root, ids, calibration, seed, budget, arm):
     for step, (entry, event) in enumerate(zip(plan, trace, strict=True), 1):
         if event["step"] != step:
             raise ValueError("Stale event")
-        check_allocation(entry, event, arm)
+        validate(entry, event, arm)
     rows, outcomes = [], {}
     last = 0
     keys = ("correct", "ready", "groups", "ready_nll", "nll", "nll_fields", "gate", "brier", "edits", "probe_s")
@@ -56,7 +56,8 @@ def collect(root, ids, calibration, seed, budget, arm):
     elapsed = probes + curve["seconds"]
     result = dict(spec=spec, seconds=curve["seconds"], probes=probes,
                   step_s=mean(e["total"] for e in trace),
-                  lead_s=mean(e["lead"] for e in trace) if trace[0]["lead"] is not None else None,
+                  lead_s=mean(e["lead"] for e in trace if e["lead"] is not None)
+                  if any(e["lead"] is not None for e in trace) else None,
                   field_two=[sum(sum(e["fields"]) for e in events) for events in (trace[:24], trace[24:])])
     for k, label in (("answer_mask", "answers"), ("mask", "groups")):
         a, b, c = [outcomes[i][k] for i in (0, calibration["middle"], 48)]

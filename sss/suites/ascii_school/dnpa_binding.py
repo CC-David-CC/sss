@@ -13,14 +13,15 @@ SEEDS = (6201, 6202, 6203)
 BUDGETS = ("balanced", "skew")
 
 
-def binding_data(splits):
+def binding_data(splits, *, forecast=False):
     data = {}
-    for split, tables in reader_panels(binding=True).items():
+    for split, tables in reader_panels(binding=True, forecast=forecast).items():
         if split not in splits:
             continue
         parts = {}
         for i, t in enumerate(tables):
-            rng = Random(f"binding-v1/{split}/{i}")
+            stream = "forecast-v1" if forecast else "binding-v1"
+            rng = Random(f"{stream}/{split}/{i}")
             nodes = sorted({s for s, _, _ in t.facts})
             n = len(nodes)
             values = rng.sample(range(256), 3*n)
