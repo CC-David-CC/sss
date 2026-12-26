@@ -27,3 +27,21 @@ class Extension(unittest.TestCase):
         rows[-1]["step"] = 43008
         with self.assertRaises(ValueError):
             retained(rows)
+
+
+class DevelopmentRecord(unittest.TestCase):
+    def test_high_fit_no_transfer(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.structured_postfit import verify
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit/pair.json"
+        self.assertEqual(file_sha256(path), "9f80ecb491ab4562367b3bd5e1e50db6d1469da15e1040faeb1ddd5c8898976c")
+        record = verify(json.loads(path.read_bytes()))
+        self.assertEqual(record["paired"]["neither"], 48)
+        self.assertEqual([r["rows"][-1]["fit"] for r in record["runs"]], [768, 767])
+        self.assertFalse(any(r["groups"] for run in record["runs"] for r in run["rows"]))
+        record["paired"]["both"] += 1
+        with self.assertRaisesRegex(ValueError, "paired outcome"):
+            verify(record)
