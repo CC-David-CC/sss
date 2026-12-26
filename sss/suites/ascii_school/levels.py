@@ -52,6 +52,8 @@ BRANCHES = (
            "docs/residual/dnpa-v7/README.md"),
     Branch("dnpa.v8", "dnpa.v7", 2, "Retaining a packet through 64 steps", "held-out graphs", 192,
            "docs/residual/dnpa-v8/README.md"),
+    Branch("dnpa.v9", "dnpa.v8", 2, "Overlapping digit requests", "held-out graphs", 192,
+           "docs/residual/dnpa-v9/README.md"),
 )
 
 

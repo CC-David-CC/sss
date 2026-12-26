@@ -1,0 +1,1340 @@
+{
+  "calibration": {
+    "curves": {
+      "expected": [
+        {
+          "both": 0,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 7.119594573974609,
+          "step": 0
+        },
+        {
+          "both": 12,
+          "groups": 0,
+          "model": "3049128b04bda7a378826600fc96e8f90f8bbf728ec33877be5041dcfe827557",
+          "nll": 6.535627841949463,
+          "step": 2
+        },
+        {
+          "both": 15,
+          "groups": 0,
+          "model": "68afe087004b10f99bee066691562205f1a97c334e53e6576c6dca83d4914ae9",
+          "nll": 6.109070777893066,
+          "step": 4
+        },
+        {
+          "both": 21,
+          "groups": 0,
+          "model": "59a70d00ea7d4094b8eb87c724808ecf1f37d551f5390f4322992573d24f349f",
+          "nll": 5.585378646850586,
+          "step": 8
+        },
+        {
+          "both": 30,
+          "groups": 0,
+          "model": "e7ba7279d91182a4673f58cb2537549451b893955e004842503c769decc7a8fb",
+          "nll": 4.8525614738464355,
+          "step": 16
+        },
+        {
+          "both": 57,
+          "groups": 0,
+          "model": "3d2fa286e5dd824c5ebb7fe5bf46a2e6ae70dcd021a369f478690ed1afa16682",
+          "nll": 3.3101043701171875,
+          "step": 24
+        },
+        {
+          "both": 69,
+          "groups": 3,
+          "model": "7b028ca4a9a2d0727a49abc4136300fb7220ccda568556b0de443b7e55dab508",
+          "nll": 2.3638522624969482,
+          "step": 32
+        },
+        {
+          "both": 129,
+          "groups": 21,
+          "model": "a7966c843c132cc8fc86adb226e61b43b2f2dadd6987c04794f4c511dd9341c1",
+          "nll": 0.7931035757064819,
+          "step": 48
+        }
+      ],
+      "fixed": [
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 0
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 2
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 4
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 8
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 16
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 24
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 32
+        },
+        {
+          "both": 96,
+          "groups": 0,
+          "model": "bd8e55b929df74b3fcbce75c45d4b388bdf7eda87a6c922f7826de845f42d0a5",
+          "nll": 6.719066143035889,
+          "step": 48
+        }
+      ]
+    },
+    "middle": 16,
+    "order": "1b6fd86a16c4eee676e0b7e971e8aca0b935df4d0efda708fba3d38f6494e080",
+    "panels": {
+      "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+      "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+    },
+    "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+    "passed": false,
+    "restart": {
+      "model": "ddd610832a80bbf768bd7b012efb99539472dbc54e9ee0ee448067430a7f4368",
+      "split": 8,
+      "step": 16
+    }
+  },
+  "panels": {
+    "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+    "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796",
+    "heldout": "89cd50849f7299954a33d975c7fac51af26895890017fdf44f222b3713fa07a0"
+  },
+  "results": {
+    "fixed": [
+      {
+        "spec": {
+          "arm": "fixed",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.29802092094905674,
+        "probe_s": 0.43781683791894466,
+        "peak": 88953856,
+        "checkpoint": "19718b85fa4d8658bfca356de3f57c2e6462221a5715e08b62d167838249d8bd",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "fixed",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3008350540185347,
+        "probe_s": 0.4462913339957595,
+        "peak": 123884544,
+        "checkpoint": "647dbbf08968a8e4811ee47267c3a3b462307316c42480eb4ac6592431926f95",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "fixed",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.2995608620112762,
+        "probe_s": 0.43497457483317703,
+        "peak": 123556864,
+        "checkpoint": "b37a2d334098f569ca2783da044caa6a2c842ce79aa9d4817f7cf67f051320f5",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      }
+    ],
+    "oracle": [
+      {
+        "spec": {
+          "arm": "oracle",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3005402310518548,
+        "probe_s": 0.4366508269449696,
+        "peak": 88953856,
+        "checkpoint": "a9708245d6c89fc1917dd6083a261a30046b13f08ec11505b202e3614af9fdc2",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "oracle",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.2980492679635063,
+        "probe_s": 0.43602564616594464,
+        "peak": 123884544,
+        "checkpoint": "486f76859072f24bfa414b4a6be3893d4946833fd70eb6a9c23c5a7ad575e472",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "oracle",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.2978806779719889,
+        "probe_s": 0.435386553988792,
+        "peak": 123556864,
+        "checkpoint": "809fb2249d411686ccdc22ee9d3b3cbfcff18da85b8df67dee16b666980f876b",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      }
+    ],
+    "ste": [
+      {
+        "spec": {
+          "arm": "ste",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3769508609548211,
+        "probe_s": 0.43472695373930037,
+        "peak": 122517504,
+        "checkpoint": "5f65f66033404b02651df448eadf9ad52799a64ea818f9c0e50f97313909261f",
+        "base": {
+          "groups": {
+            "kept": 9,
+            "lost": 0,
+            "per_s": 11.088143395161817
+          },
+          "both": {
+            "kept": 108,
+            "lost": 0,
+            "per_s": 133.0577207419418
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 36,
+            "lost": 18,
+            "per_s": 44.35257358064727
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "ste",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.367146675940603,
+        "probe_s": 0.4355682807508856,
+        "peak": 123893760,
+        "checkpoint": "cf9c8ec4960be1725570d4591ee4b5cf6c3e99000853a721f66fbda18fa86a60",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 51,
+            "lost": 0,
+            "per_s": 63.534383625046964
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 18,
+            "lost": 6,
+            "per_s": 22.423900102957752
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "ste",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3554961499758065,
+        "probe_s": 0.4339510079007596,
+        "peak": 123566080,
+        "checkpoint": "098439f653a997fbe5202a415064a5033333903a6e070bd687b5984e42fe243c",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 42,
+            "lost": 0,
+            "per_s": 53.20178758128724
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 21,
+            "lost": 6,
+            "per_s": 26.60089379064362
+          }
+        }
+      }
+    ],
+    "soft": [
+      {
+        "spec": {
+          "arm": "soft",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3952617079485208,
+        "probe_s": 0.43499494390562177,
+        "peak": 122517504,
+        "checkpoint": "510c946cb758c56d89942e258eb06152c2d981ae7729d1b52bf24d7585979324",
+        "base": {
+          "groups": {
+            "kept": 3,
+            "lost": 0,
+            "per_s": 3.6133405174175377
+          },
+          "both": {
+            "kept": 72,
+            "lost": 0,
+            "per_s": 86.72017241802091
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 45,
+            "lost": 0,
+            "per_s": 54.20010776126307
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "soft",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.38316455390304327,
+        "probe_s": 0.43504422018304467,
+        "peak": 123893760,
+        "checkpoint": "ead0556bef8bb7baefdc4ce3aa10a1a948b6ecb82363b230ad83a937ac277400",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 72,
+            "lost": 0,
+            "per_s": 87.99710083825686
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 42,
+            "lost": 0,
+            "per_s": 51.33164215564983
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "soft",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.37192642292939126,
+        "probe_s": 0.4362354892073199,
+        "peak": 123566080,
+        "checkpoint": "d50c3d30eacabc63fa1d3ccf25d8fed763261b912286c941decc4e6c39780c74",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 63,
+            "lost": 3,
+            "per_s": 77.95467598000674
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 30,
+            "lost": 3,
+            "per_s": 37.12127427619369
+          }
+        }
+      }
+    ],
+    "exclusive": [
+      {
+        "spec": {
+          "arm": "exclusive",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3739926880225539,
+        "probe_s": 0.4411005130968988,
+        "peak": 122517504,
+        "checkpoint": "77000ab4315006aa940ed07445731693749cae3776439bee529a55370f78a737",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 30,
+            "lost": 0,
+            "per_s": 36.80560696469786
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "exclusive",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3719483829336241,
+        "probe_s": 0.4420951558277011,
+        "peak": 123893760,
+        "checkpoint": "fed84f2ffe9828fda2cc1a40c445f55209aca2ad1afcf513bb09c6c1f108ae9f",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 36,
+            "lost": 0,
+            "per_s": 44.22367881548296
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "exclusive",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.36325436900369823,
+        "probe_s": 0.4405349133303389,
+        "peak": 123566080,
+        "checkpoint": "03d2d8b5657929ac65c471fa71691210d279e8ea1ff8e8a4ee5313ea85e099a3",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 24,
+            "lost": 0,
+            "per_s": 29.858571801690346
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      }
+    ],
+    "whole": [
+      {
+        "spec": {
+          "arm": "whole",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3660326659446582,
+        "probe_s": 0.43681341293267906,
+        "peak": 122516992,
+        "checkpoint": "e372c93d709d6761a5003c4c69b7d17e0c2b59d50f5e2f616cd6f6028b3b710f",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 15,
+            "lost": 0,
+            "per_s": 18.683531494574034
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "whole",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3756948549998924,
+        "probe_s": 0.43660082074347883,
+        "peak": 123893248,
+        "checkpoint": "73bb146bceb816868b7adcdcc9bba218f124d390b82e1315514f380dd63d5d4a",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 18,
+            "lost": 0,
+            "per_s": 22.159418716007966
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "whole",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3614649480441585,
+        "probe_s": 0.436218969989568,
+        "peak": 123565568,
+        "checkpoint": "75f4979a02ebd9e5cdc3ff59084dc263cbedaf28a226f2ff6fd351ed770d9db6",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 15,
+            "lost": 0,
+            "per_s": 18.80444078272842
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          }
+        }
+      }
+    ],
+    "warm": [
+      {
+        "spec": {
+          "arm": "warm",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3670875219395384,
+        "probe_s": 0.4348560790531337,
+        "peak": 122517504,
+        "checkpoint": "cc20ede8fda59a6eadbb135cdd181f6e97ba42c12cb032f8209a1af7523ac3e2",
+        "base": {
+          "groups": {
+            "kept": 6,
+            "lost": 0,
+            "per_s": 7.481822901975903
+          },
+          "both": {
+            "kept": 102,
+            "lost": 0,
+            "per_s": 127.19098933359035
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 42,
+            "lost": 6,
+            "per_s": 52.37276031383132
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "warm",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.37754837900865823,
+        "probe_s": 0.43611736816819757,
+        "peak": 123893760,
+        "checkpoint": "aae38957397b8dfcdaa20930eac1c97bdbb8e8ea6de996df5401a91f49137a9d",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 60,
+            "lost": 0,
+            "per_s": 73.74035371180322
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 21,
+            "lost": 3,
+            "per_s": 25.80912379913113
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "warm",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.36759457795415074,
+        "probe_s": 0.5156744030537084,
+        "peak": 123566080,
+        "checkpoint": "9af4273c19be42d31095379ffce3bf9d294ddeb0b9b329f860323b62ede84417",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 51,
+            "lost": 0,
+            "per_s": 57.740055517183634
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 15,
+            "lost": 6,
+            "per_s": 16.982369269759893
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "spec": {
+          "arm": "expected",
+          "order": "cf4f85b35523b33f3ce298dc5bd5566ca0193269f0fd25ccc23bd228f5d36271",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3599344950634986,
+        "probe_s": 0.43498713872395456,
+        "peak": 122517504,
+        "checkpoint": "ad82f9e45c7192508a59dec06bffbbe76416de6c241e2dd7e5f7fe2e3daf8cdb",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 21,
+            "lost": 6,
+            "per_s": 26.41769843392512
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 12,
+            "lost": 3,
+            "per_s": 15.095827676528641
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "expected",
+          "order": "9d2a9b603ee15576e52ee2a0f2ce2444b3bf05bba28ee836d1809373c3d025df",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.39985728601459414,
+        "probe_s": 0.44005469512194395,
+        "peak": 123893760,
+        "checkpoint": "6efe0fd40b03c6e2f34f8a74a8dd224ebf52f916ef889d1a275061d390c177af",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 12,
+            "lost": 3,
+            "per_s": 14.287211362031103
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 6,
+            "lost": 3,
+            "per_s": 7.1436056810155515
+          }
+        }
+      },
+      {
+        "spec": {
+          "arm": "expected",
+          "order": "fc895deb61820deaf5fe24657f3e397ed7733478e54afb0628b814be8d04affd",
+          "panels": {
+            "practice": "5fd334ae54df34d7c0cf809d3990ed0f776fd1c92f3e592dca41a9a3d5969b19",
+            "validation": "ff62c63e64f90dd110fa34e2e556fef1825a7b5ccd3f506816f924102dd72796"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "7d7463382b96108e2dfaf4deea523b1a70304284b28829544ebd74d89841b037",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.3590512980008498,
+        "probe_s": 0.43321606691461056,
+        "peak": 123566080,
+        "checkpoint": "1318cff629a5c51eb2d824d779ffcabea512429b32a107dd00fb2183f5eb1907",
+        "base": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 33,
+            "lost": 6,
+            "per_s": 41.652605498298286
+          }
+        },
+        "transfer": {
+          "groups": {
+            "kept": 0,
+            "lost": 0,
+            "per_s": 0.0
+          },
+          "both": {
+            "kept": 6,
+            "lost": 12,
+            "per_s": 7.573200999690598
+          }
+        }
+      }
+    ]
+  },
+  "effects": {
+    "base": {
+      "fixed-ste": {
+        "counts": [
+          -9,
+          0,
+          0
+        ],
+        "effect": -0.015625,
+        "graph_interval": [
+          -0.026041666666666668,
+          -0.006944444444444444
+        ]
+      },
+      "oracle-ste": {
+        "counts": [
+          -9,
+          0,
+          0
+        ],
+        "effect": -0.015625,
+        "graph_interval": [
+          -0.026041666666666668,
+          -0.006944444444444444
+        ]
+      },
+      "soft-ste": {
+        "counts": [
+          -6,
+          0,
+          0
+        ],
+        "effect": -0.010416666666666666,
+        "graph_interval": [
+          -0.022569444444444444,
+          0.0
+        ]
+      },
+      "exclusive-ste": {
+        "counts": [
+          -9,
+          0,
+          0
+        ],
+        "effect": -0.015625,
+        "graph_interval": [
+          -0.026041666666666668,
+          -0.006944444444444444
+        ]
+      },
+      "whole-ste": {
+        "counts": [
+          -9,
+          0,
+          0
+        ],
+        "effect": -0.015625,
+        "graph_interval": [
+          -0.026041666666666668,
+          -0.006944444444444444
+        ]
+      },
+      "warm-ste": {
+        "counts": [
+          -3,
+          0,
+          0
+        ],
+        "effect": -0.005208333333333333,
+        "graph_interval": [
+          -0.015625,
+          0.005208333333333333
+        ]
+      },
+      "expected-ste": {
+        "counts": [
+          -9,
+          0,
+          0
+        ],
+        "effect": -0.015625,
+        "graph_interval": [
+          -0.026041666666666668,
+          -0.006944444444444444
+        ]
+      }
+    },
+    "transfer": {
+      "fixed-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "oracle-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "soft-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "exclusive-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "whole-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "warm-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected-ste": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
