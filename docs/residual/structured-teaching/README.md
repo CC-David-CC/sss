@@ -1,5 +1,7 @@
 # Structured one-hop teaching at 30.45M parameters
 
+[Longer practice and the four-record selection controls](calibration/README.md)
+
 **Development smoke only.** Both models learned to copy from a single
 record. With 24 records, none of the four main cells passed even one
 complete validation group. Both architectures and both teaching settings
