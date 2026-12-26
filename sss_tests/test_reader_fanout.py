@@ -58,3 +58,28 @@ class Fanout(unittest.TestCase):
         self.assertEqual(interval([576]*12, [0]*12), dict(delta=N, low=N, high=N))
         with self.assertRaises(ValueError):
             interval([576]*11, [0]*12)
+
+
+class FanoutAudit(unittest.TestCase):
+    def test_grid(self):
+        import json
+        from sss.records import file_sha256
+        from tools.residual.reader_fanout import PARENT, audit, contrasts
+
+        path = PARENT.with_name("fanout.json")
+        self.assertEqual(file_sha256(path), "98405a177c26cde0e61de1c76c8971bf368bd5a18d5eb3a6f41a4edc362885a7")
+        result = json.loads(path.read_bytes())
+        rows = audit(result)
+        self.assertEqual(len(rows), 36)
+        self.assertEqual([v["overlap"]["overlap"]["strict"] for v in rows.values()
+                          if v["overlap"]["overlap"]["strict"]], [6864, 6720, 6792, 6648])
+        outcomes = contrasts(rows)
+        self.assertTrue(all(p["passed"] for p in outcomes.values()))
+        self.assertEqual(outcomes["repeat", "packet_route"]["effects"]["same"],
+                         dict(delta=-144, low=-360, high=0))
+        bad = deepcopy(result)
+        bad["rows"][0]["wires"]["independent"]["independent"]["edits"]["recode_y"][0]["wrong_change"] += 1
+        with self.assertRaises(ValueError):
+            audit(bad)
+        with self.assertRaises(ValueError):
+            audit(dict(result, rows=result["rows"][:-1]))
