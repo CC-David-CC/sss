@@ -70,7 +70,7 @@ selection problem. Mask and exchange negatives passed zero strict groups
 on both panels at both main readings. Software oracle and negative checks
 passed. We ran the admission checks for all four cells. None admitted
 all three seeds, so there are no routing, removal or independence scores
-from this branch. Separate investigations cover [external recoding](../INTERFACE.md)
+from this branch. Separate investigations cover [external recoding](INTERFACE.md)
 and [learning to express additional symbols](../PORTS.md).
 
 ## Reproduction
