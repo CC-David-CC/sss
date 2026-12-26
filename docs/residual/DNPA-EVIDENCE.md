@@ -44,3 +44,56 @@ renaming while preserving relation labels. Entity strings and individual facts
 can recur. This panel tests new tables within the trained range. It cannot
 by itself establish transfer to new lengths, isolated new facts, other
 tasks or raw-prompt reasoning.
+
+### Independent replay
+
+The training code is [revision 7318d6c](https://github.com/CC-David-CC/sss/commit/7318d6c160fe20d45bae4eb33b404efcbc7419c4) on this branch.
+Use the [read-only probe](../../sss_integration/dnpa_probe.py) on the 18
+state directories. Each directory must contain its training log as
+`curve.jsonl` and the snapshots as `states/step-*.pt`. Thus in the training
+command above, set `OUT` to `$RUN/states` and redirect stdout to
+`$RUN/curve.jsonl`. Run once per new directory. Keep the detailed probe
+files private. The [reducer](../../sss/suites/ascii_school/dnpa_report.py)
+requires the complete paired block. Only aggregate outputs belong in Git.
+
+```sh
+python -B -m unittest sss_integration.test_dnpa_probe sss_tests.test_dnpa_report
+python -Bu -m sss_integration.dnpa_probe --device cuda "$ROOT"/*-v1
+python -B -m sss.suites.ascii_school.dnpa_report "$REPORT" "$ROOT"/*-v1/probe.json
+```
+
+[Probe tests](../../sss_integration/test_dnpa_probe.py) cover direct single
+and shared derivatives, unseen fan-out, undefined cosines, causal edits,
+scale and noise. [Aggregation tests](../../sss_tests/test_dnpa_report.py)
+cover pairing, missing outcomes, dependence and retention. The probe checks
+every snapshot digest and replays validation counts. It also records the
+initial student and predictor identities checked across treatments.
+
+* **DPI-01 and DPI-05.** For each frozen student compute the derivative of
+  mean next-token loss with respect to one table. Average over consumers
+  when scoring a joint objective. Compare one query, both original queries,
+  and three queries including a changed key. Only two are used in training.
+  Check agreement with the sum of the separate derivatives scaled by the
+  consumer count for one and two queries. The training mean is one vector
+  over all practice steps, queries and rows, broadcast to every row. The
+  ratio is summed squared error divided by summed squared exact credit.
+  Zero has ratio one for nonzero targets. Cosines omit zero norms. The
+  shifted control rolls the read weights by one table.
+* **Stability and routing.** Score both original queries and form a group
+  from the first query plus all seven edits, including the second query.
+  Both-correct counts require exact generated answers. A flip alone gets no
+  credit. For relevant edits, sum teacher-forced log probabilities over all
+  five tokens. Subtract the edited answer score from the original answer
+  score on each input. Directional success requires positive before and
+  negative after. Align selected keys and retrieved IDs after renaming.
+  Read distance measures raw feature change. Forced prefix reads compare
+  partial retrieval against the ultimate answer on still-active queries.
+* **Retention.** Require failure at zero and success at both 96 and 192.
+  The early window uses 0, 48 and 96. Success between observations is
+  unknown. Compare C−A, D−B and their difference for the route-gated
+  ablation. Show paired seed counts and percentile intervals from 2,000
+  joint resamples of 192 graph families, conditional on the three seeds.
+  Five percentage points of retained groups is the exploratory practical
+  threshold. Instrumented time adds the recorded training-window wall time
+  and per-snapshot probe time. It omits process launch and panel construction.
+  Cold compilation and diagnostic costs preclude deployment speed claims.
