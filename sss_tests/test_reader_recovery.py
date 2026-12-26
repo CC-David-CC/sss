@@ -30,6 +30,16 @@ class Panels(unittest.TestCase):
 
 
 class Comparisons(unittest.TestCase):
+    def test_empty_interval_times_gradient_clear(self):
+        from tools.residual.reader_recovery import initial
+        row = dict(step=0, model="base", interval=None, train_s=.0002, elapsed=13.001, seconds=10.)
+        initial(row, "base", 3.)
+        initial(dict(row, train_s=0), "base", 3.)
+        for changed in (dict(model="other"), dict(step=1), dict(interval=[0., 0., 0.]),
+                        dict(train_s=-.001), dict(train_s=.002)):
+            with self.assertRaises(ValueError):
+                initial(row | changed, "base", 3.)
+
     def test_recovery_requires_same_damaged_families(self):
         from tools.residual.reader_recovery import recover
         up, down = [0, 1]*24, [1, 0]*24

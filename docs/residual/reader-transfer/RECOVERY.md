@@ -124,3 +124,11 @@ python -BS -m unittest sss_tests.test_reader_recovery sss_tests.test_reader_exch
 python -Bu -m sss_integration.reader_recovery "$ROOT" "$OUT/$reader-$arm.json" "$reader" "$arm" "$SHA256"
 python -BS -m tools.residual.reader_recovery "$OUT/recover-$reader.json" "$reader" --source "$OUT"
 ```
+
+The original runner times the empty step-zero loop and gradient
+clearing. The first audit expected a literal zero in that timer and
+rejected the sham receipt. Keep the original measured seconds.
+Check zero updates by the step, exact model identity, restored empty
+optimizer and absent interval losses. Bound the empty-loop time by
+elapsed time excluding setup and the initial probe. No outcomes,
+policy budgets or decision rules change.

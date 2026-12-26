@@ -100,6 +100,13 @@ def assess(result, totals, controls):
     return dict(eligible=eligible, recovery=recovery, substitution=substitution)
 
 
+def initial(row, model, setup_s):
+    # The empty interval still times zero_grad and the loop bookkeeping.
+    require(row["step"] == 0 and row["model"] == model and row["interval"] is None
+            and 0 <= row["train_s"] <= row["elapsed"]-setup_s-row["seconds"],
+            "Wrong initial state or interval")
+
+
 def check_run(run, ref, arm, practice, test):
     require(all(run[k] == ref[k] for k in ("seed", "cell", "mode", "endpoint", "model", "panel", "device",
                                           "torch", "batch")) and run["practice"] == practice
@@ -132,7 +139,7 @@ def check_run(run, ref, arm, practice, test):
     if arm in ("four", "six"):
         block = "4" if arm == "four" else "6"
         require(baseline == ref["layers"][block]["removed"], "Removal drift")
-    require(rows[0]["train_s"] == 0 and rows[0]["interval"] is None, "Practice before measurement")
+    initial(rows[0], ref["model"], run["setup_s"])
     for a, b in zip(rows, rows[1:]):
         require(a["train_s"] < b["train_s"] and b["elapsed"]-a["elapsed"] >= b["train_s"]-a["train_s"]
                 and len(b["interval"]) == 3 and all(isfinite(v) and v >= 0 for v in b["interval"]), "Bad update")
