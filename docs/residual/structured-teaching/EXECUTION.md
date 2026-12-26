@@ -62,3 +62,53 @@ Run the three checks from the repository root with PyTorch installed.
 ```sh
 CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m unittest sss_integration.test_structured_execution_inputs
 ```
+
+## Locked follow-up on numerical agreement
+
+The [crossed GPU results](corruption/CROSS.md) already differ by
+the second update in one matched cell. Separate two possible sources
+of differences within one software build. These are reproducibility
+diagnostics on practice and recurring development examples only.
+No new validation selection or comparison of training quality.
+
+* Starting from each of 7310 and 7311, use both orders for exactly
+  two full taught packet updates, FP32, 30,451,712 parameters, eight
+  examples each, the original AdamW and clipping. Run indexed,
+  packed, clean and a second indexed replay independently. Match
+  initial weights, training tensor values and dtypes. Compare whole
+  model and AdamW moment hashes at each step, losses and gradient
+  norm. Require the duplicate to agree exactly and require changing
+  the order to change the model digest as a sensitivity check.
+  Count discrepancies even if small. The test excludes the effect
+  of later examples, training duration and checkpoint reload.
+* Separately, take both existing 7311 taught packet endpoints
+  (repeat and new) at 12,288. Evaluate the same 48 development
+  families in view-major order with batch sizes 8, 32, 8. Count
+  per-stage changes in top row, auxiliary location and answer
+  symbol. Report maximum logit differences, true margins, final
+  generated symbol and stop changes, gained and lost whole groups,
+  relevant and nuisance edit scores. Require the repeat of eight
+  to match bitwise and check frozen hashes. Require the scan and
+  deterministic wrong controls, a working learned reader and the
+  earlier failed reader as separate anchors. A discrepancy in logits
+  alone is insufficient to attribute a behavioral difference.
+* Use deterministic CPU execution with two threads first. Keep each
+  execution stack separate. Run at most 20 minutes per invocation
+  and export aggregate results only. A match here cannot rule out
+  other hardware, software, kernel or longer trajectory effects.
+
+[Runner](../../../sss_integration/structured_execution.py) ·
+[Input disruption, symbol perturbation and replay tests](../../../sss_integration/test_structured_execution.py)
+
+Use the two original 7311 packet run directories and a fresh output
+directory. The packed training comparison uses only the first 768
+practice records. One epoch fixes the first two minibatches.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_structured_execution
+python -Bu -m sss_integration.structured_execution "$OUT/training.json" training
+for mode in repeat new; do
+  python -Bu -m sss_integration.structured_execution "$OUT/$mode.json" "$mode" --root "$ROOT/7311/packet_on-$mode-main"
+done
+```
