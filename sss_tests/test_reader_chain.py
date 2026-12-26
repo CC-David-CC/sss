@@ -48,3 +48,41 @@ class Reuse(unittest.TestCase):
         broken[0]["order"] = replace(item, rows=tuple(reversed(item.rows[:-1])))
         with self.assertRaises(ValueError):
             calls(broken)
+
+
+class FrozenChains(unittest.TestCase):
+    def test_first_three(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_chain import audit
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/chain1.jsonl"
+        self.assertEqual(file_sha256(path), "d293e661dc8d0a9c748db71532bd88799688870b324014e9d2e7f5e43be18672")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        audit(runs, 1)
+        self.assertEqual([[p["strict_path"] for p in run["rows"]] for run in runs],
+                         [[576]*5, [0]*5, [0]*5])
+        r = runs[0]["rows"][1]
+        self.assertEqual(r["controls"]["native"]["strict"], 7)
+        self.assertEqual(r["order"]["different"], dict(n=267, both=267, flips=267))
+        r["order"]["equal"]["flips"] = 1
+        with self.assertRaisesRegex(ValueError, "order outcomes"):
+            audit(runs, 1)
+
+    def test_second_three(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_chain import audit
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/chain2.jsonl"
+        self.assertEqual(file_sha256(path), "93a79f1a23832ff1ac6452ba99751065c77113692c2685bbe09f1c776f3e11f7")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        audit(runs, 2)
+        self.assertTrue(all(not r["strict_path"] for run in runs for r in run["rows"]))
+        self.assertEqual([r["rows"][1]["recovered"] for r in runs], [47, 42, 44])
+        self.assertEqual(runs[2]["rows"][2]["teacher_effect"], dict(delta=1, low=0, high=3))
+        runs[0]["model"] = runs[1]["model"]
+        with self.assertRaisesRegex(ValueError, "Wrong endpoint"):
+            audit(runs, 2)
