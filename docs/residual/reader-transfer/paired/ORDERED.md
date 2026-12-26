@@ -77,3 +77,71 @@ with schedule(2) and fold BA. Run the aggregate check with
 python -BS -m unittest sss_tests.test_reader_ordered sss_tests.test_reader_address_report sss_tests.test_reader_compose
 python -BS -m tools.residual.reader_ordered docs/residual/reader-transfer/paired/BA2.jsonl --fold BA --rounds 2
 ```
+
+## Through four rotations
+
+**All twelve readers still failed to fit the familiar programs.**
+The six [additional measurements](BA-rotation4.jsonl) bring the
+first BA comparison to 12 of 24 scheduled runs. The single-operation
+positive control succeeded for the packet reader on both 7613 and
+7614. In both seeds teaching the two locations together gave zero
+complete BA groups and zero correct second locations at the end.
+The remaining matched controls are needed for the complete comparison.
+
+| Seed | Objective | Model | Fit | Familiar | BA answer | First | Second | Joint |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+|7612|Trace|Packet|192|144|48|375|0|0|
+|7612|Trace|Sequence|192|144|48|28|30|1|
+|7613|Both|Packet|192|144|48|477|0|0|
+|7613|Both|Sequence|192|144|48|48|25|0|
+|7614|Shift|Packet|202|149|46|0|50|0|
+|7614|Shift|Sequence|192|144|48|48|0|0|
+
+The 7613 packet reader with both location targets briefly reached
+**576/576 first locations** on BA. It still got only 51 answers right.
+Native first location then fell by 99 while the first auxiliary
+location fell by 528. Its final answer was constant across 3,456
+views. In the same final reading, first location reached 2,287/2,304
+on familiar practice queries and 1,720/1,728 on familiar validation
+queries. Even there, the second location scored just 216 and 155.
+This is evidence of an unstable first read and poor acquisition of
+the next operation. It cannot establish a difficulty specific to
+unseen order.
+
+| Update | Native first | Native second | BA answers | Distinct outputs across views |
+|---:|---:|---:|---:|---:|
+|0|32|16|0|4|
+|96|46|0|49|3|
+|288|377|49|48|1|
+|576|504|21|48|1|
+|1,152|280|0|48|1|
+|1,728|576|0|51|3|
+|2,304|477|0|48|1|
+
+Five of the six additional endpoints produced a constant answer on
+BA. Each scored 96/1,152 nuisance pairs and zero relevant pairs
+with both answers correct. The shifted packet reader flipped on
+404/1,728 relevant pairs but got both correct only four times.
+It flipped on 227 nuisance pairs with 76 both correct. All six
+passed the software controls and produced every stop on the 576 BA
+originals. Every final strict and retained count was zero.
+
+| Seed | Model | Training | Elapsed | Save | Transport and verification |
+|---:|---|---:|---:|---:|---:|
+|7612|Packet|271.21|1,167.01|4.44|36|
+|7612|Sequence|207.30|1,112.34|2.91|34|
+|7613|Packet|274.84|1,169.79|3.01|34|
+|7613|Sequence|207.45|1,113.88|2.98|34|
+|7614|Packet|298.42|1,193.56|3.10|35|
+|7614|Sequence|214.22|1,121.64|3.06|34|
+
+All six additional checkpoint checksums matched after transfer.
+Costs are seconds using the same convention as above. Keep the
+original measurements separate and concatenate in schedule order
+for the cumulative audit. Use an empty output path.
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/BA2.jsonl" "$D/BA-rotation4.jsonl" > "$OUT/BA4.jsonl"
+python -BS -m tools.residual.reader_ordered "$OUT/BA4.jsonl" --fold BA --rounds 4
+```

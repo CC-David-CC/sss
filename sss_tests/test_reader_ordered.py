@@ -77,3 +77,25 @@ class OrderedAudit(unittest.TestCase):
         omitted = runs[2]["rows"][-1]["scores"]["validation"]["cells"]["omitted"]
         self.assertEqual(omitted["dependency"]["native"]["second_miss"], dict(n=568, exact=48))
         self.assertEqual(omitted["stages"][-1]["common"]["relevant"]["both"], 0)
+
+    def test_next_two_ba_rotations(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_ordered import audit, controls_pass
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired"
+        added = root/"BA-rotation4.jsonl"
+        self.assertEqual(file_sha256(added), "80ec91b9f111966504079674cd8c4e3362d903ab1d2533e57d5c0508285e659a")
+        runs = [json.loads(x) for p in (root/"BA2.jsonl", added) for x in p.read_bytes().splitlines()]
+        self.assertEqual(audit(runs, "BA", 4), {})
+        self.assertEqual(len(runs), 12)
+        for r in runs[6:]:
+            self.assertTrue(controls_pass(r))
+            self.assertEqual(sum(r["retention"]), 0)
+            for split in r["rows"][-1]["scores"].values():
+                self.assertTrue(all(c["stages"][-1]["strict"] == 0 for c in split["cells"].values()))
+        rows = [v["scores"]["validation"]["cells"]["omitted"] for v in runs[7]["rows"]]
+        self.assertEqual([r["stages"][1]["native"][0] for r in rows], [32, 46, 377, 504, 280, 576, 477])
+        self.assertEqual([r["stages"][2]["native"][1] for r in rows], [16, 0, 49, 21, 0, 0, 0])
+        self.assertEqual(rows[-1]["stages"][-1]["common"]["distinct"], 1)
