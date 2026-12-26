@@ -94,3 +94,30 @@ entire output vocabulary in the softmax denominator. An optional
 python -B -m unittest sss_integration.test_reader_depth sss_integration.test_reader_credit sss_integration.test_reader_address
 python -Bu -m sss_integration.reader_depth "$ROOT/$seed/$cell" --seed "$seed" --cell "$cell" --device cuda
 ```
+
+## Reduction
+
+[Reducer](../../../tools/residual/reader_depth.py) · [Matched fit and time checks](../../../sss_tests/test_reader_depth.py)
+
+Pass one parent directory containing all seed subdirectories.
+The audit rebuilds the fixed practice order, all independent random
+labels and their overlaps with the correct answers. It checks
+the smoothing mixture and binds per-table retained counts to each
+interval. It reports all available paired effects at 2,304 and 4,608
+by seed and across the same seed and table draws. Retain control
+failures in the data. A descriptive difference alone cannot qualify
+an arm as a lead.
+
+The time readings include setup and every completed assessment
+through the specified time. If fewer than two readings have finished,
+retention at that time is unavailable. At a practice crossing, excess
+is measured in correct answers above the nominal fraction of 1,536.
+The next-reading intersection counts complete validation groups.
+An absent crossing and a crossing with no subsequent reading remain
+distinct even if validation accuracy is zero.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_depth sss_tests.test_reader_credit sss_tests.test_reader_address_report sss_tests.test_reader_decoding
+python -BS -m tools.residual.reader_depth "$OUT/depth.jsonl" --source "$ROOT" --rounds 12
+python -BS -m tools.residual.reader_depth "$OUT/depth.jsonl" --rounds 12
+```

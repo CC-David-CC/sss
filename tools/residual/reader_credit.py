@@ -104,12 +104,13 @@ def check(run, cell, reference, overlaps):
     check_run(run, cell, reference, overlaps, SEED, METRICS)
 
 
-def check_run(run, cell, reference, overlaps, seed, expected_metrics):
+def check_run(run, cell, reference, overlaps, seed, expected_metrics, *, readings=STEPS):
     d, rows = run["design"], run["rows"]
     require(d["cell"] == cell and d["seed"] == seed and d["device"] == "cuda"
-            and d["parameters"] == 30451712 and d["tokens"] == 1843200 and d["metrics"] == expected_metrics
+            and d["parameters"] == 30451712 and d["tokens"] == 800*readings[-1]
+            and d["metrics"] == expected_metrics
             and d["initial"] == rows[0]["model"] and all(d[k] == v for k, v in reference.items())
-            and tuple(d["steps"]) == tuple(r["step"] for r in rows) == STEPS
+            and tuple(d["steps"]) == tuple(r["step"] for r in rows) == readings
             and d["restart"]["split"] == 1 and d["restart"]["step"] == 2
             and run["peak"] > 0 and min(run["setup_s"], run["save_s"]) > 0, "Design drift")
     for pin in (run["sha256"], d["restart"]["model"], *(r["model"] for r in rows)):
