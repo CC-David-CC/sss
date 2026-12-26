@@ -1,4 +1,6 @@
 from copy import deepcopy
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,7 +11,7 @@ from sss.suites.ascii_school.reader_compose import tables, training
 from .dnpa_probe import identity
 from .dnpa_regularization import full_match
 from .reader_compose import Composer, encode, update as ordinary
-from .reader_credit import SIGNALS, ordered, run, terms, update
+from .reader_credit import SIGNALS, ordered, run, stream_checkpoint, terms, update
 from .structured_delayed import optimizer
 
 
@@ -52,3 +54,20 @@ class Credit(unittest.TestCase):
             self.assertEqual(state["model"], result["design"]["restart"]["model"])
             self.assertEqual(state["cursor"], 2)
             self.assertTrue(all(int(v["step"]) == 2 for v in state["opt"]["state"].values()))
+            out = BytesIO()
+            other = Path(d)/"second"
+            receipt = run(other, "packet_route", "cpu", mini=True, stream=out)
+            self.assertFalse((other/"endpoint.pt").exists())
+            self.assertEqual(sha256(out.getvalue()).hexdigest(), receipt["sha256"])
+            out.seek(0)
+            replay = torch.load(out, weights_only=True)
+            for key in ("net", "opt", "cpu", "gpu", "cursor", "design", "model"):
+                self.assertTrue(full_match(state[key], replay[key]))
+
+    def test_short_stream(self):
+        class Broken(BytesIO):
+            def write(self, data):
+                return len(data)-1
+
+        with self.assertRaisesRegex(OSError, "Short"):
+            stream_checkpoint(dict(model=torch.zeros(2)), Broken())

@@ -112,3 +112,16 @@ python -BS -m tools.residual.reader_credit "$OUT/$block.jsonl" --block "$block"
 
 The separate [read exchange](EXCHANGE.md) asks whether a particular
 attention output can change the generated answer on these same models.
+
+## Streamed checkpoints
+
+The optional `--checkpoint-fd 7` sends the same verified snapshot to an
+already open binary sink instead of creating a local endpoint. Set up
+a dedicated descriptor with an empty destination. Verify the received
+size and SHA256 independently, compare with `run.json`, then reload
+the archived bytes as `endpoint.pt` for the same checks and reduction.
+A successful write alone is insufficient. The final measurement
+precedes serialization. In this mode save time includes preparing,
+reloading, checking and writing the in-memory buffer. Report subsequent
+transfer and verification separately. Compare training and evaluation
+times before saving across storage modes.

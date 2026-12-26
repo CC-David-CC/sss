@@ -1,7 +1,10 @@
 """Auxiliary answer depth versus native row credit. Same free reader in all cells."""
 
 import argparse
+from hashlib import sha256
+from io import BytesIO
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -10,6 +13,7 @@ from torch.nn import functional as F
 from sss.records import digest
 from sss.suites.ascii_school.reader_compose import schedule, tables, training
 from .dnpa_probe import identity
+from .dnpa_regularization import full_match
 from .reader_compose import Composer, encode, loss, take
 from .reader_compose_eval import evaluate, prepare
 from .reader_compose_run import restart
@@ -65,7 +69,22 @@ def update(net, opt, data, condition):
     return torch.stack((answer, hint, norm, equal, overlap[0], *extra.values())).detach()
 
 
-def run(folder, cell, device, mini=False):
+def stream_checkpoint(state, stream):
+    """Validate a complete restart before sending to an external archive sink."""
+    buffer = BytesIO()
+    torch.save(state, buffer)
+    buffer.seek(0)
+    if not full_match(state, torch.load(buffer, map_location="cpu", weights_only=True)):
+        raise ValueError("Checkpoint readback failed")
+    payload = buffer.getbuffer()
+    pin = sha256(payload).hexdigest()
+    if stream.write(payload) != len(payload):
+        raise OSError("Short checkpoint write")
+    stream.flush()
+    return pin
+
+
+def run(folder, cell, device, mini=False, stream=None):
     if cell not in CELLS:
         raise ValueError("Wrong credit cell")
     begin = clock(device)
@@ -117,7 +136,9 @@ def run(folder, cell, device, mini=False):
               round(row["elapsed"], 2), flush=True)
     record["peak"] = torch.cuda.max_memory_allocated() if device == "cuda" else None
     start = clock(device)
-    record["sha256"] = store(folder/"endpoint.pt", snapshot(net, opt, design, record, device))
+    state = snapshot(net, opt, design, record, device)
+    record["sha256"] = (store(folder/"endpoint.pt", state) if stream is None
+                        else stream_checkpoint(state, stream))
     record.update(save_s=clock(device)-start, elapsed=clock(device)-begin)
     with (folder/"run.json").open("x") as f:
         json.dump(record, f, allow_nan=False, separators=(",", ":"))
@@ -129,13 +150,20 @@ def main():
     p.add_argument("folder", type=Path)
     p.add_argument("--cell", choices=CELLS, required=True)
     p.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    p.add_argument("--checkpoint-fd", type=int)
     a = p.parse_args()
     torch.use_deterministic_algorithms(True)
     if a.device == "cuda":
         if torch.cuda.device_count() != 1:
             raise ValueError("One device required")
         torch.cuda.set_per_process_memory_fraction(.65)
-    run(**vars(a))
+    if a.checkpoint_fd is None:
+        run(a.folder, a.cell, a.device)
+    else:
+        if a.checkpoint_fd < 3:
+            p.error("Use a dedicated checkpoint descriptor")
+        with os.fdopen(a.checkpoint_fd, "wb") as stream:
+            run(a.folder, a.cell, a.device, stream=stream)
 
 
 if __name__ == "__main__":
