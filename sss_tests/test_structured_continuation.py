@@ -265,13 +265,25 @@ class Resume(unittest.TestCase):
             self.assertIsNone(run["milestones"]["first_transfer"])
 
     def test_archived_pair_540672(self):
+        self.check_postfit_report(
+            540672, "642ed6f45d89734c1ae91447190462c5faece4e9c071519a3e9b75071273f1a1",
+            100, (88, 90), (7, 0), (3, 4),
+        )
+
+    def test_archived_pair_589824(self):
+        self.check_postfit_report(
+            589824, "7e5a0d314782aa3805ae1c4b01a17871e3d7eee712fd3f7b0f3d76136ea53a1e",
+            108, (96, 98), (2, 0), (4, 4),
+        )
+
+    def check_postfit_report(self, end, digest, readings, high_fit, rescues, losses):
         from pathlib import Path
         from tools.residual.structured_continuation import chain
 
         root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
-        runs, pin = chain([root/f"pair{s}.json" for s in range(147456, 540673, 49152)])
-        self.assertEqual(pin, "642ed6f45d89734c1ae91447190462c5faece4e9c071519a3e9b75071273f1a1")
-        report = (root/"FIT5632.md").read_text().splitlines()
+        runs, pin = chain([root/f"pair{s}.json" for s in range(147456, end+1, 49152)])
+        self.assertEqual(pin, digest)
+        report = (root/f"FIT{end//96}.md").read_text().splitlines()
         for a, b in zip(*(r["rows"][-8:] for r in runs), strict=True):
             fields = [str(v) for r in (a, b) for v in (r["fit"], r["exact"], r["exact_change"]["retained"])]
             self.assertIn(f"|{a['step']:,}|"+"|".join(fields)+"|", report)
@@ -280,9 +292,9 @@ class Resume(unittest.TestCase):
                             ("alternative", "Alternative")):
             edits = [r["rows"][-1]["edits"][name] for r in runs]
             self.assertIn("|"+label+"|"+"|".join(f"{e['both']}/{e['flips']}" for e in edits)+"|", report)
-        for run, fit, locations, rescue, lost in zip(runs, (88, 90), (48, 0), (7, 0), (3, 4), strict=True):
+        for run, fit, locations, rescue, lost in zip(runs, high_fit, (48, 0), rescues, losses, strict=True):
             rows = run["rows"]
-            self.assertEqual(len(rows), 100)
+            self.assertEqual(len(rows), readings)
             self.assertFalse(any(row["groups"] for row in rows))
             self.assertEqual(sum(row["fit"] >= 730 for row in rows), fit)
             self.assertEqual([row["trace_groups"] for row in rows[-8:]], [locations]*8)
