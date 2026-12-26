@@ -1,0 +1,945 @@
+{
+  "results": {
+    "router": [
+      {
+        "spec": {
+          "arm": "router",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 1.0176124830031767,
+        "probes_s": 0.6075271291192621,
+        "peak": 109702656,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 337,
+          "kept_groups": 192,
+          "answers_per_s": 207.36679943446623,
+          "groups_per_s": 118.14369582023001
+        },
+        "long": {
+          "correct": 384,
+          "groups": 191,
+          "routes": 384,
+          "kept_answers": 344,
+          "kept_groups": 191,
+          "answers_per_s": 211.6741216779121,
+          "groups_per_s": 117.52836407116631
+        }
+      },
+      {
+        "spec": {
+          "arm": "router",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 0.9554083780385554,
+        "probes_s": 0.4841130003333092,
+        "peak": 110095872,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 356,
+          "kept_groups": 192,
+          "answers_per_s": 247.30442030853692,
+          "groups_per_s": 133.37766488550307
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 336,
+          "kept_groups": 192,
+          "answers_per_s": 233.41091354963035,
+          "groups_per_s": 133.37766488550307
+        }
+      },
+      {
+        "spec": {
+          "arm": "router",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 0.948480646009557,
+        "probes_s": 0.4832808441715315,
+        "peak": 110095872,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 352,
+          "kept_groups": 192,
+          "answers_per_s": 245.85100410507565,
+          "groups_per_s": 134.1005476936776
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 340,
+          "kept_groups": 192,
+          "answers_per_s": 237.4697198742208,
+          "groups_per_s": 134.1005476936776
+        }
+      }
+    ],
+    "decoder": [
+      {
+        "spec": {
+          "arm": "decoder",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 2686592
+        },
+        "wall_s": 1.1883599270367995,
+        "probes_s": 0.48185228486545384,
+        "peak": 142218752,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 337,
+          "kept_groups": 192,
+          "answers_per_s": 201.7707675698173,
+          "groups_per_s": 114.95545214660214
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 344,
+          "kept_groups": 192,
+          "answers_per_s": 205.96185176266218,
+          "groups_per_s": 114.95545214660214
+        }
+      },
+      {
+        "spec": {
+          "arm": "decoder",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 2686592
+        },
+        "wall_s": 1.0903028970351443,
+        "probes_s": 0.4838356989203021,
+        "peak": 142218752,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 356,
+          "kept_groups": 192,
+          "answers_per_s": 226.15543568698322,
+          "groups_per_s": 121.97147093230555
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 336,
+          "kept_groups": 192,
+          "answers_per_s": 213.4500741315347,
+          "groups_per_s": 121.97147093230555
+        }
+      },
+      {
+        "spec": {
+          "arm": "decoder",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 2686592
+        },
+        "wall_s": 1.094559938996099,
+        "probes_s": 0.4832270451588556,
+        "peak": 142218752,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 352,
+          "kept_groups": 192,
+          "answers_per_s": 223.09728977041053,
+          "groups_per_s": 121.68943078386027
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 340,
+          "kept_groups": 192,
+          "answers_per_s": 215.49170034641924,
+          "groups_per_s": 121.68943078386027
+        }
+      }
+    ],
+    "producer": [
+      {
+        "spec": {
+          "arm": "producer",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 399232
+        },
+        "wall_s": 1.1820487569784746,
+        "probes_s": 0.48216521204449236,
+        "peak": 114639360,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 337,
+          "kept_groups": 192,
+          "answers_per_s": 202.49799982020775,
+          "groups_per_s": 115.36978031299671
+        },
+        "long": {
+          "correct": 384,
+          "groups": 191,
+          "routes": 384,
+          "kept_answers": 344,
+          "kept_groups": 191,
+          "answers_per_s": 206.70418972745244,
+          "groups_per_s": 114.76889604053318
+        }
+      },
+      {
+        "spec": {
+          "arm": "producer",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 399232
+        },
+        "wall_s": 1.0891945170005783,
+        "probes_s": 0.4847973071737215,
+        "peak": 114639360,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 356,
+          "kept_groups": 192,
+          "answers_per_s": 226.1765242565691,
+          "groups_per_s": 121.98284454286873
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 336,
+          "kept_groups": 192,
+          "answers_per_s": 213.46997795002028,
+          "groups_per_s": 121.98284454286873
+        }
+      },
+      {
+        "spec": {
+          "arm": "producer",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 399232
+        },
+        "wall_s": 1.1374199570855126,
+        "probes_s": 0.48292873590253294,
+        "peak": 114639360,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 352,
+          "kept_groups": 192,
+          "answers_per_s": 217.23719192249007,
+          "groups_per_s": 118.49301377590368
+        },
+        "long": {
+          "correct": 384,
+          "groups": 191,
+          "routes": 384,
+          "kept_answers": 340,
+          "kept_groups": 191,
+          "answers_per_s": 209.8313785614961,
+          "groups_per_s": 117.87586266248752
+        }
+      }
+    ],
+    "joint": [
+      {
+        "spec": {
+          "arm": "joint",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.1955986509565264,
+        "probes_s": 0.49356237915344536,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 337,
+          "kept_groups": 192,
+          "answers_per_s": 199.50732582201462,
+          "groups_per_s": 113.66589483034662
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 344,
+          "kept_groups": 192,
+          "answers_per_s": 203.65139490437102,
+          "groups_per_s": 113.66589483034662
+        }
+      },
+      {
+        "spec": {
+          "arm": "joint",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.2061703000217676,
+        "probes_s": 0.4843305522808805,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 356,
+          "kept_groups": 192,
+          "answers_per_s": 210.58847708659172,
+          "groups_per_s": 113.57580786692587
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 336,
+          "kept_groups": 192,
+          "answers_per_s": 198.75766376712028,
+          "groups_per_s": 113.57580786692587
+        }
+      },
+      {
+        "spec": {
+          "arm": "joint",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.2752480999333784,
+        "probes_s": 0.48297711613122374,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 352,
+          "kept_groups": 192,
+          "answers_per_s": 200.2018835720455,
+          "groups_per_s": 109.2010274029339
+        },
+        "long": {
+          "correct": 384,
+          "groups": 192,
+          "routes": 384,
+          "kept_answers": 340,
+          "kept_groups": 192,
+          "answers_per_s": 193.37681935936212,
+          "groups_per_s": 109.2010274029339
+        }
+      }
+    ],
+    "router_ce0": [
+      {
+        "spec": {
+          "arm": "router_ce0",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 0.9380399169167504,
+        "probes_s": 0.48590967373456806,
+        "peak": 110095872,
+        "heldout": {
+          "correct": 57,
+          "groups": 0,
+          "routes": 22,
+          "kept_answers": 15,
+          "kept_groups": 0,
+          "answers_per_s": 10.534080769768654,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 42,
+          "groups": 0,
+          "routes": 0,
+          "kept_answers": 5,
+          "kept_groups": 0,
+          "answers_per_s": 3.511360256589551,
+          "groups_per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "router_ce0",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 0.938945550005883,
+        "probes_s": 0.4914720810484141,
+        "peak": 110095872,
+        "heldout": {
+          "correct": 64,
+          "groups": 0,
+          "routes": 44,
+          "kept_answers": 11,
+          "kept_groups": 0,
+          "answers_per_s": 7.690061812152295,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 42,
+          "groups": 0,
+          "routes": 2,
+          "kept_answers": 5,
+          "kept_groups": 0,
+          "answers_per_s": 3.4954826418874068,
+          "groups_per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "router_ce0",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 20672
+        },
+        "wall_s": 0.9364284310722724,
+        "probes_s": 0.4882122919661924,
+        "peak": 110095872,
+        "heldout": {
+          "correct": 57,
+          "groups": 1,
+          "routes": 40,
+          "kept_answers": 16,
+          "kept_groups": 0,
+          "answers_per_s": 11.23090175737452,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 34,
+          "groups": 0,
+          "routes": 1,
+          "kept_answers": 5,
+          "kept_groups": 0,
+          "answers_per_s": 3.5096567991795373,
+          "groups_per_s": 0.0
+        }
+      }
+    ],
+    "joint_ce0": [
+      {
+        "spec": {
+          "arm": "joint_ce0",
+          "device": "cuda",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "030252a3b6f992815fd356cee38a206a2a4c7c6e59efc511fef67fe36c7b03d0",
+          "seed": 6201,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.2116071550408378,
+        "probes_s": 0.48297591495793313,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 380,
+          "groups": 188,
+          "routes": 380,
+          "kept_answers": 332,
+          "kept_groups": 187,
+          "answers_per_s": 195.91839779223145,
+          "groups_per_s": 110.35162767213036
+        },
+        "long": {
+          "correct": 377,
+          "groups": 185,
+          "routes": 377,
+          "kept_answers": 334,
+          "kept_groups": 179,
+          "answers_per_s": 197.09862910423286,
+          "groups_per_s": 105.63070242412479
+        }
+      },
+      {
+        "spec": {
+          "arm": "joint_ce0",
+          "device": "cuda",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "8ccbbd55f29b77ca11189d1fcbb5999c56f076e14d508e5701662f1c97cf8c10",
+          "seed": 6202,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.203938512946479,
+        "probes_s": 0.4830653762910515,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 382,
+          "groups": 185,
+          "routes": 382,
+          "kept_answers": 352,
+          "kept_groups": 178,
+          "answers_per_s": 208.65393508908403,
+          "groups_per_s": 105.51250126663908
+        },
+        "long": {
+          "correct": 370,
+          "groups": 158,
+          "routes": 374,
+          "kept_answers": 314,
+          "kept_groups": 146,
+          "answers_per_s": 186.12879436923973,
+          "groups_per_s": 86.54396171308599
+        }
+      },
+      {
+        "spec": {
+          "arm": "joint_ce0",
+          "device": "cuda",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "parent": "d17deb4e8e2aafc69cea6e7d9fc82bb46fbde4839d00bbf8edffd5ec63d089d3",
+          "seed": 6203,
+          "torch": "2.14.0+cu132",
+          "trainable": 3065152
+        },
+        "wall_s": 1.185593395959586,
+        "probes_s": 0.4963186657987535,
+        "peak": 145844736,
+        "heldout": {
+          "correct": 384,
+          "groups": 191,
+          "routes": 384,
+          "kept_answers": 351,
+          "kept_groups": 185,
+          "answers_per_s": 208.6910534627181,
+          "groups_per_s": 109.99386008718758
+        },
+        "long": {
+          "correct": 384,
+          "groups": 191,
+          "routes": 384,
+          "kept_answers": 337,
+          "kept_groups": 183,
+          "answers_per_s": 200.3671937804444,
+          "groups_per_s": 108.8047372754342
+        }
+      }
+    ],
+    "token": [
+      {
+        "spec": {
+          "arm": "token",
+          "order": "ccb546e4726dc0c4464620693b7573b6be35862e25f718408987db2d76d9569f",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "params": 3192192,
+          "seed": 6201,
+          "smoke": false,
+          "torch": "2.14.0+cu132"
+        },
+        "wall_s": 23.49771798704751,
+        "probes_s": 14.424097310286015,
+        "peak": 722763776,
+        "heldout": {
+          "correct": 13,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 1,
+          "kept_groups": 0,
+          "answers_per_s": 0.026370045636246616,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 0,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 0,
+          "kept_groups": 0,
+          "answers_per_s": 0.0,
+          "groups_per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "token",
+          "order": "12d852db5d21dcf13558e104ba5d358bbaf860466cbbc8cef340942344b68fa7",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "params": 3192192,
+          "seed": 6202,
+          "smoke": false,
+          "torch": "2.14.0+cu132"
+        },
+        "wall_s": 8.63930052309297,
+        "probes_s": 14.494015663047321,
+        "peak": 722763776,
+        "heldout": {
+          "correct": 5,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 0,
+          "kept_groups": 0,
+          "answers_per_s": 0.0,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 0,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 0,
+          "kept_groups": 0,
+          "answers_per_s": 0.0,
+          "groups_per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "token",
+          "order": "5154a1646a54101d9658c166806fec8381400375361355007637e66bb42cb1a8",
+          "panels": {
+            "heldout": "43716990469ad7873251220fee95ac759a9dbb8aa80bf8e35f7c93c46a470660",
+            "long": "961c3fc3100c8ebbe1b5c5c64d114578ce6b2317f786702000a3318aeaf1bcc1",
+            "practice": "ec94475f6257a6a1159c30ca14b310c2b1551ef69da23400d69586a3aba244aa",
+            "validation": "e45aedcf9d1ff17844cb1901c781f83498088bfc70461f01c6abe6a090f43d2e"
+          },
+          "params": 3192192,
+          "seed": 6203,
+          "smoke": false,
+          "torch": "2.14.0+cu132"
+        },
+        "wall_s": 8.651820156956092,
+        "probes_s": 14.556528587010689,
+        "peak": 722763776,
+        "heldout": {
+          "correct": 11,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 0,
+          "kept_groups": 0,
+          "answers_per_s": 0.0,
+          "groups_per_s": 0.0
+        },
+        "long": {
+          "correct": 1,
+          "groups": 0,
+          "routes": null,
+          "kept_answers": 1,
+          "kept_groups": 0,
+          "answers_per_s": 0.0430879426637347,
+          "groups_per_s": 0.0
+        }
+      }
+    ]
+  },
+  "effects": {
+    "router-router_ce0": {
+      "heldout": {
+        "counts": [
+          192,
+          192,
+          192
+        ],
+        "effect": 1,
+        "graph_interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "long": {
+        "counts": [
+          191,
+          192,
+          192
+        ],
+        "effect": 0.9982638888888888,
+        "graph_interval": [
+          0.9947916666666665,
+          1.0
+        ]
+      }
+    },
+    "joint-joint_ce0": {
+      "heldout": {
+        "counts": [
+          5,
+          14,
+          7
+        ],
+        "effect": 0.04513888888888889,
+        "graph_interval": [
+          0.029513888888888885,
+          0.0625
+        ]
+      },
+      "long": {
+        "counts": [
+          13,
+          46,
+          9
+        ],
+        "effect": 0.11805555555555555,
+        "graph_interval": [
+          0.09375,
+          0.1423611111111111
+        ]
+      }
+    },
+    "joint-router": {
+      "heldout": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "effect": 0.001736111111111111,
+        "graph_interval": [
+          0.0,
+          0.005208333333333333
+        ]
+      }
+    },
+    "producer-router": {
+      "heldout": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "counts": [
+          0,
+          0,
+          -1
+        ],
+        "effect": -0.001736111111111111,
+        "graph_interval": [
+          -0.008680555555555554,
+          0.003472222222222222
+        ]
+      }
+    },
+    "decoder-router": {
+      "heldout": {
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "effect": 0,
+        "graph_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "effect": 0.001736111111111111,
+        "graph_interval": [
+          0.0,
+          0.005208333333333333
+        ]
+      }
+    }
+  }
+}

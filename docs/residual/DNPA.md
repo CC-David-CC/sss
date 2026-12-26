@@ -38,6 +38,7 @@ python -B -m unittest sss_integration.test_dnpa_credit sss_tests.test_dnpa_looku
 ## Synchronous packet pilot
 
 [Evidence index and reproduction commands](DNPA-EVIDENCE.md)
+[Route learning and depth transfer](dnpa-v3/README.md)
 
 The packet student predicts five ASCII School tokens, including the end of
 turn, from structured inputs. It has 3,065,152 parameters plus 82,560 in

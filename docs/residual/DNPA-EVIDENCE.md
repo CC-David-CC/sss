@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V3 route learning, copying and raw tokens](dnpa-v3/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_routes.py) · [Tests](../../sss_integration/test_dnpa_routes.py) · [Public audit](../../tools/residual/audit_dnpa_v3.py)
+
 [V2 fixed-route regularization and optimizer drift](dnpa-v2/README.md) · [Protocol and generators](dnpa-v2/PROTOCOL.md) · [Public replay](../../tools/residual/audit_dnpa_v2.py)
 
 [Three-seed results and causal diagnostics](dnpa-v1/README.md) · [Aggregate curves](dnpa-v1/curves.jsonl)
