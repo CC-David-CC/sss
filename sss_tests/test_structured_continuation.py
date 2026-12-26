@@ -263,3 +263,29 @@ class Resume(unittest.TestCase):
             self.assertEqual(rows[-1]["fit"], 768)
             self.assertEqual(rows[-1]["edits"]["order"]["flips"], order_flips)
             self.assertIsNone(run["milestones"]["first_transfer"])
+
+    def test_archived_pair_540672(self):
+        from pathlib import Path
+        from tools.residual.structured_continuation import chain
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        runs, pin = chain([root/f"pair{s}.json" for s in range(147456, 540673, 49152)])
+        self.assertEqual(pin, "642ed6f45d89734c1ae91447190462c5faece4e9c071519a3e9b75071273f1a1")
+        report = (root/"FIT5632.md").read_text().splitlines()
+        for a, b in zip(*(r["rows"][-8:] for r in runs), strict=True):
+            fields = [str(v) for r in (a, b) for v in (r["fit"], r["exact"], r["exact_change"]["retained"])]
+            self.assertIn(f"|{a['step']:,}|"+"|".join(fields)+"|", report)
+        for name, label in (("key", "Key"), ("relation", "Relation"), ("needed", "Needed fact"),
+                            ("order", "Order"), ("ids", "IDs"), ("irrelevant", "Irrelevant fact"),
+                            ("alternative", "Alternative")):
+            edits = [r["rows"][-1]["edits"][name] for r in runs]
+            self.assertIn("|"+label+"|"+"|".join(f"{e['both']}/{e['flips']}" for e in edits)+"|", report)
+        for run, fit, locations, rescue, lost in zip(runs, (88, 90), (48, 0), (7, 0), (3, 4), strict=True):
+            rows = run["rows"]
+            self.assertEqual(len(rows), 100)
+            self.assertFalse(any(row["groups"] for row in rows))
+            self.assertEqual(sum(row["fit"] >= 730 for row in rows), fit)
+            self.assertEqual([row["trace_groups"] for row in rows[-8:]], [locations]*8)
+            patch = rows[-1]["patches"]["support"]
+            self.assertEqual((patch["rescued"], patch["lost"]), (rescue, lost))
+            self.assertIsNone(run["milestones"]["first_transfer"])
