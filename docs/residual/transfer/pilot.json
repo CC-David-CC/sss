@@ -1,0 +1,2185 @@
+{
+  "color": {
+    "zero": {
+      "count": 22,
+      "correct_red": 6,
+      "correct_blue": 0,
+      "both": 0,
+      "right_owner": 22
+    },
+    "continue": {
+      "count": 22,
+      "correct_red": 18,
+      "correct_blue": 1,
+      "both": 1,
+      "right_owner": 22
+    }
+  },
+  "numbers": {
+    "zero": {
+      "checkpoint": "6e2c5f792a6fde785704c09fdffc53719c14210b54d36196442d495d19d61c40",
+      "source": "1851c8f00b407601f61b7556aef1f9dd89708c5b8a213465c30fa643b919d852",
+      "rows": [
+        {
+          "step": 0,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 8.49372673034668,
+            "dialogue": 8.319415092468262
+          },
+          "practice": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 1,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 8,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 16,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 6,
+              "story": 5
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 32,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 8,
+              "math": 1,
+              "count": 7,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 2
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 8,
+              "math": 1,
+              "count": 7,
+              "story": 1
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 2
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 6.118194580078125,
+            "dialogue": 5.493035316467285
+          },
+          "practice": [
+            8,
+            8,
+            4,
+            0,
+            7,
+            2
+          ]
+        },
+        {
+          "step": 64,
+          "clean": {
+            "scores": {
+              "addition": 4,
+              "words": 6,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 96,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 128,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 10,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 5.267738342285156,
+            "dialogue": 4.174195766448975
+          },
+          "practice": [
+            6,
+            4,
+            8,
+            0,
+            6,
+            3
+          ]
+        },
+        {
+          "step": 192,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 2,
+              "subtraction": 6,
+              "math": 1,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 256,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 4
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 384,
+          "clean": {
+            "scores": {
+              "addition": 4,
+              "words": 2,
+              "subtraction": 4,
+              "math": 2,
+              "count": 7,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 4,
+              "words": 4,
+              "subtraction": 8,
+              "math": 0,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 1,
+              "words": 1,
+              "subtraction": 2
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 4.667054176330566,
+            "dialogue": 3.409550428390503
+          },
+          "practice": [
+            4,
+            6,
+            8,
+            0,
+            7,
+            6
+          ]
+        }
+      ]
+    },
+    "shared": {
+      "model": "packet",
+      "parameters": 30482944,
+      "seed": 7310,
+      "budget": "pilot",
+      "limits": [
+        4096,
+        1024
+      ],
+      "lexicon": "f918e1b72740c51003a6649c562df3a8c4ee75e310fb02a04f0031be0cf59a8e",
+      "version": "2.9.1+cu130",
+      "mode": "mixed",
+      "device": "cpu",
+      "total": 384,
+      "practice": "3699f8115d46352745697cc7bab33f82262cba96799d882c29d6f328b602440a",
+      "dev": "f044dfdb82fe1e01597368aa9cadaf1bf24b3a21afb1636896f2af771f889744",
+      "order": "ba0546d6ad2498a0ece3a77175b95e1629cfea45afdbded91bfaf564a871bf77",
+      "corpora": [
+        "ec3ba38bd8678e525f33d3e7067c05d2e5cfc944ff1f0898e693e1c6ab27b4da",
+        "f347fb29e93325fe79b3db92d6fc26c5ab6c06b4258d76e9775e5153a001f515"
+      ],
+      "windows": [
+        "529ce3adb6185b1b4c26b02f331af5dea4ed921482ffd159ee2e88e0a3582a8f",
+        "ce50ca3485e54f2679325c0c743d2c6e66ef6880935fa0181120f534b0b683f9"
+      ],
+      "steps": [
+        0,
+        1,
+        8,
+        16,
+        32,
+        64,
+        96,
+        128,
+        192,
+        256,
+        384,
+        512,
+        768,
+        1024,
+        1536,
+        2048,
+        3072,
+        4096,
+        6144,
+        8192,
+        9216,
+        12288
+      ],
+      "controls": {
+        "addition": 8,
+        "words": 8,
+        "subtraction": 12,
+        "math": 3,
+        "count": 7,
+        "story": 5
+      }
+    },
+    "continue": {
+      "checkpoint": "1bf7a8bd03decb61f3cde582f6aef1f9bfcca29c3e764f3abf6140514a741284",
+      "source": "4078003874ded24aba7d4fb5103c053cee4a941963b6e8c18190af0b34ab0d8c",
+      "rows": [
+        {
+          "step": 0,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 3.1896421909332275,
+            "dialogue": 2.10146427154541
+          },
+          "practice": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "step": 1,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 8,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 0,
+              "story": 0
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 16,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 0,
+              "count": 5,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 32,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 8,
+              "math": 0,
+              "count": 8,
+              "story": 1
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 2
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 2.7645840644836426,
+            "dialogue": 2.209434986114502
+          },
+          "practice": [
+            8,
+            8,
+            4,
+            0,
+            10,
+            1
+          ]
+        },
+        {
+          "step": 64,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1,
+              "math": 0,
+              "count": 7,
+              "story": 1
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 96,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 5,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 128,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 2,
+              "math": 1,
+              "count": 7,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0,
+              "math": 1,
+              "count": 0,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 0
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 2.7112674713134766,
+            "dialogue": 2.2464041709899902
+          },
+          "practice": [
+            0,
+            0,
+            8,
+            1,
+            7,
+            3
+          ]
+        },
+        {
+          "step": 192,
+          "clean": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 12,
+              "math": 2,
+              "count": 7,
+              "story": 3
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 2
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 256,
+          "clean": {
+            "scores": {
+              "addition": 2,
+              "words": 0,
+              "subtraction": 5,
+              "math": 0,
+              "count": 10,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          }
+        },
+        {
+          "step": 384,
+          "clean": {
+            "scores": {
+              "addition": 2,
+              "words": 1,
+              "subtraction": 4,
+              "math": 2,
+              "count": 7,
+              "story": 4
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "blind": {
+            "scores": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 4,
+              "math": 0,
+              "count": 7,
+              "story": 2
+            },
+            "pairs": {
+              "addition": 0,
+              "words": 0,
+              "subtraction": 1
+            },
+            "digits": false,
+            "words": false
+          },
+          "language_nll": {
+            "stories": 2.6514313220977783,
+            "dialogue": 2.2558722496032715
+          },
+          "practice": [
+            4,
+            14,
+            8,
+            1,
+            7,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "routed": {
+    "zero": {
+      "checkpoint": "79b3e23a8e0e47f09c332a32cf3e77f9c2466c1045ae9703546575facd2c21ee",
+      "source": "1851c8f00b407601f61b7556aef1f9dd89708c5b8a213465c30fa643b919d852",
+      "rows": [
+        {
+          "step": 0,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              4,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 1,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 8,
+          "count": {
+            "location": [
+              10,
+              0
+            ],
+            "learned": [
+              4,
+              0
+            ],
+            "oracle": [
+              4,
+              0
+            ],
+            "wrong": [
+              4,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              5,
+              0
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 16,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              3,
+              0
+            ],
+            "oracle": [
+              3,
+              0
+            ],
+            "wrong": [
+              3,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "step": 32,
+          "count": {
+            "location": [
+              4,
+              0
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              6,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              3,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 64,
+          "count": {
+            "location": [
+              5,
+              0
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              2,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              1,
+              0
+            ],
+            "oracle": [
+              1,
+              0
+            ],
+            "wrong": [
+              1,
+              0
+            ],
+            "blind": [
+              1,
+              0
+            ],
+            "shuffled": [
+              1,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 96,
+          "count": {
+            "location": [
+              7,
+              0
+            ],
+            "learned": [
+              4,
+              0
+            ],
+            "oracle": [
+              4,
+              0
+            ],
+            "wrong": [
+              4,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 192,
+          "count": {
+            "location": [
+              14,
+              4
+            ],
+            "learned": [
+              4,
+              0
+            ],
+            "oracle": [
+              4,
+              0
+            ],
+            "wrong": [
+              4,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              4,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              12,
+              3
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "count": {
+            "location": [
+              11,
+              2
+            ],
+            "learned": [
+              4,
+              0
+            ],
+            "oracle": [
+              4,
+              0
+            ],
+            "wrong": [
+              4,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              3,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              12,
+              1
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "step": 384,
+          "count": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              6,
+              0
+            ],
+            "oracle": [
+              6,
+              0
+            ],
+            "wrong": [
+              4,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              6,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              4,
+              0
+            ],
+            "oracle": [
+              4,
+              0
+            ],
+            "wrong": [
+              3,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "model": "packet",
+      "parameters": 30482944,
+      "seed": 7310,
+      "budget": "pilot",
+      "limits": [
+        4096,
+        1024
+      ],
+      "lexicon": "f918e1b72740c51003a6649c562df3a8c4ee75e310fb02a04f0031be0cf59a8e",
+      "version": "2.9.1+cu130",
+      "total": 30483456,
+      "condition": "taught",
+      "steps": 384,
+      "device": "cpu",
+      "practice": "0100675845effcec04369b55faca80c114f8292a73fb8cfbfc4b199547a9e598",
+      "validation": "3bd3fba66be5ea7e85a1f86f28557f11714f29e12a859dae7e089590832543f7",
+      "order": "b58079a754cd93d0d1b4ebad4fcbc96bc4d237b3cd0628e70e999eac151ccc27",
+      "text": [
+        "529ce3adb6185b1b4c26b02f331af5dea4ed921482ffd159ee2e88e0a3582a8f",
+        "ce50ca3485e54f2679325c0c743d2c6e66ef6880935fa0181120f534b0b683f9"
+      ]
+    },
+    "continue": {
+      "checkpoint": "345c5589c4e7993df2b5769be637e7b473056695e1801f0eccecc70298e113fa",
+      "source": "4078003874ded24aba7d4fb5103c053cee4a941963b6e8c18190af0b34ab0d8c",
+      "rows": [
+        {
+          "step": 0,
+          "count": {
+            "location": [
+              5,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 1,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              8,
+              0
+            ],
+            "learned": [
+              0,
+              0
+            ],
+            "oracle": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 8,
+          "count": {
+            "location": [
+              5,
+              0
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              2,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              1,
+              0
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "step": 16,
+          "count": {
+            "location": [
+              6,
+              0
+            ],
+            "learned": [
+              3,
+              0
+            ],
+            "oracle": [
+              3,
+              0
+            ],
+            "wrong": [
+              3,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              10,
+              0
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              5,
+              0
+            ],
+            "shuffled": [
+              5,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 32,
+          "count": {
+            "location": [
+              15,
+              8
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              2,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              16,
+              6
+            ],
+            "learned": [
+              3,
+              0
+            ],
+            "oracle": [
+              3,
+              0
+            ],
+            "wrong": [
+              3,
+              0
+            ],
+            "blind": [
+              3,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "step": 64,
+          "count": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              2,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              1,
+              0
+            ],
+            "oracle": [
+              1,
+              0
+            ],
+            "wrong": [
+              1,
+              0
+            ],
+            "blind": [
+              1,
+              0
+            ],
+            "shuffled": [
+              1,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 96,
+          "count": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              7,
+              0
+            ],
+            "oracle": [
+              7,
+              0
+            ],
+            "wrong": [
+              1,
+              0
+            ],
+            "blind": [
+              3,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              7,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              1,
+              0
+            ],
+            "oracle": [
+              1,
+              0
+            ],
+            "wrong": [
+              1,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              1,
+              0
+            ],
+            "joint": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "count": {
+            "location": [
+              24,
+              23
+            ],
+            "learned": [
+              8,
+              0
+            ],
+            "oracle": [
+              8,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              3,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              8,
+              0
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "step": 192,
+          "count": {
+            "location": [
+              24,
+              22
+            ],
+            "learned": [
+              19,
+              12
+            ],
+            "oracle": [
+              19,
+              13
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              4,
+              0
+            ],
+            "shuffled": [
+              2,
+              0
+            ],
+            "joint": [
+              19,
+              12
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              1,
+              0
+            ],
+            "shuffled": [
+              4,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "count": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              21,
+              20
+            ],
+            "oracle": [
+              21,
+              20
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              21,
+              20
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              5,
+              0
+            ],
+            "oracle": [
+              5,
+              0
+            ],
+            "wrong": [
+              5,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "step": 384,
+          "count": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              19,
+              9
+            ],
+            "oracle": [
+              19,
+              9
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              3,
+              0
+            ],
+            "joint": [
+              19,
+              9
+            ]
+          },
+          "story": {
+            "location": [
+              24,
+              24
+            ],
+            "learned": [
+              2,
+              0
+            ],
+            "oracle": [
+              2,
+              0
+            ],
+            "wrong": [
+              2,
+              0
+            ],
+            "blind": [
+              0,
+              0
+            ],
+            "shuffled": [
+              0,
+              0
+            ],
+            "joint": [
+              2,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

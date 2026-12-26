@@ -23,3 +23,5 @@ python -Bu -m sss_integration.evidence_numbers "$CORPUS" "$PARENT/dialogue-1024.
 ```
 
 For the CPU pilot add `--pilot` and use `--device cpu`. Run `--condition free`, `withdraw`, `blind` and `shuffled` in independent output directories. The default condition is `taught`.
+
+[Paired results at 384 updates and the change of color](PILOT.md)
