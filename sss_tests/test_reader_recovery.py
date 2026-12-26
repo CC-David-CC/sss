@@ -27,3 +27,28 @@ class Panels(unittest.TestCase):
             seen.update(keys)
             for k, x in group.items():
                 self.assertEqual(x.value != group["original"].value, k in RELEVANT)
+
+
+class Comparisons(unittest.TestCase):
+    def test_recovery_requires_same_damaged_families(self):
+        from tools.residual.reader_recovery import recover
+        up, down = [0, 1]*24, [1, 0]*24
+        self.assertEqual(recover([1]*48, down, up, up), 24)
+        self.assertEqual(recover([1]*48, down, up, down), 0)
+        self.assertEqual(recover(down, down, up, up), 0)
+        with self.assertRaises(ValueError):
+            recover(up, [], down, down)
+
+    def test_comparison_rejects_impossible_recovery(self):
+        from tools.residual.reader_recovery import ARMS, TIMES, assess, contrast, key, transitions
+        flags = {(a, t): [int(a in ("sham", "substitute") or a == "four" and t != "0")]*48
+                 for a in ARMS for t in TIMES}
+        totals = {k: sum(v) for k, v in flags.items()}
+        result = dict(comparisons={key(a, i, b, j): contrast(flags[a, i], flags[b, j])
+                                   for a, i, b, j in transitions()},
+                      recovered={a: 48 if a == "four" else 0 for a in ARMS})
+        self.assertEqual(assess(result, totals, True), dict(eligible=True, recovery=["four"], substitution=["0"]))
+        self.assertFalse(assess(result, totals, False)["recovery"])
+        result["recovered"]["six"] = 1
+        with self.assertRaises(ValueError):
+            assess(result, totals, True)

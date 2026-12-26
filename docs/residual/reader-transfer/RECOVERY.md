@@ -94,3 +94,33 @@ Use deterministic CPU PyTorch 2.7.1+cu118, two threads, at most 45
 minutes and 4 MB aggregate per policy and reader. Separate evaluation,
 training and replay time. If a diagnostic fails preserve the failure
 and continue the independent cells.
+
+## Reproduction
+
+Use `990d450` for [data](../../../sss/suites/ascii_school/reader_recovery.py)
+and `24fc825` for [interventions and training](../../../sss_integration/reader_recovery.py).
+Use the same CPU environment and hashes as [exchange](EXCHANGE.md).
+The practice order digest is
+`178e75af83d567eeb2f63dd13890c795d8a5c985cfccd695388e3ee49b74e9cf`
+and the fresh panel digest is
+`50a4bad3b73b1cdece46eb404901132bc245f513e85f3dc0182e0ea8fd99105e`.
+Each arm starts in a separate process. The diagnostic hint loss
+is logged with coefficient zero. There is no gradient from hints.
+Use the four names in READERS and the six names in ARMS. Keep the
+individual probe outputs private. The [reducer](../../../tools/residual/reader_recovery.py)
+requires all six policies for a reader, removes individual outcomes
+and verifies against the earlier assessments. A contrast named
+left minus right counts gains from right to left. Elapsed through a
+reading includes cloning and restart. Selection of inputs, original
+archive checks and the final restored-wiring probe are extra.
+
+[Tests of masks, substitutions, gradients and restart](../../../sss_integration/test_reader_recovery.py) ·
+[Panel and paired scoring tests](../../../sss_tests/test_reader_recovery.py)
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_recovery sss_integration.test_reader_exchange
+python -BS -m unittest sss_tests.test_reader_recovery sss_tests.test_reader_exchange
+python -Bu -m sss_integration.reader_recovery "$ROOT" "$OUT/$reader-$arm.json" "$reader" "$arm" "$SHA256"
+python -BS -m tools.residual.reader_recovery "$OUT/recover-$reader.json" "$reader" --source "$OUT"
+```
