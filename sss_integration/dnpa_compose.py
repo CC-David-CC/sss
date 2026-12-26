@@ -19,7 +19,7 @@ def encode(rows, transfer, device, edit="original"):
     query, truth, target = [], [], []
     flip = int(edit in ("tag", "joint"))
     for i, row in enumerate(rows):
-        a, b = requests(i, transfer)
+        a, b = row["queries"][transfer] if "queries" in row else requests(i, transfer)
         if edit == "request":
             a ^= 1
         if edit == "joint":
@@ -61,11 +61,14 @@ class Run:
         self.policy = nn.Sequential(nn.Linear(7, 64), nn.GELU(), nn.Linear(64, 6)).to(device)
         self.opt = torch.optim.AdamW(self.policy.parameters(), lr=.01, weight_decay=.01)
 
-    def routes(self, data):
+    def predict(self, inputs, *, practice):
+        return self.policy(inputs).view(-1, 2, 3)
+
+    def routes(self, data, *, practice=False):
         pair, index = address(self.net, data)
         tag = data["tags"].gather(1, index[:, None])
         x = torch.cat((data["query"].flatten(1), tag), -1).float()
-        logits = self.policy(2*x-1).view(-1, 2, 3)
+        logits = self.predict(2*x-1, practice=practice)
         if self.arm == "whole":
             logits = logits.mean(-1, keepdim=True).expand_as(logits)
         if self.arm == "exclusive":
@@ -84,7 +87,7 @@ class Run:
     def update(self, data):
         net = self.net
         self.opt.zero_grad(set_to_none=True)
-        pair, logits, soft, hard = self.routes(data)
+        pair, logits, soft, hard = self.routes(data, practice=True)
         target = data["answer"]
         exact = expectation(net, pair, soft, target)
         ste = hard + (soft-soft.detach())

@@ -35,10 +35,10 @@ def trajectory(run, order, practice, valid, held=None):
     return rows, events, probes
 
 
-def restart(args, net, order, practice, ids):
+def restart(args, net, order, practice, ids, factory):
     spec = dict(arm="ste", seed=6199, panels=ids, order=digest(order), parent=ROUTERS[6201])
     def new():
-        return Run(net, 6199, "ste", args.device)
+        return factory(net, 6199, "ste", args.device)
     direct = new()
     advance(direct, order, practice, 16)
     split = new()
@@ -54,25 +54,25 @@ def restart(args, net, order, practice, ids):
     return dict(step=16, split=8, model=identity(resumed.policy))
 
 
-def pilot(args, ids, practice, valid):
+def pilot(args, ids, practice, valid, factory, benchmark, choose):
     args.root.mkdir()
     order = schedule(6199)
     net = frozen(args.v2, args.v3, 6201, args.device)
-    split = restart(args, net, order, practice, ids)
+    split = restart(args, net, order, practice, ids, factory)
     print("restart", split)
     curves = {}
-    for arm in ("expected", "fixed"):
-        run = Run(net, 6199, arm, args.device)
+    for arm in (benchmark, "fixed"):
+        run = factory(net, 6199, arm, args.device)
         rows, _, _ = trajectory(run, order, practice, valid)
         curves[arm] = rows
         print(arm, [r["groups"] for r in rows])
-    middle, passed = select(curves)
+    middle, passed = choose(curves)
     write(args.root / "pilot.json", dict(panels=ids, restart=split, curves=curves, middle=middle,
                                         passed=passed, order=digest(order), parent=ROUTERS[6201]))
     print(middle, passed)
 
 
-def main():
+def main(*, factory=Run, generate_panels=generate, choose=select, arms=ARMS, benchmark="expected"):
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=("pilot", "train", "probe"))
     for name in ("v2", "v3", "root"):
@@ -90,7 +90,7 @@ def main():
         torch.cuda.set_per_process_memory_fraction(.04)
     probe = args.mode == "probe"
     splits = ("practice", "validation") + (("heldout",) if probe else ())
-    data, ids = generate(splits)
+    data, ids = generate_panels(splits)
     print(ids)
     practice = encode(data["practice"]["original"], False, args.device)
 
@@ -103,11 +103,11 @@ def main():
 
     valid = panel("validation")
     if args.mode == "pilot":
-        return pilot(args, ids, practice, valid)
+        return pilot(args, ids, practice, valid, factory, benchmark, choose)
     calibration = json.loads((args.root / "pilot.json").read_text())
     if probe:
         held_id = ids.pop("heldout")
-    if (ids != calibration["panels"] or select(calibration["curves"]) !=
+    if (ids != calibration["panels"] or choose(calibration["curves"]) !=
             (calibration["middle"], calibration["passed"])):
         raise ValueError("Invalid pilot")
     held = dict(base=panel("heldout"), transfer=panel("heldout", True)) if probe else None
@@ -116,17 +116,17 @@ def main():
             continue
         net = frozen(args.v2, args.v3, seed, args.device)
         order = schedule(seed)
-        for arm in ARMS[3*i:] + ARMS[:3*i]:
+        for arm in arms[3*i:] + arms[:3*i]:
             path = args.root / f"{seed}-{arm}"
             spec = dict(parent=ROUTERS[seed], seed=seed, arm=arm, order=digest(order),
                         panels=ids, pilot=digest(calibration), torch=str(torch.__version__))
             if not probe:
                 path.mkdir()
-                warm = Run(net, seed, arm, args.device)
+                warm = factory(net, seed, arm, args.device)
                 advance(warm, order, practice, 2)
                 evaluate(warm, valid)
                 del warm
-            run = Run(net, seed, arm, args.device)
+            run = factory(net, seed, arm, args.device)
             if args.device == "cuda":
                 torch.cuda.reset_peak_memory_stats()
             start = clock(args.device)

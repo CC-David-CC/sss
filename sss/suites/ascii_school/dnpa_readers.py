@@ -5,7 +5,8 @@ from .dnpa_pairs import table
 from .dnpa_routes import routing_panels
 
 
-def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=False, compose=False):
+def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=False, compose=False, interference=False):
+    compose = compose or interference
     seen = set()
     # Include the prior studies even when an edited graph is the only collision.
     from .dnpa_generalization import independent_panels
@@ -22,6 +23,9 @@ def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=F
             fresh(seen, 72000)
             if compose:
                 fresh(seen, 84000)
+                if interference:
+                    fresh(seen, 96000)
+                    return fresh(seen, 108000)
                 return fresh(seen, 96000)
             return fresh(seen, 84000)
         return fresh(seen, 72000) if forecast else bound

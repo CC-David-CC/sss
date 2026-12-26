@@ -38,9 +38,9 @@ def resolve(pair, query, tag):
     return tuple(p[x ^ tag] for p, x in zip(pair, bits(query), strict=True))
 
 
-def generate(splits):
+def generate(splits, *, assignment=None):
     data = {}
-    for split, tables in reader_panels(compose=True).items():
+    for split, tables in reader_panels(compose=True, interference=assignment is not None).items():
         if split not in splits:
             continue
         variants = {}
@@ -50,7 +50,10 @@ def generate(splits):
             digits = payloads(rng, nodes)
             tags = dict(zip(nodes, rng.sample([0, 1]*(len(nodes)//2), len(nodes))))
             dest = table.answer(table.paths[0])
-            desired = (i//3) % 2
+            if assignment is None:
+                desired = (i//3) % 2
+            else:
+                desired, queries = assignment(split, i)
             if tags[dest] != desired:
                 other = rng.choice([n for n in nodes if tags[n] == desired])
                 tags[dest], tags[other] = tags[other], tags[dest]
@@ -68,8 +71,10 @@ def generate(splits):
                     raise ValueError("Wrong packet address")
                 row = dict(facts=item.facts, start=item.start, path=item.paths[0],
                            values=values, tags=flags, pair=digits[target], tag=tags[target])
+                if assignment is not None:
+                    row["queries"] = queries[:1] if split == "practice" else queries
                 for transfer in ((False,) if split == "practice" else (False, True)):
-                    for q in requests(i, transfer):
+                    for q in (queries[transfer] if assignment is not None else requests(i, transfer)):
                         changed = resolve(digits[target], q, tags[target]) != resolve(digits[dest], q, tags[dest])
                         if changed != (name in ("key", "relation", "needed")):
                             raise ValueError("Incorrect intervention")
