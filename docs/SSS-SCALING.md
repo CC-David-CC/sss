@@ -1,5 +1,7 @@
 # From ASCII School to larger SSS systems
 
+[Frozen Level 0, separate research branches and replay checks](ASCII-LEVELS.md)
+
 **At 99% success per step, about one in ten ten-step tasks fails** if every step is required, steps succeed independently and there are no retries. For a WordCraft workflow, opening the correct file, editing it, saving and checking the result all matter. Measure whether the user gets the intended document at the end.
 
 ![Projected practice volume for 21 to 1,000 skills and whole-workflow success for 95%, 99% and 99.9% reliable steps](benchmarks/scaling.svg)

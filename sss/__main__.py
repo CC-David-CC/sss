@@ -7,6 +7,9 @@ from .guard import SkillTree
 def main(argv=None):
     import sys
     argv=sys.argv[1:] if argv is None else argv
+    if argv and argv[0]=='levels':
+        from .suites.ascii_school.levels import main as level_main
+        return level_main(argv[1:])
     if argv and argv[0]=='ascii-school':
         from .suites.ascii_school.school import main as school
         return school(argv[1:])
@@ -44,6 +47,7 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='action',required=True)
     p=sub.add_parser('tree',help='Show the broad skill map or a frozen active tree');p.add_argument('--active',type=Path);p.add_argument('--json',action='store_true')
     p=sub.add_parser('verify-tree',help='Require practice and independent validation/blind coverage at every active leaf');p.add_argument('file',type=Path)
+    sub.add_parser('levels',help='List branches or verify the frozen ASCII School Level 0')
     sub.add_parser('ascii-school',help='Prepare private synthetic skill sets or retrieval checks')
     p=sub.add_parser('suite',help='Describe available original suites');p.add_argument('name',choices=['tool-use','ascii-school','wordcraft'])
     sub.add_parser('init-pcc',help='Prepare owned arithmetic replay in an optional PCC store; see init-pcc --help')

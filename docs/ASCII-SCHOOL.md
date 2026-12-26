@@ -1,5 +1,7 @@
 # ASCII School
 
+[Frozen Level 0, separate research branches and replay checks](ASCII-LEVELS.md)
+
 [First matched training results and the six shape checks](ASCII-SCHOOL-RESULTS.md)
 
 [The 21 skill definitions](../sss/suites/ascii_school/__init__.py) cover short English, numbers, punctuation, simple code, exact retrieval and typed chat. They appear under **ASCII School** in the SSS tree. The suite uses the existing [SkillTree and SkillGuardRunner](../sss/guard.py). It has its own versioned exercise generator, separate from the foundations graph.
