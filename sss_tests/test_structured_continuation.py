@@ -349,3 +349,38 @@ class Resume(unittest.TestCase):
                                    ("Stream write", "receipt", "write_s"), ("Archive and verify", "receipt", "archive_s")):
             records = [r["rows"][-1] if source == "last" else r[source] if source else r for r in runs]
             self.assertIn("|"+label+"|"+"|".join(f"{r[key]:.3f}" for r in records)+"|", report)
+
+    def test_archived_pair_688128(self):
+        self.check_postfit_report(
+            688128, "e88f838427e16e37c9245be68ce426df5a05db20372617b0bccfc0e2cf2a83f0",
+            124, (112, 114), (2, 1), (0, 2),
+        )
+        self.check_transition_report(688128)
+
+    def test_curve_688128(self):
+        from xml.etree import ElementTree
+
+        from tools.residual.structured_postfit_curve import PRIOR, render, summarize
+
+        with self.assertRaisesRegex(ValueError, "entire block"):
+            summarize(688127)
+        pin, summaries = summarize(688128)
+        self.assertEqual(pin, "e88f838427e16e37c9245be68ce426df5a05db20372617b0bccfc0e2cf2a83f0")
+        svg = render(summaries)
+        self.assertEqual(svg, PRIOR.with_name("curve688128.svg").read_text())
+        ticks = [e for e in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")
+                 if e.get("text-anchor") == "middle" and e.get("font-size") == "14"]
+        self.assertEqual((ticks[0].text, ticks[-1].text), ("147,456", "688,128"))
+        xs = [float(e.get("x")) for e in ticks]
+        self.assertGreaterEqual(min(b-a for a, b in zip(xs, xs[1:])), 88)
+        lines = PRIOR.with_name("FIT7168.md").read_text().splitlines()
+        for label, source in (("Setup and resume", "startup"), ("Training", "updates"),
+                              ("Other elapsed", "other"), ("Preparation", "prepare"),
+                              ("Archive", "archive")):
+            self.assertIn("|"+label+"|"+"|".join(f"{cost[source]:.3f}" for cost, _ in summaries)+"|", lines)
+        for (cost, points), expected in zip(summaries, ((5, 12, 5), (1, 23, 11)), strict=True):
+            self.assertEqual(cost["positions"], 550502400)
+            self.assertEqual([p["step"] for p in points], list(range(147456, 688129, 49152)))
+            self.assertEqual(sum(p["groups"]["retained"] for p in points), 0)
+            last = points[-1]
+            self.assertEqual((6144-last["fit"], last["originals"], last["exact"]["retained"]), expected)
