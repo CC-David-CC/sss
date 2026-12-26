@@ -47,9 +47,11 @@ class Resume(unittest.TestCase):
         from tools.residual.structured_continuation import next_steps
 
         for start in (98304, 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520,
-                      540672, 589824, 638976, 688128, 737280, 786432):
+                      540672, 589824, 638976, 688128, 737280, 786432,
+                      835584, 884736, 933888, 983040):
             self.assertEqual(next_steps(start), tuple(start+6144*i for i in range(1, 9)))
-        for start in (92160, 100000, 239616, 251904, 399360, 534528, 546816, 694272, 780288, 835584):
+        for start in (92160, 100000, 239616, 251904, 399360, 534528, 546816, 694272, 780288,
+                      829440, 878592, 940032, 989184, 1032192):
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 next_steps(start)
 

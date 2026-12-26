@@ -311,3 +311,41 @@ for answer only and `d8c32b505cb41adacbdc2a4c903c0cead5939298f9311c5a7b85c8d8d8b
 for teaching. These are isolated software checks. The actual
 continuation still has to load, validate and roll back its own
 638,976 checkpoint under the same guards.
+
+## Through 10,752 epochs
+
+Register four further paired endpoints during the taught run
+toward 786,432, after the [verified 737,280 pair](FIT7680.md)
+had zero complete validation families in both branches at all
+132 probes. First finish the 786,432 and 835,584 comparisons.
+Continue both histories from their own verified endpoints with
+the same two parent reads, split check and rollback. Preserve the
+seeded shuffle, RNG, optimizer history, objectives, exposure,
+precision and repeated validation panels. Keep the original
+crossing criterion, every scheduled reading and every failed
+attempt. No stopping for loss, practice fit, location or an
+isolated transfer result.
+
+|Verified parent|First new reading|Last reading|Cumulative epochs|
+|---:|---:|---:|---:|
+|835,584|841,728|884,736|9,216|
+|884,736|890,880|933,888|9,728|
+|933,888|940,032|983,040|10,240|
+|983,040|989,184|1,032,192|10,752|
+
+Each row adds eight readings 6,144 updates apart and 39,321,600
+positions per branch. Keep the 30-minute and 400 MB bounds per
+arm per row, separate verified archives and the same ordered
+chain check before each new row. Budget eight additional
+checkpoints. Stagger each bounded run around the BA transfers.
+
+Retain the [transition definitions](FIT7680.md), including the
+previous endpoint for the first transition. In addition to the
+primary final two readings and cumulative evidence, report the
+four blocks as a fixed window. Compare original hits, retention,
+losses, gains, correct versus wrong support, order versus key
+flips and complete families. Keep first and sustained crossings
+and any later regressions. A reversal in one intervention result
+does not establish a mechanism or change the schedule. Repeated
+exposure supplies no additional independent validation families.
+Any sustained transfer still requires fresh confirmation.

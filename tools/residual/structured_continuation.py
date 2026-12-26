@@ -101,7 +101,8 @@ def validate(run, prior, expected, pin=PIN, steps=STEPS):
 
 def next_steps(cursor):
     require(cursor in (OLD[-1], 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520,
-                       540672, 589824, 638976, 688128, 737280, 786432),
+                       540672, 589824, 638976, 688128, 737280, 786432,
+                       835584, 884736, 933888, 983040),
             "Unregistered horizon")
     return tuple(range(cursor+6144, cursor+49153, 6144))
 
