@@ -75,3 +75,22 @@ If only shift helps, test batch dependence on another panel. If none
 replicate, keep the negative result and compare the timing of location
 and answer fit. These comparisons cannot settle whether DNI is a useful
 regularizer. They do not replace experiments on synthetic credit.
+
+## Run
+
+[Order and independent draws](../../../sss/suites/ascii_school/reader_depth.py) · [Practice adapter](../../../sss_integration/reader_depth.py) · [Target and replay tests](../../../sss_integration/test_reader_depth.py)
+
+Use the address environment and one new directory per cell named by
+`rotation(seed)`. The independent target is one Python `randrange(12)`
+draw plus 14 per presentation in order. The snapshot binds the draw
+sequence by digest. The interval records include the twelve draw
+fractions and the exact agreement fractions with shifted and random
+labels. Multiply by eight times updates in that interval to recover
+counts, rounding to the nearest integer. Uniform and smooth keep the
+entire output vocabulary in the softmax denominator. An optional
+`--checkpoint-fd` uses the same verification as the earlier screen.
+
+```sh
+python -B -m unittest sss_integration.test_reader_depth sss_integration.test_reader_credit sss_integration.test_reader_address
+python -Bu -m sss_integration.reader_depth "$ROOT/$seed/$cell" --seed "$seed" --cell "$cell" --device cuda
+```

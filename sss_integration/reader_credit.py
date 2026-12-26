@@ -95,24 +95,31 @@ def run(folder, cell, device, mini=False, stream=None):
     return train(folder, cell, device, mini, stream, begin, SEED, data, ids, update, SIGNALS[1:])
 
 
-def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, metrics):
+def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, metrics,
+          *, readings=STEPS, draws=None):
     """Common one-call optimizer, replay, measurements and restart state."""
     arch, signal = cell.split("_", 1)
-    steps = (0, 2) if mini else STEPS
+    steps = (0, 2) if mini else readings
     cases = training(data, True)
-    if len(ids) != 8*STEPS[-1] or len(cases) != 1536:
+    if len(ids) != 8*readings[-1] or len(cases) != 1536 or (draws is not None and len(draws) != len(ids)):
         raise ValueError("Wrong practice budget")
     ids = ids[:8*steps[-1]]
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
     bank = encode(cases, device)
     index = torch.tensor(ids, device=device).view(-1, 8)
+    labels = None if draws is None else torch.tensor(draws[:len(ids)], device=device).view(-1, 8)
+
+    def batch(i, idx):
+        example = take(bank, idx)
+        return example if labels is None else (*example, labels[i])
+
     prepared = prepare({k: v[:2] for k, v in data.items()} if mini else data, True)
     torch.manual_seed(seed)
     net = Composer(arch == "packet", *((32, 64, 4, 8) if mini else ())).to(device)
     opt = optimizer(net)
     initial = identity(net)
-    proof = restart(net, opt, [take(bank, v) for v in index[:2]], signal, device, advance=advance)
+    proof = restart(net, opt, [batch(i, v) for i, v in enumerate(index[:2])], signal, device, advance=advance)
     count = sum(p.numel() for p in net.parameters())
     if opt.state or identity(net) != initial or (not mini and count != 30451712):
         raise ValueError("Changed start")
@@ -120,12 +127,14 @@ def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, m
                   device=device, torch=str(torch.__version__), restart=proof, tokens=len(ids)*100,
                   practice=digest([r.inputs() for r in cases]), order=digest(ids), tables=digest(data),
                   metrics=["answer", "helper", "gradient", "answer_overlap", "row_overlap", *metrics])
+    if draws is not None:
+        design["draws"] = digest(draws[:len(ids)])
     record = dict(design=design, setup_s=clock(device)-begin, rows=[])
     folder.mkdir()
     cursor, trained = 0, 0.
     for step in steps:
         start = clock(device)
-        events = [advance(net, opt, take(bank, idx), signal) for idx in index[cursor:step]]
+        events = [advance(net, opt, batch(i, idx), signal) for i, idx in enumerate(index[cursor:step], cursor)]
         trained += clock(device)-start
         start = clock(device)
         cursor = step
