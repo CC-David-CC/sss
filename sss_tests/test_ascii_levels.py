@@ -18,6 +18,11 @@ from tools.residual.audit_levels import check_public
 
 
 class History(unittest.TestCase):
+    def test_recurrent_branch(self):
+        branch = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v8")
+        self.assertEqual((branch["parent"], branch["level"], branch["unit"], branch["size"]),
+                         ("dnpa.v7", 2, "held-out graphs", 192))
+
     def test_forecast_branch(self):
         forecast = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v7")
         self.assertEqual((forecast["parent"], forecast["level"], forecast["unit"], forecast["size"]),

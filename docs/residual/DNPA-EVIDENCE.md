@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V8 packet retention through 64 steps](dnpa-v8/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_memory.py) · [Audit](../../tools/residual/audit_dnpa_v8.py)
+
 [Recurrent credit through 64 steps, arithmetic fixture](dnpa-chunks/README.md) · [Tests](../../sss_integration/test_dnpa_chunks.py) · [Measurements](dnpa-chunks/metrics.jsonl)
 
 [30.48M three-pass scratch comparison and free lookup](t3-lookup-v1/README.md) · [Generator](../../sss/suites/ascii_school/t3_lookup.py) · [Oracle tests](../../sss_tests/test_t3_lookup.py) · [Audit](../../tools/residual/audit_t3_lookup.py)
@@ -8,7 +10,7 @@
 
 [V6 query binding with matched coverage](dnpa-v6/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_binding.py) · [Audit](../../tools/residual/audit_dnpa_v6.py)
 
-V3–v7 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
+V3–v8 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
 
 [V5 field readiness and demand reversal](dnpa-v5/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_fields.py) · [Tests](../../sss_integration/test_dnpa_fields.py) · [Audit](../../tools/residual/audit_dnpa_v5.py)
 

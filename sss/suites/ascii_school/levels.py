@@ -50,6 +50,8 @@ BRANCHES = (
            "docs/residual/dnpa-v6/README.md"),
     Branch("dnpa.v7", "dnpa.v6", 2, "Forecasting delayed reader use", "held-out graphs", 192,
            "docs/residual/dnpa-v7/README.md"),
+    Branch("dnpa.v8", "dnpa.v7", 2, "Retaining a packet through 64 steps", "held-out graphs", 192,
+           "docs/residual/dnpa-v8/README.md"),
 )
 
 

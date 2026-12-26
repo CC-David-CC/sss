@@ -1,0 +1,1155 @@
+{
+  "calibration": {
+    "curves": {
+      "chunk": [
+        {
+          "model": "824026faf941fc051499d8ff6e515a9017d44ae5b4a95bfaa7ae0ec8295d779f",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 0,
+          "validation": {
+            "correct": 2,
+            "groups": 0,
+            "nll": 3.592679738998413,
+            "nll_fields": [
+              3.6473872661590576,
+              3.5379719734191895
+            ],
+            "ready": 1
+          }
+        },
+        {
+          "model": "ff4979ef4623f3aeba591bfac1ea54685e0a0d29cd2a80042b75d3f6ec7fbec0",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 8,
+          "validation": {
+            "correct": 2,
+            "groups": 0,
+            "nll": 3.3154735565185547,
+            "nll_fields": [
+              3.3629448413848877,
+              3.2680022716522217
+            ],
+            "ready": 86
+          }
+        },
+        {
+          "model": "8886a9d74570144d815ce8e3fa1e3485e188a82b5558b03a66b83b85d17c03eb",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 16,
+          "validation": {
+            "correct": 2,
+            "groups": 0,
+            "nll": 2.966526508331299,
+            "nll_fields": [
+              3.004145622253418,
+              2.9289069175720215
+            ],
+            "ready": 190
+          }
+        },
+        {
+          "model": "aa4ed4dcd8cff73a409553cd0062bf9697c34eeff397cba4f7cc7c7b325f4921",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 24,
+          "validation": {
+            "correct": 1,
+            "groups": 0,
+            "nll": 2.7390480041503906,
+            "nll_fields": [
+              2.7605926990509033,
+              2.717503786087036
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "41d2dda9d0c67d0ccf23f0a720b2010fb0e656d5bdbc443f27f7d387ce08be59",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 32,
+          "validation": {
+            "correct": 0,
+            "groups": 0,
+            "nll": 2.6278092861175537,
+            "nll_fields": [
+              2.6409358978271484,
+              2.614682674407959
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "947fd1e320ca78d2ad36cdf5ee3d1bb6399656e82dc9a2f8db03d53c547c7198",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 48,
+          "validation": {
+            "correct": 2,
+            "groups": 0,
+            "nll": 2.3097450733184814,
+            "nll_fields": [
+              2.3308300971984863,
+              2.2886602878570557
+            ],
+            "ready": 192
+          }
+        }
+      ],
+      "exact": [
+        {
+          "model": "824026faf941fc051499d8ff6e515a9017d44ae5b4a95bfaa7ae0ec8295d779f",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 0,
+          "validation": {
+            "correct": 2,
+            "groups": 0,
+            "nll": 3.592679738998413,
+            "nll_fields": [
+              3.6473872661590576,
+              3.5379719734191895
+            ],
+            "ready": 1
+          }
+        },
+        {
+          "model": "362e99b922243a4b23e3e51ca7e2914bf0a2bb301ff8b799cb51fb3f4c8b51f4",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 8,
+          "validation": {
+            "correct": 12,
+            "groups": 0,
+            "nll": 1.0414764881134033,
+            "nll_fields": [
+              1.0520222187042236,
+              1.0309308767318726
+            ],
+            "ready": 78
+          }
+        },
+        {
+          "model": "051b4ae05db0d9416a1c0bdcb42ff7dd1736ba51e69b136b54c7602ff80d8cee",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 16,
+          "validation": {
+            "correct": 165,
+            "groups": 70,
+            "nll": 0.13428659737110138,
+            "nll_fields": [
+              0.15132182836532593,
+              0.11725137382745743
+            ],
+            "ready": 190
+          }
+        },
+        {
+          "model": "c87701b80c977deb38546eb373a437494fce5d983097845425198fa3c3c619e3",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 24,
+          "validation": {
+            "correct": 189,
+            "groups": 177,
+            "nll": 0.015291275456547737,
+            "nll_fields": [
+              0.020335113629698753,
+              0.010247436352074146
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "fc9f800f8029f2fd983a9a63f2233b3e51943caf3cf90bd2ad11854a1cc85a3e",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 32,
+          "validation": {
+            "correct": 191,
+            "groups": 184,
+            "nll": 0.006812896579504013,
+            "nll_fields": [
+              0.006861989386379719,
+              0.00676380330696702
+            ],
+            "ready": 192
+          }
+        },
+        {
+          "model": "65e9c427ec7aa13b46c10227b56cd5e52561f34b998a36bf2a02a2606be104af",
+          "predictor": "a189ecf418c9771fcb551cbd28adc78d6239f23038b9f6c42cf5e7f4fe62cca7",
+          "step": 48,
+          "validation": {
+            "correct": 192,
+            "groups": 192,
+            "nll": 0.0013683742145076394,
+            "nll_fields": [
+              0.001090393285267055,
+              0.0016463551437482238
+            ],
+            "ready": 192
+          }
+        }
+      ]
+    },
+    "middle": 16,
+    "order": "4f5aedfffa474b1b8285a3ea4a2af074273d05592608b3993c03cd539a935e38",
+    "panels": {
+      "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+      "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+    },
+    "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+    "passed": true,
+    "restart": {
+      "model": "23caa7ba20ee44a6ad5dbcfe06f334f6ce79ed163bb281088c8362d966822afa",
+      "predictor": "175fb67606259224c75fbff0acd629da1fdf41b192ebb3e6afdfd08147f7f9b8",
+      "split": 8,
+      "step": 16
+    }
+  },
+  "panels": {
+    "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+    "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f",
+    "heldout": "eae2ede8deed772d90b38d0bc0acff14d98a0fa54a7ecbd41e57ee476f27e9d7"
+  },
+  "results": {
+    "exact": [
+      {
+        "spec": {
+          "arm": "exact",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.3957858249777928,
+        "probe_s": 0.9221153188263997,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 154,
+          "lost": 0,
+          "per_s": 66.43941671612951
+        },
+        "groups": {
+          "kept": 71,
+          "lost": 3,
+          "per_s": 30.631159654838935
+        }
+      },
+      {
+        "spec": {
+          "arm": "exact",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.376616942929104,
+        "probe_s": 0.8975699552102014,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 134,
+          "lost": 0,
+          "per_s": 58.92215811709941
+        },
+        "groups": {
+          "kept": 31,
+          "lost": 0,
+          "per_s": 13.631245534552848
+        }
+      },
+      {
+        "spec": {
+          "arm": "exact",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.328460233984515,
+        "probe_s": 0.9237393611110747,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 146,
+          "lost": 0,
+          "per_s": 64.82551560613496
+        },
+        "groups": {
+          "kept": 44,
+          "lost": 1,
+          "per_s": 19.536456758013276
+        }
+      }
+    ],
+    "chunk": [
+      {
+        "spec": {
+          "arm": "chunk",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.087767638033256,
+        "probe_s": 0.8886802206980065,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "chunk",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1171745299361646,
+        "probe_s": 0.8968875588616356,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "chunk",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.119998748996295,
+        "probe_s": 0.9213886637007818,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 1,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "suffix": [
+      {
+        "spec": {
+          "arm": "suffix",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.8142342120409012,
+        "probe_s": 0.8874718328006566,
+        "peak": 99788800,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "suffix",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.8686003939947113,
+        "probe_s": 0.9009635578840971,
+        "peak": 99788800,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 1,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "suffix",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 0.8203102779807523,
+        "probe_s": 0.9228234200272709,
+        "peak": 99788800,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 1,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "mean": [
+      {
+        "spec": {
+          "arm": "mean",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.139504311955534,
+        "probe_s": 0.8918940256116912,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "mean",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1787104110699147,
+        "probe_s": 0.8904102244414389,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 1,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "mean",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1484442281071097,
+        "probe_s": 0.9221836006036028,
+        "peak": 102444544,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "dni": [
+      {
+        "spec": {
+          "arm": "dni",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2428828419651836,
+        "probe_s": 0.8934415554394946,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "dni",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2336901690578088,
+        "probe_s": 0.8959878030000255,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "dni",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.247362241963856,
+        "probe_s": 0.9224670863477513,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "context": [
+      {
+        "spec": {
+          "arm": "context",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2234295851085335,
+        "probe_s": 0.897102186921984,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "context",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2264894359977916,
+        "probe_s": 0.9053097134456038,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "context",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2233043550513685,
+        "probe_s": 0.9272224737796932,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 2,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "shifted": [
+      {
+        "spec": {
+          "arm": "shifted",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.245674613979645,
+        "probe_s": 0.8963045688578859,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "shifted",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2377468378981575,
+        "probe_s": 0.8919367275666445,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "shifted",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.2320216170046479,
+        "probe_s": 0.9171758348820731,
+        "peak": 103241728,
+        "teacher_correct": null,
+        "correct": {
+          "kept": 0,
+          "lost": 2,
+          "per_s": 0.0
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "spec": {
+          "arm": "semantic",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1802941480418667,
+        "probe_s": 0.8903162622591481,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 111,
+          "lost": 0,
+          "per_s": 53.60738043612144
+        },
+        "groups": {
+          "kept": 21,
+          "lost": 0,
+          "per_s": 10.141936839266217
+        }
+      },
+      {
+        "spec": {
+          "arm": "semantic",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1907695739064366,
+        "probe_s": 0.8911249507218599,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 93,
+          "lost": 0,
+          "per_s": 44.670850948418874
+        },
+        "groups": {
+          "kept": 4,
+          "lost": 0,
+          "per_s": 1.9213269225126397
+        }
+      },
+      {
+        "spec": {
+          "arm": "semantic",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1549532710341737,
+        "probe_s": 0.9187650583917275,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 83,
+          "lost": 0,
+          "per_s": 40.02472217284116
+        },
+        "groups": {
+          "kept": 2,
+          "lost": 0,
+          "per_s": 0.9644511366949677
+        }
+      }
+    ],
+    "shuffle": [
+      {
+        "spec": {
+          "arm": "shuffle",
+          "order": "dc7b653b14373ea6b295461bf8e918d95680da085f6425fc019e7c0eaee48501",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "2cb67f19ade11c6c4abf4a88a8ab707980253c99f86e334f312052d342076073",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6201,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1779828140279278,
+        "probe_s": 0.8888994104927406,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 4,
+          "lost": 24,
+          "per_s": 1.9352820168201126
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "shuffle",
+          "order": "49a3f8a12d2610fb1c49ac8f220b53100c39da39e18b619e6f64d7d4090c6d8f",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "22a71b625b0203c3a609dded7c23b4be36c027a7f64eb0cee793f45bf3832df2",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6202,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1686887479154393,
+        "probe_s": 0.8893829758744687,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 6,
+          "lost": 13,
+          "per_s": 2.9153502915588825
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      },
+      {
+        "spec": {
+          "arm": "shuffle",
+          "order": "001ae8375c53957ce9674558b6638f7e88359ad73b973f8951ab61c3efa21610",
+          "panels": {
+            "practice": "1e588641214e28c6c9c7c05bbfd8d818010367c674ad6b521c61f3872407a0ef",
+            "validation": "6574745af341171ef45705788add6765332e650708bc64efe1c8cd59a2ebb73f"
+          },
+          "parent": "95f8a8df21aefe7559aace32e3bf3c0cce1f7845d6ba3eefda1a15fe9d0b1d49",
+          "pilot": "9df2bc3b7779eb2c6fa2aa3aa551f371ea756fa2a16449cdf497fe65cbfb4f88",
+          "seed": 6203,
+          "torch": "2.14.0+cu132"
+        },
+        "training_s": 1.1629439260577783,
+        "probe_s": 0.9194300182862207,
+        "peak": 102444544,
+        "teacher_correct": 1536,
+        "correct": {
+          "kept": 9,
+          "lost": 3,
+          "per_s": 4.321990305557358
+        },
+        "groups": {
+          "kept": 0,
+          "lost": 0,
+          "per_s": 0.0
+        }
+      }
+    ]
+  },
+  "effects": {
+    "semantic-exact": {
+      "counts": [
+        -50,
+        -27,
+        -42
+      ],
+      "effect": -0.2065972222222222,
+      "graph_interval": [
+        -0.24305555555555555,
+        -0.171875
+      ]
+    },
+    "semantic-chunk": {
+      "counts": [
+        21,
+        4,
+        2
+      ],
+      "effect": 0.046875,
+      "graph_interval": [
+        0.029513888888888885,
+        0.0642361111111111
+      ]
+    },
+    "semantic-mean": {
+      "counts": [
+        21,
+        4,
+        2
+      ],
+      "effect": 0.046875,
+      "graph_interval": [
+        0.029513888888888885,
+        0.0642361111111111
+      ]
+    },
+    "semantic-shuffle": {
+      "counts": [
+        21,
+        4,
+        2
+      ],
+      "effect": 0.046875,
+      "graph_interval": [
+        0.029513888888888885,
+        0.0642361111111111
+      ]
+    },
+    "semantic-context": {
+      "counts": [
+        21,
+        4,
+        2
+      ],
+      "effect": 0.046875,
+      "graph_interval": [
+        0.029513888888888885,
+        0.0642361111111111
+      ]
+    },
+    "context-exact": {
+      "counts": [
+        -71,
+        -31,
+        -44
+      ],
+      "effect": -0.2534722222222222,
+      "graph_interval": [
+        -0.2881944444444444,
+        -0.21875
+      ]
+    },
+    "context-chunk": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "context-mean": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "context-shifted": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "context-dni": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "dni-mean": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "dni-chunk": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "graph_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "exact-chunk": {
+      "counts": [
+        71,
+        31,
+        44
+      ],
+      "effect": 0.2534722222222222,
+      "graph_interval": [
+        0.21875,
+        0.2881944444444444
+      ]
+    },
+    "exact-suffix": {
+      "counts": [
+        71,
+        31,
+        44
+      ],
+      "effect": 0.2534722222222222,
+      "graph_interval": [
+        0.21875,
+        0.2881944444444444
+      ]
+    }
+  }
+}
