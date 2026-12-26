@@ -5,7 +5,9 @@ from .dnpa_pairs import table
 from .dnpa_routes import routing_panels
 
 
-def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=False, compose=False, interference=False, sharing=False):
+def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=False,
+                  compose=False, interference=False, sharing=False, exposure=False):
+    sharing = sharing or exposure
     interference = interference or sharing
     compose = compose or interference
     seen = set()
@@ -28,6 +30,9 @@ def reader_panels(*, next_wave=False, binding=False, forecast=False, recurrent=F
                     fresh(seen, 96000)
                     if sharing:
                         fresh(seen, 108000)
+                        if exposure:
+                            fresh(seen, 120000)
+                            return fresh(seen, 132000)
                         return fresh(seen, 120000)
                     return fresh(seen, 108000)
                 return fresh(seen, 96000)

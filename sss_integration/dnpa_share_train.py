@@ -7,8 +7,9 @@ from pathlib import Path
 import torch
 
 from sss.records import digest
-from sss.suites.ascii_school.dnpa_share import ARMS, SEEDS, STEPS, generate, order as schedule, select
-from .dnpa_share import Run, encode, evaluate, panel
+from sss.suites.ascii_school import dnpa_exposure, dnpa_share
+from sss.suites.ascii_school.dnpa_share import SEEDS, STEPS, order as schedule
+from .dnpa_share import ExposureRun, Run, encode, evaluate, panel
 from .dnpa_context import clock
 from .dnpa_probe import identity
 from .dnpa_readers import ROUTERS, frozen
@@ -36,9 +37,10 @@ def trajectory(run, order, practice, valid, held=None):
 
 
 def restart(args, net, order, practice, ids):
-    spec = dict(arm="reader", seed=6199, panels=ids, order=digest(order), parent=ROUTERS[6201])
+    arm = "open_reader" if args.exposure else "reader"
+    spec = dict(arm=arm, seed=6199, panels=ids, order=digest(order), parent=ROUTERS[6201])
     def new():
-        return Run(net, 6199, "reader", args.device)
+        return args.runner(net, 6199, arm, args.device)
     direct = new()
     advance(direct, order, practice, 16)
     split = new()
@@ -62,11 +64,11 @@ def pilot(args, ids, practice, valid):
     print("restart", split)
     curves = {}
     for arm in ("oracle", "never"):
-        run = Run(net, 6199, arm, args.device)
+        run = args.runner(net, 6199, arm, args.device)
         rows, _, _ = trajectory(run, order, practice, valid)
         curves[arm] = rows
         print(arm, [r["groups"] for r in rows])
-    middle, passed = select(curves)
+    middle, passed = args.protocol.select(curves)
     write(args.root / "pilot.json", dict(panels=ids, restart=split, curves=curves, middle=middle,
                                         passed=passed, order=digest(order), parent=ROUTERS[6201]))
     print(middle, passed)
@@ -80,7 +82,9 @@ def main():
     p.add_argument("--seed", type=int, choices=SEEDS)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--reserve", type=int, required=True)
+    p.add_argument("--exposure", action="store_true", help="Use the v12 practice exposure study")
     args = p.parse_args()
+    args.protocol, args.runner = (dnpa_exposure, ExposureRun) if args.exposure else (dnpa_share, Run)
     if args.reserve < 0 or (args.mode == "pilot" and args.seed is not None):
         p.error("Invalid pilot or reserve")
     torch.use_deterministic_algorithms(True)
@@ -90,7 +94,7 @@ def main():
         torch.cuda.set_per_process_memory_fraction(.04)
     probe = args.mode == "probe"
     splits = ("practice", "validation") + (("heldout",) if probe else ())
-    data, ids = generate(splits)
+    data, ids = args.protocol.generate(splits)
     print(ids)
     practice = encode(data["practice"], args.device, practice=True)["original"]
     valid = panel(data["validation"], args.device)
@@ -99,7 +103,7 @@ def main():
     calibration = json.loads((args.root / "pilot.json").read_text())
     if probe:
         held_id = ids.pop("heldout")
-    if (ids != calibration["panels"] or select(calibration["curves"]) !=
+    if (ids != calibration["panels"] or args.protocol.select(calibration["curves"]) !=
             (calibration["middle"], calibration["passed"])):
         raise ValueError("Invalid pilot")
     held = panel(data["heldout"], args.device) if probe else None
@@ -108,17 +112,19 @@ def main():
             continue
         net = frozen(args.v2, args.v3, seed, args.device)
         order = schedule(seed)
-        for arm in ARMS[3*i:] + ARMS[:3*i]:
+        arms = args.protocol.ARMS
+        offset = len(arms)//3*i
+        for arm in arms[offset:] + arms[:offset]:
             path = args.root / f"{seed}-{arm}"
             spec = dict(parent=ROUTERS[seed], seed=seed, arm=arm, order=digest(order),
                         panels=ids, pilot=digest(calibration), torch=str(torch.__version__))
             if not probe:
                 path.mkdir()
-                warm = Run(net, seed, arm, args.device)
+                warm = args.runner(net, seed, arm, args.device)
                 advance(warm, order, practice, 2)
                 evaluate(warm, valid)
                 del warm
-            run = Run(net, seed, arm, args.device)
+            run = args.runner(net, seed, arm, args.device)
             if args.device == "cuda":
                 torch.cuda.reset_peak_memory_stats()
             start = clock(args.device)

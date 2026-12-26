@@ -6,6 +6,7 @@ from torch.nn import functional as F
 
 from sss.suites.ascii_school.chat import END_TURN
 from sss.suites.ascii_school.dnpa_compose import bits, resolve
+from sss.suites.ascii_school import dnpa_exposure
 from sss.suites.ascii_school.dnpa_share import ARMS, MODES, masks
 from .dnpa_compose import read
 from .dnpa_context import clock, step_optimizer
@@ -75,9 +76,13 @@ def gate_inputs(net, data):
 
 
 class Run:
+    arms = ARMS
+    exposure = 0
+
     def __init__(self, net, seed, arm, device):
-        if arm not in ARMS:
+        if arm not in self.arms:
             raise ValueError("Unknown treatment")
+        self.credit = arm.removeprefix("open_")
         self.net, self.arm, self.device, self.step = net, arm, device, 0
         torch.manual_seed(seed+6000)
         self.policy = Policy().to(device)
@@ -90,6 +95,8 @@ class Run:
         shuffled = permute(oracle, practice)
         opened = {"oracle": oracle, "shuffle": shuffled, "always": torch.ones_like(logit),
                   "never": torch.zeros_like(logit)}.get(self.arm, (logit > 0).float())
+        if practice and self.arm.startswith("open_") and self.step < self.exposure:
+            opened = torch.ones_like(logit)
         return opened, logit.sigmoid()
 
     def update(self, data):
@@ -100,6 +107,9 @@ class Run:
         table = p.totals/p.counts.clamp_min(1)
         forecast = (features*table).sum(-1)
         shifted = (features*table.roll(2, 1)).sum(-1)  # invert operation only
+        predictions = dict(reader=forecast, shift=shifted)
+        if self.exposure:
+            predictions["mean"] = (p.totals.sum()/p.counts.sum().clamp_min(1)).expand_as(forecast)
         leaf = opened.detach().requires_grad_()
         choice = p(data, tag, leaf, False)
         target = data["answer"]
@@ -109,22 +119,25 @@ class Run:
             alternative = p(data, tag, 1-opened, False)
             other = losses(net, read(net, pair, alternative), target)
             delta = (cost-other)*(2*opened-1)
-        signal = {"ste": local, "exact": delta, "reader": forecast,
-                  "shift": shifted}.get(self.arm, torch.zeros_like(delta))
+        signals = dict(ste=local, exact=delta, **predictions)
+        signal = signals.get(self.credit, torch.zeros_like(delta))
         # Only the observed branch teaches digit choice. Gate credit is a
         # separate derivative, including the same marginal cost in learned arms.
-        charge = .01 if self.arm in ("ste", "exact", "reader", "shift") else 0.
+        charge = .01 if self.credit in signals else 0.
         objective = cost.mean()+((signal.detach()+charge)*probability).mean()
         objective.backward()
         step_optimizer(self.opt, p.parameters())
         with torch.no_grad():
+            if self.exposure:
+                p.totals.mul_(.8)
+                p.counts.mul_(.8)
             p.totals.add_((features*delta[..., None]).sum(0))
             p.counts.add_(features.sum(0))
             def stats(x):
                 return [float(v) for v in ((x*delta).sum(), x.square().sum(), delta.square().sum(),
                                            (x-delta).square().sum(), ((x+.01)*(delta+.01)>0).sum())]
             event = dict(step=self.step+1, nll=float(cost.mean()), open=int(opened.sum()),
-                         ste=stats(local), reader=stats(forecast), shift=stats(shifted))
+                         ste=stats(local), **{k: stats(v) for k, v in predictions.items()})
         self.step += 1
         return event
 
@@ -141,6 +154,11 @@ class Run:
         torch.set_rng_state(state["cpu"])
         if self.device == "cuda":
             torch.cuda.set_rng_state(state["cuda"])
+
+
+class ExposureRun(Run):
+    arms = dnpa_exposure.ARMS
+    exposure = dnpa_exposure.OPEN
 
 
 @torch.no_grad()
@@ -166,6 +184,16 @@ def evaluate(run, inputs):
                           routes=int((choice == data["truth"]).all(-1).all(-1).sum()),
                           forced=int((forced == truth).all(-1).all(-1).sum()),
                           opened=[int(gate[need].sum()), int(gate[~need].sum())])
+            if run.exposure:
+                swaps = {}
+                for label, override in (("always", torch.ones_like(gate)), ("never", torch.zeros_like(gate)),
+                                        ("oracle", (data["operation"] ^ tag).float())):
+                    route = run.policy(data, tag, override, True)
+                    pred = net.greedy(read(net, pair, route))
+                    passed = (pred == truth).all(-1).all(-1)
+                    swaps[label] = dict(both=int(passed.sum()), rescued=int((passed & ~groups).sum()),
+                                        lost=int((~passed & groups).sum()))
+                result["swaps"] = swaps
             continue
         groups &= hit.all(1)
         changed = (truth != target).any(-1)
