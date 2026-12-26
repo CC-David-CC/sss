@@ -73,24 +73,28 @@ Use the original code revision for older frozen packs.
 
 ## First 30.48M measurements
 
-Six [three-pass checkpoints](../residual/t3-lookup-v1/README.md) from
-round 16 used the same development prompts, without additional practice.
+Nine 30.48M checkpoints used the same development prompts without
+additional practice. Each completed 16 training rounds from scratch.
+All used three forward passes, with three seeds per training window.
+The [original comparison](../residual/t3-lookup-v1/README.md) covered
+credit through one or three passes. The follow-up added two passes
+of credit. The first six checkpoints motivated the easier diagnostic.
+Both panels were fixed before testing the three follow-up checkpoints.
 Each scored 0/12 on the full plans, including 0/8 extractions and 0/4
 abstentions. Each scored 16/32 forced choices and 0/8 groups. None got
 both versions right when the verdicts swapped in the original order.
-These are six checkpoints on the same cases. They show no reliable use
+These are nine checkpoints on the same cases. They show no reliable use
 of passing evidence here. They cannot isolate the effects of language,
 format, context length and training exposure.
 
 The [ASCII adapter](../../sss_integration/session_lessons_t3.py) uses
 CPU FP32. It scores causal argmax with correct prior tokens through the
 answer stop. For the easier probe it compares the next A and B logits,
-counting ties as misses. The choice probe was added after seeing the
-initial floor. Report forced choice separately from free replies.
+counting ties as misses. Report forced choice separately from free replies.
 
 ```sh
-python -m sss_integration.session_lessons_t3 "$COPIES" --k 1 3
-python -m sss_integration.session_lessons_t3 "$COPIES" --k 1 3 --choice
+python -m sss_integration.session_lessons_t3 "$COPIES" --k 1 2 3
+python -m sss_integration.session_lessons_t3 "$COPIES" --k 1 2 3 --choice
 ```
 
 Use owner-verified read-only round-16 copies in `SEED-K/slot0.pt` with
