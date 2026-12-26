@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V8 follow-up on AdamW movements and representation drift](dnpa-v8-drift/README.md) · [Replay tests](../../sss_integration/test_dnpa_memory_drift.py)
+
 [V8 packet retention through 64 steps](dnpa-v8/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_memory.py) · [Audit](../../tools/residual/audit_dnpa_v8.py)
 
 [Recurrent credit through 64 steps, arithmetic fixture](dnpa-chunks/README.md) · [Tests](../../sss_integration/test_dnpa_chunks.py) · [Measurements](dnpa-chunks/metrics.jsonl)
