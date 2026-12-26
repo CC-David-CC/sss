@@ -57,3 +57,24 @@ redundancy or a failed source. A loss under removal could reflect
 distribution shift. No significance or independent confirmation claim.
 Budget 30 minutes and 3 MB of measurements per endpoint on two CPU cores,
 deterministic FP32. Keep all intermediate tensors in process memory.
+
+## Run the frozen diagnostic
+
+[Reader and measurement](../../../sss_integration/reader_exchange.py) · [Tests](../../../sss_integration/test_reader_exchange.py) · [Behavioral controls](../../../sss_integration/structured_probe.py)
+
+Use the original FP32 environment with PyTorch 2.7.1+cu118 and a batch
+of eight, four pairs per exchange. Each of the 384 single inputs is
+evaluated once per unchanged or removal condition. Reuse its measurement
+in each paired comparison. Each swap uses both members together. Check
+the hook runs on the 99-token input and again at 100 tokens, with
+position 98 the only changed token. Give the prior SHA256 explicitly.
+For 7311 use cell `packet_on` and mode `repeat` or `new`. For 7611 use
+the credit cell name and mode `single`. The 7611 one-operation forward
+uses the same roles, positions, weights and computation as the original
+24-row reader. The exchange runner rejects two-operation models.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_exchange sss_integration.test_reader_residual
+python -Bu -m sss_integration.reader_exchange "$ENDPOINT_DIR" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+```
