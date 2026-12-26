@@ -46,9 +46,10 @@ class Resume(unittest.TestCase):
     def test_only_locked_extensions(self):
         from tools.residual.structured_continuation import next_steps
 
-        for start in (98304, 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520):
+        for start in (98304, 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520,
+                      540672, 589824, 638976):
             self.assertEqual(next_steps(start), tuple(start+6144*i for i in range(1, 9)))
-        for start in (92160, 100000, 239616, 251904, 399360, 540672):
+        for start in (92160, 100000, 239616, 251904, 399360, 534528, 546816, 688128):
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 next_steps(start)
 
@@ -240,4 +241,25 @@ class Resume(unittest.TestCase):
             self.assertEqual(rows[-1]["edits"]["key"]["both"], key)
             for name in ("relation", "needed", "order"):
                 self.assertEqual(rows[-1]["edits"][name]["both"], 0)
+            self.assertIsNone(run["milestones"]["first_transfer"])
+
+    def test_archived_pair_491520(self):
+        from pathlib import Path
+        from tools.residual.structured_continuation import chain
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        runs, pin = chain([root/f"pair{s}.json" for s in range(147456, 491521, 49152)])
+        self.assertEqual(pin, "b1b0b7ffc0b8a22a3acd190175159c8bebb7c9f83c6b4e29031aea3d9b8ed250")
+        report = (root/"FIT5120.md").read_text().splitlines()
+        for a, b in zip(*(r["rows"][-8:] for r in runs), strict=True):
+            fields = [str(v) for r in (a, b) for v in (r["fit"], r["exact"], r["exact_change"]["retained"])]
+            self.assertIn(f"|{a['step']:,}|"+"|".join(fields)+"|", report)
+        for run, fit, locations, order_flips in zip(runs, (80, 82), (48, 0), (45, 44), strict=True):
+            rows = run["rows"]
+            self.assertEqual(len(rows), 92)
+            self.assertFalse(any(row["groups"] for row in rows))
+            self.assertEqual(sum(row["fit"] >= 730 for row in rows), fit)
+            self.assertEqual([row["trace_groups"] for row in rows[-8:]], [locations]*8)
+            self.assertEqual(rows[-1]["fit"], 768)
+            self.assertEqual(rows[-1]["edits"]["order"]["flips"], order_flips)
             self.assertIsNone(run["milestones"]["first_transfer"])

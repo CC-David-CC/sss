@@ -124,3 +124,33 @@ model from the second frame before any measured training. The
 [tests](../../../../sss_integration/test_structured_continuation.py)
 compare both branches with the original restart and reject missing,
 truncated, altered and oversized rollback frames.
+
+## 6,144, 6,656 and 7,168 epochs
+
+Register subsequent fixed blocks at **589,824, 638,976 and 688,128**
+updates. At registration the taught arm had reached 540,672 with
+zero complete groups and the matched full-tuning arm was pending.
+Finish and audit the preceding pair first. Keep both existing
+histories and all prior budgets intact. These are additional
+development measurements on the same 48 families, with no new
+selection or data. Keep the original crossing rule even if a
+reader starts passing individual groups.
+
+Each new block continues both arms for 49,152 updates, adding
+39,321,600 positions per arm with the same reading cadence of
+6,144. Report original success, losses, gains, strict retention,
+support location and all edit controls even after perfect fit.
+Measure cost from the unchanged starting point as well as per
+block. Include the number of high-fit readings before any later
+crossing. Report the time spent in replay, update, evaluation,
+saving and archive transfer. Keep resource interruptions visible.
+
+Use the lower-memory rollback option above on both arms. This
+amends the original single input read to two verified input reads
+of the same parent. The 30-minute and 400 MB output limits remain.
+Stream outgoing checkpoint bytes through a bounded buffer.
+Record the time awaiting the receiver inside the write time and
+avoid adding it twice when transfer overlaps writing. Verify the
+archive digest against the local receipt before moving to the
+next arm. Archive and service conflicts defer a block without
+changing its schedule.
