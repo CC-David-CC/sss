@@ -117,3 +117,65 @@ class PairedContinuation(unittest.TestCase):
             for group in ("familiar", "omitted"):
                 self.assertEqual([describe(t["scores"]["validation"]["cells"][group])["symbols"]
                                   for t in r["rows"]], expected)
+
+    def test_complete_12288(self):
+        from hashlib import sha256
+        from tools.residual.reader_ba_diagnostic import describe
+        from tools.residual.reader_ba_long import audit_block
+
+        paths = [ROOT/f"ba12288-{p}.jsonl" for p in ("6", "rotation4", "rotation6", "rotation8")]
+        runs = [r for p in paths for r in load(p)]
+        combined = b"".join(p.read_bytes() for p in paths)
+        digest = sha256(combined).hexdigest()
+        self.assertEqual(digest, "d0a56ab3aae9fbfc400a4fe686eefd8d6117c4cc01ebd8c183c7bf413744f66d")
+        parent, retained = anchors()
+        results = audit_block(parent, runs, 2304)
+        self.assertEqual(len(results), 6)
+        for effect in results.values():
+            self.assertEqual(effect, dict(delta=[0, 0, 0], low=0, high=0))
+        self.assertTrue(all(map(controls_pass, runs)))
+        self.assertEqual(chart(parent, runs), paths[-1].with_suffix(".svg").read_text())
+        self.assertEqual(csv(runs[-6:], retained), paths[-1].with_suffix(".csv").read_bytes())
+        diagnostic = csv(runs, retained)
+        self.assertEqual(len(diagnostic.splitlines()), 865)
+        self.assertEqual(sha256(diagnostic).hexdigest(),
+                         "c6eb2e80da7662f0a27b84721f7431c2e5aa31a2a5704269cad226f00cffece5")
+        lines = (ROOT/"BA12288-8.md").read_text().splitlines()
+        self.assertIn(f"`{digest}`.", lines)
+        strata = [(s, k) for s in ("practice", "validation") for k in ("familiar", "omitted")]
+        for arch in ("packet", "sequence"):
+            readers = [r for r in runs if r["design"]["cell"].startswith(arch+"_")]
+            for signal in ("answer", "trace", "both", "shift"):
+                triple = sorted((r for r in readers if r["design"]["cell"] == arch+"_"+signal),
+                                key=lambda r: r["design"]["seed"])
+                self.assertEqual([r["design"]["seed"] for r in triple], [7612, 7613, 7614])
+                scores = [r["rows"][-1]["scores"] for r in triple]
+                counts = ["/".join(str(v[s]["cells"][k]["stages"][-1]["exact"]) for v in scores)
+                          for s, k in strata]
+                self.assertIn("|"+"|".join([arch.title(), signal.title(), *counts])+"|", lines)
+            for total in (sum(r["elapsed"] for r in readers), sum(r["rows"][-1]["train_s"] for r in readers)):
+                self.assertIn(f"{total:,.2f}", " ".join(lines))
+        nonzero = []
+        for r in runs:
+            d = r["design"]
+            for row in r["rows"]:
+                for s, k in strata:
+                    cell = row["scores"][s]["cells"][k]
+                    if cell["stages"][-1]["strict"]:
+                        nonzero.append((d["seed"], d["cell"], row["step"], s, k))
+                    if row["step"] == 12288:
+                        self.assertEqual(cell["change"]["retained"], 0)
+        self.assertEqual(nonzero, [(7612, "packet_trace", 2592, "practice", "familiar"),
+                                   (7614, "packet_answer", 12288, "validation", "familiar")])
+        for r in runs[-6:]:
+            seed = str(r["design"]["seed"])
+            arch = r["design"]["cell"].split("_")[0].title()
+            last = r["rows"][-1]
+            self.assertTrue(any(line.startswith(f"|{seed}|{arch}|{last['train_s']:.2f}|{r['elapsed']:.2f}|")
+                                for line in lines))
+            for label, group in (("Familiar", "familiar"), ("BA", "omitted")):
+                x = describe(last["scores"]["validation"]["cells"][group])
+                loc = ["/".join(str(x[a+"_"+b]) for b in ("first", "second", "both", "exact_both"))
+                       for a in ("native", "trace")]
+                edits = ["/".join(str(x[a+"_"+b]) for b in ("both", "flips")) for a in ("key", "order")]
+                self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
