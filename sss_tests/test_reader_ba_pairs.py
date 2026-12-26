@@ -73,3 +73,47 @@ class PairedContinuation(unittest.TestCase):
                       s[2]["native"][0], s[-1]["exact"]]
             self.assertIn(f"|{row['step']:,}|"+"|".join(map(str, values))+"|", lines)
         self.assertEqual(s[-1]["native"][1], 40)
+
+    def test_rotations_five_and_six(self):
+        from hashlib import sha256
+        from tools.residual.reader_ba_diagnostic import describe
+
+        paths = [ROOT/f"ba12288-{p}.jsonl" for p in ("6", "rotation4", "rotation6")]
+        combined = b"".join(p.read_bytes() for p in paths)
+        self.assertEqual(sha256(combined).hexdigest(), "89ada1a18f0e42b22d67bdc2ae1a9510c7d7844346c34d56c5eea03d4c6ed5fe")
+        parent, retained = anchors()
+        all_runs = [r for path in paths for r in load(path)]
+        batch = all_runs[-6:]
+        self.assertEqual(chart(parent, all_runs), paths[-1].with_suffix(".svg").read_text())
+        self.assertEqual(csv(batch, retained), paths[-1].with_suffix(".csv").read_bytes())
+        self.assertTrue(all(map(controls_pass, all_runs)))
+        lines = (ROOT/"BA12288-6.md").read_text().splitlines()
+        successes = []
+        for r in batch:
+            seed = str(r["design"]["seed"])
+            arch, signal = r["design"]["cell"].title().split("_")
+            self.assertEqual(sum(r["retention"]), 0)
+            for row in r["rows"]:
+                for split, panel in row["scores"].items():
+                    for group, part in panel["cells"].items():
+                        count = part["stages"][-1]["strict"]
+                        if count:
+                            successes.append((seed, arch, row["step"], split, group, count, part["change"]))
+            final = r["rows"][-1]["scores"]
+            counts = [str(final[s]["cells"][k]["stages"][-1]["exact"])
+                      for s in ("practice", "validation") for k in ("familiar", "omitted")]
+            symbols = describe(final["validation"]["cells"]["familiar"])["symbols"]
+            self.assertIn("|"+"|".join([seed+" "+signal, arch, *counts, str(symbols)])+"|", lines)
+            for label, k in (("Familiar", "familiar"), ("BA", "omitted")):
+                x = describe(final["validation"]["cells"][k])
+                self.assertEqual(x["stop"], x["n"])
+                loc = ["/".join(str(x[a+"_"+b]) for b in ("first", "second", "both", "exact_both"))
+                       for a in ("native", "trace")]
+                edits = ["/".join(str(x[a+"_"+b]) for b in ("both", "flips")) for a in ("key", "order")]
+                self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
+        self.assertEqual(successes, [("7614", "Packet", 12288, "validation", "familiar", 1,
+                                      dict(retained=0, gained=1, lost=0))])
+        for r, expected in zip(batch[:2], ([1]*7+[2, 1], [1]*9), strict=True):
+            for group in ("familiar", "omitted"):
+                self.assertEqual([describe(t["scores"]["validation"]["cells"][group])["symbols"]
+                                  for t in r["rows"]], expected)
