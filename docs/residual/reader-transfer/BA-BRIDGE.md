@@ -167,3 +167,54 @@ actual checkpoint before interpreting an intervention.
 python -BS -m unittest sss_tests.test_reader_ba_bridge
 python -B -m unittest sss_integration.test_reader_ba_bridge
 ```
+
+## Offline measurement fixture
+
+The [panel scorer](../../../sss_integration/reader_ba_bridge.py)
+accepts an already verified, frozen two-operation reader and the
+original private scores for one split. The caller must first verify
+the checkpoint, revision, order, device and split as above. Scoring
+does not load a checkpoint or create an optimizer. It replays the
+unchanged evaluation including private group membership and rejects
+a mismatch before substitution. Only aggregate counts, summary
+measurements, model digest and durations leave the scorer.
+
+A second, hook-free forward supplies the frozen trace choices.
+For each table, ordering and program, the code generator checks
+the twelve starting keys in order. It obtains the first payload
+from the input. It shifts trace predictions by one **within**
+those twelve calls, even when a batch boundary cuts through them.
+This preserves counts and permits accidental matches. It never
+passes an answer to the free symbol or stop caller.
+
+Each condition checks the same five forwards per batch of 32,
+one for symbols and four for the corresponding generated stops.
+The fourth-block header must match a dummy-suffix header on every
+call. Both earlier stages must remain identical. The sham also
+checks all decoded responses and native and trace choices. A
+corrupted stop bank must fail and remove the hook. Separate
+hash and RNG checks bracket each reading.
+
+In the 16 original-request cells the bits mean native first,
+native second, trace first and trace second, in that order.
+For example, `1010` means both sources chose the first row
+correctly and both missed the second. Each cell counts requests
+and complete original answers including stop. Payload matches
+are external location checks only. For each of the 15 pairs of
+conditions the scorer records both correct, rescued, lost and
+changed outputs on every view and across complete groups.
+A change anywhere counts as a changed group. Resampling uses
+the 48 intact tables for omitted validation only.
+
+The CPU checks used untrained miniature readers of both kinds.
+The end-to-end panel fixture used one practice table. It rejected
+one changed native success bit. An injected stop error on a
+reordered view cost one complete group while preserving all
+originals. These tests establish scoring behavior only. The
+trained interventions, direct learned one-step checks and
+admission decisions remain pending.
+
+```sh
+python -B -m unittest sss_integration.test_reader_ba_bridge sss_integration.test_reader_compose
+python -BS -m unittest sss_tests.test_reader_ba_bridge sss_tests.test_reader_ba_access
+```
