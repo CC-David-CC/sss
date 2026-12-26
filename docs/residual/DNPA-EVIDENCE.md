@@ -10,7 +10,7 @@
 
 [Fresh structured replication](structured-teaching/replication/README.md) · [Paired measures](structured-teaching/replication/summary.json) · [Replay audit](../../tools/residual/audit_structured_replication.py)
 
-[First three fresh endpoints](structured-teaching/delayed/README.md#first-three-long-endpoints) · [Curves](structured-teaching/delayed/wave.jsonl) · [Fresh continuation assessment design](structured-teaching/delayed/CONFIRMATION.md) · [Teaching switch design](structured-teaching/switch/PROTOCOL.md) · [Readout tests](../../sss_integration/test_structured_switch.py)
+[First three fresh endpoints](structured-teaching/delayed/README.md#first-three-long-endpoints) · [Curves](structured-teaching/delayed/wave.jsonl) · [Fresh continuation assessment design](structured-teaching/delayed/CONFIRMATION.md) · [Teaching switch and never-taught baseline](structured-teaching/switch/README.md) · [Readout tests](../../sss_integration/test_structured_switch.py)
 
 [Round 32 matched credit, free lookup and session lessons](t3-r32/README.md) · [Aggregation](../../tools/residual/t3_round32.py) · [Tests](../../sss_tests/test_t3_round32_evidence.py)
 
