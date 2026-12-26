@@ -1,0 +1,150 @@
+"""Resume the fixed 7310 pair from archived model, AdamW, RNG and order state."""
+
+import argparse
+from dataclasses import asdict
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+
+import torch
+
+from sss.records import digest, file_sha256
+from sss.suites.ascii_school.structured_teaching import panels
+from tools.residual.audit_structured_delayed import read
+from tools.residual.structured_extension import STEPS as PREVIOUS, verify
+from .dnpa_probe import identity
+from .dnpa_regularization import full_match
+from .structured_calibration import order, practice_fit
+from .structured_delayed import optimizer, readout
+from .structured_extension import write_state
+from .structured_probe import observe
+from .structured_smoke import SEED, clock, restart, train
+from .structured_switch import minibatch
+from .structured_teaching import Learner, batch
+
+STEPS = tuple(range(104448, 147457, 6144))
+
+
+def restore(net, state, design, current, device):
+    offset = 0 if design["branch"] == "continue" else 768
+    if (state["cursor"] != current or state["next_example"] != current*8
+            or state["design"] != design or state["taught"] != (offset == 0)
+            or len(state["opt"]["state"]) != len(list(net.parameters()))
+            or any(int(v["step"]) != current-offset for v in state["opt"]["state"].values())):
+        raise ValueError("Bad checkpoint cursor or design")
+    net.load_state_dict(state["net"])
+    net.taught = state["taught"]
+    opt = optimizer(net)
+    opt.load_state_dict(state["opt"])
+    torch.set_rng_state(state["cpu"])
+    if device == "cuda":
+        torch.cuda.set_rng_state(state["gpu"])
+    if (identity(net) != state["model"] or not full_match(state["opt"], opt.state_dict())
+            or not torch.equal(torch.get_rng_state(), state["cpu"])
+            or device == "cuda" and not torch.equal(torch.cuda.get_rng_state(), state["gpu"])):
+        raise ValueError("Failed state restore")
+    return opt
+
+
+def measure(net, val, fixed, device):
+    net.eval()
+    net.zero_grad(set_to_none=True)
+    pin = identity(net)
+    row = observe(net, val, device)
+    first, strict = readout(net, val, device)
+    row.update(model=pin, fit=sum(practice_fit(net, fixed)), taught=net.taught,
+               trace=first, trace_groups=strict)
+    if identity(net) != pin:
+        raise ValueError("Evaluation changed model")
+    return row
+
+
+def run(branch, parent, pin, history, source, dest, output):
+    device = "cuda"
+    start = clock(device)
+    if file_sha256(parent) != pin:
+        raise ValueError("Wrong pair")
+    prior, = [r for r in verify(json.loads(parent.read_bytes()))["runs"] if r["branch"] == branch]
+    head, raw = read(history)
+    if (head != {k: prior[k] for k in head} or tuple(r["step"] for r in raw) != PREVIOUS
+            or [r["model"] for r in raw] != [r["model"] for r in prior["rows"]]
+            or str(torch.__version__) != head["torch"]):
+        raise ValueError("Wrong previous history")
+    old = raw[-1]
+    receipt = prior["receipt"]
+    data = source.read(receipt["size"]+1)
+    if len(data) != receipt["size"] or sha256(data).hexdigest() != receipt["sha256"]:
+        raise ValueError("Changed archive")
+    state = torch.load(BytesIO(data), weights_only=True, map_location="cpu")
+    del data
+    cursor = PREVIOUS[-1]
+    ids = order(SEED, False, STEPS[-1]//96)
+    groups = panels()
+    val = groups["validation"]
+    entries = [g["original"] for g in groups["practice"]]
+    if (digest(ids[:cursor*8]) != head["order"] or state["model"] != old["model"]
+            or digest([asdict(entries[i]) for i in ids[:6144]]) != head["practice"]
+            or digest([{k: asdict(v) for k, v in g.items()} for g in val]) != head["validation"]):
+        raise ValueError("Changed practice, order, model or validation")
+    bank = batch(entries, device)
+    fixed = [minibatch(bank, ids, i) for i in range(96)]
+    net = Learner(True).to(device)
+    opt = restore(net, state, head, cursor, device)
+    del state
+    restored = clock(device)
+    anchor = measure(net, val, fixed, device)
+    if any(old[k] != v for k, v in anchor.items()):
+        raise ValueError("Endpoint replay mismatch")
+    checked = clock(device)
+    split = restart(net, opt, [minibatch(bank, ids, cursor+j) for j in range(2)], device)
+    if identity(net) != old["model"] or (split["split"], split["step"]) != (1, 2):
+        raise ValueError("Bad split")
+    ready = clock(device)
+    info = dict(branch=branch, parent=pin, model=old["model"], checkpoint=receipt["sha256"],
+                seed=SEED, order=digest(ids), schedule=list(STEPS), torch=head["torch"],
+                split=split, restore_s=restored-start, check_s=checked-restored, split_s=ready-checked,
+                train_tokens=(STEPS[-1]-cursor)*800)
+    print(json.dumps(info), file=output, flush=True)
+    trained = 0.
+    for step in STEPS:
+        begin = clock(device)
+        events = []
+        for offset in range(cursor, step, 96):
+            block = [minibatch(bank, ids, j) for j in range(offset, offset+96)]
+            events.extend(train(net, opt, b) for b in block)
+        trained += clock(device)-begin
+        row = measure(net, val, fixed, device)
+        row.update(step=step, train_s=trained, elapsed=clock(device)-start,
+                   practice=torch.stack(events).mean(0).tolist(), peak=torch.cuda.max_memory_allocated())
+        print(json.dumps(row, allow_nan=False, separators=(",", ":")), file=output, flush=True)
+        print(branch, step, "fit", row["fit"], "original", sum(row["correct"]), "strict",
+              sum(row["groups"]), "location", row["trace_groups"], "elapsed", round(row["elapsed"], 2), flush=True)
+        cursor = step
+    return write_state(net, opt, cursor, info, device, dest)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("out", type=Path)
+    p.add_argument("branch", choices=("continue", "full_ft"))
+    p.add_argument("parent", type=Path)
+    p.add_argument("pin")
+    p.add_argument("history", type=Path)
+    p.add_argument("--source-fd", type=int, required=True)
+    p.add_argument("--checkpoint-fd", type=int, required=True)
+    a = p.parse_args()
+    if torch.cuda.device_count() != 1:
+        raise ValueError("Expected one GPU")
+    torch.use_deterministic_algorithms(True)
+    torch.cuda.set_per_process_memory_fraction(.035)
+    torch.cuda.reset_peak_memory_stats()
+    with a.out.open("x") as stream, open(a.source_fd, "rb") as src, open(a.checkpoint_fd, "wb") as dest:
+        receipt = run(a.branch, a.parent, a.pin, a.history, src, dest, stream)
+    with a.out.with_suffix(".receipt.json").open("x") as f:
+        print(json.dumps(receipt, allow_nan=False), file=f)
+    print(receipt, flush=True)
+
+
+if __name__ == "__main__":
+    main()
