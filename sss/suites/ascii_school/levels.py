@@ -56,6 +56,8 @@ BRANCHES = (
            "docs/residual/dnpa-v9/README.md"),
     Branch("dnpa.v10", "dnpa.v9", 2, "Reader interference", "held-out graphs", 192,
            "docs/residual/dnpa-v10/README.md"),
+    Branch("dnpa.v11", "dnpa.v10", 2, "Conditional reader sharing", "held-out graphs", 192,
+           "docs/residual/dnpa-v11/README.md"),
 )
 
 
