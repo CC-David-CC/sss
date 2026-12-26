@@ -98,15 +98,47 @@ def load(path):
     return list(map(json.loads, path.read_bytes().splitlines()))
 
 
+def sealed(directory, cell):
+    """Reconcile the independent readback and archive receipts with the live reduction."""
+    d = directory/cell
+    run = summarize(directory, cell)
+    checked = json.loads((d/"aggregate.checked").read_bytes())
+    require(checked == {k: v for k, v in run.items() if k != "retention"}, "Readback changed")
+    receipt = (d/"ready").read_bytes()
+    pin, size = receipt.decode("ascii").split()
+    require((d/"archive.ok").read_bytes() == receipt and pin == run["sha256"]
+            and 365000000 < int(size) <= 400000000, "Unconfirmed archive")
+    return run
+
+
+def collect(directory, rotations, parent, start, output, prefix=None):
+    require(rotations in (2, 4, 6, 8), "Need complete architecture pairs")
+    runs = [sealed(directory/str(seed), cell) for seed, cell in schedule(rotations)]
+    audit_block(parent, runs, start)
+    lines = [json.dumps(r, allow_nan=False, separators=(",", ":"))+"\n" for r in runs]
+    if prefix is not None:
+        require(rotations > 2 and "".join(lines[:-6]).encode() == prefix.read_bytes(),
+                "A previous rotation changed")
+    with output.open("x", encoding="ascii") as stream:
+        stream.writelines(lines)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("anchor", type=Path)
     parser.add_argument("blocks", type=Path, nargs="+")
+    parser.add_argument("--source", type=Path, help="Collect the last block from verified seed directories")
+    parser.add_argument("--rotations", type=int, choices=(2, 4, 6, 8))
+    parser.add_argument("--prefix", type=Path, help="Require byte identity with the preceding paired prefix")
     args = parser.parse_args()
+    require((args.source is None) == (args.rotations is None)
+            and (args.prefix is None or args.source is not None), "Missing source or rotation count")
     require(file_sha256(args.anchor) == REFERENCE and len(args.blocks) <= len(BLOCKS), "Unknown reference")
     parent = load(args.anchor)
     audit(parent, "BA", 8)
     for start, path in zip(BLOCKS, args.blocks):
+        if args.source is not None and path == args.blocks[-1]:
+            collect(args.source, args.rotations, parent, start, path, args.prefix)
         runs = load(path)
         contrasts = audit_block(parent, runs, start)
         print(file_sha256(path), BLOCKS[start][-1])

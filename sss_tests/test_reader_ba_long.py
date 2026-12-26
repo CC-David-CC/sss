@@ -78,3 +78,41 @@ class IndependentAudit(unittest.TestCase):
             check(fake, parent, 2304, plan, dimensions)
         with self.assertRaises(ValueError):
             audit_block(original, [fake], 2304)
+
+    def test_sealed_collection(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from tools.residual.reader_ba_long import collect, sealed
+
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            cell = "packet_both"
+            root = directory/cell
+            root.mkdir()
+            raw = dict(sha256="d"*64, rows=[])
+            public = dict(raw, retention=[0]*48)
+            receipt = raw["sha256"]+" 365800000\n"
+            (root/"ready").write_text(receipt)
+            (root/"archive.ok").write_text(receipt)
+            (root/"aggregate.checked").write_text(json.dumps(raw))
+            with patch("tools.residual.reader_ba_long.summarize", return_value=public):
+                self.assertEqual(sealed(directory, cell), public)
+                (root/"archive.ok").write_text(receipt.replace("d", "e"))
+                with self.assertRaisesRegex(ValueError, "archive"):
+                    sealed(directory, cell)
+                (root/"aggregate.checked").write_text("{}")
+                with self.assertRaisesRegex(ValueError, "Readback"):
+                    sealed(directory, cell)
+            with patch("tools.residual.reader_ba_long.sealed", return_value=public), \
+                    patch("tools.residual.reader_ba_long.audit_block"):
+                with self.assertRaisesRegex(ValueError, "pairs"):
+                    collect(directory, 1, [], 2304, directory/"partial")
+                collect(directory, 2, [], 2304, directory/"six")
+                collect(directory, 4, [], 2304, directory/"twelve", directory/"six")
+                self.assertEqual((directory/"six").read_bytes()*2, (directory/"twelve").read_bytes())
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    collect(directory, 6, [], 2304, directory/"more", directory/"six")
+                self.assertFalse((directory/"more").exists())

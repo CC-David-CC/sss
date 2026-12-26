@@ -136,3 +136,19 @@ includes newly checksummed but invalid optimizer states.
 python -B -m unittest sss_integration.test_reader_ba_readback
 python -B -m sss_integration.reader_ba_readback "$BLOCK" "$SEED" "$CELL" "$OUT/BA8.jsonl" < "$STREAM"
 ```
+
+To assemble results after archive verification, supply the block
+root with its per-seed directories. Two rotations include all three
+architectural pairs in the first set. Add two rotations at a time,
+checking that the earlier prefix remains byte-identical. The
+collector recomputes the reduction from step records, compares it
+with independent readback and checks both receipts before writing a
+new file. Each later milestone takes the earlier complete block
+files in order between the reference and the new filename.
+
+```sh
+python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/first6.jsonl" \
+  --source "$BLOCK" --rotations 2
+python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/first12.jsonl" \
+  --source "$BLOCK" --rotations 4 --prefix "$OUT/first6.jsonl"
+```
