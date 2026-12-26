@@ -35,6 +35,31 @@ def check_probe(data, run, split):
                         and (not relevant or 0 <= e["directional"] <= n), "Invalid contrast")
 
 
+def check_training(run, sizes, pairs):
+    require(run["depth"]["forward"] == 3 and run["depth"]["precision"] == "fp32"
+            and len(run["rounds"]) == 16, "Wrong treatment")
+    old = None
+    for i, row in enumerate(run["rounds"], 1):
+        key = run["seed"], i
+        pair = run["initial"], row["paired"], row["tokens"]
+        require(pairs.setdefault(key, pair) == pair and i == row["round"] and not row["qualified"],
+                "Unpaired observation")
+        skills = row["skills"]
+        require({k: v["frozen"] for k, v in skills.items()} == sizes, "Coverage mismatch")
+        for k in ("exact", "retained", "gained", "lost", "familiar", "fresh"):
+            require(sum(x[k] for x in skills.values()) == row[k], "Incorrect total")
+        for name, x in skills.items():
+            require(0 <= x["retained"] <= x["exact"] <= sizes[name]
+                    and x["retained"] + x["gained"] == x["exact"]
+                    and 0 <= x["fresh"] <= x["total"] == 8 and 0 <= x["familiar"] <= 8,
+                    "Invalid skill outcome")
+            if old:
+                require(x["retained"] + x["lost"] == old[name]["exact"]
+                        and x["familiar_retained"] + x["familiar_lost"] == old[name]["familiar"],
+                        "Invalid turnover")
+        old = skills
+
+
 def audit(root=ROOT):
     data = json.loads((root / "summary.json").read_text())
     runs = list(map(json.loads, (root / "curves.jsonl").read_text().splitlines()))
@@ -45,28 +70,7 @@ def audit(root=ROOT):
     pairs = {}
     for run, result in zip(runs, data["heldout"], strict=True):
         check_probe(result, run, "heldout")
-        require(run["depth"]["forward"] == 3 and run["depth"]["precision"] == "fp32"
-                and len(run["rounds"]) == 16, "Wrong treatment")
-        old = None
-        for i, row in enumerate(run["rounds"], 1):
-            key = run["seed"], i
-            pair = run["initial"], row["paired"], row["tokens"]
-            require(pairs.setdefault(key, pair) == pair and i == row["round"] and not row["qualified"],
-                    "Unpaired observation")
-            skills = row["skills"]
-            require({k: v["frozen"] for k, v in skills.items()} == sizes, "Coverage mismatch")
-            for k in ("exact", "retained", "gained", "lost", "familiar", "fresh"):
-                require(sum(x[k] for x in skills.values()) == row[k], "Incorrect total")
-            for name, x in skills.items():
-                require(0 <= x["retained"] <= x["exact"] <= sizes[name]
-                        and x["retained"] + x["gained"] == x["exact"]
-                        and 0 <= x["fresh"] <= x["total"] == 8 and 0 <= x["familiar"] <= 8,
-                        "Invalid skill outcome")
-                if old:
-                    require(x["retained"] + x["lost"] == old[name]["exact"]
-                            and x["familiar_retained"] + x["familiar_lost"] == old[name]["familiar"],
-                            "Invalid turnover")
-            old = skills
+        check_training(run, sizes, pairs)
     for name in ("plain", "declared"):
         counts = [r["results"][name]["passes"][2]["groups"] for r in data["heldout"]]
         diff = [b-a for a, b in zip(counts[::2], counts[1::2], strict=True)]

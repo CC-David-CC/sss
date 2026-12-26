@@ -8,6 +8,8 @@
 
 [Recurrent credit through 64 steps, arithmetic fixture](dnpa-chunks/README.md) · [Tests](../../sss_integration/test_dnpa_chunks.py) · [Measurements](dnpa-chunks/metrics.jsonl)
 
+[30.48M K2 follow-up and causal replay](t3-k2/README.md) · [Receipts](t3-k2/k2.json) · [Audit](../../tools/residual/audit_t3_middle.py)
+
 [30.48M three-pass scratch comparison and free lookup](t3-lookup-v1/README.md) · [Generator](../../sss/suites/ascii_school/t3_lookup.py) · [Oracle tests](../../sss_tests/test_t3_lookup.py) · [Audit](../../tools/residual/audit_t3_lookup.py)
 
 [V7 forecasting delayed reader use](dnpa-v7/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_forecast.py) · [Audit](../../tools/residual/audit_dnpa_v7.py)
