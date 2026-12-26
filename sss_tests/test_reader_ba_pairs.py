@@ -245,24 +245,30 @@ class PairedContinuation(unittest.TestCase):
                                    ("7614", "Sequence", 24576, "practice", "familiar", gain)])
 
     def test_second_six_24576(self):
+        self.check_rotation(4, "37edc8686a582b6c2cc77c0489eab35ef9b519eb8afcdafdfd0eed476f056e5c")
+
+    def test_third_six_24576(self):
+        self.check_rotation(6, "db52a28432927f802e1ad4deb275ea6f1c3d0a7841b9a0c4dd3a510605f077cd")
+
+    def check_rotation(self, rotation, pin):
         from hashlib import sha256
         from tools.residual.reader_ba_diagnostic import describe
         from tools.residual.reader_ba_instructions import measurements
 
         earlier = [r for suffix in ("6", "rotation4", "rotation6", "rotation8")
                    for r in load(ROOT/f"ba12288-{suffix}.jsonl")]
-        paths = [ROOT/f"ba24576-rotation{j}.jsonl" for j in (2, 4)]
+        paths = [ROOT/f"ba24576-rotation{j}.jsonl" for j in range(2, rotation+1, 2)]
         runs = [r for p in paths for r in load(p)]
-        lines = (ROOT/"BA24576-4.md").read_text().splitlines()
+        lines = (ROOT/f"BA24576-{rotation}.md").read_text().splitlines()
         digest = sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()
-        self.assertEqual(digest, "37edc8686a582b6c2cc77c0489eab35ef9b519eb8afcdafdfd0eed476f056e5c")
+        self.assertEqual(digest, pin)
         self.assertIn(f"`{digest}`.", lines)
         root, retained = anchors()
         self.assertEqual(chart(root, runs, [earlier]), paths[-1].with_suffix(".svg").read_text())
         self.assertEqual(csv(runs[-6:], retained), paths[-1].with_suffix(".csv").read_bytes())
         self.assertTrue(all(map(controls_pass, runs)))
         strict = []
-        for p, r in zip(earlier[6:12], runs[6:], strict=True):
+        for p, r in zip(earlier[len(runs)-6:len(runs)], runs[-6:], strict=True):
             seed = str(r["design"]["seed"])
             arch, signal = r["design"]["cell"].title().split("_")
             last = r["rows"][-1]
@@ -286,6 +292,20 @@ class PairedContinuation(unittest.TestCase):
                     for k, c in panel["cells"].items():
                         if c["stages"][-1]["strict"]:
                             strict.append((seed, arch, t["step"], s, k, c["stages"][-1]["strict"]))
+            if rotation == 6:
+                self.assertEqual([last["scores"]["validation"]["cells"][k]["stages"][-1]["stop"]
+                                  for k in ("familiar", "omitted")], [1728, 576])
+                if seed == "7614" and arch == "Packet":
+                    for t in p["rows"][-1:]+r["rows"]:
+                        cells = [t["scores"][s]["cells"]["familiar"]["stages"][-1]
+                                 for s in ("practice", "validation")]
+                        scores = [str(c[k]) for c in cells for k in ("exact", "strict")]
+                        ba = t["scores"]["validation"]["cells"]["omitted"]["stages"][-1]["exact"]
+                        self.assertIn(f"|{t['step']:,}|"+"|".join(scores)+f"|{ba}|", lines)
+                if seed == "7612" and arch == "Sequence":
+                    edits = last["scores"]["validation"]["cells"]["omitted"]["stages"][-1]["edits"]
+                    self.assertEqual([edits[e]["flips"] for e in ("first", "alternative")], [12, 397])
+                continue
             if seed != "7613":
                 continue
             for t in p["rows"][-1:]+r["rows"]:
@@ -309,4 +329,5 @@ class PairedContinuation(unittest.TestCase):
                                   for k in ("first", "second", "alternative")], [119, 119, 118])
             else:
                 self.assertEqual(last["scores"]["practice"]["cells"]["familiar"]["change"]["lost"], 1)
-        self.assertEqual(strict, [("7613", "Packet", 21504, "practice", "familiar", 1)])
+        seed, step = ("7613", 21504) if rotation == 4 else ("7614", 15360)
+        self.assertEqual(strict, [(seed, "Packet", step, "practice", "familiar", 1)])
