@@ -68,3 +68,5 @@ python -BS -m tools.residual.structured_wave docs/residual/structured-teaching/d
 python -BS -m tools.residual.structured_wave_plot
 python -BS -m unittest sss_tests.test_structured_wave
 ```
+
+[Training controls and crossed starting weights and example order](../corruption/PROTOCOL.md)

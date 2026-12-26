@@ -23,3 +23,5 @@ python -Bu -m sss_integration.number_stories "$CORPUS" "$PARENT/dialogue-1024.pt
 ```
 
 For short paired CPU checks use `--device cpu --pilot`. Run controls with `--mode numbers` or `--mode language` in separate output directories. The ordinary evaluation is in the dialogue wrapper. The word version asks for the same numerical result. Clean scores require the answer digits and the following end marker. The CPU pilot rotates the questions by one across the panel. This leaves several equivalent arithmetic prompts together, so its shuffled score is a weak control. The full experiment rotates by eight positions within each skill, moving past both the four-wording blocks and adjacent equal sums. The target always stays fixed. Keep blind and shuffled evaluations distinct from training on corrupted evidence in the structured lookup task.
+
+[Next experiment measuring selection and use](SELECTION.md)
