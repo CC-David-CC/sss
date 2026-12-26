@@ -75,3 +75,31 @@ class Budget(unittest.TestCase):
         model["joint"]["predicted"] = -.5
         with self.assertRaises(ValueError):
             check_fit(8, model, [1, 4, 3], 4, 6)
+
+    def test_frozen_allocation_results(self):
+        import json
+        from sss.records import file_sha256
+        from tools.residual.reader_budget import check, references
+        from tools.residual.reader_exchange import ROOT
+
+        path = ROOT/"budget1.json"
+        self.assertEqual(file_sha256(path), "3fe7b4cea6a8f6bc0763e451b48dd1941ad910e9fcec7fa402c060fd477244c2")
+        refs = [r for r in references() if r["cell"].startswith("packet")]
+        runs = json.loads(path.read_bytes())
+        self.assertEqual(len(runs), 4)
+        for row, ref in zip(runs, refs, strict=True):
+            result = check(row, ref)
+            self.assertFalse(result["passed"])
+            self.assertEqual(row["max_deviation"], 0.)
+            self.assertEqual(result["eligible"], row["cell"] == "packet_route" or row["mode"] == "repeat")
+            if row["mode"] == "repeat":
+                self.assertEqual(result["headroom"], 83)
+                for policy, exact, strict, flips in (("joint", 1284, 11, 68), ("request", 1271, 48, 18),
+                                                     ("swapped", 1265, 9, 79), ("best", 1354, 49, 24)):
+                    s = row["scores"][policy]
+                    self.assertEqual((s["answers"], s["groups"], s["edits"]["order"]["flips"]),
+                                     (exact, strict, flips))
+                self.assertEqual(row["contrasts"]["request"]["low"], -9)
+                self.assertEqual(row["contrasts"]["swapped"]["low"], -12)
+            if row["cell"] == "packet_route":
+                self.assertEqual(result["headroom"], 1)
