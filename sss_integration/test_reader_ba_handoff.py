@@ -30,19 +30,30 @@ class Handoff(unittest.TestCase):
                 inspect(Path("."), Path("anchor"), [Path("partial")])
 
     def test_all_boundary_batches_and_nonempty_adam(self):
-        plan = assignment(12288)
+        bank = encode(training(tables()), "cpu")
+        for start, probes, position in (
+            (12288, [15360, 18432, 21504, 24576], (42, 1536)),
+            (24576, [27648, 30720, 33792, 36864], (85, 768)),
+            (36864, [39936, 43008, 46080, 49152], (128, 0)),
+        ):
+            with self.subTest(boundary=start):
+                self.assertEqual(divmod(8*start, 2304), position)
+                self.check_boundary(bank, start, probes)
+
+    def check_boundary(self, bank, start, probes):
+        plan = assignment(start)
         self.assertEqual(set(plan), {(s, a) for s in SEEDS for a in ARMS})
         self.assertEqual(list(plan)[1], (7613, "packet_trace"))
         self.assertEqual(list(plan)[4], (7613, "sequence_trace"))
-        bank = encode(training(tables()), "cpu")
         for seed in SEEDS:
-            ids = indices(seed, 24576)[8*12287:8*12290]
+            ids = indices(seed, probes[-1])[8*(start-1):8*(start+2)]
+            self.assertEqual(ids[:8], indices(seed, start)[-8:])
             last, first, second = [take(bank, b) for b in torch.tensor(ids).view(3, 8)]
             for cell in ARMS:
                 with self.subTest(seed=seed, cell=cell), torch.random.fork_rng(devices=[]):
                     cfg = plan[seed, cell]
                     self.assertEqual(cfg["next_two"], digest(ids[8:]))
-                    self.assertEqual(cfg["probes"], [15360, 18432, 21504, 24576])
+                    self.assertEqual(cfg["probes"], probes)
                     torch.manual_seed(seed)
                     arch, signal = cell.split("_")
                     net = Composer(arch == "packet", 32, 64, 4, 8)

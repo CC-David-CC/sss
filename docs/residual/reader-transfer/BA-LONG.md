@@ -194,3 +194,29 @@ completed aggregate blocks after the reference in chronological
 order. Give the [new checkpoint readback](../../../sss_integration/reader_ba_readback.py)
 the same ordered list of earlier blocks. Keep every assignment,
 including the two 7613 Trace readers in the first two rotations.
+
+## Handoffs at 24,576 and 36,864
+
+The [same split test](../../../sss_integration/test_reader_ba_handoff.py)
+covers two different order boundaries across all 24 assignments.
+At 24,576 each arm has consumed 85 complete permutations and 768
+requests of the next. Keep the remaining 1,536 requests in order.
+At 36,864 all 128 permutations are complete. The next request begins
+a new permutation from the same seeded stream. The miniature test
+uses the actual last batch before each boundary and first two batches
+after it, with a fresh test model per case. A successful test does
+not establish a trained checkpoint's identity or score.
+
+After the [12,288 assembly](paired/BA12288-8.md#cost-and-audit),
+use this preview on the first six sealed 24,576 histories. A full
+handoff requires all four paired files at the current horizon in
+rotation order, all previous blocks complete and a separate
+`complete 24 of 24` receipt. Never promote individual early arrivals.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -B -m unittest sss_integration.test_reader_ba_handoff
+python -B -m sss_integration.reader_ba_handoff "$BLOCK24576" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl" "$D/ba24576-rotation2.jsonl" --preview
+python -B -m sss_integration.reader_ba_handoff "$BLOCK24576" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl" "$OUT/ba24576-24.jsonl"
+python -B -m sss_integration.reader_ba_handoff "$BLOCK36864" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl" "$OUT/ba24576-24.jsonl" "$OUT/ba36864-24.jsonl"
+```
