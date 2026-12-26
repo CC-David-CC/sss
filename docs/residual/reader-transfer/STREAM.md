@@ -131,3 +131,19 @@ The digest of all 6,528 ordered inputs including setup is
 Every execution rebuilds the exclusions and checks both identities
 before scoring. The separate miniature tests use unrestricted
 generator fixtures.
+
+## Checking the aggregate
+
+The [audit](../../../tools/residual/reader_stream.py) verifies the
+frozen sources, exposure, costs, paired counts, retained outcomes,
+first-step agreement of Pair and Clean and numerical replay gate.
+[Tests](../../../sss_tests/test_reader_stream_audit.py) check both
+directions of the damage contrast and impossible transitions.
+Regenerating the intervals and private trajectories requires
+the original executions. Only aggregate observations leave the run.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_stream_audit
+python -BS -m tools.residual.reader_stream "$RESULT" --source "$OUT"
+python -BS -m tools.residual.reader_stream "$RESULT"
+```
