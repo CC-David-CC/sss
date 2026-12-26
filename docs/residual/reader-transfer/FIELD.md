@@ -70,3 +70,18 @@ export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_
 python -B -m unittest sss_integration.test_reader_field sss_integration.test_reader_exchange
 python -Bu -m sss_integration.reader_field "$ROOT/$cell" "$OUT/7611-$cell-single.json" "$cell" "$SHA256"
 ```
+
+## Numerical replay correction
+
+The first implementation (`f910caf`) passed the two native-route
+endpoints but stopped on packet baseline before producing scores.
+The check compared a one-query product against the original two-query
+product on the 100-token stop forward. On the first eight originals
+the maximum absolute difference was 0.00003499, compared with zero
+on the 99-token forward. Preserving the full product gave zero on
+both forwards across all six batches. The corrected replay uses the
+original query dimensions, including the full causal matrix on the
+sequence reader, and still changes only position 98. A full-width
+regression requires exact equality for the reconstructed read. Keep
+the original 1e-5 tolerances and repeat all six endpoints under this
+revision. Treat the interrupted cell as a measurement failure.

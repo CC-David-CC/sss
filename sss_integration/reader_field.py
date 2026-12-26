@@ -23,18 +23,22 @@ def resolve(projection, heads, packet, mode):
         raise ValueError("Unexpected attention input")
     d = width//(3*heads)
     q, k, v = projection.view(b, t, 3, heads, d).permute(2, 0, 3, 1, 4)
-    query = q[:, :, 98:99]
     values = v[:, :, 2:98].reshape(b, heads, 24, 4, d)
+    # Keep the native matrix shapes on both forwards. A single-query matmul
+    # can accumulate in a different order from the two-query stop forward.
     if packet:
         keys = k[:, :, 3:98:4]
-        weights = ((query @ keys.transpose(-2, -1))*d**-.5).softmax(-1)
+        weights = ((q[:, :, 98:] @ keys.transpose(-2, -1))*d**-.5).softmax(-1)
         native = weights @ values[:, :, :, 3]
         outside = torch.zeros_like(native)
         fields = weights.new_zeros(b, heads, 24, 4)
-        fields[:, :, :, 3] = weights.squeeze(2)
+        fields[:, :, :, 3] = weights[:, :, 0]
     else:
-        attention = ((query @ k[:, :, :99].transpose(-2, -1))*d**-.5).softmax(-1)
-        native = attention @ v[:, :, :99]
+        mask = torch.ones(t, t, dtype=torch.bool, device=q.device).tril()
+        raw = (q @ k.transpose(-2, -1))*d**-.5
+        causal = raw.masked_fill(~mask, -torch.inf).softmax(-1)
+        native = (causal @ v)[:, :, 98:99]
+        attention = causal[:, :, 98:99]
         outside = attention[:, :, :, :2] @ v[:, :, :2] + attention[:, :, :, 98:99] @ v[:, :, 98:99]
         fields = attention[:, :, :, 2:98].reshape(b, heads, 24, 4)
         weights = fields.sum(-1).unsqueeze(2)
@@ -43,7 +47,7 @@ def resolve(projection, heads, packet, mode):
     else:
         field = values[:, :, :, 3].roll(-1, 2) if mode == "moved" else values[:, :, :, FIELDS.index(mode)]
         edited = outside+weights @ field
-    return native.reshape(b, -1), edited.reshape(b, -1), fields.mean(1)
+    return native[:, :, 0].reshape(b, -1), edited[:, :, 0].reshape(b, -1), fields.mean(1)
 
 
 def read(net, x, mode):

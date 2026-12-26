@@ -9,6 +9,21 @@ from .structured_teaching import Learner
 
 
 class Field(unittest.TestCase):
+    def test_full_size_stop_forward_matches_native(self):
+        # Near-tied large logits amplify differences in accumulation order.
+        b, h, d = 8, 8, 64
+        x = torch.randn(b, 100, 3*h*d, generator=torch.Generator().manual_seed(7611))*6
+        q, k, v = x.view(b, 100, 3, h, d).permute(2, 0, 3, 1, 4)
+        from .structured_teaching import Block
+        layer = Block(h*d, 32, h)
+        for packet in (True, False):
+            method = layer.packets if packet else layer.sequence
+            actual = method(q, k, v, 24)[0][:, :, 98].reshape(b, -1)
+            native, value, _ = resolve(x, h, packet, "payload")
+            self.assertTrue(torch.equal(native, actual))
+            if packet:
+                self.assertTrue(torch.equal(native, value))
+
     def test_constant_attention_and_shift(self):
         x = torch.zeros(2, 100, 3)
         x[:, :, 2] = torch.arange(100)
