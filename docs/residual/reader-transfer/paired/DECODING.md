@@ -157,3 +157,23 @@ The shifted row model is outside the registered probe set.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl"
 ```
+
+## Sixth rotation
+
+[All three readers](decode6.jsonl) matched free answers and passed
+controls. The 7612 block-eight probe on shifted payload supervision
+got ten more originals than its shifted-label control. Only six key
+pairs were both correct. None of these three readers yielded a strict
+success from any of the five learned representations. Elapsed times
+include CPU contention and are descriptive only.
+
+| Seed | Model | Fit | Original | Shift | Shuffle | Key | Order | Rank | Ridge | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|7612|Sequence shifted payload|223|107|97|101|6|34|395|0.000285|359.7|
+|7613|Packet baseline|275|80|88|95|5|18|512|0.00313|423.7|
+|7614|Sequence baseline|179|92|101|93|5|28|470|0.0000118|371.1|
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl"
+```

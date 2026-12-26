@@ -203,3 +203,37 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" > "$OUT/address5.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address5.jsonl" --rounds 5
 ```
+
+## Sixth rotation
+
+[Three more verified models](rotation6.jsonl) complete the three
+paired comparisons of payload supervision with shifted targets.
+Correct supervision increased block-four location on all three
+seeds (839 versus 7, 220 versus 45 and 723 versus 1). **All six
+models retained zero complete groups.** The paired estimate and
+both resampling limits are zero because no seed or table contributed
+a retained group. This does not show equivalent learning in general.
+All six underfit the original practice answers.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence shifted payload|130|7|265|84|0|2|
+|7613|Packet baseline|130|75|1,150|92|0|3|
+|7614|Sequence baseline|128|38|91|96|0|1|
+
+The three new models flipped 624, 1,030 and zero of 2,304 relevant
+pairs with three, 13 and zero both correct. They flipped 787, 853 and
+zero of 2,304 nuisance pairs with 100, 114 and 192 both correct.
+Every control passed. Eighteen runs have zero retention.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|219.45|678.50|2.64|35|
+|7613|264.20|716.95|2.66|35|
+|7614|234.98|696.62|3.15|35|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" > "$OUT/address6.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address6.jsonl" --rounds 6
+```
