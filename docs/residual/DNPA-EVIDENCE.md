@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[V12 early access and free sharing](dnpa-v12/README.md) · [Protocol](../../sss/suites/ascii_school/dnpa_exposure.py) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_share.py) · [Tests](../../sss_integration/test_dnpa_exposure.py) · [Audit](../../tools/residual/audit_dnpa_v12.py)
+
 [V11 learning when to share](dnpa-v11/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_share.py) · [Tests](../../sss_integration/test_dnpa_share.py) · [Audit](../../tools/residual/audit_dnpa_v11.py)
 
 [V10 reader interference](dnpa-v10/README.md) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_interference.py) · [Tests](../../sss_integration/test_dnpa_interference.py) · [Audit](../../tools/residual/audit_dnpa_v10.py)
@@ -20,7 +22,7 @@
 
 [V6 query binding with matched coverage](dnpa-v6/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_binding.py) · [Tests](../../sss_integration/test_dnpa_binding.py) · [Audit](../../tools/residual/audit_dnpa_v6.py)
 
-V3–v11 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
+V3–v12 measure fresh synthetic panels with their own denominators. Practice replay verifies reproducibility and adds no independent samples. See each report for retained gains and regressions. These studies leave the [historical 21-skill benchmark](dense3072/README.md) unchanged.
 
 [V5 field readiness and demand reversal](dnpa-v5/README.md) · [Generator](../../sss/suites/ascii_school/dnpa_fields.py) · [Tests](../../sss_integration/test_dnpa_fields.py) · [Audit](../../tools/residual/audit_dnpa_v5.py)
 

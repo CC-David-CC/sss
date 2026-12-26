@@ -18,6 +18,11 @@ from tools.residual.audit_levels import check_public
 
 
 class History(unittest.TestCase):
+    def test_exposure_branch(self):
+        branch = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v12")
+        self.assertEqual((branch["parent"], branch["level"], branch["unit"], branch["size"]),
+                         ("dnpa.v11", 2, "held-out graphs", 192))
+
     def test_sharing_branch(self):
         branch = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v11")
         self.assertEqual((branch["parent"], branch["level"], branch["unit"], branch["size"]),

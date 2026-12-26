@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 from sss.records import digest
-from sss.suites.ascii_school.dnpa_share import ARMS, MODES, SEEDS, STEPS, generate, order, select
+from sss.suites.ascii_school import dnpa_share
+from sss.suites.ascii_school.dnpa_share import ARMS, MODES, SEEDS, STEPS, order
+from sss.suites.ascii_school.dnpa_share_report import contrasts
 from .audit_dnpa_v8 import check_change
 
 ROOT = Path(__file__).resolve().parents[2] / "docs/residual/dnpa-v11"
@@ -48,12 +50,14 @@ def score(h, arm):
                 raise ValueError("Impossible edit")
 
 
-def audit(root=ROOT):
+def audit(root=ROOT, *, protocol=dnpa_share):
+    arms = protocol.ARMS
+    exposure = protocol is not dnpa_share
     summary = json.loads((root / "summary.json").read_bytes())
     pilot = summary["calibration"]
-    _, ids = generate(("practice", "validation", "heldout"))
+    _, ids = protocol.generate(("practice", "validation", "heldout"))
     if (summary["panels"] != ids or pilot["panels"] != {k: ids[k] for k in ("practice", "validation")}
-            or select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
+            or protocol.select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
             or pilot["order"] != digest(order(6199))
             or (pilot["restart"]["split"], pilot["restart"]["step"]) != (8, 16)):
         raise ValueError("Bad pilot or panel drift")
@@ -62,15 +66,15 @@ def audit(root=ROOT):
                if r["arm"] == "router" and r["step"] == 384}
     results = summary["results"]
     rows = list(map(json.loads, (root / "curves.jsonl").read_text().splitlines()))
-    expected = [(s, a, t) for s in SEEDS for a in ARMS for t in STEPS]
-    if (set(results) != set(ARMS) or any(len(v) != len(SEEDS) for v in results.values())
+    expected = [(s, a, t) for s in SEEDS for a in arms for t in STEPS]
+    if (set(results) != set(arms) or any(len(v) != len(SEEDS) for v in results.values())
             or [(r["seed"], r["arm"], r["training"]["step"]) for r in rows] != expected):
         raise ValueError("Wrong trajectory order")
-    groups = {(s, a): [r for r in rows if (r["seed"], r["arm"]) == (s, a)] for s in SEEDS for a in ARMS}
+    groups = {(s, a): [r for r in rows if (r["seed"], r["arm"]) == (s, a)] for s in SEEDS for a in arms}
     for i, seed in enumerate(SEEDS):
-        if len({groups[seed, a][0]["training"]["model"] for a in ARMS}) != 1:
+        if len({groups[seed, a][0]["training"]["model"] for a in arms}) != 1:
             raise ValueError("Different initial weights")
-        for arm in ARMS:
+        for arm in arms:
             stats = results[arm][i]
             spec = stats["spec"]
             if ((spec["seed"], spec["arm"]) != (seed, arm) or spec["order"] != digest(order(seed))
@@ -89,7 +93,7 @@ def audit(root=ROOT):
                     count = 32*(t-old["training"]["step"])
                     if work["updates"]*32 != count or not 0 <= work["opened"] <= count:
                         raise ValueError("Wrong practice budget")
-                    for k in ("ste", "reader", "shift"):
+                    for k in ("ste", "reader", "shift") + (("mean",) if exposure else ()):
                         g = work[k]
                         if (not 0 <= g["signs"] <= count or g["relative_l2"] < 0 or g["reference_sq"] <= 0
                                 or g["cosine"] is not None and abs(g["cosine"]) > 1.00001):
@@ -106,8 +110,7 @@ def audit(root=ROOT):
         for zero, always in zip(groups[seed, "zero"], groups[seed, "always"], strict=True):
             if any(zero[k] != always[k] for k in ("training", "practice")):
                 raise ValueError("Zero gate credit changed weights")
-    expected = {a+"-"+b for a in ("ste", "exact", "reader") for b in
-                ("always", "never", "oracle", "shuffle", "shift", "exact", "ste") if a != b}
+    expected = {a+"-"+b for a, b in contrasts(exposure)}
     if set(summary["effects"]) != expected:
         raise ValueError("Missing comparison")
     for key, effect in summary["effects"].items():

@@ -8,13 +8,14 @@ from statistics import mean
 from sss.records import digest
 from .dnpa_comparison import paired
 from .dnpa_memory_report import alignment, turnover
-from .dnpa_share import ARMS, MODES, SEEDS, STEPS, generate, order, select
+from . import dnpa_exposure, dnpa_share
+from .dnpa_share import MODES, SEEDS, STEPS, order
 
 
 def window(events):
     out = dict(updates=len(events), nll=mean(x["nll"] for x in events),
                opened=sum(x["open"] for x in events))
-    for name in ("ste", "reader", "shift"):
+    for name in ("ste", "reader", "shift") + (("mean",) if "mean" in events[0] else ()):
         rows = [e[name] for e in events]
         out[name] = dict(alignment([r[:4] for r in rows]), signs=sum(r[4] for r in rows))
     return out
@@ -54,31 +55,45 @@ def run(root, seed, arm, ids, pilot):
     return rows, result, kept
 
 
+def contrasts(exposure):
+    if not exposure:
+        return [(a, b) for a in ("ste", "exact", "reader") for b in
+                ("always", "never", "oracle", "shuffle", "shift", "exact", "ste") if a != b]
+    pairs = [("open_"+arm, arm) for arm in dnpa_exposure.LEARNED]
+    for prefix in ("", "open_"):
+        for arm in ("ste", "exact", "reader"):
+            controls = ["always", "never", "oracle", "shuffle"]
+            controls.extend(prefix+a for a in dnpa_exposure.LEARNED if arm != a)
+            pairs.extend((prefix+arm, control) for control in controls)
+    return pairs
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("study", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--exposure", action="store_true")
     args = p.parse_args()
-    _, ids = generate(("practice", "validation", "heldout"))
+    protocol = dnpa_exposure if args.exposure else dnpa_share
+    arms = protocol.ARMS
+    _, ids = protocol.generate(("practice", "validation", "heldout"))
     pilot = json.loads((args.study / "pilot.json").read_bytes())
-    if (select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
+    if (protocol.select(pilot["curves"]) != (pilot["middle"], pilot["passed"])
             or pilot["panels"] != {k: ids[k] for k in ("practice", "validation")}):
         raise ValueError("Wrong calibration")
-    runs = {(s, a): run(args.study, s, a, ids, pilot) for s in SEEDS for a in ARMS}
+    runs = {(s, a): run(args.study, s, a, ids, pilot) for s in SEEDS for a in arms}
     for s in SEEDS:
-        if len({runs[s, a][0][0]["training"]["model"] for a in ARMS}) != 1:
+        if len({runs[s, a][0][0]["training"]["model"] for a in arms}) != 1:
             raise ValueError("Different starting weights")
         for left, right in zip(runs[s, "always"][0], runs[s, "zero"][0], strict=True):
             if left["training"] != right["training"] or left["practice"] != right["practice"]:
                 raise ValueError("Zero gate update changed the control")
-    results = {a: [runs[s, a][1] for s in SEEDS] for a in ARMS}
+    results = {a: [runs[s, a][1] for s in SEEDS] for a in arms}
     effects = {}
-    for a in ("ste", "exact", "reader"):
-        for b in ("always", "never", "oracle", "shuffle", "shift", "exact", "ste"):
-            if a != b:
-                effects[a+"-"+b] = paired([
-                    [x-y for x, y in zip(runs[s, a][2], runs[s, b][2], strict=True)]
-                    for s in SEEDS])
+    for a, b in contrasts(args.exposure):
+        effects[a+"-"+b] = paired([
+            [x-y for x, y in zip(runs[s, a][2], runs[s, b][2], strict=True)]
+            for s in SEEDS])
     args.out.mkdir()
     with (args.out / "summary.json").open("x") as out:
         json.dump(dict(calibration=pilot, panels=ids, results=results, effects=effects),
