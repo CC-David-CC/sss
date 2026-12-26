@@ -3,6 +3,7 @@ import unittest
 from sss.suites.ascii_school.structured_replication import bindings, choose, views
 from sss.suites.ascii_school.structured_teaching import panels
 from .structured_replication import assess, fit, schedule
+from .structured_replicate_masks import recover
 
 
 class Replication(unittest.TestCase):
@@ -28,6 +29,8 @@ class Replication(unittest.TestCase):
             out = assess(net, sample[32:40], end, "cpu")
             self.assertEqual(out["controls"]["oracle"]["groups"], 8)
             if size != 1:
+                replay = recover(net, sample[32:40], {"heldout": out}, "cpu")
+                self.assertEqual(replay["answers"]["free"], out["groups"])
                 loc = out["locator"]["stages"][-1]["locations"]
                 self.assertEqual(loc["oracle"]["all_rows"], 8)
                 self.assertEqual(loc["wrong"]["rows"], 0)
