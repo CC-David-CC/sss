@@ -172,3 +172,34 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" > "$OUT/address4.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address4.jsonl" --rounds 4
 ```
+
+## Fifth rotation
+
+The [three new runs](rotation5.jsonl) bring the verified total to 15 of 30.
+All 15 retained zero groups. Both sequence models in the fifth
+rotation converged to a single response. The packet baseline had
+perfect helper location on originals and still answered only 97
+correctly. There is substantial underfitting on practice in all three.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence shifted row|128|71|93|96|0|1|
+|7613|Sequence shifted payload|128|45|57|96|0|1|
+|7614|Packet baseline|145|183|1,152|97|0|3|
+
+Neither sequence model changed its response on any of 2,304 relevant
+or 2,304 nuisance pairs. Both answered zero relevant and 192 nuisance
+pairs correctly. The packet model changed 936 and 771, getting 12
+and 122 pairs right respectively. All checks passed.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|222.04|683.99|6.59|32|
+|7613|228.97|688.20|2.82|38|
+|7614|285.46|738.82|3.09|40|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" > "$OUT/address5.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address5.jsonl" --rounds 5
+```

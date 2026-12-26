@@ -139,3 +139,21 @@ The two shifted row models are outside the registered probe set.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl"
 ```
+
+## Fifth rotation
+
+[Both additional readers](decode5.jsonl) passed replay and controls.
+The block-eight practice probe scored below or tied its shifted
+and shuffled counterparts on original symbols in both cases.
+No learned feature yielded a complete group with practice labels.
+The shifted row model is outside the registered probe set.
+
+| Seed | Model | Fit | Original | Shift | Shuffle | Key | Order | Rank | Ridge | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|7613|Sequence shifted payload|193|91|103|98|3|5|512|0.000000455|376.3|
+|7614|Packet baseline|261|89|89|106|11|33|461|0.0123|356.0|
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl"
+```

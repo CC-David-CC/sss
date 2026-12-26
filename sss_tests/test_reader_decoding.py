@@ -89,3 +89,15 @@ class FrozenProbes(unittest.TestCase):
         self.assertEqual(check(refs[-1], p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
         self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], 103)
         self.assertEqual(sum(sum(r["retention"]) for r in read(paths)), 0)
+
+    def test_fifth_rotation(self):
+        paths = [ROOT/"address1.jsonl", *(ROOT/f"rotation{i}.jsonl" for i in range(2, 6))]
+        path = ROOT/"decode5.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "207a8717cf933a2fd49c3070af755d791017990ebd28648ed8feaee51d4e673e")
+        self.assertEqual(file_sha256(path), "40d9e4e9a91fc1cf052a743483b2fcb4c3308f4ebdd57ca294852c104c0b2c44")
+        refs = references(paths)
+        self.assertEqual(len(refs), 13)
+        for ref, p, n in zip(refs[-2:], read([path]), (91, 89), strict=True):
+            self.assertEqual(check(ref, p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+            self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], n)
+        self.assertEqual(sum(sum(r["retention"]) for r in read(paths)), 0)
