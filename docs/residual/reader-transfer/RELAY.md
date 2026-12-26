@@ -81,3 +81,22 @@ Keep the two changed-payload orders in the one-call census, even
 though only the first is needed for execution. Report the original
 and recoded first calls separately. A first-step effect on an unseen
 payload assignment is distinct from learning an operation order.
+
+## Generate and cache
+
+[Generator and independent path check](../../../sss/suites/ascii_school/reader_relay.py) · [Frozen evaluation](../../../sss_integration/reader_relay.py) · [Graph checks](../../../sss_tests/test_reader_relay.py) · [CPU checks](../../../sss_integration/test_reader_relay.py)
+
+Use the [exchange environment](EXCHANGE.md#run-the-frozen-diagnostic)
+with 16 independent examples per batch. Obtain the six checkpoint
+hashes from the corresponding [exchange records](paired/read-interventions.json)
+and use the same directories. Supply `repeat` and `new` for seed 7311,
+otherwise the 7611 cell name. The 4,608 serialized input sequences
+in deterministic order have SSS digest
+`9fa85162abef97e25cea58ede5871ea68ba40ad1d504eaa805b9726cbc2dae25`.
+The cache includes private ordered responses. Never commit it.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_relay sss_tests.test_reader_chain
+python -B -m unittest sss_integration.test_reader_relay sss_integration.test_reader_exchange
+python -Bu -m sss_integration.reader_relay "$ENDPOINT_DIR" "$PRACTICE" "$name" "$SHA256" "$PRIVATE/$name.json"
+```
