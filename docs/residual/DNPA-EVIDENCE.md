@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Same-checkpoint location and neural use](structured-teaching/locator/README.md) · [Replay](../../sss_integration/structured_locator.py) · [Checks](../../sss_tests/test_structured_locator.py) · [Audit](../../tools/residual/audit_structured_locator.py)
+
 [Matched 30.45M structured teaching smoke](structured-teaching/README.md) · [Generator](../../sss/suites/ascii_school/structured_teaching.py) · [Tests](../../sss_integration/test_structured_teaching.py) · [Audit](../../tools/residual/structured_smoke.py)
 
 [V13 matched access](dnpa-v13/README.md) · [Protocol](../../sss/suites/ascii_school/dnpa_quota.py) · [Generator and oracle](../../sss/suites/ascii_school/dnpa_share.py) · [Tests](../../sss_integration/test_dnpa_quota.py) · [Audit](../../tools/residual/audit_dnpa_v13.py)
