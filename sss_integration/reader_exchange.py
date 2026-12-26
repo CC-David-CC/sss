@@ -123,7 +123,7 @@ def evaluate(net, groups, size=8):
     return dict(controls=checks, free=scores, layers=layers, contrast=effect)
 
 
-def run(root, seed, cell, mode, expected):
+def run(root, seed, cell, mode, expected, assessment=evaluate):
     start = perf_counter()
     path = root/"endpoint.pt"
     report = json.loads((root/"run.json").read_bytes())
@@ -151,7 +151,7 @@ def run(root, seed, cell, mode, expected):
             or len(opt) != len(list(net.parameters())) or any(int(s["step"]) != state["cursor"] for s in opt.values())):
         raise ValueError("Changed model or optimizer")
     checked = perf_counter()
-    result = evaluate(net, groups)
+    result = assessment(net, groups)
     elapsed = perf_counter()-checked
     if identity(net) != state["model"] or file_sha256(path) != expected:
         raise ValueError("Changed reader")
