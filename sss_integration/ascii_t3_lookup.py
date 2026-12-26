@@ -96,7 +96,7 @@ def main():
     p.add_argument("source", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--seed", type=int, choices=(5211,5212,5213), required=True)
-    p.add_argument("--k", type=int, choices=(1,3), required=True)
+    p.add_argument("--k", type=int, choices=(1, 2, 3), required=True)
     p.add_argument("--device", choices=("cpu","cuda"), default="cpu")
     p.add_argument("--split", choices=("validation","heldout"), required=True)
     args = p.parse_args()
