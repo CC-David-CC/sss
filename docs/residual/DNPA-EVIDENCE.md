@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Search the 30M comparisons, generators, controls and branch evidence](SEARCH-30M.md)
+
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
 
 [Explicit reader transfer and switched instructions](reader-transfer/README.md) · [Protocol](reader-transfer/PROTOCOL.md) · [Generator and oracle](../../sss/suites/ascii_school/reader_transfer.py) · [Measurements](reader-transfer/smoke.jsonl) · [Audit](../../tools/residual/reader_evidence.py)
