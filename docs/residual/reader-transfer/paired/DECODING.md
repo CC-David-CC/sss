@@ -123,3 +123,19 @@ gave a strict success on this reader.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl"
 ```
+
+## Fourth rotation
+
+The [7614 shifted payload control](decode4.jsonl) reproduced the
+free response counts and passed the checks. The block-eight probe
+fit 235/1,536 practice symbols. It got 103/1,152 original validation
+symbols, versus 98 with shifted labels and 96 shuffled. Only eight
+key pairs and 19 order pairs were both correct. Rank was 512,
+ridge 0.000144 and elapsed 386.3 seconds. All five learned features
+gave zero strict groups. This does not rule out nonlinear access.
+The two shifted row models are outside the registered probe set.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl"
+```

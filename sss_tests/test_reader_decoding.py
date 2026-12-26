@@ -77,3 +77,15 @@ class FrozenProbes(unittest.TestCase):
         payload = [r for r in read(paths) if r["design"]["cell"] == "sequence_payload"]
         self.assertEqual({r["design"]["seed"] for r in payload}, {7612, 7613, 7614})
         self.assertFalse(any(sum(r["retention"]) for r in payload))
+
+    def test_fourth_rotation(self):
+        paths = [ROOT/"address1.jsonl", *(ROOT/f"rotation{i}.jsonl" for i in range(2, 5))]
+        path = ROOT/"decode4.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "a9d5eda9a9e0356dd00bb50a77160532f1b463940c8f8ee087aac0543aa437ae")
+        self.assertEqual(file_sha256(path), "289f180eeb1cfc16e7c5bfad2ecd63f9e7ee8e8df94e718fbdd71340aece4625")
+        refs = references(paths)
+        self.assertEqual(len(refs), 11)
+        p, = read([path])
+        self.assertEqual(check(refs[-1], p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+        self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], 103)
+        self.assertEqual(sum(sum(r["retention"]) for r in read(paths)), 0)

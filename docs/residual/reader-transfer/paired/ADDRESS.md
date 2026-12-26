@@ -138,3 +138,37 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" > "$OUT/address3.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address3.jsonl" --rounds 3
 ```
+
+## Fourth rotation
+
+[Three shifted controls](rotation4.jsonl) bring the total to twelve
+verified endpoints, all with zero retention. In the first matched
+packet comparison, 7612 learned the requested location 1,148 times
+with aligned row supervision and 575 with shifted supervision.
+Original answers improved by 97, but only one group was ever complete
+at the last reading and it was new. Neither arm fit practice. In the
+sequence comparison for 7613, the same alignment gained 950 locations
+but only three originals. These are individual paired observations.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Packet shifted row|138|575|1,152|93|0|2|
+|7613|Sequence shifted row|128|44|96|96|0|1|
+|7614|Sequence shifted payload|128|1|342|96|0|2|
+
+All controls passed. Relevant changes caused 564, zero and zero
+flips out of 2,304, with seven, zero and zero both correct. Nuisance
+edits caused 474, zero and one flip, with 139, 192 and 192 both
+correct. The shifted sequence row gives the same response throughout.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|257.72|710.11|2.56|34|
+|7613|224.89|684.78|2.64|38|
+|7614|220.91|679.01|2.64|34|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" > "$OUT/address4.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address4.jsonl" --rounds 4
+```
