@@ -31,7 +31,7 @@ echo "Recovery tests and historical data audit"
 "$python_bin" -B -m tools.residual.audit_levels
 if [[ $packets == yes ]]; then
     echo "CPU packet and checkpoint adapter tests"
-    "$python_bin" -B -m unittest sss_integration/test_dnpa_*.py sss_integration.test_ascii_t3_lookup sss_integration.test_session_lessons_t3
+    "$python_bin" -B -m unittest sss_integration/test_dnpa_*.py sss_integration.test_ascii_t3_lookup sss_integration.test_structured_teaching sss_integration.test_session_lessons_t3
 fi
 if [[ $bw == yes ]]; then
     echo "MiniCPM tokenizer and BranchWrite export integration"

@@ -36,6 +36,8 @@ BRANCHES = (
            2528, "docs/ASCII-SUBJECTS.md"),
     Branch("t3-lookup-v1", LEVEL0, 1, "Three-pass lookup interventions",
            "held-out tables per tool condition", 18, "docs/residual/t3-lookup-v1/README.md"),
+    Branch("t3-equal-v1", LEVEL0, 1, "Paired equality controls", "development families", 12,
+           "docs/residual/t3-equal-v1/README.md"),
     Branch("dnpa.v1", LEVEL0, 1, "Shared paths", "held-out graphs", 192,
            "docs/residual/dnpa-v1/README.md"),
     Branch("dnpa.v2", "dnpa.v1", 1, "Fixed routing and credit", "held-out graphs", 192,

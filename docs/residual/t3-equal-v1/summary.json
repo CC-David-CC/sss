@@ -1,0 +1,195 @@
+{
+  "protocol": "t3-equal-v1",
+  "split": "development",
+  "round": 16,
+  "seeds": [
+    5211,
+    5212,
+    5213
+  ],
+  "panel": "7b53c280e848de02570cb823be5b91a339550bb0e050be445d34dd85d141b771",
+  "controls": {
+    "oracle": {
+      "families": 12,
+      "complete": 12,
+      "constant": 0,
+      "total": 48,
+      "exact": 48,
+      "distinct": 2,
+      "most_common": 24,
+      "relevant": {
+        "pairs": 48,
+        "flips": 48,
+        "both": 48
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 0,
+        "both": 24
+      }
+    },
+    "learned_table": {
+      "families": 12,
+      "complete": 12,
+      "constant": 0,
+      "total": 48,
+      "exact": 48,
+      "distinct": 2,
+      "most_common": 24,
+      "relevant": {
+        "pairs": 48,
+        "flips": 48,
+        "both": 48
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 0,
+        "both": 24
+      }
+    },
+    "constant": {
+      "families": 12,
+      "complete": 0,
+      "constant": 12,
+      "total": 48,
+      "exact": 24,
+      "distinct": 1,
+      "most_common": 48,
+      "relevant": {
+        "pairs": 48,
+        "flips": 0,
+        "both": 0
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 0,
+        "both": 12
+      }
+    },
+    "left_only": {
+      "families": 12,
+      "complete": 0,
+      "constant": 0,
+      "total": 48,
+      "exact": 24,
+      "distinct": 2,
+      "most_common": 24,
+      "relevant": {
+        "pairs": 48,
+        "flips": 24,
+        "both": 12
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 24,
+        "both": 0
+      }
+    },
+    "permuted_right": {
+      "families": 12,
+      "complete": 0,
+      "constant": 12,
+      "total": 48,
+      "exact": 24,
+      "distinct": 1,
+      "most_common": 48,
+      "relevant": {
+        "pairs": 48,
+        "flips": 0,
+        "both": 0
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 0,
+        "both": 12
+      }
+    },
+    "inverted": {
+      "families": 12,
+      "complete": 0,
+      "constant": 0,
+      "total": 48,
+      "exact": 0,
+      "distinct": 2,
+      "most_common": 24,
+      "relevant": {
+        "pairs": 48,
+        "flips": 48,
+        "both": 0
+      },
+      "nuisance": {
+        "pairs": 24,
+        "flips": 0,
+        "both": 0
+      }
+    }
+  },
+  "by_k": {
+    "1": {
+      "exact": [
+        0,
+        7,
+        0
+      ],
+      "complete": [
+        0,
+        0,
+        0
+      ],
+      "distinct": [
+        1,
+        4,
+        10
+      ],
+      "constant": [
+        12,
+        6,
+        8
+      ]
+    },
+    "2": {
+      "exact": [
+        0,
+        11,
+        9
+      ],
+      "complete": [
+        0,
+        0,
+        0
+      ],
+      "distinct": [
+        1,
+        4,
+        2
+      ],
+      "constant": [
+        12,
+        5,
+        8
+      ]
+    },
+    "3": {
+      "exact": [
+        25,
+        24,
+        24
+      ],
+      "complete": [
+        0,
+        0,
+        0
+      ],
+      "distinct": [
+        2,
+        1,
+        2
+      ],
+      "constant": [
+        11,
+        12,
+        10
+      ]
+    }
+  }
+}
