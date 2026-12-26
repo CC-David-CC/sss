@@ -35,9 +35,9 @@ def check_probe(data, run, split):
                         and (not relevant or 0 <= e["directional"] <= n), "Invalid contrast")
 
 
-def check_training(run, sizes, pairs):
+def check_training(run, sizes, pairs, *, rounds=16):
     require(run["depth"]["forward"] == 3 and run["depth"]["precision"] == "fp32"
-            and len(run["rounds"]) == 16, "Wrong treatment")
+            and len(run["rounds"]) == rounds, "Wrong treatment")
     old = None
     for i, row in enumerate(run["rounds"], 1):
         key = run["seed"], i
