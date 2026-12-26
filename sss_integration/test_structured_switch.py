@@ -7,7 +7,7 @@ from sss.suites.ascii_school.structured_teaching import panels
 from .dnpa_probe import identity
 from .structured_delayed import readout
 from .structured_probe import observe
-from .structured_switch import ARMS, STEPS, compare, features, practice_losses
+from .structured_switch import ARMS, STEPS, compare, features, minibatch, practice_losses
 from .structured_teaching import Learner, batch, objective
 
 
@@ -22,6 +22,15 @@ class Switch(unittest.TestCase):
         native = observe(self.net, self.val, "cpu")
         native["trace"], native["trace_groups"] = readout(self.net, self.val, "cpu")
         return compare(self.net, old, stored, self.data, native, "cpu")
+
+    def test_stream_at_fork(self):
+        bank = self.data["original"]
+        ids = [i % 8 for i in range(8*768)]+list(reversed(range(8)))
+        for step in (0, 767, 768):
+            for x, y in zip(bank, minibatch(bank, ids, step), strict=True):
+                self.assertTrue(torch.equal(x if step < 768 else x.flip(0), y))
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            minibatch(bank, ids[:-1], 768)
 
     def test_diagonal_and_head_change(self):
         old = deepcopy(self.net).requires_grad_(False)

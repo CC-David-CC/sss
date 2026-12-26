@@ -25,6 +25,15 @@ STEPS = (0, 96, 384, FORK, 769, 772, 784, 832, 896, 960, 1152)
 ARMS = ("continue", "loss_only", "restart_taught", "full_ft", "packet_off")
 
 
+def minibatch(bank, order_ids, step):
+    """Gather one update without retaining 1,152 copies of device batches."""
+    ids = order_ids[8*step:8*step+8]
+    if step < 0 or len(ids) != 8:
+        raise ValueError("Incomplete batch")
+    index = torch.tensor(ids, device=bank[0].device)
+    return tuple(t.index_select(0, index) for t in bank)
+
+
 def helper_loss(facts, support, matches):
     binary = F.binary_cross_entropy_with_logits(facts[:, :, :2], matches.float(), reduction="none")
     row = F.cross_entropy(facts[:, :, 2], support)
@@ -163,10 +172,8 @@ def run(branch, device, stream):
     net.taught = branch != "packet_off"
     opt = optimizer(net)
     bank = batch(entries, device)
-    schedule = [tuple(t.index_select(0, torch.tensor(ids[i:i+8], device=device)) for t in bank)
-                for i in range(0, len(ids), 8)]
     data = {k: batch([g[k] for g in val], device) for k in val[0]}
-    fixed = schedule[:96]
+    fixed = [minibatch(bank, ids, step) for step in range(96)]
     proof = restart(net, opt, fixed, device)
     if (identity(net) != ref["initial"] or opt.state or proof != ref["restart"]
             or sum(p.numel() for p in net.parameters()) != ref["parameters"]):
@@ -180,7 +187,7 @@ def run(branch, device, stream):
         if cursor == FORK:
             opt = branch_at_fork(net, opt, branch)
         begin = clock(device)
-        interval = [train(net, opt, b) for b in schedule[cursor:step]]
+        interval = [train(net, opt, minibatch(bank, ids, j)) for j in range(cursor, step)]
         trained += clock(device)-begin
         events.extend(interval)
         net.eval()
