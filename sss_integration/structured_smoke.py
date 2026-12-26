@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 from random import Random
 import time
@@ -36,6 +37,9 @@ def train(model, optimizer, data):
     loss.backward()
     norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
     optimizer.step()
+    # Opt in only when no diagnostic consumes the practice gradients.
+    if os.environ.get("SSS_RELEASE_GRADS") == "1":
+        optimizer.zero_grad(set_to_none=True)
     return torch.stack((answer, trace, norm)).detach()
 
 

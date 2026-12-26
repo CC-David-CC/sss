@@ -1,5 +1,6 @@
 from collections import Counter
 import unittest
+from unittest.mock import patch
 
 import torch
 
@@ -55,6 +56,23 @@ class Teaching(unittest.TestCase):
             self.assertEqual(attention.shape, (2, 24))
             torch.testing.assert_close(attention.sum(1), torch.ones(2))
             torch.testing.assert_close(state[0, 5+4*source], state[1, 5+4*source])
+
+    def test_release_only_changes_gradient_lifetime(self):
+        from .dnpa_regularization import full_match
+        from .structured_smoke import restart, train
+        data = batch([g["original"] for g in self.groups["practice"][:8]], "cpu")
+        states = []
+        for release in ("0", "1"):
+            with patch.dict("os.environ", SSS_RELEASE_GRADS=release):
+                torch.manual_seed(7411)
+                model = Learner(True, 32, 64, 4, 4)
+                model.taught = True
+                opt = torch.optim.AdamW(model.parameters(), foreach=False)
+                proof = restart(model, opt, [data, data], "cpu")
+                losses = [train(model, opt, data) for _ in range(3)]
+                self.assertEqual(all(p.grad is None for p in model.parameters()), release == "1")
+                states.append((proof, model.state_dict(), opt.state_dict(), losses, torch.get_rng_state()))
+        self.assertTrue(full_match(*states))
 
     def test_validation_smoke(self):
         from .structured_smoke import run
