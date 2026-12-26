@@ -20,11 +20,15 @@ class Continued(unittest.TestCase):
         calls = panels(24, 24)["practice"]
         batches = [batch([g["original"] for g in calls[i:i+8]], "cpu") for i in (0, 8, 16)]
         load = torch.load
-        for field in ("moments", "weights", "rng"):
+        for field in ("moments", "last_chunks", "settings", "weights", "rng"):
             def corrupt(*args, **kwargs):
                 frame = load(*args, **kwargs)
                 if "state" in frame and field == "moments":
                     next(iter(frame["state"].values()))["exp_avg"].zero_().add_(11)
+                if "state" in frame and field == "last_chunks" and min(frame["state"]) >= 8:
+                    frame["state"].pop(max(frame["state"]))
+                if "state" in frame and field == "settings":
+                    frame["param_groups"][0]["lr"] += .01
                 if "net" in frame and field == "weights":
                     next(iter(frame["net"].values())).zero_().add_(11)
                 if "cpu" in frame and field == "rng":

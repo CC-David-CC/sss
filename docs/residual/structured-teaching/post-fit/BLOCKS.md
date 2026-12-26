@@ -274,3 +274,40 @@ Record the implementation difference with the restart costs.
 If verified, use this placement for both branches of later
 blocks on the same device. No change to the original schedules,
 updates, labels, observations or stopping rules.
+
+## Split memory check before another 688,128 retry
+
+A miniature replay on the GPU passed both objectives with
+`130900a`. Its subsequent 30M full-tuning restart still yielded
+at 46 seconds with 15,953,284 kB available. It produced no new
+reading or checkpoint. Preserve both failures. The guard records
+do not identify the allocating operation.
+
+For the next attempt, bound temporary optimizer serialization
+during the split. Round-trip at most eight parameter entries per
+frame, verify group settings every time, then compare the entire
+reassembled first-step state with the live learner. Preserve the
+uninterrupted second-step moments on their original device until
+the restored optimizer owns its first-step buffers. Only then
+move the reference moments to host memory and release the old
+device buffers. Recheck the entire state after replay, including
+both random generators. Keep the same verified parent reads,
+device rollback, outer guards, checkpoint format and allocator
+limit. Test a missing late entry and changed group settings.
+
+The [30M practice fixture](#restart-check-after-the-first-full-tuning-interruption-at-589824)
+reproduced the CPU digest with the previous and revised split.
+Peak CPU process RSS in these two checks was 1,606,168 and
+1,606,008 KiB. The difference is too small to infer a lower
+peak. In fresh GPU processes use seed 7310, the same first
+three batches of eight, a fresh 30,451,712-parameter reader
+and AdamW. Replace the CPU placements with CUDA, check each
+teaching setting separately and compare the split against that
+device's uninterrupted update. Both checks passed under PyTorch
+2.14.0+cu132 at 799,280,640 bytes peak device allocation and
+822,083,584 bytes reserved. The two post-replay model digests
+were `0e378c062dda91bcf64d9ed8f62d703da9dd807769dda7c1a6fe7602aca73081`
+for answer only and `d8c32b505cb41adacbdc2a4c903c0cead5939298f9311c5a7b85c8d8d8b4ab9c`
+for teaching. These are isolated software checks. The actual
+continuation still has to load, validate and roll back its own
+638,976 checkpoint under the same guards.

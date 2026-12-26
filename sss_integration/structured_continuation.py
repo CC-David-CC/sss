@@ -66,10 +66,25 @@ def check_split(net, opt, schedule, device):
     # Decode the larger component first so its serialized bytes can be
     # released before allocating the saved model. No update between parts.
     split = state(1)
-    moments = round_trip(split.pop("opt"))
+    # Bound the temporary serialized frame. Reassemble the original integer
+    # parameter IDs and param groups before the full state comparison.
+    source = split.pop("opt")
+    keys = list(source["state"])
+    if not keys:
+        raise ValueError("Missing split moments")
+    moments = dict(state={}, param_groups=source["param_groups"])
+    for start in range(0, len(keys), 8):
+        part = {k: source["state"][k] for k in keys[start:start+8]}
+        frame = round_trip(dict(state=part, param_groups=source["param_groups"]))
+        if not full_match(frame["param_groups"], source["param_groups"]):
+            raise ValueError("Bad split snapshot")
+        moments["state"].update(frame["state"])
+        moments["param_groups"] = frame["param_groups"]
+    del source, part, frame
     saved = round_trip(split)
     saved["opt"] = moments
     del moments, split
+    gc.collect()
     if not full_match(saved, state(1)):
         raise ValueError("Bad split snapshot")
     train(net, opt, schedule[1])
@@ -81,18 +96,24 @@ def check_split(net, opt, schedule, device):
     reference = host_copy(uninterrupted)
     opt.zero_grad(set_to_none=True)
     net.load_state_dict(saved.pop("net"))
-    reference["opt"] = host_copy(moments)
-    del moments, uninterrupted
+    del uninterrupted
     opt.state.clear()
     # Serialization can leave references to the old moments in cycles.
     # Collect before loading the saved moments and again before rollback.
     gc.collect()
+    if device == "cuda":
+        torch.cuda.empty_cache()
     opt.load_state_dict(saved["opt"])
     torch.set_rng_state(saved["cpu"])
     if device == "cuda":
         torch.cuda.set_rng_state(saved["gpu"])
     cursor = saved["cursor"]
     del saved
+    gc.collect()
+    # The optimizer now owns the decoded first-step buffers. Only then
+    # transfer the independent second-step reference to host memory.
+    reference["opt"] = host_copy(moments)
+    del moments
     gc.collect()
     train(net, opt, schedule[cursor])
     if not full_match(state(cursor+1), reference):
