@@ -8,7 +8,7 @@
 
 [Execution stacks, practice input checks and separate learning curves](structured-teaching/EXECUTION.md)
 
-[Two-step reading with BA omitted from practice](reader-transfer/paired/ORDERED.md)
+[First 24 two-step runs with BA omitted from practice](reader-transfer/paired/ORDERED.md)
 
 [All 30 address runs and paired contrasts](reader-transfer/paired/ADDRESS-RESULTS.md) · [Learning curves](reader-transfer/paired/address.svg) · [All 22 linear probes](reader-transfer/paired/DECODING.md#tenth-rotation)
 
