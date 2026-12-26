@@ -384,3 +384,26 @@ class Resume(unittest.TestCase):
             self.assertEqual(sum(p["groups"]["retained"] for p in points), 0)
             last = points[-1]
             self.assertEqual((6144-last["fit"], last["originals"], last["exact"]["retained"]), expected)
+
+    def test_archived_pair_737280(self):
+        from tools.residual.structured_postfit_curve import PRIOR, summarize
+
+        digest = "d0b50be660cd3206a7c9a7debe463a268109a793e6d80ca6db81cf10e973dcca"
+        self.check_postfit_report(737280, digest, 132, (120, 122), (5, 1), (0, 2))
+        self.check_transition_report(737280)
+        pin, summaries = summarize(737280)
+        self.assertEqual(pin, digest)
+        lines = PRIOR.with_name("FIT7680.md").read_text().splitlines()
+        for label, source in (("Setup and resume", "startup"), ("Training", "updates"),
+                              ("Other elapsed", "other"), ("Preparation", "prepare"),
+                              ("Archive", "archive")):
+            self.assertIn("|"+label+"|"+"|".join(f"{cost[source]:.3f}" for cost, _ in summaries)+"|", lines)
+        for label, wins, (cost, points) in zip(("Teaching", "Full tuning"), (4, 6), summaries, strict=True):
+            self.assertEqual(cost["positions"], 589824000)
+            self.assertEqual(len(points), 13)
+            patches = [t["forced_exact"] for t in points]
+            self.assertEqual(sum(z["support"] > z["wrong"] for z in patches), wins)
+            counts = [sum(t["originals"] for t in points)]
+            counts.extend(sum(z[k] for z in patches) for k in ("support", "wrong"))
+            counts.extend(sum(t["flips"][k] for t in points) for k in ("key", "order"))
+            self.assertIn("|"+label+"|"+"|".join(map(str, counts))+"|", lines)
