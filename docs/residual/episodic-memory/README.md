@@ -1,5 +1,7 @@
 # Can a 30M model ask for information and use the result?
 
+[One million examples with compact commands](COMPACT.md)
+
 [Which operations occur on the second read?](ROLES.md)
 
 [Transfer at 100,000 lessons](TRANSFER.md) · [Learning curves](through100k.svg)
