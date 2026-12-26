@@ -62,3 +62,23 @@ Reuse the 7611 and 7311 [binding assignments](BINDING.md), CPU FP32,
 batch eight, two threads, deterministic, no optimization. Cap at
 45 minutes per checkpoint and 4 MB aggregate per reader. Preserve
 the counts and time for failures and do not run protected evaluation.
+
+## Reproduction
+
+[Intervention](../../../sss_integration/reader_windows.py) ·
+[Independent prefix replay test](../../../sss_integration/test_reader_windows.py) ·
+[Audit](../../../tools/residual/reader_windows.py) ·
+[Increment tests](../../../sss_tests/test_reader_windows.py)
+
+Use `2953525` and the original [six endpoint assignments](paired/BINDING.md).
+Run once per model with CPU PyTorch 2.7.1+cu118 in FP32. In the output
+integer mask, bits with values 1, 2, 4 and 8 denote windows 1–4 in
+depth order. For example 6 exchanges windows 2 and 3.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+python -B -m unittest sss_integration.test_reader_windows sss_integration.test_reader_exchange
+python -Bu -m sss_integration.reader_windows "$ROOT" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+python -BS -m unittest sss_tests.test_reader_windows sss_tests.test_reader_binding sss_tests.test_reader_exchange
+python -BS -m tools.residual.reader_windows "$OUT/summary.json" --source "$OUT"
+```
