@@ -39,6 +39,7 @@ identifier. It does not mean the model has reached Level 6.
 |---|---|---|---|
 | 0 | [Original ASCII School](residual/dense3072/README.md) | Does the model still solve the same questions? | 675 validation questions |
 | 1 | [subjects.v1](ASCII-SUBJECTS.md) | Do skills transfer to 79 additional subjects? | 2,528 validation questions |
+| 1 | [t3-lookup-v1](residual/t3-lookup-v1/README.md) | Does free generation respond correctly to changing a queried key or fact? | 18 held-out tables per tool condition |
 | 1 | [dnpa.v1](residual/dnpa-v1/README.md) | Can two requests use shared paths? | 192 held-out graphs |
 | 1 | [dnpa.v2](residual/dnpa-v2/README.md) | Can a producer preserve values with fixed routes? | 192 held-out graphs |
 | 1 | [dnpa.v3](residual/dnpa-v3/README.md) | Do learned routes transfer to longer paths? | 192 graphs in each of two separate panels |

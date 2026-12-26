@@ -17,8 +17,9 @@ HISTORY = {
     "skills.csv": "2764738f3c5ac9ce52e267ccac8fff21c7c481680224fc2a1c1e2d9867030ec0",
     "sources.json": "eb0d352e5c1ab66133e100d2c3f8641b6e1ac4eacc46772eeae84e767400cc53",
 }
-# For each packet study, hash summary.json followed by curves.jsonl.
+# For each study, hash summary.json followed by curves.jsonl.
 STUDIES = {
+    "t3-lookup-v1": "4855b1ade2c8baa44dbfa8a7be39eced28ed7098a56edccfbc33aba9c06e99e8",
     "dnpa.v1": "20c37646b6a30de37f9b0711111e69eb466ffe3159ecf0008578a53b40dd29ad",
     "dnpa.v2": "0d6dd817b052021ca1e5ef4bb5a10bbc64a66d09933d7afbaf41b7ff515c602d",
     "dnpa.v3": "4139c5a98dbcc2e6bff97cba775d29b1a2e6672f0f6b1897d8ce1ecbc9c17639",

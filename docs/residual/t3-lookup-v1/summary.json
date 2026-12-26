@@ -1,0 +1,1857 @@
+{
+  "validation": {
+    "seed": 5211,
+    "k": 3,
+    "split": "validation",
+    "device": "cpu",
+    "candidate": "89767f50f566485b552ad8a14b4f80468c64fc75c901b94b0ec3455cf3f1505b",
+    "checkpoint": "c5f8351108d88021c9c57554eaea0fb13a64b9fa7f4c2e9dc96a40f94ecc990c",
+    "results": {
+      "plain": {
+        "panel": "320a68dda7e200c67356ec9c0bba1ad1997f94cc872005287cd359d1bbff79fa",
+        "passes": [
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 1,
+                "before": -0.6174834370613098,
+                "after": -0.5633013844490051,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 4,
+                "before": -0.6174834370613098,
+                "after": -0.7148573994636536,
+                "directional": 1
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 2
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3
+              }
+            }
+          },
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 2,
+                "before": -0.17142295837402344,
+                "after": -0.10369650274515152,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5,
+                "before": -0.17142295837402344,
+                "after": -0.21272246539592743,
+                "directional": 0
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 6
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 6
+              }
+            }
+          },
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 2,
+                "before": -0.0007883707876317203,
+                "after": 0.06253337860107422,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3,
+                "before": -0.0007883707876317203,
+                "after": -0.030296960845589638,
+                "directional": 0
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 6
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 4
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "panel": "b600d160e3eac2ab2b640b3c76f2c18f5cc8c419f7b0799c953d3cddf4d09906",
+        "passes": [
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 1,
+                "before": -0.5055360794067383,
+                "after": -0.49225935339927673,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5,
+                "before": -0.5055360794067383,
+                "after": -0.47296905517578125,
+                "directional": 0
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 6
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5
+              }
+            }
+          },
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 1,
+                "before": -0.16276931762695312,
+                "after": -0.1579303741455078,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 2,
+                "before": -0.16276931762695312,
+                "after": -0.15189234912395477,
+                "directional": 0
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 1
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 4
+              }
+            }
+          },
+          {
+            "count": 6,
+            "correct": 0,
+            "groups": 0,
+            "first": 0,
+            "calls": 0,
+            "edits": {
+              "key": {
+                "correct": 0,
+                "both": 0,
+                "flips": 0,
+                "before": -0.03915977478027344,
+                "after": -0.0381113700568676,
+                "directional": 0
+              },
+              "needed": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3,
+                "before": -0.03915977478027344,
+                "after": -0.02976449392735958,
+                "directional": 0
+              },
+              "order": {
+                "correct": 0,
+                "both": 0,
+                "flips": 5
+              },
+              "ids": {
+                "correct": 0,
+                "both": 0,
+                "flips": 2
+              },
+              "irrelevant": {
+                "correct": 0,
+                "both": 0,
+                "flips": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    "seconds": 582.3517439449206
+  },
+  "heldout": [
+    {
+      "seed": 5211,
+      "k": 1,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "83f6a3c0d97c187a9759d44a0c2b76ab90bce6d18da191c63009261592fcf097",
+      "checkpoint": "0be34c8d23b153115959dd3ad95f29fac191bd1f14ea9f1adfd6b2946073dbda",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15,
+                  "before": -0.22904236614704132,
+                  "after": 0.08623642474412918,
+                  "directional": 2
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17,
+                  "before": -0.22904236614704132,
+                  "after": -0.40810075402259827,
+                  "directional": 4
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13,
+                  "before": -0.9990551471710205,
+                  "after": -0.7578450441360474,
+                  "directional": 1
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15,
+                  "before": -0.9990551471710205,
+                  "after": -1.0759031772613525,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": -0.89847332239151,
+                  "after": -0.7690083384513855,
+                  "directional": 2
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17,
+                  "before": -0.89847332239151,
+                  "after": -1.007149577140808,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": 0.18349742889404297,
+                  "after": 0.15515200793743134,
+                  "directional": 2
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": 0.18349742889404297,
+                  "after": -1.4482206106185913,
+                  "directional": 3
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": -0.6889891028404236,
+                  "after": -0.4995388388633728,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16,
+                  "before": -0.6889891028404236,
+                  "after": -0.48800987005233765,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17,
+                  "before": -0.6812196373939514,
+                  "after": -0.939233124256134,
+                  "directional": 1
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18,
+                  "before": -0.6812196373939514,
+                  "after": -0.7147325873374939,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.20685010193847
+    },
+    {
+      "seed": 5211,
+      "k": 3,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "89767f50f566485b552ad8a14b4f80468c64fc75c901b94b0ec3455cf3f1505b",
+      "checkpoint": "c5f8351108d88021c9c57554eaea0fb13a64b9fa7f4c2e9dc96a40f94ecc990c",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": 0.05731911212205887,
+                  "after": 0.0888129323720932,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9,
+                  "before": 0.05731911212205887,
+                  "after": 0.021934296935796738,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9,
+                  "before": 0.027783500030636787,
+                  "after": 0.05291800945997238,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": 0.027783500030636787,
+                  "after": 0.0024148093070834875,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7,
+                  "before": -0.0829264298081398,
+                  "after": -0.05663755163550377,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15,
+                  "before": -0.0829264298081398,
+                  "after": -0.11214160919189453,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.1398918330669403,
+                  "after": -0.14778201282024384,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": -0.1398918330669403,
+                  "after": -0.233712300658226,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": -0.2521377205848694,
+                  "after": -0.2535598576068878,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13,
+                  "before": -0.2521377205848694,
+                  "after": -0.35642698407173157,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": -0.20279259979724884,
+                  "after": -0.20354270935058594,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8,
+                  "before": -0.20279259979724884,
+                  "after": -0.3104291558265686,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.02377413399518
+    },
+    {
+      "seed": 5212,
+      "k": 1,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "47d26f9a9f86c8290e009a2c1d2b0b5ab953e0688a5946f639b27a0c52daca0e",
+      "checkpoint": "9030ce155a1009839e612d869a2a9cbe04ff3f0b97ce7d8f3cdf3ee91d451e62",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": -0.4637744724750519,
+                  "after": -0.10306517034769058,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": -0.4637744724750519,
+                  "after": -0.9478800296783447,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.5844648480415344,
+                  "after": -0.7653416395187378,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": -0.5844648480415344,
+                  "after": -1.329403042793274,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11,
+                  "before": -0.2983402609825134,
+                  "after": -0.45377880334854126,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": -0.2983402609825134,
+                  "after": -0.5623915195465088,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": 0.28594842553138733,
+                  "after": 0.30824005603790283,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": 0.28594842553138733,
+                  "after": -0.1811625212430954,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": 0.833980143070221,
+                  "after": 0.7351835370063782,
+                  "directional": 1
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": 0.833980143070221,
+                  "after": 0.49558672308921814,
+                  "directional": 4
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 5
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10,
+                  "before": 0.1810438334941864,
+                  "after": 0.2102033793926239,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17,
+                  "before": 0.1810438334941864,
+                  "after": -0.18111398816108704,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.10501538892277
+    },
+    {
+      "seed": 5212,
+      "k": 3,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "d8379bb6f4845fb0f5b8a13f90e6c00ee808b93850c763d98657e3a7391639c7",
+      "checkpoint": "cbac7971bd692c50e17865090eff5eaa18d8ddcd1dc44220bf19eb1f4e174c06",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6,
+                  "before": 0.22660085558891296,
+                  "after": 0.2372197061777115,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6,
+                  "before": 0.22660085558891296,
+                  "after": 0.20101802051067352,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": 0.08953751623630524,
+                  "after": 0.09522999823093414,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7,
+                  "before": 0.08953751623630524,
+                  "after": 0.08800072222948074,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 5
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": 0.026148583739995956,
+                  "after": 0.028984811156988144,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": 0.026148583739995956,
+                  "after": 0.03221522644162178,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 4
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 4
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 1,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6,
+                  "before": -0.3962605893611908,
+                  "after": -0.3954852521419525,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7,
+                  "before": -0.3962605893611908,
+                  "after": -0.34554311633110046,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 13
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 1,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.28894880414009094,
+                  "after": -0.2856891453266144,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": -0.28894880414009094,
+                  "after": -0.29254183173179626,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": -0.19859154522418976,
+                  "after": -0.19759389758110046,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.19859154522418976,
+                  "after": -0.21716244518756866,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 4
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 5
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.06590025988407
+    },
+    {
+      "seed": 5213,
+      "k": 1,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "b5710b3a067f9cf1b3dc03b3245247f182e905071e0e79798a49833da8ac6080",
+      "checkpoint": "357cccb65b08a66d270919ffb75d6d806f72bb84e278d7fae855e7fc5071e219",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 1,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9,
+                  "before": -0.0808350220322609,
+                  "after": -0.23174943029880524,
+                  "directional": 1
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10,
+                  "before": -0.0808350220322609,
+                  "after": 0.5304192304611206,
+                  "directional": 2
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": -0.054110635071992874,
+                  "after": -0.018098196014761925,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15,
+                  "before": -0.054110635071992874,
+                  "after": 0.9054797291755676,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": 0.24917952716350555,
+                  "after": 0.23441548645496368,
+                  "directional": 2
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17,
+                  "before": 0.24917952716350555,
+                  "after": 0.613836944103241,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 18
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 5,
+                  "before": -1.488789677619934,
+                  "after": -1.2255128622055054,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11,
+                  "before": -1.488789677619934,
+                  "after": -0.878289520740509,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": -1.5097682476043701,
+                  "after": -0.5101998448371887,
+                  "directional": 3
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16,
+                  "before": -1.5097682476043701,
+                  "after": -0.973820686340332,
+                  "directional": 3
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 17
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 12,
+                  "before": -0.24129635095596313,
+                  "after": -0.24707433581352234,
+                  "directional": 1
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14,
+                  "before": -0.24129635095596313,
+                  "after": -0.48929786682128906,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 16
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.04058694001287
+    },
+    {
+      "seed": 5213,
+      "k": 3,
+      "split": "heldout",
+      "device": "cuda",
+      "candidate": "be955bba42a400e49da0498b282606e2f195c0c51e4ec65cddcf0a840380c150",
+      "checkpoint": "292d9721c4b6de35df51fed6f9a18230c036637585898acaf500e506a3591ef1",
+      "results": {
+        "plain": {
+          "panel": "da0767efe73b21bfa65fd7b9e8e461886f9650112658693eda9e5b59c89d236a",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 1,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.28479257225990295,
+                  "after": -0.28286755084991455,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9,
+                  "before": -0.28479257225990295,
+                  "after": -0.33535099029541016,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 15
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7,
+                  "before": -0.11620945483446121,
+                  "after": -0.16022343933582306,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9,
+                  "before": -0.11620945483446121,
+                  "after": -0.1278383433818817,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 14
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 9
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2,
+                  "before": -0.1479737013578415,
+                  "after": -0.16617976129055023,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 4,
+                  "before": -0.1479737013578415,
+                  "after": -0.14778338372707367,
+                  "directional": 1
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 10
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 8
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6
+                }
+              }
+            }
+          ]
+        },
+        "declared": {
+          "panel": "d6ea96580aaa9882fc626751d03a376ae0f38698a9e41ba09760bf46424ee797",
+          "passes": [
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 1,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": 0.27692732214927673,
+                  "after": 0.2775692343711853,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3,
+                  "before": 0.27692732214927673,
+                  "after": 0.2311350554227829,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 11
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 6
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": 0.1524684727191925,
+                  "after": 0.15179644525051117,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": 0.1524684727191925,
+                  "after": 0.1225992813706398,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 7
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 3
+                }
+              }
+            },
+            {
+              "count": 18,
+              "correct": 0,
+              "groups": 0,
+              "first": 0,
+              "calls": 0,
+              "edits": {
+                "key": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0,
+                  "before": 0.09629260003566742,
+                  "after": 0.0946129709482193,
+                  "directional": 0
+                },
+                "needed": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1,
+                  "before": 0.09629260003566742,
+                  "after": 0.07587666064500809,
+                  "directional": 0
+                },
+                "order": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 1
+                },
+                "ids": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 0
+                },
+                "irrelevant": {
+                  "correct": 0,
+                  "both": 0,
+                  "flips": 2
+                }
+              }
+            }
+          ]
+        }
+      },
+      "seconds": 76.01367260888219
+    }
+  ],
+  "effects": {
+    "plain": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "declared": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "effect": 0,
+      "interval": [
+        0,
+        0
+      ]
+    }
+  }
+}
