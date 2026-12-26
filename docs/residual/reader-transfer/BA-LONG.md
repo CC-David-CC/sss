@@ -106,3 +106,16 @@ python -B -m unittest sss_integration.test_reader_ba_long
 python -Bu -m sss_integration.reader_ba_long "$NEW" "$PARENT" "$OUT/BA8.jsonl" \
   "$SEED" "$CELL" "$START" "$SHA256" --source-fd 8 --checkpoint-fd 7
 ```
+
+The [independent audit](../../../tools/residual/reader_ba_long.py)
+replays seed order and accidental agreement with shifted labels
+over every interval. It checks the original reference, predecessor
+hashes, budgets, every control and causal panel, and retained BA by
+table. Each block file contains one compact JSON record per line in
+rotation order, from `summarize(seed_directory, cell)` after verified
+readback. The last block can be a prefix of complete two-rotation
+sets. Only a full block yields all paired contrasts.
+
+```sh
+python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/block12288.jsonl"
+```
