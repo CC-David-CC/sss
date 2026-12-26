@@ -62,3 +62,42 @@ D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_address "$D/address1.jsonl" --rounds 1
 python -BS -m unittest sss_tests.test_reader_address_report sss_tests.test_reader_address sss_tests.test_reader_credit
 ```
+
+## Second rotation
+
+[Three additional curves and receipts](rotation2.jsonl) · [Two new frozen probes](DECODING.md#second-rotation)
+
+Six completed runs and zero retained groups. The same locked settings
+apply. Both new sequence readers always gave one response across
+5,760 validation views. They flipped on zero relevant edits and
+solved zero relevant pairs. Each got 192/2,304 nuisance pairs right
+just by repeating its answer. The packet shifted row reader flipped
+on 794 relevant pairs and solved six. It flipped on 710 nuisance
+pairs and solved 121. All software and negative checks passed.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence row|128|309|319|96|0|1|
+|7613|Sequence payload|128|220|221|96|0|1|
+|7614|Packet shifted row|134|121|1,152|91|0|2|
+
+Location is native block four and helper is the final auxiliary
+prediction on the original request. The shifted row condition still
+has a correctly supervised helper. Its 1,152 successful locations
+coexist with underfit answers. Comparing the same start only, the
+7612 packet row beat sequence row by 94 originals and one complete
+group but zero retained groups. On 7613, moving the sequence target
+from row to payload lost three originals with no change in strict
+or retained groups. Neither contrast has all three seeds yet.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|223.11|684.49|5.43|39|
+|7613|228.78|688.97|2.70|34|
+|7614|302.84|757.51|3.04|33|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" > "$OUT/address2.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address2.jsonl" --rounds 2
+```

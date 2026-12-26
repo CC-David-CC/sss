@@ -86,3 +86,24 @@ D=docs/residual/reader-transfer/paired
 python -BS -m unittest sss_tests.test_reader_decoding sss_tests.test_reader_address_report sss_tests.test_reader_credit
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" --address "$D/address1.jsonl"
 ```
+
+## Second rotation
+
+[Both new probes](decode2.jsonl) · [Matching collapse cases](ADDRESS.md#second-rotation)
+
+These two sequence checkpoints used `3cf8765` with the same fixed
+procedure. No feature passed the diagnostic. Free, tied and fitted
+final readouts all had zero strict groups. Every earlier learned
+feature gave zero strict groups with practice labels as well.
+The software, negative and free replay checks passed. The packet
+shifted row was outside the planned probe set.
+
+| Seed | Model and target | Fit | Original | Key | Order | Rank | Ridge | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+|7612|Sequence row|212|102|7|17|512|0.000113|369.0|
+|7613|Sequence payload|211|88|8|23|441|0.0000793|357.6|
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl"
+```

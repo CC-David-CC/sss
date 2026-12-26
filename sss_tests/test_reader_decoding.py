@@ -46,3 +46,20 @@ class FrozenProbes(unittest.TestCase):
             check(self.refs[2], p, self.counts[0])
         p["cpu_match"]["common"] = False
         self.assertFalse(check(self.refs[2], p, self.counts[0])["replay"])
+
+    def test_second_rotation(self):
+        path = ROOT/"rotation2.jsonl"
+        probes = ROOT/"decode2.jsonl"
+        self.assertEqual(file_sha256(path), "38c2b204bc507a97a95e6b349179bcfade02bbe421c2c166cd27bdb7d460305a")
+        self.assertEqual(file_sha256(probes), "47c8b49085ad543630a9106d31ec711d6aabf692f38c9787a7673fa23d6056c5")
+        refs = references([ROOT/"address1.jsonl", path])
+        self.assertEqual(len(refs), 9)
+        for ref, probe in zip(refs[7:], read([probes]), strict=True):
+            self.assertEqual(check(ref, probe, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+            self.assertEqual(probe["free"]["common"]["distinct"], 1)
+            self.assertEqual(probe["free"]["common"]["relevant"]["flips"], 0)
+            self.assertEqual(probe["probes"]["block8"]["scores"]["practice"]["strict"], 0)
+        runs = read([path])
+        self.assertFalse(any(sum(r["retention"]) for r in runs))
+        s = runs[-1]["rows"][-1]["scores"]["validation"]["cells"]["familiar"]["stages"]
+        self.assertEqual([s[1]["native"][0], s[-1]["helper"][0], s[-1]["strict"]], [121, 1152, 0])
