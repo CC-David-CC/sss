@@ -63,3 +63,25 @@ class GroupedAllocation(unittest.TestCase):
         c["wrong"]["groups"]["gained"] += 1
         with self.assertRaises(ValueError):
             decisions(s, c, True)
+
+    def test_four_frozen_readers(self):
+        import json
+
+        from sss.records import file_sha256
+        from tools.residual.reader_coordination import ROOT, audit
+
+        path = ROOT/"coordination1.json"
+        self.assertEqual(file_sha256(path), "ffa5160a653cfef1698d20e179f4450b6c77b4fc16d110965f2c43fde3a484ec")
+        rows = json.loads(path.read_bytes())
+        flags = audit(rows)
+        self.assertEqual([r["eligible"] for r in flags], [False, True, True, False])
+        self.assertEqual([r["coordination"] for r in flags], [False, False, True, False])
+        self.assertFalse(any(r["learned"] for r in flags))
+        repeat = rows[2]
+        self.assertEqual([repeat["scores"][k]["groups"] for k in ("bundle", "local", "false", "request")],
+                         [49, 12, 5, 49])
+        self.assertEqual(repeat["effects"]["request"]["answers"],
+                         dict(delta=2, low=-21, high=25, retained=1151, gained=144, lost=142))
+        repeat["reruns"] += 1
+        with self.assertRaises(ValueError):
+            audit(rows)
