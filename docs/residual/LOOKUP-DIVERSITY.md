@@ -127,6 +127,17 @@ mocked model reconstruction and historical scoring. No real study fork has yet
 been created, and the helper does not train or prove that the contract's panels
 were audited. A runner must reconstruct and verify the contract before use.
 
+The [resume verifier](../../sss_integration/lookup_resume.py) checks the
+reconstructed contract, sealed parent, independent checkpoint and pointer,
+planned lesson and fresh-panel identities, cursor state, candidate weights,
+optimizer steps, and frozen protection state at a committed boundary. It
+rejects a newer uncommitted round rather than counting it. Its protection-state
+reconstruction matched all three real round-3072 parents. Small synthetic tests
+exercise changed selections, panels, cursors, budgets and uncommitted rounds;
+the boundary test mocks contract regeneration, model reconstruction and
+historical scoring. It has not verified a real post-training restart, rerun
+model inference or measured end-to-end costs.
+
 The current preflight has no continuation runner, actual three-seed
 fresh-panel audit, real fork replay, verified split restart or tested three-seed delta archive.
 All are required before training. The caller must verify the declared source

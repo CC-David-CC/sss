@@ -21,7 +21,7 @@ class LookupForkTests(unittest.TestCase):
         self.source.mkdir()
         self.candidate = "b" * 64
         self.meta = {"round": 512, "step": 32768, "candidate": {"candidate_sha256": self.candidate},
-                     "contract": "8" * 64, "initial": "9" * 64, "passed": ["fixture"],
+                     "contract": "8" * 64, "initial": "9" * 64, "passed": ["fixture"], "protected": ["fixture"],
                      "tokens": 100, "seconds": 12.5, "cursors": {}}
         packet = {"meta": self.meta, "weights": {"w": torch.tensor([1.0, 2.0])},
                   "optimizer": {"state": {0: {"step": torch.tensor(32768.), "m": torch.tensor([3.0])}},
