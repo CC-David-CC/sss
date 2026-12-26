@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Three-seed results and causal diagnostics](dnpa-v1/README.md) · [Aggregate curves](dnpa-v1/curves.jsonl)
+
 [Study overview](DNPA.md) · [30.48M parent study](dense3072/README.md)
 
 | Question | Evidence | Scope |

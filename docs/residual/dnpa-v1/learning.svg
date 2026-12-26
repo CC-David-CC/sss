@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+<title>Oracle copy learning and causal robustness by training step</title>
+<rect width="960" height="460" fill="#fafaf8"/>
+<g font-family="system-ui,sans-serif" fill="#172935" font-size="15">
+<text x="35" y="37" font-size="24" text-anchor="start">The decoder learned to copy faster with a frozen value encoder</text>
+<text x="35" y="65" font-size="15" text-anchor="start">Three-seed means  ·  32 tables per update  ·  320 supervised tokens per update</text>
+<path d="M40 98 h30" stroke="#00796d" stroke-width="4"/>
+<text x="79" y="103" font-size="15" text-anchor="start">Frozen producer</text>
+<path d="M264 98 h30" stroke="#214d91" stroke-width="4"/>
+<text x="303" y="103" font-size="15" text-anchor="start">Exact credit</text>
+<path d="M488 98 h30" stroke="#a64c16" stroke-width="4"/>
+<text x="527" y="103" font-size="15" text-anchor="start">Unconditioned</text>
+<path d="M712 98 h30" stroke="#803c87" stroke-width="4"/>
+<text x="751" y="103" font-size="15" text-anchor="start">Gated</text>
+<text x="68" y="147" font-size="18" text-anchor="start">Held-out answers</text>
+<path d="M68 365 h372" stroke="#cdd6da"/>
+<text x="58" y="370" font-size="13" text-anchor="end">0</text>
+<text x="68" y="389" font-size="13" text-anchor="middle">0</text>
+<path d="M68 317 h372" stroke="#cdd6da"/>
+<text x="58" y="322" font-size="13" text-anchor="end">96</text>
+<text x="161" y="389" font-size="13" text-anchor="middle">48</text>
+<path d="M68 269 h372" stroke="#cdd6da"/>
+<text x="58" y="274" font-size="13" text-anchor="end">192</text>
+<text x="254" y="389" font-size="13" text-anchor="middle">96</text>
+<path d="M68 221 h372" stroke="#cdd6da"/>
+<text x="58" y="226" font-size="13" text-anchor="end">288</text>
+<text x="347" y="389" font-size="13" text-anchor="middle">144</text>
+<path d="M68 173 h372" stroke="#cdd6da"/>
+<text x="58" y="178" font-size="13" text-anchor="end">384</text>
+<text x="440" y="389" font-size="13" text-anchor="middle">192</text>
+<polyline points="68.0,365.0 114.5,327.8 161.0,180.0 207.5,175.0 254.0,173.5 300.5,173.2 347.0,173.0 393.5,173.2 440.0,173.0" fill="none" stroke="#00796d" stroke-width="3"/>
+<polyline points="68.0,365.0 114.5,354.7 161.0,213.8 207.5,185.5 254.0,179.5 300.5,176.2 347.0,177.5 393.5,176.3 440.0,177.3" fill="none" stroke="#214d91" stroke-width="3"/>
+<polyline points="68.0,365.0 114.5,364.0 161.0,364.2 207.5,364.2 254.0,364.7 300.5,363.8 347.0,364.3 393.5,363.7 440.0,363.8" fill="none" stroke="#a64c16" stroke-width="3"/>
+<polyline points="68.0,365.0 114.5,364.3 161.0,364.3 207.5,363.8 254.0,364.7 300.5,364.3 347.0,364.0 393.5,364.5 440.0,364.5" fill="none" stroke="#803c87" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="543" y="147" font-size="18" text-anchor="start">All eight variants correct</text>
+<path d="M543 365 h372" stroke="#cdd6da"/>
+<text x="533" y="370" font-size="13" text-anchor="end">0</text>
+<text x="543" y="389" font-size="13" text-anchor="middle">0</text>
+<path d="M543 317 h372" stroke="#cdd6da"/>
+<text x="533" y="322" font-size="13" text-anchor="end">48</text>
+<text x="636" y="389" font-size="13" text-anchor="middle">48</text>
+<path d="M543 269 h372" stroke="#cdd6da"/>
+<text x="533" y="274" font-size="13" text-anchor="end">96</text>
+<text x="729" y="389" font-size="13" text-anchor="middle">96</text>
+<path d="M543 221 h372" stroke="#cdd6da"/>
+<text x="533" y="226" font-size="13" text-anchor="end">144</text>
+<text x="822" y="389" font-size="13" text-anchor="middle">144</text>
+<path d="M543 173 h372" stroke="#cdd6da"/>
+<text x="533" y="178" font-size="13" text-anchor="end">192</text>
+<text x="915" y="389" font-size="13" text-anchor="middle">192</text>
+<polyline points="543.0,365.0 589.5,365.0 636.0,206.0 682.5,183.3 729.0,174.7 775.5,175.3 822.0,173.7 868.5,173.7 915.0,173.0" fill="none" stroke="#00796d" stroke-width="3"/>
+<polyline points="543.0,365.0 589.5,365.0 636.0,312.0 682.5,226.3 729.0,202.7 775.5,190.0 822.0,195.0 868.5,190.3 915.0,195.0" fill="none" stroke="#214d91" stroke-width="3"/>
+<polyline points="543.0,365.0 589.5,365.0 636.0,365.0 682.5,365.0 729.0,365.0 775.5,365.0 822.0,365.0 868.5,365.0 915.0,365.0" fill="none" stroke="#a64c16" stroke-width="3"/>
+<polyline points="543.0,365.0 589.5,365.0 636.0,365.0 682.5,365.0 729.0,365.0 775.5,365.0 822.0,365.0 868.5,365.0 915.0,365.0" fill="none" stroke="#803c87" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="480" y="416" font-size="14" text-anchor="middle">Optimizer updates</text>
+<text x="35" y="445" font-size="14" text-anchor="start">Oracle routes only. Both synthetic arms overlap near zero. Each group contains one table and seven edits.</text>
+</g></svg>
