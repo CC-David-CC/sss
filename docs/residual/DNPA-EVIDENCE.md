@@ -1,5 +1,7 @@
 # Packet lookup evidence index
 
+[Round 32 matched credit, free lookup and session lessons](t3-r32/README.md) · [Aggregation](../../tools/residual/t3_round32.py) · [Tests](../../sss_tests/test_t3_round32_evidence.py)
+
 [Continued teaching and full fine-tuning](structured-teaching/full-tuning/README.md) · [Learning curves](structured-teaching/full-tuning/learning.svg) · [Audit](../../tools/residual/audit_structured_delayed.py)
 
 [Long structured training and paired copy controls](structured-teaching/delayed/README.md) · [Protocol](structured-teaching/delayed/PROTOCOL.md) · [Fine-tuning forks](structured-teaching/delayed/FORKS.md) · [Tests](../../sss_tests/test_structured_horizon.py)
