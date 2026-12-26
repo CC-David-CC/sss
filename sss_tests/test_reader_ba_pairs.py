@@ -181,6 +181,8 @@ class PairedContinuation(unittest.TestCase):
                 self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
 
     def test_first_six_24576(self):
+        from xml.etree import ElementTree
+
         from tools.residual.reader_ba_diagnostic import describe
         from tools.residual.reader_ba_first import measure
 
@@ -192,7 +194,13 @@ class PairedContinuation(unittest.TestCase):
         parent, retained = anchors()
         with self.assertRaisesRegex(ValueError, "complete preceding cohort"):
             chart(parent, runs, [earlier[:18]])
-        self.assertEqual(chart(parent, runs, [earlier]), path.with_suffix(".svg").read_text())
+        svg = chart(parent, runs, [earlier])
+        self.assertEqual(svg, path.with_suffix(".svg").read_text())
+        ticks = [e for e in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")
+                 if e.get("text-anchor") == "middle" and e.get("font-size") == "12"]
+        self.assertEqual([e.text for e in ticks], ["12,288", "15,360", "18,432", "21,504", "24,576"]*3)
+        positions = [float(e.get("x")) for e in ticks]
+        self.assertGreaterEqual(min(b-a for a, b in zip(positions, positions[1:])), 60)
         diagnostic = csv(runs, retained)
         self.assertEqual(97, len(diagnostic.splitlines()))
         self.assertEqual(diagnostic, path.with_suffix(".csv").read_bytes())

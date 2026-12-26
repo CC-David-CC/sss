@@ -69,7 +69,9 @@ def render(parent, runs, earlier=()):
         label(28, top+46, first["seed"], 17, 700)
         label(28, top+69, signal.title(), 16)
         for c, (split, name, title, n) in enumerate(cols):
-            x, width, height = 164+c*318, 277, 117
+            # Five centered ticks need room for two five-digit labels across each gutter.
+            x, width = (164+c*318, 277) if first_block else (166+c*324, 264)
+            height = 117
             if i == 0:
                 label(x, top-27, f"{title}   (n = {n:,})", 15, 600)
             for tick in (0, ceiling//2, ceiling):
