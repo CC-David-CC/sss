@@ -19,6 +19,7 @@ HISTORY = {
 }
 # For each study, hash summary.json followed by curves.jsonl.
 STUDIES = {
+    "structured.v1": "ae15b66f28572ba8eb3647d1a7d6deaee3d6d4dca9652a51068947e7fb2a29cf",
     "t3-lookup-v1": "4855b1ade2c8baa44dbfa8a7be39eced28ed7098a56edccfbc33aba9c06e99e8",
     "t3-equal-v1": "0e1911a0d8ef2a55e2dc9290266e1049372e0e23021acd6d434503907afa02b6",
     "dnpa.v1": "20c37646b6a30de37f9b0711111e69eb466ffe3159ecf0008578a53b40dd29ad",

@@ -64,6 +64,8 @@ BRANCHES = (
            "docs/residual/dnpa-v12/README.md"),
     Branch("dnpa.v13", "dnpa.v12", 2, "Matched reader access", "held-out graphs", 192,
            "docs/residual/dnpa-v13/README.md"),
+    Branch("structured.v1", LEVEL0, 1, "Structured selection and location",
+           "held-out families per panel", 96, "docs/residual/structured-teaching/replication/README.md"),
 )
 
 

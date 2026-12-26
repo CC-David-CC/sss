@@ -22,3 +22,17 @@ class ReplicationAudit(unittest.TestCase):
         score["edits"]["ids"]["flips"] = 1
         with self.assertRaisesRegex(ValueError, "Impossible"):
             behavior(score, 96, True)
+
+    def test_locked_endpoints(self):
+        from tools.residual.audit_structured_replication import audit
+
+        runs = audit()
+        self.assertEqual(len(runs), 30)
+        def held(size, cell):
+            return [r["heldout"] for r in runs if r["size"] == size and r["cell"] == cell]
+
+        self.assertEqual([x["stages"][-1]["groups"] for x in held(4, "packet_off")], [46, 0, 9])
+        for x in held(24, "packet_on"):
+            self.assertEqual(x["locator"][-1]["locations"]["trace"]["all_rows"], 96)
+            self.assertEqual(x["forced"]["trace"]["scores"]["groups"], 0)
+            self.assertEqual(x["stages"][-1]["unique"], 1)

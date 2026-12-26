@@ -18,6 +18,11 @@ from tools.residual.audit_levels import check_public
 
 
 class History(unittest.TestCase):
+    def test_structured_branch(self):
+        branch = next(b for b in levels.catalog()["branches"] if b["id"] == "structured.v1")
+        self.assertEqual((branch["parent"], branch["level"], branch["unit"], branch["size"]),
+                         (levels.LEVEL0, 1, "held-out families per panel", 96))
+
     def test_quota_branch(self):
         branch = next(b for b in levels.catalog()["branches"] if b["id"] == "dnpa.v13")
         self.assertEqual((branch["parent"], branch["level"], branch["unit"], branch["size"]),
@@ -69,11 +74,11 @@ class History(unittest.TestCase):
         self.assertEqual(len(base["by_skill"]), 21)
         self.assertEqual(base["by_skill"]["needle"], 35)
         self.assertEqual(sum(base["by_skill"].values()), 675)
-        future = replace(levels.BRANCHES[-1], id="test.v1", parent="dnpa.v6", size=42)
+        future = replace(levels.BRANCHES[-1], id="test.v1", parent="dnpa.v6", level=2, size=42)
         with patch.object(levels, "BRANCHES", levels.BRANCHES + (future,)):
             self.assertEqual(levels.catalog()["baseline"], base)
         for invalid in (replace(future, id=levels.LEVEL0), replace(future, parent="unknown"),
-                        replace(future, size=0), replace(future, level=0)):
+                        replace(future, size=0), replace(future, level=0), replace(future, level=1)):
             with patch.object(levels, "BRANCHES", levels.BRANCHES + (invalid,)):
                 with self.assertRaises(ValueError):
                     levels.catalog()
