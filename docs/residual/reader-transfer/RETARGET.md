@@ -74,3 +74,25 @@ reader, batch eight, at most 45 minutes and 4 MB of aggregate output
 per endpoint. Record identity checks, preparation, selection, arm
 times and total time. This is a development replication and an
 exploratory mechanism test, with no deployment or speed claim.
+
+## Execution
+
+[Generator](../../../sss/suites/ascii_school/reader_retarget.py) ·
+[Selector and intervention](../../../sss_integration/reader_retarget.py) ·
+[Projection tests](../../../sss_integration/test_reader_refresh.py) ·
+[Location and collision tests](../../../sss_integration/test_reader_retarget.py) ·
+[Panel tests](../../../sss_tests/test_reader_retarget.py)
+
+Use the same endpoint arguments as [refresh](REFRESH.md#reproduction)
+and a new empty output directory. The original panel digest identifies
+the parent run. The field `fresh` identifies the new panel. The scan
+compares each current request directly with the donor records.
+`previous` counts the second chosen address after collision resolution.
+The raw previous top count equals the current top count by pairing.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_retarget sss_integration.test_reader_refresh sss_integration.test_reader_crossing
+python -BS -m unittest sss_tests.test_reader_retarget sss_tests.test_reader_recovery sss_tests.test_reader_refresh
+python -Bu -m sss_integration.reader_retarget "$ROOT" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+```

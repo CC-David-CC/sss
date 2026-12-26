@@ -61,6 +61,18 @@ def refresh(net, x, item, predicted, policy):
     if policy in ("pair", "placebo") and (pick[:, 0] == pick[:, 1]).any():
         raise ValueError("Overlapping writes")
     query = x[donor if policy == "header" else ix, :2]
+    return replace_records(net, x, pick, inputs, query)
+
+
+def replace_records(net, x, pick, inputs, query):
+    """Intervene at explicit addresses, without consulting the support labels."""
+    ix = torch.arange(len(x))
+    donor = ix ^ 3
+    if (len(x) % 4 or x.shape[1:] != (99,) or len(net.layers) != 8
+            or pick.shape not in ((len(x), 1), (len(x), 2)) or query.shape != (len(x), 2)
+            or inputs.shape != (*pick.shape, 4)
+            or (pick.size(1) == 2 and (pick[:, 0] == pick[:, 1]).any())):
+        raise ValueError("Invalid rewrite")
     heads = net.layers[0].heads
     generated = writes(net, query.repeat_interleave(pick.size(1), 0), inputs.reshape(-1, 4),
                        pick.flatten()).reshape(8, len(x), -1, heads, net.token.embedding_dim//heads)
