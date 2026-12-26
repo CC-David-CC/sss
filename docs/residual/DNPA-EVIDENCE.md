@@ -11,6 +11,42 @@
 | Do split derivatives recover the reference update signal? | [Student](../../sss_integration/dnpa_student.py) · [Split vs joint test](../../sss_integration/test_dnpa_student.py) | All parameter gradients on a six-table CPU fixture, for fixed and straight-through selection. The straight-through check uses the same surrogate on both sides. |
 | Does changing producer credit affect copying or routing? | [Training adapter](../../sss_integration/dnpa_train.py) · [Protocol below](#pilot-v1) | Exploratory synchronous comparison. The independent routing subnetwork always receives downstream gradients where differentiable. |
 
+## Recreate the synthetic data and check the published claims
+
+Run these commands from a checkout with Python 3.12. They use the standard
+library and the checked-in reports. They require no model checkpoints.
+
+```sh
+python -BS -m tools.residual.replay_dnpa_data
+python -BS -m tools.residual.audit_dnpa
+python -BS -m tools.residual.audit_dense3072
+python -BS -m unittest sss_tests.test_dnpa_evidence tools.residual.test_audit_dense3072
+```
+
+The [data replay](../../tools/residual/replay_dnpa_data.py) regenerates 1,536
+practice tables, 192 validation tables and 192 held-out tables. The generator
+checks the answers by independent traversal and rejects overlapping graph
+families across the splits. Replay compares all three panel hashes and four
+epochs of batch order per seed against the [18 run settings](dnpa-v1/summary.json).
+The [regression tests](../../sss_tests/test_dnpa_evidence.py) also check the
+reported endpoint counts, response to edits, shuffled queries and plot.
+These checks cannot reproduce trained weights or recover individual outcomes
+from aggregate counts. See the training and independent replay steps below.
+
+To create a local practice file, choose a new output path. Validation and
+held-out examples stay out of the export.
+
+```sh
+python -BS -m tools.residual.replay_dnpa_data --practice /tmp/dnpa-practice.jsonl
+```
+
+Each line holds one zero-based table index, 24 ordered fact triples
+`[source, relation, destination]`, one start ID, two relation paths and two
+integer targets in the same order as the paths. Targets are labels. Keep them
+out of the input. For ASCII scoring, format each target as `N` and three
+zero-padded digits followed by the end-of-turn token. The file follows
+generation order. Use `practice_order(seed)` to obtain training batches.
+
 ## Pilot v1
 
 Run with Python 3.12, PyTorch 2.14.0+cu132 and one allocated CUDA device.
