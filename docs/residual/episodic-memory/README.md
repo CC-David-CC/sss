@@ -1,5 +1,7 @@
 # Can a 30M model ask for information and use the result?
 
+[One million examples with SQL](SQL.md) · [Paired learning curves](sql1m.svg)
+
 [One million examples with compact commands](COMPACT.md)
 
 [Which operations occur on the second read?](ROLES.md)
