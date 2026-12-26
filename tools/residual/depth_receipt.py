@@ -9,11 +9,12 @@ from sss.suites.ascii_school.residual_report import require
 from sss_integration.ascii_school_cuda import load_checkpoint
 
 
-def report(root, seed, end, *, prefix="p4", arms=((1, 1), (2, 1), (2, 2)), peak=None):
+def report(root, seed, end, *, prefix="p4", arms=((1, 1), (2, 1), (2, 2)), peak=None,
+           nested=False):
     pair = {}
     records = []
     for t, k in arms:
-        folder = root / f"{prefix}-{seed}-{t}-{k}"
+        folder = root / str(seed) / f"t{t}k{k}" if nested else root / f"{prefix}-{seed}-{t}-{k}"
 
         def read(key, folder=folder):
             return json.loads((folder / key).read_bytes())
