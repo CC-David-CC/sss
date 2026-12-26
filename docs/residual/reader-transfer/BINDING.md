@@ -79,3 +79,22 @@ for a position-independent value interpretation. Failure may reflect
 a query-dependent write, dependence on other layers, or the size
 of the intervention. It cannot rule out internal address and value
 separation elsewhere. Record failure irrespective of the gate.
+
+## Execution
+
+[Adapter](../../../sss_integration/reader_binding.py) ·
+[Known carrier, alignment and hook checks](../../../sss_integration/test_reader_binding.py) ·
+[Checkpoint checks](../../../sss_integration/reader_exchange.py)
+
+Use the roots, identities and environment from the exchange run for
+the six listed cells. Displacements are measured at the first forward,
+before the output projection. L1 averages over heads. Relative read
+displacement divides the concatenated change norm by the original
+norm floored at 1e-12. Report both directions. Native reconstruction
+and the edited read use the original query dimensions on each forward.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_binding sss_integration.test_reader_field sss_integration.test_reader_exchange
+python -Bu -m sss_integration.reader_binding "$ENDPOINT_DIR" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+```
