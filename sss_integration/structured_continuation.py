@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import asdict
+import gc
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -31,7 +32,8 @@ def read_parent(source, receipt, *, last):
     data = source.read(size + int(last))
     if len(data) != size or sha256(data).hexdigest() != receipt["sha256"]:
         raise ValueError("Changed archive")
-    return torch.load(BytesIO(data), weights_only=True, map_location="cpu")
+    with BytesIO(data) as frame:
+        return torch.load(frame, weights_only=True, map_location="cpu")
 
 
 def host_copy(value):
@@ -51,25 +53,44 @@ def check_split(net, opt, schedule, device):
         return dict(cursor=cursor, net=net.state_dict(), opt=opt.state_dict(),
                     cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state() if device == "cuda" else None)
 
+    def round_trip(part):
+        with BytesIO() as buffer:
+            torch.save(part, buffer)
+            buffer.seek(0)
+            return torch.load(buffer, weights_only=True, map_location="cpu")
+
     train(net, opt, schedule[0])
-    with BytesIO() as buffer:
-        torch.save(state(1), buffer)
-        buffer.seek(0)
-        saved = torch.load(buffer, weights_only=True, map_location="cpu")
+    # Decode the larger component first so its serialized bytes can be
+    # released before allocating the saved model. No update between parts.
+    split = state(1)
+    moments = round_trip(split.pop("opt"))
+    saved = round_trip(split)
+    saved["opt"] = moments
+    del moments, split
     if not full_match(saved, state(1)):
         raise ValueError("Bad split snapshot")
     train(net, opt, schedule[1])
     expected = identity(net)
-    reference = host_copy(state(2))
+    # Capture the uninterrupted model and RNGs before loading the split.
+    # Its AdamW buffers are independent of the in-place parameter copy.
+    uninterrupted = state(2)
+    moments = uninterrupted.pop("opt")
+    reference = host_copy(uninterrupted)
     opt.zero_grad(set_to_none=True)
+    net.load_state_dict(saved.pop("net"))
+    reference["opt"] = host_copy(moments)
+    del moments, uninterrupted
     opt.state.clear()
-    net.load_state_dict(saved["net"])
+    # Serialization can leave references to the old moments in cycles.
+    # Collect before loading the saved moments and again before rollback.
+    gc.collect()
     opt.load_state_dict(saved["opt"])
     torch.set_rng_state(saved["cpu"])
     if device == "cuda":
         torch.cuda.set_rng_state(saved["gpu"])
     cursor = saved["cursor"]
     del saved
+    gc.collect()
     train(net, opt, schedule[cursor])
     if not full_match(state(cursor+1), reference):
         raise ValueError("Restart mismatch")
@@ -147,6 +168,8 @@ def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_
     net = Learner(True).to(device)
     opt = restore(net, state, head, cursor, device)
     del state
+    if repeat_parent:
+        gc.collect()
     restored = clock(device)
     anchor = measure(net, val, fixed, device)
     if any(old[k] != v for k, v in anchor.items()):
@@ -155,8 +178,10 @@ def run(branch, parent, pin, history, source, dest, output, previous=(), repeat_
     probe = [minibatch(bank, ids, cursor+j) for j in range(2)]
     if repeat_parent:
         split = check_split(net, opt, probe, device)
+        gc.collect()
         torch.cuda.empty_cache()
         opt = restore(net, read_parent(source, receipt, last=True), head, cursor, device)
+        gc.collect()
     else:
         split = restart(net, opt, probe, device)
     del probe

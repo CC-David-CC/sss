@@ -14,6 +14,33 @@ from .structured_teaching import Learner, batch
 
 
 class Continued(unittest.TestCase):
+    def test_both_split_frames_are_checked_before_replay(self):
+        from unittest.mock import patch
+
+        calls = panels(24, 24)["practice"]
+        batches = [batch([g["original"] for g in calls[i:i+8]], "cpu") for i in (0, 8, 16)]
+        load = torch.load
+        for field in ("moments", "weights", "rng"):
+            def corrupt(*args, **kwargs):
+                frame = load(*args, **kwargs)
+                if "state" in frame and field == "moments":
+                    next(iter(frame["state"].values()))["exp_avg"].zero_().add_(11)
+                if "net" in frame and field == "weights":
+                    next(iter(frame["net"].values())).zero_().add_(11)
+                if "cpu" in frame and field == "rng":
+                    frame["cpu"][0] ^= 1
+                return frame
+
+            with self.subTest(field=field), torch.random.fork_rng(devices=[]):
+                torch.manual_seed(7310)
+                net = Learner(True, 32, 64, 4, 4)
+                net.taught = False
+                opt = optimizer(net)
+                train(net, opt, batches[0])
+                with patch.object(torch, "load", side_effect=corrupt), self.assertRaisesRegex(
+                        ValueError, "Bad split snapshot"):
+                    check_split(net, opt, batches[1:], "cpu")
+
     def test_repeat_parent_requires_two_exact_frames(self):
         net = Learner(True, 32, 64, 4, 4)
         net.taught = True

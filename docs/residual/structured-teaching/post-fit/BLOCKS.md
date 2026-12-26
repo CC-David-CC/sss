@@ -154,3 +154,61 @@ avoid adding it twice when transfer overlaps writing. Verify the
 archive digest against the local receipt before moving to the
 next arm. Archive and service conflicts defer a block without
 changing its schedule.
+
+### Restart check after the first full-tuning interruption at 589,824
+
+The taught branch finished. The initial full-tuning attempt yielded
+during restart before a reading. The last telemetry sample was
+close to the memory reserve, but it preceded the failed check and
+does not establish which resource triggered it. Preserve that
+attempt and start the same branch again from its verified 540,672
+parent. Keep the two parent reads, order, updates, optimizer,
+probes, timing boundaries and archive checks unchanged.
+
+For this retry, split only the temporary in-memory snapshot
+after the first probe update. Decode the optimizer first, release
+its serialized buffer, then serialize and decode the model, cursor
+and RNGs without any intervening update. Verify the reassembled
+state against the entire live state before continuing. Copy the
+uninterrupted reference weights before overwriting them and the
+independent AdamW state before replacing it. Collect unreachable
+objects between restores. Compare the replayed model, optimizer
+and RNGs in full and roll back from the original parent. Use this
+check for both arms of later blocks. The saved endpoint format
+is unchanged. Report restart cost separately from training.
+
+For an implementation check with PyTorch 2.7.1+cu118 on CPU,
+a fresh process on each revision
+used 1,844,320 KiB peak resident memory before the change and
+1,606,680 KiB afterward. Separating the frames alone gave
+1,844,276 KiB. Both changes together reduced the measured peak
+by 237,640 KiB. All three runs reproduced the same model digest
+after the split. This single CPU fixture does not predict the
+available RAM on a shared GPU host. To compare, run the following
+in fresh processes on the training tree at `f935b29` and this
+revision with the same PyTorch installation. Use only practice.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SSS_RELEASE_GRADS=1
+export MALLOC_ARENA_MAX=2 MALLOC_MMAP_THRESHOLD_=131072 MALLOC_TRIM_THRESHOLD_=131072
+python -B - <<'PY'
+import resource
+import torch
+from sss.suites.ascii_school.structured_teaching import panels
+from sss_integration.structured_continuation import SEED, check_split, optimizer, train
+from sss_integration.structured_teaching import Learner, batch
+from sss_integration.dnpa_probe import identity
+torch.use_deterministic_algorithms(True)
+torch.manual_seed(SEED)
+entries = [g["original"] for g in panels(24, 24)["practice"]]
+net = Learner(True)
+net.taught = False
+opt = optimizer(net)
+batches = [batch(entries[i:i+8], "cpu") for i in (0, 8, 16)]
+train(net, opt, batches[0])
+print(identity(net))
+proof = check_split(net, opt, batches[1:], "cpu")
+print(proof, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+assert proof["model"] == identity(net) == "224bf1efc3f99888a02d618530b8e5ffe904e6312aa54561a28db3616f88f911"
+PY
+```
