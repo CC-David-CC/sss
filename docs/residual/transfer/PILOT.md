@@ -67,3 +67,5 @@ With the private endpoints, logs and vocabulary available, use an empty output f
 python -B -m sss_integration.evidence_numbers_replay "$ROOT" "$CORPUS" > "$PRIVATE/color.json"
 python -BS -m tools.residual.number_pilot "$NEW" --logs "$ROOT" --replay "$PRIVATE/color.json"
 ```
+
+[Follow-up experiment varying the requested color during practice](COLOR.md)

@@ -124,6 +124,48 @@ def measure(reader, data, device):
     return results
 
 
+def color_pack(rows, vocab, device):
+    from sss.suites.ascii_school.requested_color import COLORS
+    x, q, a, pos = pack(rows, vocab, device)
+    q[:, 2] = torch.tensor([vocab[r["color"].encode()] for r in rows], device=device)
+    if len(set(vocab[k.encode()] for k in COLORS)) != 3:
+        raise ValueError("Color vocabulary")
+    return x, q, a, pos
+
+
+@torch.no_grad()
+def color_report(reader, data, device):
+    reader.eval()
+    x, q, a, target = data
+    with amp(device):
+        scores = reader.scores(x)
+        choice = scores.argmax(1)
+        out = dict(found=int((choice == target).reshape(-1, 3).all(1).sum()))
+        if not (choice[0::3] == choice[1::3]).all() or not (choice[0::3] == choice[2::3]).all():
+            raise ValueError("Color bypassed the selection boundary")
+        for name, forced in (("learned", None), ("oracle", target), ("fixed", None),
+                             ("wrong", (target+1) % 4)):
+            prompt = q[::3].repeat_interleave(3, 0) if name == "fixed" else q
+            logits = reader.read(x, prompt, a[:, :-1].clamp_min(0), scores, forced)
+            passed = checks(logits, a).reshape(-1, 3)
+            out[name] = dict(groups=int(passed.all(1).sum()), by_color=passed.sum(0).tolist())
+        if out["fixed"]["groups"]:
+            raise ValueError("Constant color passed unequal answers")
+    reader.train()
+    return out
+
+
+def prepare_colors(practice, order, seed, vocab, device):
+    from sss.suites.ascii_school.requested_color import COLORS, ask, questions, schedule
+    rows = questions()
+    val = color_pack(rows, vocab, device)
+    requests = list(schedule(order, seed))
+    entries = [ask(r, c) for r in practice if r["kind"] == "count" for c in COLORS]
+    _, q, a, _ = color_pack(entries, vocab, device)
+    return (val, torch.tensor(requests, device=device), q.view(-1, 3, 5),
+            a.view(-1, 3, 3), dict(panel=digest(rows), schedule=digest(requests)))
+
+
 def run(args):
     device, seed = args.device, args.seed
     if device == "cuda":
@@ -155,6 +197,11 @@ def run(args):
                   condition=args.condition, start=args.start, steps=steps, device=device,
                   practice=digest(practice), validation=digest(dev), order=digest(order),
                   text=[digest(t.tolist()) for t in text])
+    if args.colors:
+        if args.condition != "taught":
+            raise ValueError("Color comparison requires matched row teaching")
+        panel, requests, prompts, targets, receipt = prepare_colors(practice, order, seed, vocab, device)
+        config.update(colors=args.colors, colors_receipt=receipt)
     print(json.dumps(dict(design=config)), flush=True)
     args.out.mkdir(mode=0o700)
     tick, seconds = time.monotonic(), 0.
@@ -164,6 +211,8 @@ def run(args):
                 torch.cuda.synchronize()
             seconds += time.monotonic()-tick
             report = dict(step=i, seconds=seconds, **measure(reader, val, device))
+            if args.colors:
+                report["colors"] = color_report(reader, panel, device)
             if i in (384, 1536, 6144, 12288):
                 report["checkpoint"] = save(args.out/f"step-{i}.pt", dict(config=config, step=i,
                                            reader=reader.state_dict(), opt=opt.state_dict()))
@@ -172,6 +221,10 @@ def run(args):
                 break
             tick = time.monotonic()
         examples = [t[ids[i].flatten()] for t in bank]
+        if args.colors == "varied":
+            positions = ids[i, 1]-384
+            examples[1][4:] = prompts[positions, requests[i]]
+            examples[2][4:] = targets[positions, requests[i]]
         if args.condition == "shuffled":
             # Rotate the facts within each task, leaving the original target fixed.
             x = examples[0].clone()
@@ -194,5 +247,6 @@ if __name__ == "__main__":
     p.add_argument("--condition", choices=("taught", "withdraw", "free", "blind", "shuffled"),
                    default="taught")
     p.add_argument("--device", choices=("cuda", "cpu"), required=True)
+    p.add_argument("--colors", choices=("red", "varied"))
     p.add_argument("--pilot", action="store_true")
     run(p.parse_args())
