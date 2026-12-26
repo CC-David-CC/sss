@@ -6,6 +6,8 @@
 
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
 
+[Two-step reading with BA omitted from practice](reader-transfer/paired/ORDERED.md)
+
 [All 30 address runs and paired contrasts](reader-transfer/paired/ADDRESS-RESULTS.md) · [Learning curves](reader-transfer/paired/address.svg) · [All 22 linear probes](reader-transfer/paired/DECODING.md#tenth-rotation)
 
 [Selective record rewrites](reader-transfer/paired/REFRESH.md) · [Choosing two addresses on new tables](reader-transfer/RETARGET.md) · [Read removal and recovery design](reader-transfer/RECOVERY.md)

@@ -57,3 +57,23 @@ class OrderedAudit(unittest.TestCase):
         stages[2]["native"][1] = 5
         with self.assertRaises(ValueError):
             dependency(parts, stages, 6)
+
+    def test_first_two_ba_rotations(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_ordered import audit, controls_pass
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/BA2.jsonl"
+        self.assertEqual(file_sha256(path), "84ebc54059b20eb3507e444a688a29ebaceb738285574ed75410a91724c1a316")
+        runs = [json.loads(x) for x in path.read_bytes().splitlines()]
+        self.assertEqual(audit(runs, "BA", 2), {})
+        self.assertTrue(all(controls_pass(r) for r in runs))
+        for run in runs:
+            self.assertEqual(sum(run["retention"]), 0)
+            for panel in run["rows"][-1]["scores"].values():
+                for cell in panel["cells"].values():
+                    self.assertEqual(cell["stages"][-1]["strict"], 0)
+        omitted = runs[2]["rows"][-1]["scores"]["validation"]["cells"]["omitted"]
+        self.assertEqual(omitted["dependency"]["native"]["second_miss"], dict(n=568, exact=48))
+        self.assertEqual(omitted["stages"][-1]["common"]["relevant"]["both"], 0)
