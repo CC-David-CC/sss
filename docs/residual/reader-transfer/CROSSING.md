@@ -79,3 +79,30 @@ interpretation. No architecture, independent seed or latency claim.
 Run deterministic CPU FP32, batch eight, two threads, 45 minutes
 and 4 MB aggregate per reader. Use the same deployment of PyTorch
 as binding. Report elapsed separately from any cached scoring.
+
+## Reproduction
+
+Use revision `1ae8464`, PyTorch 2.7.1+cu118. Run once for each of
+the six [binding checkpoints](paired/BINDING.md). The cross time
+includes an extra independent replay of both diagonal pairs of the
+original-order key quartet in every family. The replay checks
+generated symbols and stops exactly, and first logits within 2e-4
+absolute and 2e-5 relative error. Each row scores 768 calls,
+192 pairs per request edit, 384 payload pairs and 384 order pairs.
+The request-only and sham controls are judged on unchanged targets.
+Source agreement compares actual outputs. Source correctness requires
+both free diagonal answers to match their respective scan results.
+
+[Generator](../../../sss/suites/ascii_school/reader_crossing.py) ·
+[Intervention](../../../sss_integration/reader_crossing.py) ·
+[Independent attention test](../../../sss_integration/test_reader_crossing.py) ·
+[Audit](../../../tools/residual/reader_crossing.py) ·
+[Count checks](../../../sss_tests/test_reader_crossing.py)
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_crossing sss_integration.test_reader_binding sss_integration.test_reader_windows
+python -BS -m unittest sss_tests.test_reader_crossing sss_tests.test_reader_binding sss_tests.test_reader_windows
+python -Bu -m sss_integration.reader_crossing "$ROOT" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
+python -BS -m tools.residual.reader_crossing "$OUT/summary.json" --source "$OUT"
+```
