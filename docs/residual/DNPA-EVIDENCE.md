@@ -4,6 +4,8 @@
 
 [Search the 30M comparisons, generators, controls and branch evidence](SEARCH-30M.md)
 
+[Frozen 30M models with Qwen4 n-gram memory](engram-reuse/README.md) · [Matched practice budgets](engram-reuse/loss.svg) · [Scores and controls](engram-reuse/scores.json)
+
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
 
 [Execution stacks, practice input checks and separate learning curves](structured-teaching/EXECUTION.md)
