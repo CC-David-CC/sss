@@ -179,3 +179,59 @@ class PairedContinuation(unittest.TestCase):
                        for a in ("native", "trace")]
                 edits = ["/".join(str(x[a+"_"+b]) for b in ("both", "flips")) for a in ("key", "order")]
                 self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
+
+    def test_first_six_24576(self):
+        from tools.residual.reader_ba_diagnostic import describe
+        from tools.residual.reader_ba_first import measure
+
+        earlier = [r for suffix in ("6", "rotation4", "rotation6", "rotation8")
+                   for r in load(ROOT/f"ba12288-{suffix}.jsonl")]
+        path = ROOT/"ba24576-rotation2.jsonl"
+        self.assertEqual(file_sha256(path), "04bcffaef43975d55bff721114c172353e7077eb7f6b6df62075bbec29658fda")
+        runs = load(path)
+        parent, retained = anchors()
+        with self.assertRaisesRegex(ValueError, "complete preceding cohort"):
+            chart(parent, runs, [earlier[:18]])
+        self.assertEqual(chart(parent, runs, [earlier]), path.with_suffix(".svg").read_text())
+        diagnostic = csv(runs, retained)
+        self.assertEqual(97, len(diagnostic.splitlines()))
+        self.assertEqual(diagnostic, path.with_suffix(".csv").read_bytes())
+        self.assertTrue(all(map(controls_pass, runs)))
+        lines = (ROOT/"BA24576-2.md").read_text().splitlines()
+        changes = []
+        for r in runs:
+            seed = str(r["design"]["seed"])
+            arch, signal = r["design"]["cell"].title().split("_")
+            last = r["rows"][-1]
+            counts = [str(last["scores"][s]["cells"][k]["stages"][-1]["exact"])
+                      for s in ("practice", "validation") for k in ("familiar", "omitted")]
+            self.assertIn("|"+"|".join([seed+" "+signal, arch, *counts])+"|", lines)
+            self.assertTrue(any(line.startswith(f"|{seed}|{arch}|{last['train_s']:.2f}|{r['elapsed']:.2f}|")
+                                for line in lines))
+            self.assertEqual(sum(r["retention"]), 0)
+            for label, group in (("Familiar", "familiar"), ("BA", "omitted")):
+                x = describe(last["scores"]["validation"]["cells"][group])
+                miss = int(group == "familiar" and r["design"]["cell"] == "sequence_trace")
+                self.assertEqual(x["stop"], x["n"]-miss)
+                loc = ["/".join(str(x[a+"_"+b]) for b in ("first", "second", "both", "exact_both"))
+                       for a in ("native", "trace")]
+                edits = ["/".join(str(x[a+"_"+b]) for b in ("both", "flips")) for a in ("key", "order")]
+                self.assertIn("|"+"|".join([label, seed, arch, *loc, *edits])+"|", lines)
+            for row in r["rows"]:
+                for split, panel in row["scores"].items():
+                    for group, part in panel["cells"].items():
+                        delta = part.get("change", {})
+                        if part["stages"][-1]["strict"] or sum(delta.values()):
+                            changes.append((seed, arch, row["step"], split, group, delta))
+                if signal == "Trace":
+                    samples = list(measure(row, "validation", 576))
+                    trace, answer = samples[3], samples[-1]
+                    lo, hi = trace["bb_only"]
+                    interval = str(lo) if lo == hi else f"{lo}–{hi}"
+                    self.assertIn(f"|{row['step']:,}|{arch}|{trace['familiar']}|{trace['ba']}|"
+                                  f"{interval}|{answer['answer_both']}/{answer['answer_flips']}|", lines)
+        gain = dict(gained=1, retained=0, lost=0)
+        loss = dict(gained=0, retained=0, lost=1)
+        self.assertEqual(changes, [("7613", "Packet", 21504, "practice", "familiar", gain),
+                                   ("7613", "Packet", 24576, "practice", "familiar", loss),
+                                   ("7614", "Sequence", 24576, "practice", "familiar", gain)])
