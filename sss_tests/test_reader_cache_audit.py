@@ -47,3 +47,29 @@ class CacheEvidence(unittest.TestCase):
         del data["free"]
         with self.assertRaises(ValueError):
             replay(data)
+
+    def test_frozen_readers_and_component_edits(self):
+        import json
+
+        from sss.records import file_sha256
+        from tools.residual.reader_cache import check, references
+        from tools.residual.reader_exchange import ROOT
+
+        path = ROOT/"cache1.json"
+        self.assertEqual(file_sha256(path), "caccb91402782c6be9b715b65d0fd3a6ee9878575c3a8c21e5b78ea31bee8710")
+        refs = [r for r in references() if r["cell"].startswith("packet")]
+        rows = json.loads(path.read_bytes())
+        flags = [check(r, ref) for r, ref in zip(rows, refs, strict=True)]
+        self.assertEqual([f["eligible"] for f in flags], [False, True, True, False])
+        for question in ("renewal", "second"):
+            self.assertEqual([f[question] for f in flags], [False, False, True, False])
+        scores = rows[2]["scores"]
+        self.assertEqual([scores[k]["groups"] for k in ("pair", "single", "erase", "stale")], [48, 0, 16, 0])
+        self.assertEqual(scores["keys"]["by_request"], [358, 0])
+        self.assertEqual(scores["values"]["by_request"], [2, 384])
+        self.assertEqual(rows[1]["effects"]["full"]["delta"], -4)
+        rows[2]["agreement"]["stale"]["changed"] += 1
+        self.assertFalse(check(rows[2], refs[2])["renewal"])
+        scores["pair"]["by_request"][0] -= 1
+        with self.assertRaises(ValueError):
+            check(rows[2], refs[2])
