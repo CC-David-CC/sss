@@ -177,3 +177,22 @@ include CPU contention and are descriptive only.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl"
 ```
+
+## Seventh rotation
+
+[Both baselines](decode7.jsonl) passed replay and controls. Neither
+block-eight probe beat the shifted-label probe on original answers.
+The packet baseline probe changed its answer on 1,021 key pairs, yet
+got both right only five times. None of the five learned features in
+either reader yielded a strict group. The relation arm is outside
+the registered probe set.
+
+| Seed | Model | Fit | Original | Shift | Shuffle | Key | Order | Rank | Ridge | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|7612|Packet baseline|298|94|100|93|5|31|512|0.00734|353.8|
+|7613|Sequence baseline|146|97|98|98|1|11|512|0.00000131|378.4|
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl"
+```

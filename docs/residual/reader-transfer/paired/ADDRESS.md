@@ -237,3 +237,36 @@ D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" > "$OUT/address6.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address6.jsonl" --rounds 6
 ```
+
+## Seventh rotation
+
+[Two baselines and one relation target](rotation7.jsonl) passed
+verification. All 21 completed models retained zero strict groups.
+On 7614, training the sequence model to attend to the requested
+relation put the correct row first on every original, but it
+got six fewer answers than its own [baseline](rotation6.jsonl).
+Both underfit practice. The shifted relation comparison and other
+seeds are separate tests.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Packet baseline|147|399|1,151|87|0|4|
+|7613|Sequence baseline|128|9|94|96|0|1|
+|7614|Sequence relation|130|1,152|1,151|90|0|2|
+
+For the three readers in order, 693, zero and 358 of 2,304 relevant
+pairs flipped. Both responses were correct on two, zero and four.
+Nuisance pairs flipped 807, zero and 509 times. Both were correct
+on 110, 192 and 141. Controls passed.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|262.89|713.14|2.60|34|
+|7613|224.70|682.87|2.62|33|
+|7614|229.66|690.43|2.88|34|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" > "$OUT/address7.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address7.jsonl" --rounds 7
+```
