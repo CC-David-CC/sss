@@ -93,3 +93,32 @@ underfitting. Show lost original fit separately. Any apparent late
 transfer still requires the earlier independent criteria, evidence
 after fit and fresh replication. Sensitivity to augmentation alone
 cannot identify a learned implementation.
+
+## Execution
+
+[Practice transformation, restoration and training](../../../../sss_integration/structured_rebinding.py) · [Record, replay and restart tests](../../../../sss_integration/test_structured_rebinding.py)
+
+Use the [fixed extension environment](../post-fit/BLOCKS.md) and the
+verified upstream pairs through 344,064 in the report directory. Give
+each arm a new private output path, an input stream for the 294,912
+endpoint and an empty checkpoint stream. Supply the matching private
+readings ending at 294,912 and 344,064. Keep both parents unchanged.
+Run only after both previous histories have been verified.
+
+```sh
+python -B -m unittest sss_integration.test_structured_rebinding sss_integration.test_structured_continuation
+python -Bu -m sss_integration.structured_rebinding "$OUT/$branch-$arm.jsonl" \
+  "$branch" "$arm" "$PAIR344064_SHA" "$PRIOR/$branch.jsonl" "$REFERENCE/$branch.jsonl" \
+  --source-fd 8 --checkpoint-fd 7
+```
+
+Use `continue` and `full_ft` for branch and lower-case arm names.
+Count accidental matches over each 64-epoch interval. The denominators
+are 49,152 tables for unchanged support position, answer or both,
+1,179,648 positions and 589,824 code assignments. Keep the previous
+768-table order when measuring original fit. Measure transformed fit
+in the shared final epoch order of each interval. Preparation time
+includes transformations and minibatch construction. Update time
+includes optimization only. Elapsed also includes restart and probes.
+Require the same practice loss, model digest, validation measurements
+and exact family outcomes for replay. Timing and allocation may differ.
