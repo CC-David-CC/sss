@@ -141,3 +141,25 @@ class FrozenProbes(unittest.TestCase):
         baselines = [r for r in read(paths) if r["design"]["cell"].endswith("_baseline")]
         self.assertEqual(len(baselines), 6)
         self.assertFalse(any(sum(r["retention"]) for r in baselines))
+
+    def test_rotation_9(self):
+        paths = [ROOT/"address1.jsonl", *(ROOT/f"rotation{i}.jsonl" for i in range(2, 10))]
+        path = ROOT/"decode9.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "32d9b3e9951c101dae315e5bdfae64bdf0ec37d693d95b33cbd25345d38b27bb")
+        self.assertEqual(file_sha256(path), "a8111181dd045a3d0ef238922af1ec3afcec5048934788c2516e44fc09af5a53")
+        refs = references(paths)
+        self.assertEqual(len(refs), 20)
+        for ref, p, n in zip(refs[-1:], read([path]), [1150], strict=True):
+            self.assertEqual(check(ref, p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+            self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], n)
+
+    def test_rotation_10(self):
+        paths = [ROOT/"address1.jsonl", *(ROOT/f"rotation{i}.jsonl" for i in range(2, 11))]
+        path = ROOT/"decode10.jsonl"
+        self.assertEqual(file_sha256(paths[-1]), "7b85f07ea4e73530a1010e5e63b94fa67d68656cfc62f31783d7415786fc8c56")
+        self.assertEqual(file_sha256(path), "8fd277382d98217510643972f65ca61872ed22600289118bb72edebaeadc41e3")
+        refs = references(paths)
+        self.assertEqual(len(refs), 22)
+        for ref, p, n in zip(refs[-2:], read([path]), [1151, 100], strict=True):
+            self.assertEqual(check(ref, p, self.counts[1]), dict(replay=True, controls=True, leads=[]))
+            self.assertEqual(p["probes"]["block8"]["scores"]["practice"]["exact"], n)

@@ -1,5 +1,7 @@
 # Can a learned address reliably drive a read?
 
+[All 30 runs, learning curves and paired comparisons](ADDRESS-RESULTS.md)
+
 **The first three runs retained zero complete groups.** Seed 7612
 learned to attend to the requested record on 1,148 of 1,152 original
 validation requests at block four. Yet it answered only 190 originals
@@ -303,4 +305,69 @@ All controls passed.
 D=docs/residual/reader-transfer/paired
 cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" > "$OUT/address8.jsonl"
 python -BS -m tools.residual.reader_address "$OUT/address8.jsonl" --rounds 8
+```
+
+## Ninth rotation
+
+[Measurements](rotation9.jsonl) include the first successful packet
+row replication. At 1,728 updates it solved 1,135 complete groups.
+It retained 1,102, lost 33 and gained 17 by 2,304. Both sequence
+arms produced a single answer and retained zero. All controls passed.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence relation|128|415|536|96|0|1|
+|7613|Sequence shifted relation|128|49|95|96|0|1|
+|7614|Packet row|1,532|1,152|1,152|1,145|1,119|12|
+
+For each sequence run, zero relevant pairs and 192 nuisance
+pairs were both correct. Packet row changed 2,302 answers on
+relevant edits, with 2,276 both correct. It changed 26 on nuisance
+edits, with 2,278 both correct. Denominators are 2,304.
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|227.84|690.97|4.62|33|
+|7613|228.92|693.30|4.86|37|
+|7614|309.44|764.94|3.66|33|
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" "$D/rotation9.jsonl" > "$OUT/address9.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address9.jsonl" --rounds 9
+```
+
+## Tenth rotation
+
+[Final three runs](rotation10.jsonl). Seed 7613 retained 1,088
+packet row groups, lost 38 and gained 25. The sequence row reader
+found every record on originals, answered just 93 and solved no
+complete group. All software and input controls passed.
+
+| Seed | Intervention | Fit | Location | Helper | Original | Strict | Distinct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|Sequence shifted relation|132|40|651|100|0|4|
+|7613|Packet row|1,525|1,152|1,151|1,144|1,113|12|
+|7614|Sequence row|128|1,152|1,152|93|0|2|
+
+| Seed | Relevant flips | Both correct | Nuisance flips | Both correct |
+|---:|---:|---:|---:|---:|
+|7612|175|1|398|156|
+|7613|2,303|2,272|28|2,273|
+|7614|192|1|197|173|
+
+| Seed | Updates (s) | Elapsed (s) | Save (s) | Transfer and verification (s) |
+|---:|---:|---:|---:|---:|
+|7612|223.18|685.66|4.02|35|
+|7613|268.59|723.15|3.07|33|
+|7614|227.76|689.31|3.09|34|
+
+The cumulative file has SHA-256
+`febb7e026e8e7dcc2a0587297a17792822d08aa359f1ec3978be9e3d4137fbc3`.
+All 30 endpoints passed independent archive verification.
+
+```sh
+D=docs/residual/reader-transfer/paired
+cat "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" "$D/rotation9.jsonl" "$D/rotation10.jsonl" > "$OUT/address10.jsonl"
+python -BS -m tools.residual.reader_address "$OUT/address10.jsonl" --rounds 10
 ```

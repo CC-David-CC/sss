@@ -211,3 +211,42 @@ baseline probes. Neither relation treatment is in the probe set.
 D=docs/residual/reader-transfer/paired
 python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" "$D/decode8.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl"
 ```
+
+## Ninth rotation
+
+The [7614 packet row probe](decode9.jsonl) passed replay and
+controls. The final linear fit solved 1,533/1,536 practice originals,
+1,150/1,152 validation originals and 1,141 complete symbol groups.
+Shifted and shuffled training targets gave zero and 71 correct
+originals. Key and order both-correct counts were 1,148 and 1,147.
+Rank was 512, ridge 1.52637 and CPU elapsed 374.5 seconds.
+The free model already solved 1,119 complete groups including stop.
+This is evidence for readable states in a successful reader.
+No failed reader met the recovery threshold.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" "$D/decode8.jsonl" "$D/decode9.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" "$D/rotation9.jsonl"
+```
+
+## Tenth rotation
+
+[Last two fits](decode10.jsonl). Both passed replay and controls.
+The 7613 packet row probe solved 1,535 practice and 1,151 validation
+originals at block eight, with 1,146 complete symbol groups. The
+shift and shuffle scored zero and 71 originals. Key and order
+both-correct counts were 1,150 and 1,149. Rank was 512, ridge
+1.51752 and CPU elapsed 370.6 seconds.
+
+The 7614 sequence row probe scored 278 practice and 100 validation
+originals against 109 shifted and 108 shuffled. Just eight key and
+ten order pairs were both correct. Rank was 512, ridge 0.002396
+and CPU elapsed 400.8 seconds. It solved zero complete groups despite
+perfect native location on originals. None of the 22 frozen readers
+met the failed-reader diagnostic for a hidden solution. The linear
+test leaves nonlinear access and alternative training open.
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_decoding "$D/decode0.jsonl" "$D/decode1.jsonl" "$D/decode2.jsonl" "$D/decode3.jsonl" "$D/decode4.jsonl" "$D/decode5.jsonl" "$D/decode6.jsonl" "$D/decode7.jsonl" "$D/decode8.jsonl" "$D/decode9.jsonl" "$D/decode10.jsonl" --address "$D/address1.jsonl" "$D/rotation2.jsonl" "$D/rotation3.jsonl" "$D/rotation4.jsonl" "$D/rotation5.jsonl" "$D/rotation6.jsonl" "$D/rotation7.jsonl" "$D/rotation8.jsonl" "$D/rotation9.jsonl" "$D/rotation10.jsonl"
+```
