@@ -101,7 +101,7 @@ def validate(run, prior, expected, pin=PIN, steps=STEPS):
 
 def next_steps(cursor):
     require(cursor in (OLD[-1], 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520,
-                       540672, 589824, 638976),
+                       540672, 589824, 638976, 688128, 737280, 786432),
             "Unregistered horizon")
     return tuple(range(cursor+6144, cursor+49153, 6144))
 
@@ -132,6 +132,26 @@ def chain(paths):
     return runs, pin
 
 
+def transitions(parent, rows):
+    """Sum eight adjacent comparisons, including the first against its verified parent."""
+    require(tuple(r["step"] for r in rows) == next_steps(parent["step"]), "Incomplete transition block")
+    out = {}
+    for name in ("exact", "groups"):
+        counts = {k: 0 for k in ("retained", "lost", "gained")}
+        previous = parent[name]
+        for row in rows:
+            change = row[name+"_change"]
+            require(change["retained"]+change["lost"] == previous
+                    and change["retained"]+change["gained"] == row[name], "Broken transition")
+            for key in counts:
+                counts[key] += change[key]
+            previous = row[name]
+        out[name] = counts
+    out["forced_exact"] = {k: sum(r["patches"][k]["exact"] for r in rows) for k in ("support", "wrong")}
+    out["flips"] = {k: sum(r["edits"][k]["flips"] for r in rows) for k in ("key", "order")}
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("report", type=Path)
@@ -150,8 +170,9 @@ def main():
             print(json.dumps(data, allow_nan=False, separators=(",", ":")), file=stream)
     result = verify(json.loads(a.report.read_bytes()), prior, pin)
     print(file_sha256(a.report), result["paired"])
-    for run in result["runs"]:
+    for old, run in zip(prior, result["runs"], strict=True):
         print(run["branch"], run["milestones"])
+        print(run["branch"], transitions(old["rows"][-1], run["rows"]))
 
 
 if __name__ == "__main__":

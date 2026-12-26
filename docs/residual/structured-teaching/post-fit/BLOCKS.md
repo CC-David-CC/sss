@@ -212,3 +212,34 @@ print(proof, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 assert proof["model"] == identity(net) == "224bf1efc3f99888a02d618530b8e5ffe904e6312aa54561a28db3616f88f911"
 PY
 ```
+
+## 7,680, 8,192 and 8,704 epochs
+
+Register the next three paired endpoints at **737,280, 786,432
+and 835,584**. At registration the last verified pair was 589,824
+with no complete family in either arm. The next taught arm had
+passed 626,688 with zero complete families there. Complete the
+previously registered 638,976 and 688,128 pairs first. Validate
+both archives, cumulative aggregate, next example, optimizer,
+RNG and split before advancing each branch as above.
+
+Each arm continues exactly 49,152 updates per block with 39,321,600
+additional positions. Keep all eight probes every 6,144 updates
+and both parent reads. The same 30-minute run and 400 MB archive
+limits apply separately to each arm. Keep the smaller split check
+on both. The teaching objective, order, practice panel, validation
+groups, admission rules and controls are unchanged. Preserve
+deferred and failed attempts. No stopping for loss or a first
+success. The complete three-block extension needs six new
+checkpoints of about 366 MB each on verified storage. Stagger
+work around the paired BA transfers.
+
+To distinguish a stable level of original accuracy from stable
+answers, also total each block's eight adjacent transitions,
+including its parent to first reading. Count exact originals
+retained, lost and gained and the same three totals for complete
+families. Compare correct versus wrong support interventions
+and key versus record-order flips over the same eight readings.
+These repeated transition counts share examples and adjacent
+readings. They do not increase the number of independent families
+or modify the primary final-two-reading test.

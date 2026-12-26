@@ -47,9 +47,9 @@ class Resume(unittest.TestCase):
         from tools.residual.structured_continuation import next_steps
 
         for start in (98304, 147456, 196608, 245760, 294912, 344064, 393216, 442368, 491520,
-                      540672, 589824, 638976):
+                      540672, 589824, 638976, 688128, 737280, 786432):
             self.assertEqual(next_steps(start), tuple(start+6144*i for i in range(1, 9)))
-        for start in (92160, 100000, 239616, 251904, 399360, 534528, 546816, 688128):
+        for start in (92160, 100000, 239616, 251904, 399360, 534528, 546816, 694272, 780288, 835584):
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 next_steps(start)
 
@@ -275,6 +275,25 @@ class Resume(unittest.TestCase):
             589824, "7e5a0d314782aa3805ae1c4b01a17871e3d7eee712fd3f7b0f3d76136ea53a1e",
             108, (96, 98), (2, 0), (4, 4),
         )
+
+    def test_eight_transitions_include_parent(self):
+        import json
+        from pathlib import Path
+        from tools.residual.structured_continuation import transitions
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        prior, runs = [json.loads((root/f"pair{step}.json").read_bytes())["runs"] for step in (540672, 589824)]
+        for old, run, retained, lost in zip(prior, runs, (15, 16), (16, 11), strict=True):
+            parent, rows = old["rows"][-1], run["rows"]
+            totals = transitions(parent, rows)
+            self.assertEqual(totals["exact"], dict(retained=retained, gained=lost, lost=lost))
+            self.assertEqual(totals["groups"], dict(retained=0, gained=0, lost=0))
+            self.assertTrue(all(0 <= n <= 384 for n in totals["forced_exact"].values()))
+            self.assertGreater(totals["flips"]["order"], totals["flips"]["key"])
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                transitions(parent, rows[1:])
+            with self.assertRaisesRegex(ValueError, "Broken"):
+                transitions(dict(parent, exact=0), rows)
 
     def check_postfit_report(self, end, digest, readings, high_fit, rescues, losses):
         from pathlib import Path
