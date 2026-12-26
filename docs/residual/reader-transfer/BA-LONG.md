@@ -1,0 +1,108 @@
+# Does two-operation reading emerge after 2,304 updates?
+
+The [original BA comparison](paired/ORDERED.md) found no complete
+six-view group at any reading. That measures early acquisition.
+Keep the 2,304 benchmark frozen. Extend **all 24 histories** to
+12,288 and then 49,152 updates to see whether familiar programs
+become learnable and whether withheld BA follows. Register before
+any continued updates. These are additional repeated development
+measurements. No new selection, training on evaluation prompts,
+promotion or blind assessment.
+
+## Locked cohorts
+
+Keep the [original generator, oracle, supervision and controls](COMPOSITION-CREDIT.md)
+and three starts 7612–7614. On each seed run both architectures
+with Answer, Trace, Both and Shift, in the original first eight
+rotations. Match initial weights, device per seed, input order,
+exposure and reading schedule within each comparison. Complete
+the first milestone across all 24 before advancing the cohort.
+Run later blocks across all 24 in order. Preserve and report every
+failure. No exclusion or stopping for loss, accuracy, lack of
+progress, successful location or a sweep. A resource interruption
+is a separate attempt. Report missing cells until verified.
+
+Continue the same Random(seed) stream of full permutations of
+2,304 queries. Batch eight with no padding. Require the first
+18,432 indices to reproduce the original eight epochs exactly.
+Reconstruct the full order from the beginning, including partial
+epochs, and check its prefix against each saved digest. Keep the
+same FP32 AdamW, moments, step counters, clipping and hints. No
+warmup, decay schedule or reset at a boundary. Reuse the same
+30,451,712 trainable parameters. Each update costs 800 input
+positions. Record extra replay, measuring, saving and archive
+costs separately.
+
+| Parent | Full probes at cumulative updates | Additional training positions |
+|---:|---|---:|
+|2,304|2,400, 2,592, 2,880, 3,456, 4,608, 6,144, 8,192, 10,240, 12,288|7,987,200|
+|12,288|15,360, 18,432, 21,504, 24,576|9,830,400|
+|24,576|27,648, 30,720, 33,792, 36,864|9,830,400|
+|36,864|39,936, 43,008, 46,080, 49,152|9,830,400|
+
+## Restart evidence
+
+Bind the first archived checkpoint to its seed, cell, original
+aggregate, model identity, optimizer, cursor, practice, fold and
+order. Verify the file digest before decoding. Restore CPU and
+device random state. Reproduce all scores at the starting step,
+including the private success flags. Check two subsequent updates
+both uninterrupted and with a save and restore after one update.
+Compare weights, optimizer and random states exactly. Roll back
+these diagnostic updates. Check each new checkpoint by independent
+readback, including all new readings, and verify its archived bytes
+before using it as a new parent. Limit each block to one hour and
+400 MB per checkpoint. Use distinct immutable outputs.
+
+On a failed restore keep the failed attempt and diagnosis. Recover
+a verified copy first. If exact continuation cannot be established,
+rebuild the matched trajectory from its original initialization,
+checking all available order, model and score anchors. Identify any
+divergence and keep a rebuilt pair separate. Never silently replace
+the original benchmark or train a preferred survivor alone.
+
+## What counts
+
+Report familiar practice (2,304 groups), omitted practice-table
+requests (768), familiar validation (1,728) and omitted BA
+validation (576) separately. Omitted practice-table requests are
+evaluation only. Show original and strict counts, stop, losses,
+location and true margins by stage, answer flips, both correct
+on key and relation changes and correct invariance on order and
+alternative paths. Keep all shortcut, blind, shifted and solver
+checks and the learned one-operation comparison. Group membership
+and repeated-edge rules remain unchanged.
+
+At each milestone use the final two scheduled probes for retention,
+loss and gain. Primary BA retention uses 10,240 with 12,288 and
+46,080 with 49,152. Apply the original 90% retention and five-point
+paired superiority requirements to Both over Shift, Trace and
+Answer within each architecture. Report the original crossed
+2,000-draw seed and table intervals separately per milestone.
+Use the same 90% retention threshold on familiar practice and
+familiar validation to distinguish failure to acquire familiar
+programs from a specific omitted-order gap. Track first and
+sustained crossings. A late gain while still fitting practice does
+not establish delayed transfer after fit. No significance or
+ceiling claim follows from this search.
+
+## Reproduction
+
+Follow the [original eight rotations](paired/ORDERED.md#first-24-runs)
+to reconstruct the aggregate BA8.jsonl and create the checkpoint
+and run records. Use the [same order](../../../sss/suites/ascii_school/reader_ba_long.py)
+and [continuation adapter](../../../sss_integration/reader_ba_long.py).
+The first parent is the existing 2,304 directory. Later parents are
+verified block directories. Each parent must include step readings,
+run.json, the audited reduction in aggregate.checked and matching
+ready and archive.ok receipts containing the SHA-256 and byte count.
+Keep the receipts and checkpoints local. Pass a verified input
+stream on descriptor 8 and a new independent sink on descriptor 7.
+Use the original deterministic single-device environment.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_ba_long
+python -B -m unittest sss_integration.test_reader_ba_long
+python -Bu -m sss_integration.reader_ba_long "$NEW" "$PARENT" "$OUT/BA8.jsonl" \
+  "$SEED" "$CELL" "$START" "$SHA256" --source-fd 8 --checkpoint-fd 7
+```
