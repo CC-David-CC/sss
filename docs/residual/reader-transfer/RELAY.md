@@ -100,3 +100,22 @@ python -BS -m unittest sss_tests.test_reader_relay sss_tests.test_reader_chain
 python -B -m unittest sss_integration.test_reader_relay sss_integration.test_reader_exchange
 python -Bu -m sss_integration.reader_relay "$ENDPOINT_DIR" "$PRACTICE" "$name" "$SHA256" "$PRIVATE/$name.json"
 ```
+
+## Combine without additional model calls
+
+[Composition](../../../sss/suites/ascii_school/reader_relay.py) · [Aggregate checks](../../../tools/residual/reader_relay.py)
+
+The generator precomputes each execution in both directions. A failed
+symbol or stop prevents further valid keys in the free condition.
+Cache lookups for the intervention at the last step always use the
+model scheduled for that step. The independent control must use the
+same reader for the final call even when earlier readers change.
+Each row covers 576 groups and 3,456 times depth logical calls.
+The reducer checks all 180 rows, including failures. Paired intervals
+use 24 clusters of two directions by 12 keys. A model change at step
+two must have no effect on a one-step program.
+
+```sh
+python -BS -m tools.residual.reader_relay "$OUT/relay.json" --source "$PRIVATE"
+python -BS -m tools.residual.reader_relay "$OUT/relay.json"
+```

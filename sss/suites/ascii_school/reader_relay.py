@@ -82,3 +82,89 @@ def programs(bank, depth):
                 raise ValueError("Unbalanced recoding")
             counts.clear()
         yield group | {"payload": (start, changed, truth)}
+
+
+def alternate(readers, key, ops):
+    result = []
+    for j, op in enumerate(ops):
+        if key is not None:
+            key = readers[j % 2][*op, key]
+        result.append(key)
+    return tuple(result)
+
+
+def pairs(gold, outputs):
+    if len(gold) != len(EDITS) or len(outputs) != len(EDITS):
+        raise ValueError("Incomplete relay contrast")
+    hits = [x == y for x, y in zip(gold, outputs, strict=True)]
+    return dict(exact=int(hits[0]), strict=int(all(hits)),
+                edits={k: dict(both=int(hits[0] and hits[i]), flips=int(outputs[0] != outputs[i]))
+                       for i, k in enumerate(EDITS) if i})
+
+
+def directions(originals):
+    if len(originals) != 576:
+        raise ValueError("Unpaired directions")
+    result = {k: dict(n=0, both=0, flips=0) for k in ("equal", "different")}
+    for j, (a, x) in enumerate(originals):
+        if j % 24 < 12:
+            b, y = originals[j+12]
+            row = result["equal" if a == b else "different"]
+            row["n"] += 1
+            row["both"] += int(x == a and y == b)
+            row["flips"] += int(x != y)
+    return result
+
+
+def evaluate(groups, readers, depth):
+    from .reader_chain import SHUFFLE, total
+
+    flags, records, originals = [], [], []
+    errors = [0]*depth
+    for group in groups:
+        if tuple(group) != EDITS:
+            raise ValueError("Missing edit")
+        cases = list(group.values())
+        truth = [spec[2] for spec in cases]
+        paths = [alternate(readers, key, ops) for key, ops, _ in cases]
+        gold, outputs = [x[-1] for x in truth], [x[-1] for x in paths]
+        originals.append((gold[0], outputs[0]))
+        flags.append(int(paths == truth))
+        if paths[0] != truth[0]:
+            errors[next(j for j, x in enumerate(paths[0]) if x != truth[0][j])] += 1
+        controls = dict(solver=gold, constant=[0]*len(cases), passthrough=[c[0] for c in cases],
+                        wrong=[(y+1) % 12 for y in gold])
+        if depth > 1:
+            last = readers[(depth-1) % 2]
+            for name in ("teacher", "shift", "shuffle", "zero"):
+                controls[name] = []
+            for _, ops, correct in cases:
+                k = correct[-2]
+                for name, value in (("teacher", k), ("shift", (k+1) % 12), ("shuffle", SHUFFLE[k]), ("zero", 0)):
+                    controls[name].append(last[*ops[-1], value])
+        records.append(dict(free=pairs(gold, outputs), path=int(paths[0] == truth[0]),
+                            recovered=int(paths[0] != truth[0] and outputs[0] == gold[0]),
+                            malformed=int(outputs[0] is None),
+                            controls={k: pairs(gold, v) for k, v in controls.items()}))
+    return dict(depth=depth, strict_path=sum(flags), first_error=errors, order=directions(originals),
+                logical_calls=576*depth*len(EDITS), **total(records)), flags
+
+
+def assess(bank, caches):
+    from .reader_chain import interval
+
+    if set(caches) != set(READERS) or any(set(v) != set(bank) or not set(v.values()) <= set(KEYS) | {None}
+                                         for v in caches.values()):
+        raise ValueError("Missing or malformed cache")
+    rows = []
+    for depth in DEPTHS:
+        groups = list(programs(bank, depth))
+        for a in READERS:
+            for b in (a, *(name for name in READERS if name != a)):
+                result, flags = evaluate(groups, (caches[a], caches[b]), depth)
+                if a == b:
+                    anchor = flags
+                diff = [x-y for x, y in zip(flags, anchor, strict=True)]
+                rows.append(dict(first=a, second=b, held=sum(flags)-diff.count(1), lost=diff.count(-1),
+                                 gained=diff.count(1), change=interval(diff), **result))
+    return rows
