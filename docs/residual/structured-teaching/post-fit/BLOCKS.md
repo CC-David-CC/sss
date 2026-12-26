@@ -79,3 +79,23 @@ archive seals before each subsequent block. Give additional compute
 and wall time from each incremental measurement, including restart
 and transfer costs. A development crossing would still need a separate
 fresh confirmation.
+
+## 4,608, 5,120 and 5,632 epochs
+
+Register a further 442,368, 491,520 and 540,672 updates per
+history as cumulative endpoints. Both 393,216 endpoints had
+already finished with zero strict groups at registration. Preserve
+the two histories, their original and extended readings, and the
+separate [practice interventions](../rebinding/PROTOCOL.md). Never
+substitute an intervention for a parent. Complete the intervening
+practice comparison before resuming these unchanged histories.
+
+Keep all previous controls and timings, 49,152 updates per block,
+eight readings, 30 minutes and 400 MB per arm, full chain audit,
+no loss cutoff and no new protected measurements. Each branch adds
+117,964,800 input positions across these three blocks. Report paired
+turnover, elapsed time and retention at the last two readings of
+each block even if a preceding block already met a crossing criterion.
+Varying practice and teaching on other seeds remain independent
+lines of evidence. A persistent zero here has no implication for
+their achievable performance.
