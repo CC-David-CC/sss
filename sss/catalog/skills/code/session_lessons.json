@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "node": {
+    "id": "code.session_lessons",
+    "title": "Extract verified training examples from saved coding sessions",
+    "domains": ["code"],
+    "requires": [],
+    "bands": ["bounded-v1"],
+    "checker": "exact-foundations-v1",
+    "status": "implemented"
+  },
+  "exercise": {"engine": "exact-foundations-v1", "family": "session_lessons"},
+  "escalation_policy": "independent-axes-v1",
+  "coverage_note": "Synthetic file edits with independent check evidence. No runtime access, training authorization or model proficiency implied."
+}

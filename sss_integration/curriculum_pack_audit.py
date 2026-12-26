@@ -9,6 +9,7 @@ import json
 
 from sss.adapters.foundation_training import build_pack
 from sss.curriculum import foundation_graph
+from sss.mixed66_snapshot import snapshot
 from sss.foundations import Exercise, check, reference
 from sss.curriculum_unique import unique_exercise_for
 from sss.mastery import GATES
@@ -60,6 +61,8 @@ def _qualify(skills, seed, practice_per_gate, checks_per_gate, generation_profil
 def audit(skills=None, *, seed=20261028, practice_per_gate=2, checks_per_gate=1,
           generation_profile='without-replacement-v1'):
     graph=foundation_graph()
+    if skills is None and generation_profile == 'mixed66-v1':
+        skills = snapshot(graph)
     selected=([key for key in graph.order if graph.nodes[key]['status']=='implemented']
               if skills is None else list(skills))
     if not selected or len(set(selected))!=len(selected) or any(

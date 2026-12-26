@@ -12,11 +12,11 @@ import math
 import random
 from .records import digest
 
-from . import extended_math, reasoning
+from . import extended_math, reasoning, session_lessons
 SPLITS=('practice','development','qualification')
 OPERATORS=('add','subtract','multiply','divide','remainder','equal','greater','less','minimum','maximum','absolute','power','floor','ceil','and','or','not','xor')
 SPECIAL=('place_value','round','fraction','ratio','units','area','volume','linear_equation','quadratic_roots','polynomial_value','polynomial_derivative','definite_integral','dot','matrix_product','linear_system','determinant','eigenvalues','probability','bayes','mean','median','variance','quadratic_minimum','state','deduction','proof')
-SPECIAL+=extended_math.KINDS+reasoning.KINDS
+SPECIAL+=extended_math.KINDS+reasoning.KINDS+(session_lessons.KIND,)
 
 @dataclass(frozen=True)
 class Exercise:
@@ -124,6 +124,7 @@ def check(exercise,completion):
     if type(completion) is not str or len(completion.encode())>65536:return False
     try:
         p=exercise.payload;k=exercise.kind;t=completion.strip()
+        if k==session_lessons.KIND:return session_lessons.check(exercise,completion)
         if k in reasoning.KINDS:return reasoning.check(exercise,completion)
         if exercise.gate=='transfer_recovery':
             item=json.loads(t)
@@ -222,6 +223,7 @@ def check_proof(problem,steps):
 def generate(kind,split,index,*,gate='independent',seed=0):
     if kind not in OPERATORS+SPECIAL or split not in SPLITS or type(index) is not int or index<0:raise ValueError('Unknown family/split/index')
     if gate not in ('independent','composition','transfer_recovery'):raise ValueError('Unknown gate')
+    if kind==session_lessons.KIND:return session_lessons.generate(split,index,gate,seed)
     if kind in reasoning.KINDS:return reasoning.generate(kind,split,index,gate,seed)
     if kind in extended_math.KINDS:return extended_math.generate(kind,split,index,gate,seed)
     # Separate generator families: new ranges, presentation and composition shapes.
@@ -291,6 +293,7 @@ def generate(kind,split,index,*,gate='independent',seed=0):
     return Exercise('foundation.'+kind,kind,split,family,f'{seed}:{family}:{index}',gate,p,text)
 
 def reference(exercise):
+    if exercise.kind==session_lessons.KIND:return session_lessons.reference(exercise)
     if exercise.kind in reasoning.KINDS:return reasoning.reference(exercise)
     if exercise.gate=='transfer_recovery':
         answer=reference(replace(exercise,gate='independent'))

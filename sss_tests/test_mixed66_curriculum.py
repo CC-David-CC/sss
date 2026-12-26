@@ -3,6 +3,7 @@ import unittest
 
 from sss.adapters.foundation_training import build_pack,validate_pack
 from sss.curriculum import foundation_graph
+from sss.mixed66_snapshot import snapshot
 from sss.foundations import Exercise,check,reference
 
 
@@ -10,7 +11,7 @@ class Mixed66CurriculumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         graph=foundation_graph()
-        cls.skills=[key for key in graph.order if graph.nodes[key]['status']=='implemented']
+        cls.skills=snapshot(graph)
         cls.pack=build_pack(cls.skills,seed=20261028,practice_per_gate=4,
                             checks_per_gate=2,generation_profile='mixed66-v1')
 

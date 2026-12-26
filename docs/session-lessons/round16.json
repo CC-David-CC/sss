@@ -1,0 +1,155 @@
+{
+  "skill": "code.session_lessons",
+  "version": "session-lessons-v1",
+  "split": "development",
+  "round": 16,
+  "forward": 3,
+  "weights_updated": false,
+  "plans": {
+    "mode": "ascii-t3-causal-argmax-through-stop",
+    "id": "0f1e1bafa388338218c6cf7678dd0e2c48a55a2aa76300b12cf42dda50738534",
+    "total": 12,
+    "extract": 8,
+    "abstain": 4
+  },
+  "choice": {
+    "mode": "forced-A-or-B",
+    "id": "cbd046c4b7393fa678196cc870894ce7ce1547b5ebe8db42f57b08c39d92a65d",
+    "total": 32,
+    "groups": 8
+  },
+  "runs": [
+    {
+      "seed": 5211,
+      "k": 1,
+      "candidate": "83f6a3c0d97c187a9759d44a0c2b76ab90bce6d18da191c63009261592fcf097",
+      "checkpoint": "0be34c8d23b153115959dd3ad95f29fac191bd1f14ea9f1adfd6b2946073dbda",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    },
+    {
+      "seed": 5212,
+      "k": 1,
+      "candidate": "47d26f9a9f86c8290e009a2c1d2b0b5ab953e0688a5946f639b27a0c52daca0e",
+      "checkpoint": "9030ce155a1009839e612d869a2a9cbe04ff3f0b97ce7d8f3cdf3ee91d451e62",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    },
+    {
+      "seed": 5213,
+      "k": 1,
+      "candidate": "b5710b3a067f9cf1b3dc03b3245247f182e905071e0e79798a49833da8ac6080",
+      "checkpoint": "357cccb65b08a66d270919ffb75d6d806f72bb84e278d7fae855e7fc5071e219",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    },
+    {
+      "seed": 5211,
+      "k": 3,
+      "candidate": "89767f50f566485b552ad8a14b4f80468c64fc75c901b94b0ec3455cf3f1505b",
+      "checkpoint": "c5f8351108d88021c9c57554eaea0fb13a64b9fa7f4c2e9dc96a40f94ecc990c",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    },
+    {
+      "seed": 5212,
+      "k": 3,
+      "candidate": "d8379bb6f4845fb0f5b8a13f90e6c00ee808b93850c763d98657e3a7391639c7",
+      "checkpoint": "cbac7971bd692c50e17865090eff5eaa18d8ddcd1dc44220bf19eb1f4e174c06",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    },
+    {
+      "seed": 5213,
+      "k": 3,
+      "candidate": "be955bba42a400e49da0498b282606e2f195c0c51e4ec65cddcf0a840380c150",
+      "checkpoint": "292d9721c4b6de35df51fed6f9a18230c036637585898acaf500e506a3591ef1",
+      "plans": {
+        "passed": 0,
+        "extract": 0,
+        "abstain": 0,
+        "by_gate": {
+          "independent": 0,
+          "composition": 0,
+          "transfer_recovery": 0
+        }
+      },
+      "choice": {
+        "passed": 16,
+        "both_verdicts": 0,
+        "both_orders_and_verdicts": 0,
+        "ties": 0
+      }
+    }
+  ]
+}

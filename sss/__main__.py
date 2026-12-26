@@ -25,6 +25,9 @@ def main(argv=None):
     if argv and argv[0] in ('graph','exercise','school-day','report','teaching-example'):
         from .foundation_cli import main as foundation_main
         return foundation_main(argv)
+    if argv[:2]==['bench','session-lessons']:
+        from .session_lessons import main as lessons
+        return lessons(argv[2:])
     if argv[:2]==['bench','tool-use']:
         from .tool_benchmark import main as benchmark
         return benchmark(argv[2:])
@@ -57,7 +60,7 @@ def main(argv=None):
     sub.add_parser('explore',help='Guided foundations checks; see explore --help')
     sub.add_parser('graph',help='Show the prerequisite graph; see graph --help')
     sub.add_parser('report',help='Write an offline report; see report --help')
-    sub.add_parser('bench',help='Run a model-only mock-tool benchmark; see bench tool-use --help')
+    sub.add_parser('bench',help='Benchmark tool-use or session-lessons')
     args=parser.parse_args(argv)
     if args.action=='tree':value=SkillTree(json.loads(args.active.read_bytes())).describe() if args.active else catalog()
     elif args.action=='verify-tree':value=SkillTree(json.loads(args.file.read_bytes())).describe()

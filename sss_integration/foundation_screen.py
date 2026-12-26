@@ -2,14 +2,15 @@
 from pathlib import Path
 from dataclasses import asdict
 import concurrent.futures,json,subprocess,time
-from sss.curriculum import BY_ID,exercise_for
+from sss.curriculum import exercise_for, foundation_graph
+from sss.mixed66_snapshot import snapshot
 from sss.foundations import reference,check
 from sss_integration.admin_model_probe import sha,write,http
 
 OLD={'math.add.carry','math.add.no_carry','math.add.signed','math.divide','math.fraction','math.fraction.add','math.multiply','math.place_value','state.registers'}
 def run(root):
     root.mkdir(exist_ok=False)
-    skills=sorted(set(BY_ID)-OLD)
+    skills=sorted(set(snapshot(foundation_graph()))-OLD)
     if len(skills)!=57:raise ValueError('Expected 57 other implemented foundations')
     tasks=[];unavailable=[]
     for skill in skills:

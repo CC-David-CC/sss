@@ -9,7 +9,8 @@ import json
 from pathlib import Path
 
 from sss.adapters.foundation_training import build_pack
-from sss.curriculum import BY_ID, exercise_for, foundation_graph
+from sss.curriculum import exercise_for, foundation_graph
+from sss.mixed66_snapshot import snapshot
 from sss_integration.foundation_screen import OLD
 from sss_integration.optimizer_study_prepare import prepare
 
@@ -53,14 +54,14 @@ def check_overlap(practice, panels):
 
 def run(a):
     graph = foundation_graph()
-    skills = [key for key in graph.order if graph.nodes[key]['status'] == 'implemented']
+    skills = snapshot(graph)
     if len(skills) != 66:
         raise ValueError('The 66-skill snapshot changed; requalify the curriculum')
     pack = build_pack(skills, seed=a.seed, practice_per_gate=a.practice_per_gate,
                       checks_per_gate=a.checks_per_gate, generation_profile='mixed66-v1')
     study, study_sha = protected_panel(a.study, a.study_sha256, 864, 'study864')
     external, external_sha = protected_panel(a.external, a.external_sha256, 64, 'external64')
-    screen_skills = sorted(set(BY_ID) - OLD)
+    screen_skills = sorted(set(skills) - OLD)
     if len(screen_skills) != 57:
         raise ValueError('Foundation screen definition changed')
     screen = [exercise_for(skill, 'development', i, gate='independent', seed=20261028).prompt

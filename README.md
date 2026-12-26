@@ -7,6 +7,13 @@ The checks use the checkout and public fixtures. Model training, private-bank
 replay and GPU measurements have separate instructions in each study.
 This branch uses local testing only.
 
+[Turning coding sessions into training examples](docs/session-lessons/README.md)
+is a shared model skill. Every text model gets the same development prompts
+and checker. Run `python -m sss bench session-lessons prompts` for the input.
+The separate MiniCPM export integration needs BranchWrite, PCC and a local
+GGUF. Set `SSS_BW_ACTION_MODEL` and use `bash scripts/check_local.sh --bw-action`.
+Software checks and model scores are reported separately.
+
 [Frozen Level 0, separate research branches and replay checks](docs/ASCII-LEVELS.md) · [30.48M results and public checks through round 3072](docs/residual/dense3072/README.md) · [Packet lookup experiments, generators and tests](docs/residual/DNPA-EVIDENCE.md)
 
 [A100 results, 22 December 2026](docs/residual/a100-20261222/README.md) · [30M learning curves](docs/residual/a100-20261222/learning.svg) · [115-category evidence matrix](docs/residual/a100-20261222/coverage.csv)

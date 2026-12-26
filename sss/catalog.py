@@ -26,6 +26,7 @@ def catalog():
             ('read','Understand unfamiliar source and relevant dependencies','planned'),
             ('patch','Make small correct changes with bounded scope','planned'),
             ('scripts','Write scripts with correct quoting, paths and error handling','planned'),
+            ('session_lessons','Extract verified examples from saved coding sessions','exact-foundations-v1'),
             ('tests','Choose checks that distinguish the bug from the repair','planned'),
             ('review','Inspect changes and explain evidence and remaining limits','planned')]),
         'reasoning':('Supporting reasoning',[

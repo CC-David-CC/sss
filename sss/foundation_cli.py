@@ -8,7 +8,7 @@ from .foundations import check,reference
 from .episodes import EpisodeArchive,export_text
 from .reporting import write_report
 from .records import digest,canonical
-from . import reasoning
+from . import reasoning, session_lessons
 
 def example_archive(root,skill,index=0,*,delayed_revisit=False):
     if delayed_revisit and skill!='logic.joint_premises':raise ValueError('Delayed revisit is the bounded joint-premise school-day fixture')
@@ -17,6 +17,9 @@ def example_archive(root,skill,index=0,*,delayed_revisit=False):
     if not check(case,answer):raise ValueError('Reference did not pass independent checker')
     archive=EpisodeArchive(root,create=True,metadata=dict(origin='synthetic',skill_id=skill,case_id=case.identity,checker='exact-foundations-v1',reference_kind='deterministic checked demonstration',trained=False))
     q=archive.append('user','question',case.prompt,topic=skill,question_id='exercise')
+    if case.kind == session_lessons.KIND:
+        archive.append('assistant','answer',answer,verified=True,topic=skill,refs=[q],resolves='exercise')
+        return archive
     if case.kind in reasoning.KINDS:
         receipt=reasoning.practice_evidence(case,answer,q)
         archive._exclusive(archive.path/'reasoning-evidence.json',canonical(receipt)+b'\n')
