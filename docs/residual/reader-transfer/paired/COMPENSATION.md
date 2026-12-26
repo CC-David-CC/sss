@@ -82,4 +82,42 @@ the step-96 hash `ec77d4bb5d6d95e77dce95cbfcfd395afcfb0ba11528eadc14e260e28ab745
 | Packet baseline | 167.82 / 506.30 | 169.08 / 511.25 |
 | Sequence row | 135.52 / 463.48 | 135.63 / 469.00 |
 
-The separate repeat parent is pending. No seed-level inference.
+## Repeat reader on seed 7311
+
+The [separate repeat reader](compensation-repeat.json) had little
+dependence on four before adaptation. Removing it left 48/48 new
+families correct. Returning it after adaptation cost zero. This
+reader offers little opportunity to measure recovery from removing
+four. Keep it separate from the primary packet row comparison.
+
+| Panel | Training removal | S | F | L | B | S−F | S−L | F−B |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| New | None | 48 | 48 | 44 | 44 | 0 | 4 | 4 |
+| New | Four | 48 | 48 | 43 | 43 | 0 | 5 | 5 |
+| Earlier fresh | None | 48 | 48 | 47 | 46 | 0 | 1 | 2 |
+| Earlier fresh | Four | 48 | 48 | 47 | 48 | 0 | 1 | 0 |
+
+On new families, removing six without four after adaptation cost
+five [1, 10]. Removing six with four after sham practice cost four
+[1, 8]. The difference was +1 [0, 3] versus −1 [−3, 0] on the
+earlier panel. The restoration contrast was 0 [0, 0] on the new
+panel. Neither registered test passed on either panel.
+
+All eight wirings retained 48/48 practice fit. On the new panel,
+keeping six yielded 384/384 correct answers regardless of four.
+Removing six yielded 378 after sham and 377 after adaptation,
+with or without four. Corresponding both-correct counts were
+139 and 138 of 144 relevant pairs and 187 of 192 nuisance pairs
+in both histories. The fourth read ranked the target first on
+27/48 and 30/48 originals respectively. All positive controls
+solved 48 families and all negative controls solved zero.
+
+The two CPU replays took 384.93 and 379.62 seconds, with total
+elapsed times including probes of 732.35 and 718.65 seconds.
+Check the aggregate against its earlier recovery record with
+
+```sh
+D=docs/residual/reader-transfer/paired
+python -BS -m tools.residual.reader_compensation "$D/compensation-repeat.json" repeat
+python -BS -m unittest sss_tests.test_reader_compensation
+```

@@ -48,6 +48,7 @@ class Compensation(unittest.TestCase):
         from sss.records import file_sha256
         from tools.residual.reader_compensation import ROOT, audit
         pins = {
+            "repeat": "217bcf31274af0ec6a67b7cdf0ef2788138e2cdaab627059bb5c487532b97cdd",
             "packet_route": "17be8de3e94d30d0e96b922cf6e2f4b86531fbc45f186d47914085a709adf4e1",
             "packet_baseline": "79bee6085e02a950e646843d638e4ad605eecf79063d3086e35bfccec00a21c1",
             "sequence_route": "abcb8ddd2defed172005900957a7327c85fd0f8ed6c92eece6741d0bb74b4516",
@@ -59,10 +60,18 @@ class Compensation(unittest.TestCase):
             self.assertEqual(file_sha256(path), seal)
             data = json.loads(path.read_bytes())
             audit(data, reader, json.loads(parent.read_bytes()), file_sha256(parent), fresh)
-            for s in data["summary"].values():
-                self.assertEqual(s["eligible"], reader == "packet_route")
+            for panel_name, s in data["summary"].items():
+                self.assertEqual(s["eligible"], reader in ("packet_route", "repeat"))
                 self.assertEqual(s["leads"], dict(primary=False, restoration_cost=reader == "packet_route"))
                 if reader == "packet_route":
                     self.assertEqual(s["effects"]["primary"], dict(delta=-1, low=-5, high=2))
+                elif reader == "repeat":
+                    expected = {"new": (1, 0, 3), "recovery": (-1, -3, 0)}
+                    delta, low, high = expected[panel_name]
+                    self.assertEqual(s["effects"]["primary"], dict(delta=delta, low=low, high=high))
+                    if panel_name == "new":
+                        self.assertEqual(s["effects"]["restoration_cost"], dict(delta=0, low=0, high=0))
+                        for history, left in (("sham", 44), ("four", 43)):
+                            self.assertEqual(s["counts"][history], dict(sham=48, four=48, six=left, both=left))
                 else:
                     self.assertFalse(any(n for h in s["counts"].values() for n in h.values()))
