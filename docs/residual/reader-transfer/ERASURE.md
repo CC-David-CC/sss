@@ -115,3 +115,16 @@ entry of `by_request` counts key changes, the second relation changes.
 ```sh
 python -Bu -m sss_integration.reader_erasure_run "$ROOT" "$PACKED" "$OUT/$seed-$cell-$mode.json" "$seed" "$cell" "$mode" "$SHA256"
 ```
+
+The [aggregate audit](../../../tools/residual/reader_erasure.py) checks
+the four source identities, request and edit counts, concentration,
+sham agreement, family turnover and both decision rules. The intervals
+require paired replay to regenerate from scratch. Use the complete
+output directory for the first invocation, then check the aggregate
+independently. Keep failed controls in the report.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_erasure_audit
+python -BS -m tools.residual.reader_erasure "$OUT/erasure1.json" --source "$OUT"
+python -BS -m tools.residual.reader_erasure "$OUT/erasure1.json"
+```
