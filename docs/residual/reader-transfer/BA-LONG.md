@@ -119,3 +119,20 @@ sets. Only a full block yields all paired contrasts.
 ```sh
 python -BS -m tools.residual.reader_ba_long "$OUT/BA8.jsonl" "$OUT/block12288.jsonl"
 ```
+
+[CPU checkpoint readback](../../../sss_integration/reader_ba_readback.py)
+takes the block directory, seed, cell, original reference and any
+earlier complete blocks in chronological order. Supply checkpoint
+bytes on standard input. It verifies the digest before loading,
+binds all readings and original identities, checks finite weights
+and moments, nonnegative second moments, optimizer clocks and saved
+random state. It records the reduction only after these checks.
+Exact device RNG restoration is tested on the device at resume.
+Archive the same bytes and compare the destination size and digest
+before acknowledging the transfer. The [fault injection test](../../../sss_integration/test_reader_ba_readback.py)
+includes newly checksummed but invalid optimizer states.
+
+```sh
+python -B -m unittest sss_integration.test_reader_ba_readback
+python -B -m sss_integration.reader_ba_readback "$BLOCK" "$SEED" "$CELL" "$OUT/BA8.jsonl" < "$STREAM"
+```
