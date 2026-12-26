@@ -1,5 +1,7 @@
 # Structured one-hop teaching at 30.45M parameters
 
+[Can models still answer after explanation training stops?](dialogue/README.md) · [Schedules](dialogue/schedules.svg) · [Retention](dialogue/retention.svg)
+
 [What happens after the hints stop?](full-tuning/README.md) · [Learning curves](full-tuning/learning.svg) · [49,152-update follow-up](full-tuning/POST-FIT.md)
 
 [Longer practice and the four-record selection controls](calibration/README.md)

@@ -78,7 +78,27 @@ def measure(net, practice, val, device, probe):
     return row
 
 
-def run(data, path, out, arm, device, extend=False):
+def recover(directory, head, net, opt, device):
+    """Resume the exact short endpoint, keeping the optimizer and the next batch."""
+    import hashlib
+    path = directory/"step-1152.pt"
+    raw = (directory/"metrics.jsonl").read_bytes()
+    old, *rows = map(json.loads, raw.splitlines())
+    if (old != json.loads(json.dumps(dict(head, schedule=STEPS))) or
+            [r["step"] for r in rows] != list(STEPS) or file_sha256(path) != rows[-1]["checkpoint"]):
+        raise ValueError("Different short path")
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if state["step"] != 1152 or json.loads(json.dumps(state["head"])) != old:
+        raise ValueError("Wrong endpoint")
+    net.load_state_dict(state["net"])
+    opt.load_state_dict(state["opt"])
+    torch.set_rng_state(state["rng"])
+    if not opt.state:
+        raise ValueError("Missing optimizer history")
+    return rows[-1], hashlib.sha256(raw).hexdigest()
+
+
+def run(data, path, out, arm, device, extend=False, resume=None):
     start = monotonic()
     parent = torch.load(path, map_location="cpu", weights_only=True)
     info = parent["info"]
@@ -102,10 +122,16 @@ def run(data, path, out, arm, device, extend=False):
     index = torch.tensor(epochs, device=device).view(-1, 8)
     head = dict(info, arm=arm, schedule=steps, parent=file_sha256(path), panels=splits,
                 order=digest(epochs[:12]))
+    prior = None
+    if resume is not None:
+        if not extend:
+            raise ValueError("Use --extend to resume")
+        prior, head["prior_sha"] = recover(resume, head, net, opt, device)
+        steps = (1152,)+LONG[len(STEPS):]
     out.mkdir(mode=0o700)
     with (out/"metrics.jsonl").open("x") as handle:
         print(json.dumps(head), file=handle, flush=True)
-        cursor = 0
+        cursor = 1152 if prior else 0
         for point in steps:
             history = []
             for j in range(cursor, point):
@@ -116,7 +142,9 @@ def run(data, path, out, arm, device, extend=False):
                     a, b = losses(net, practice.index_select(0, index[j]))
                 update(net, opt, a+alpha*b)
                 history.append(torch.stack([a.detach(), b.detach()]))
-            row = measure(net, practice, val, device, point in (PIVOT, 1152, steps[-1]))
+            row = measure(net, practice, val, device, point in (PIVOT, 1152, steps[-1]) or point > 1152)
+            if prior and point == 1152 and any(prior[k] != v for k, v in row.items()):
+                raise ValueError("Continuation failed to reproduce the parent")
             row.update(step=point, explanation_weight=weight(arm, point) if point else 0.,
                        losses=torch.stack(history).mean(0).tolist() if history else None)
             if point in (PIVOT, 1152, steps[-1]) or point and point % 8192 == 0:
@@ -138,9 +166,10 @@ if __name__ == "__main__":
     p.add_argument("arm", choices=ARMS)
     p.add_argument("--extend", action="store_true")
     p.add_argument("--device", required=True, choices=("cuda", "cpu"))
+    p.add_argument("--resume", type=Path)
     args = p.parse_args()
     if args.device == "cuda":
         if torch.cuda.device_count() != 1:
             raise ValueError("One GPU per run")
         torch.cuda.set_per_process_memory_fraction(.75)
-    run(args.data, args.path, args.out, args.arm, args.device, args.extend)
+    run(args.data, args.path, args.out, args.arm, args.device, args.extend, args.resume)
