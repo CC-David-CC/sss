@@ -409,3 +409,33 @@ class Resume(unittest.TestCase):
             counts.extend(sum(z[k] for z in patches) for k in ("support", "wrong"))
             counts.extend(sum(t["flips"][k] for t in points) for k in ("key", "order"))
             self.assertIn("|"+label+"|"+"|".join(map(str, counts))+"|", lines)
+
+    def test_archived_pair_786432(self):
+        import json
+        from tools.residual.structured_postfit_curve import PRIOR, summarize
+
+        digest = "f7f09f10b7a2415cdaf46bff48cc46b18b7702415ff5b0a358a9b3b5a5ca908f"
+        self.check_postfit_report(786432, digest, 140, (128, 130), (6, 4), (2, 3))
+        self.check_transition_report(786432)
+        pin, summaries = summarize(786432)
+        self.assertEqual(pin, digest)
+        lines = PRIOR.with_name("FIT8192.md").read_text().splitlines()
+        for label, source in (("Setup and resume", "startup"), ("Training", "updates"),
+                              ("Other elapsed", "other"), ("Preparation", "prepare"),
+                              ("Archive", "archive")):
+            self.assertIn("|"+label+"|"+"|".join(f"{cost[source]:.3f}" for cost, _ in summaries)+"|", lines)
+        blocks = [json.loads(PRIOR.with_name(f"pair{s}.json").read_bytes())["runs"]
+                  for s in range(147456, 786433, 49152)]
+        edits = ("key", "relation", "needed", "order", "ids", "irrelevant", "alternative")
+        for label, arm, (cost, points), forced in zip(("Teaching", "Full tuning"), zip(*blocks, strict=True),
+                                                       summaries, ((420, 471), (285, 311)), strict=True):
+            self.assertEqual(cost["positions"], 629145600)
+            self.assertEqual(len(points), 14)
+            self.assertEqual(points[-1]["fit"], 6143)
+            self.assertEqual(tuple(sum(t["forced_exact"][k] for t in points) for k in ("support", "wrong")), forced)
+            self.assertEqual([arm[-1]["rows"][-1][k] for k in ("stop", "top_row", "unique")], [48, 2, 12])
+            for window, group in (("Latest", arm[-1:]), ("Cumulative", arm)):
+                rows = [row for run in group for row in run["rows"]]
+                counts = [sum(row["exact"] for row in rows)]
+                counts.extend(sum(row["edits"][e]["both"] for row in rows) for e in edits)
+                self.assertIn(f"|{label}|{window} / {48*len(rows):,}|"+"|".join(map(str, counts))+"|", lines)
