@@ -51,3 +51,28 @@ class SelectiveWrites(unittest.TestCase):
         self.assertTrue(torch.equal(selected[0], expected[0][rows]))
         torch.testing.assert_close(selected[1], expected[1][rows])
         self.assertFalse(any(m._forward_hooks for m in net.modules()))
+
+    def test_no_validation_answers_in_allocation(self):
+        from .reader_budget_run import evaluate, practice
+        torch.manual_seed(7688)
+        net = Learner(True, 32, 64, 4, 8).eval()
+        bank = panels(24, 24)
+        from sss.suites.ascii_school.structured_teaching import graph_at, variants
+        train = [variants(*graph_at("practice", i, 0), i) for i in (256008, 256009)]
+        x, y, *_ = batch(cases(train), "cpu")
+        weights, training = practice(net, x, y)
+        self.assertEqual(sum(training["gains"]), 32)
+        x, y, support, _ = batch(cases(bank["validation"][:4]), "cpu")
+        data = evaluate(net, x, y, support, weights)
+        self.assertEqual(data["reruns"], 16)
+        self.assertEqual(data["controls"]["scan"], 4)
+        self.assertLess(data["max_deviation"], .0001)
+        scores = data["scores"]
+        self.assertEqual(scores["joint"]["relation"], scores["swapped"]["relation"])
+        for k, r in scores.items():
+            if "by_gain" in r:
+                self.assertEqual(sum(r["by_gain"]), 16)
+                if k != "wrong":
+                    self.assertLessEqual(scores["worst"]["answers"], r["answers"])
+                    self.assertLessEqual(r["answers"], scores["best"]["answers"])
+        self.assertFalse(any(m._forward_hooks for m in net.modules()))
