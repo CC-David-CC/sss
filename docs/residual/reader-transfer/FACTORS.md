@@ -82,7 +82,10 @@ or independent confirmation from a variance decomposition.
 [Reduction](../../../tools/residual/reader_factors.py) ·
 [Axis and interaction controls](../../../sss_tests/test_reader_factors.py)
 
-Use revision `72ff916` and the [address environment](ADDRESS.md#execution).
+Use training revision `72ff916` and the [address environment](ADDRESS.md#execution).
+The reducer and its tests first appear in `0b6cd51`. Use the tree at
+`bbeae79` or later for all the files together, including the
+[30-run reference and assembly command](paired/ADDRESS.md#tenth-rotation).
 For every triple from `schedule(8)` run one cell in a new directory.
 Use the same device per initialization as in address. The dense
 weight seed is recorded directly and the epoch permutation is
