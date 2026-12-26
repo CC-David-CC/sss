@@ -112,3 +112,38 @@ the starting key. Use `views(pair, key, ops)` for all contrasts.
 Practice reordering is a diagnostic only. The validation cases reuse
 the original validation row permutation. Run
 `python -BS -m unittest sss_tests.test_reader_compose` without a model.
+
+## Local screen
+
+[Adapter](../../../sss_integration/reader_compose.py) · [Assessment](../../../sss_integration/reader_compose_eval.py) · [Runner](../../../sss_integration/reader_compose_run.py) · [Split tests](../../../sss_integration/test_reader_compose.py)
+
+Use one P4, PyTorch 2.7.1+cu118, FP32 and an empty private ROOT.
+Single uses correct one-hop hints throughout. A shared deterministic
+shuffle stream indexes each study bank. The shifted-table negative
+keeps each request unchanged and takes the response from the next
+available table in reverse cyclic order, including the same view of
+its row order. The blind control masks every token and instruction.
+We reuse exact call outputs for edits. Count 10,752 distinct two-call
+prefixes or 5,376 single-call prefixes per probe, plus one blind
+prefix per split. Each uses five forwards for four stages with their
+own generated first tokens. Expect 215,080 two-call or 107,560
+single-call probe forwards counted per individual example across
+four readings, plus 4,608 training examples. Report the cost of the
+independent split check and setup separately from training. Budget
+one hour per cell with up to 16 MB of aggregate and private records.
+This short screen records state digests and all readings. Reproduce
+from initialization after interruption and require identical completed
+model digests.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=2 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_compose
+for mode in single off correct shuffled
+do
+  for arch in packet sequence
+  do
+    cell=${arch}_${mode}
+    python -Bu -m sss_integration.reader_compose_run "$ROOT/$cell" --cell "$cell" --device cuda
+  done
+done
+```
