@@ -10,46 +10,12 @@ from pathlib import Path
 import torch
 
 from sss.records import digest
-from sss.suites.ascii_school.lookup_replay import PINS, aggregate
+from sss.suites.ascii_school.lookup_replay import PINS, aggregate, oracle
 from sss.suites.ascii_school.retrieval import key_swaps
 
 from .ascii_recurrent import budget, new_model, repeated
 from .ascii_residual_fixture import immutable_copy
 from .ascii_school_cuda import identity, materialize
-
-
-def oracle(group, width=6, rotation=0):
-    """Re-read keys and values independently from the generated ASCII table."""
-    queries = []
-    tables = set()
-    initials = set()
-    for data, mask in group:
-        offset = mask.index(1)
-        body = data[:offset].split(b"Read the value next to ")[-1]
-        query, lines = body.split(b". Give it exactly.\n")
-        table = lines[:-2]
-        pairs = dict(x.split(b"=", 1) for x in table.splitlines())
-        if (
-            len(pairs) != 6
-            or query not in pairs
-            or pairs[query] != data[offset:-1]
-            or len(pairs[query]) != width
-            or list(pairs)[(len(queries) - rotation) % 6] != query
-        ):
-            raise ValueError("Invalid table or expected value")
-        queries.append(query)
-        tables.add(table)
-        initials.add(data[offset])
-    if (
-        len(queries) != 6
-        or len(set(queries)) != 6
-        or len(tables) != 1
-        or len(initials) != 6
-    ):
-        raise ValueError(
-            "Need all six distinct keys and initial characters from one table"
-        )
-    return digest([q.hex() for q in queries] + [tables.pop().hex()])
 
 
 def metrics(probabilities, truth, exact):

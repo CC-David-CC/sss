@@ -5,21 +5,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import torch
-
 from sss.suites.ascii_school.attention import probes
 from sss.suites.ascii_school.chat import transcript
 from sss.suites.ascii_school.exercises import one
-from sss_integration.ascii_same_table import oracle
-from tools.residual.layer_probe import (
-    SEEDS,
-    file_sha256,
-    identity,
-    load_checkpoint,
-    new_model,
-    read,
-    require,
-)
+from sss.suites.ascii_school.lookup_replay import oracle
+from sss.suites.ascii_school.residual_report import read, require
 
 
 def variants(group):
@@ -52,15 +42,31 @@ def variants(group):
         yield name, pairs
 
 
-@torch.no_grad()
 def measure(net, groups):
+    import torch
+
+    @torch.no_grad()
+    def predict(prompts):
+        logits = net(torch.tensor(prompts))[:, -1]
+        require(torch.isfinite(logits).all(), "Invalid output")
+        return logits.argmax(-1).tolist()
+
+    yield from measure_initials(predict, groups)
+
+
+def measure_initials(predict, groups):
+    """Score the four rotations from a batch of first-character predictions."""
     counts = {}
     for g in groups:
         treatments = list(variants(g))
         prompts = [list(d[: m.index(1)]) for _, pairs in treatments for d, m in pairs]
-        logits = net(torch.tensor(prompts))[:, -1]
-        require(torch.isfinite(logits).all(), "Invalid output")
-        pred = logits.argmax(-1).reshape(4, 6).tolist()
+        chars = predict(prompts)
+        require(
+            len(chars) == len(prompts)
+            and all(type(c) is int and 0 <= c < 128 for c in chars),
+            "Expected one ASCII prediction per prompt",
+        )
+        pred = [chars[i : i + 6] for i in range(0, len(chars), 6)]
         initials = [d[m.index(1)] for d, m in g]
         for j, (name, pairs) in enumerate(treatments):
             c = counts.setdefault(name, Counter())
@@ -82,6 +88,16 @@ def measure(net, groups):
 
 
 def run(root, end):
+    import torch
+
+    from tools.residual.layer_probe import (
+        SEEDS,
+        file_sha256,
+        identity,
+        load_checkpoint,
+        new_model,
+    )
+
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     groups = probes()

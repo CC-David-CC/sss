@@ -5,17 +5,7 @@ import sys
 from pathlib import Path
 from statistics import mean
 
-import torch
-
-from .path_receipt import (
-    SEEDS,
-    audit,
-    load_checkpoint,
-    read,
-    require,
-    root_proof,
-    verify_pairs,
-)
+from sss.suites.ascii_school.residual_report import read, require
 
 
 def timing(log):
@@ -41,6 +31,8 @@ def timing(log):
 
 
 def collect(root, folder, rate):
+    from .path_receipt import SEEDS, audit, load_checkpoint, root_proof, verify_pairs
+
     require(rate in ("quarter", "sixteenth"), "Unknown rate")
     times = timing(folder / "timing.log")
     labels = [f"{arm}-{rate}-q4" for arm in ("stay", "jump")]
@@ -85,6 +77,8 @@ def collect(root, folder, rate):
 
 
 if __name__ == "__main__":
+    import torch
+
     root, folder, rate, output = sys.argv[1:]
     torch.set_num_threads(1)
     results = collect(Path(root), Path(folder), rate)

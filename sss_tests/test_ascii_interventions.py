@@ -15,12 +15,18 @@ class Intervention(unittest.TestCase):
             len({contract("parent", m) for m in TABLES + UPDATES}),
             len(TABLES + UPDATES),
         )
+        self.assertEqual(
+            set(TABLES), {"reuse", "independent", "needle-control", "needle-query"}
+        )
         for mode in TABLES:
-            self.assertEqual(
-                contract("parent", mode), digest(["parent", "table-practice-v1", mode])
-            )
-            self.assertEqual(boundary(mode), 64)
+            needle = mode in ("needle-control", "needle-query")
+            kind = "needle-practice-v1" if needle else "table-practice-v1"
+            self.assertEqual(contract("parent", mode), digest(["parent", kind, mode]))
+            self.assertEqual(boundary(mode), 768 if needle else 64)
         for mode in UPDATES:
+            self.assertEqual(
+                contract("parent", mode), digest(["parent", "update-study-v1", mode])
+            )
             self.assertEqual(boundary(mode), 256)
 
     def test_scale(self):
