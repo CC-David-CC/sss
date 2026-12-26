@@ -3,6 +3,7 @@
 import torch
 from torch.nn import functional as F
 
+from sss.evidence_controls import score_groups
 from sss.suites.ascii_school.structured_teaching import MASK, RELEVANT, STOP
 from .structured_teaching import batch
 
@@ -26,7 +27,16 @@ def behavior(outputs, truth):
             raise ValueError("Impossible paired result")
         edits[name] = dict(both=int(both.sum()), flips=int(flips.sum()), correct=int(correct.sum()))
         all_ok &= correct
-    return dict(count=len(y), exact=int(hit.sum()), groups=int(all_ok.sum()), edits=edits,
+    names = ("original", *edits)
+    def pack(data):
+        return [[bytes(tokens) for tokens in group] for group in
+                torch.stack([data[k] for k in names], dim=1).tolist()]
+    common = score_groups(pack(truth), pack(outputs),
+                          relevant=[(0, names.index(k)) for k in edits if k in RELEVANT],
+                          nuisance=[(0, names.index(k)) for k in edits if k not in RELEVANT])
+    if common["complete"] != int(all_ok.sum()):
+        raise ValueError("Whole-answer scoring disagreement")
+    return dict(count=len(y), exact=int(hit.sum()), groups=int(all_ok.sum()), edits=edits, common=common,
                 stop=int((y[:, 1] == STOP).sum()), unique=len(y.unique(dim=0)))
 
 

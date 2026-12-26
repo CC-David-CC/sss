@@ -76,3 +76,15 @@ class Teaching(unittest.TestCase):
         self.assertEqual(data["practice"][:24], self.groups["practice"])
         self.assertEqual(data["validation"], self.groups["validation"])
         self.assertEqual(len(data["practice"]), 48)
+
+    def test_two_keys_two_relations(self):
+        from sss.suites.ascii_school.structured_selection import restrict
+        for name, groups in restrict(self.groups).items():
+            self.assertEqual(Counter(g["original"].support() for g in groups), {i: 6 for i in range(4)})
+            for g in groups:
+                item = g["original"]
+                self.assertEqual(len(item.tokens()), 19)
+                self.assertEqual(len({r[:2] for r in item.rows}), 4)
+                if name == "validation":
+                    self.assertEqual(g["key"].rows, g["relation"].rows)
+                    self.assertEqual({k for k, v in g.items() if v.value != item.value}, set(RELEVANT))

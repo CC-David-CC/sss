@@ -10,6 +10,7 @@ import torch
 
 from sss.records import digest
 from sss.suites.ascii_school.structured_teaching import panels
+from sss.suites.ascii_school.structured_selection import restrict
 from .dnpa_probe import identity
 from .structured_teaching import Learner, batch
 from .structured_probe import observe
@@ -50,12 +51,14 @@ def calibration(cell, diversity, groups, smoke, device):
                                   foreach=False)
     initial = identity(model)
     val = digest([{k: asdict(v) for k, v in g.items()} for g in groups["validation"]])
+    count = len(raw[0]["original"].rows)
     practice = digest([asdict(raw[i]["original"]) for i in indices])
-    if initial != smoke["initial"] or val != smoke["panels"]["validation"] or digest(indices[:768]) != smoke["order"]:
+    if (initial != smoke["initial"] or count == 24 and val != smoke["panels"]["validation"]
+            or digest(indices[:768]) != smoke["order"]):
         raise ValueError("Changed validation or starting conditions")
     schedule = [batch([raw[j]["original"] for j in indices[i:i+8]], device) for i in range(0, len(indices), 8)]
     check = restart(model, optimizer, schedule, device)
-    if check != smoke["restart"] or optimizer.state or identity(model) != initial:
+    if (count == 24 and check != smoke["restart"]) or optimizer.state or identity(model) != initial:
         raise ValueError("Changed practice restart")
     rows = []
     cursor, trained = 0, 0.
@@ -65,7 +68,7 @@ def calibration(cell, diversity, groups, smoke, device):
         trained += clock(device)-start
         probe = clock(device)
         current = identity(model)
-        if t == 96 and current != smoke["final"]:
+        if count == 24 and t == 96 and current != smoke["final"]:
             raise ValueError("Practice prefix failed to reproduce")
         row = observe(model, groups["validation"], device)
         row.update(step=t, model=current, train_s=trained,
@@ -80,7 +83,7 @@ def calibration(cell, diversity, groups, smoke, device):
     return dict(cell=cell, diversity=diversity, seed=SEED, initial=initial, restart=check,
                 order=digest(indices), practice=practice, validation=val, device=device,
                 parameters=sum(p.numel() for p in model.parameters()), torch=str(torch.__version__),
-                train_tokens=len(indices)*100, rows=rows, elapsed=clock(device)-begin,
+                records=count, train_tokens=len(indices)*(4+4*count), rows=rows, elapsed=clock(device)-begin,
                 peak=torch.cuda.max_memory_allocated() if device == "cuda" else None)
 
 
@@ -89,6 +92,7 @@ def main():
     p.add_argument("dest", type=Path)
     p.add_argument("--device", choices=("cpu", "cuda"), required=True)
     p.add_argument("--index", type=int, choices=range(len(CELLS_LONG)))
+    p.add_argument("--selection", action="store_true")
     args = p.parse_args()
     torch.use_deterministic_algorithms(True)
     if args.device == "cuda":
@@ -98,9 +102,13 @@ def main():
     args.dest.mkdir(exist_ok=True)
     start = clock(args.device)
     groups = panels(extra=7*768)
+    if args.selection:
+        groups = restrict(groups)
     elapsed = clock(args.device)-start
     smoke = {r["cell"]: r for r in json.loads(ROOT.read_bytes())}
     for i, (cell, mode) in enumerate(CELLS_LONG):
+        if args.selection and mode != "new":
+            continue
         if args.index is not None and args.index != i:
             continue
         dest = args.dest/(cell+"-"+mode+".json")
