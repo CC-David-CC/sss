@@ -26,7 +26,7 @@ def read(net, items, size=16):
     records = list(items.items())
     for pos in range(0, len(records), size):
         keys, inputs = zip(*records[pos:pos+size], strict=True)
-        tokens, truth, support, _ = batch(inputs, "cpu")
+        tokens, truth, support, _ = batch(inputs, next(net.parameters()).device)
         stages = net(tokens)
         symbol = stages[-1][0][:, 0].argmax(-1)
         stops = net(tokens, symbol)[-1][0][:, 1].argmax(-1)

@@ -84,3 +84,22 @@ For the one-hop diagnostic the existing observer computes answer-loss
 gradients with respect to intermediate states after the free forward.
 This measures credit response only. No update, stored parameter
 gradient or feedback into predictions is permitted.
+
+## Frozen execution
+
+[Runner](../../../../sss_integration/structured_rebinding_transfer.py) ·
+[Sealed restore and end-to-end tests](../../../../sss_integration/test_structured_rebinding_transfer.py) ·
+[Shared readout](../../../../sss_integration/reader_chain.py)
+
+Use the [fork environment](PROTOCOL.md#execution), the verified
+eight-run aggregate and its digest. Supply a read-only checkpoint
+stream per invocation. Each private output contains transient
+whole-family outcomes for paired scoring. Export only the reduced
+aggregate. The one-hop measurement uses batches of eight. The
+composition pass uses the same batch size with the fixed answer
+token to key conversion from the original composition protocol.
+
+```sh
+python -B -m unittest sss_integration.test_structured_rebinding_transfer sss_integration.test_reader_chain
+python -Bu -m sss_integration.structured_rebinding_transfer "$FORKS" "$DIGEST" "$branch" "$arm" "$OUT/$branch-$arm.json" --source-fd 8
+```
