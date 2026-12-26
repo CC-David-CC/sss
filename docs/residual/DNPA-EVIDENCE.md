@@ -6,7 +6,7 @@
 
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
 
-[Paired reader results](reader-transfer/paired/README.md) · [Frozen symbol diagnostics](reader-transfer/paired/INTERFACE.md) · [Copy grounding protocol](reader-transfer/PORTS.md) · [Explicit reader transfer and switched instructions](reader-transfer/README.md) · [Protocol](reader-transfer/PROTOCOL.md) · [Generator and oracle](../../sss/suites/ascii_school/reader_transfer.py) · [Measurements](reader-transfer/smoke.jsonl) · [Audit](../../tools/residual/reader_evidence.py)
+[Copy grounding validation](reader-transfer/paired/PORTS.md) · [Paired reader results](reader-transfer/paired/README.md) · [Frozen symbol diagnostics](reader-transfer/paired/INTERFACE.md) · [Copy grounding protocol](reader-transfer/PORTS.md) · [Explicit reader transfer and switched instructions](reader-transfer/README.md) · [Protocol](reader-transfer/PROTOCOL.md) · [Generator and oracle](../../sss/suites/ascii_school/reader_transfer.py) · [Measurements](reader-transfer/smoke.jsonl) · [Audit](../../tools/residual/reader_evidence.py)
 
 [Fresh structured replication](structured-teaching/replication/README.md) · [Paired measures](structured-teaching/replication/summary.json) · [Replay audit](../../tools/residual/audit_structured_replication.py)
 

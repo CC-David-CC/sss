@@ -7,7 +7,7 @@ seeds retained all 192 groups. Seed 7411 retained 160, below the required
 groups, but failed on unseen symbols. There is no qualified reader to
 rank or hand to the [frozen routing experiment](../ROUTING.md).
 
-[Protocol](../PROTOCOL.md) · [Aggregate curves](curves.jsonl) ·
+[Copy grounding validation](PORTS.md) · [Protocol](../PROTOCOL.md) · [Aggregate curves](curves.jsonl) ·
 [Paired summary](summary.json) · [Audit](../../../../tools/residual/reader_matrix.py) ·
 [Tests](../../../../sss_tests/test_reader_matrix.py)
 

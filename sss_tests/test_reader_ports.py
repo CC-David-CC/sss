@@ -53,3 +53,21 @@ class Ports(unittest.TestCase):
             bad[5] = bad[9]
             with self.assertRaises(ValueError):
                 parse(bad)
+
+    def test_validation_smoke(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_ports import audit
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/ports.jsonl"
+        self.assertEqual(file_sha256(path), "de97e2e275a5062fa9b026099a7b7a44b57243e1de8f58bed613853f94aa15b4")
+        runs = list(map(json.loads, path.read_bytes().splitlines()))
+        audit(runs)
+        final = [r["rows"][-1]["validation"] for r in runs]
+        self.assertEqual([p["extra"]["copy"]["exact"] for p in final], [16, 32, 0, 0])
+        self.assertEqual([p["base"]["patches"]["oracle"]["strict"] for p in final], [0, 112, 192, 84])
+        self.assertTrue(all(p["stages"][-1]["strict"] == 0 for row in final for p in row.values()))
+        runs[0]["rows"][1]["confirmation"] = {}
+        with self.assertRaisesRegex(ValueError, "Unexpected measurement"):
+            audit(runs)
