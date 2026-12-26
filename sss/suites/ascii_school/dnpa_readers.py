@@ -5,7 +5,7 @@ from .dnpa_pairs import table
 from .dnpa_routes import routing_panels
 
 
-def reader_panels():
+def reader_panels(*, next_wave=False):
     seen = set()
     # Include the prior studies even when an edited graph is the only collision.
     from .dnpa_generalization import independent_panels
@@ -14,12 +14,17 @@ def reader_panels():
         for split, rows in prior.items():
             for i, row in enumerate(rows):
                 seen.update(family(row, i, split != "practice"))
+    previous = fresh(seen, 36000)
+    return fresh(seen, 48000) if next_wave else previous
+
+
+def fresh(seen, offset):
     out = {}
     for split, n in (("practice", 1536), ("validation", 192), ("heldout", 192)):
         rows = []
         for i in range(n):
             for attempt in range(100):
-                item = table(split, 36000 + i, attempt)
+                item = table(split, offset + i, attempt)
                 trace = item.trace(item.paths[0])
                 if split != "practice" and trace[-1] in trace[:-1]:
                     continue
