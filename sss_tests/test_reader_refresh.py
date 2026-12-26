@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from tools.residual.reader_refresh import PAIRS, effects, identical
@@ -32,3 +33,28 @@ class Refresh(unittest.TestCase):
         self.assertTrue(identical(row, dict(row, seconds=9)))
         self.assertFalse(identical(row, dict(row, own=4)))
         self.assertFalse(identical(row, dict(row, edits={})))
+
+    def test_sealed_rewrites(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_binding import references
+        from tools.residual.reader_crossing import check as prior
+        from tools.residual.reader_exchange import ROOT
+        from tools.residual.reader_refresh import check
+
+        path = ROOT/"refresh1.json"
+        self.assertEqual(file_sha256(path), "80a041abd9035e43e84017b394548d99c180623ea68c50c0137a01f6fce6b34a")
+        crossing = json.loads((ROOT/"crossing1.json").read_bytes())
+        refs = [(r, prior(r, origin)["eligible"]) for r, origin in zip(crossing, references(), strict=True)
+                if origin["cell"].startswith("packet")]
+        rows = json.loads(path.read_bytes())
+        self.assertEqual(len(rows), 4)
+        passed = {}
+        for row, (ref, eligible) in zip(rows, refs, strict=True):
+            flags = check(row, ref, eligible)
+            passed[row["cell"], row["mode"]] = {k for k, v in flags.items() if v}
+        self.assertEqual(passed, {
+            ("packet_baseline", "single"): set(),
+            ("packet_route", "single"): {"eligible", "learned", "oracle"},
+            ("packet_on", "repeat"): {"eligible", "interference"},
+            ("packet_on", "new"): set(),
+        })
