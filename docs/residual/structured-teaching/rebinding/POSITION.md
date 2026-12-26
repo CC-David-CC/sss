@@ -88,3 +88,19 @@ first Order layout so the first two updates must replay it exactly.
 ```sh
 python -B -m unittest sss_integration.test_structured_position sss_integration.test_structured_rebinding sss_integration.test_structured_continuation
 ```
+
+## Paired audit
+
+[Reducer](../../../../tools/residual/structured_position.py) ·
+[Tests](../../../../sss_tests/test_structured_position.py)
+
+Use the complete factorial report, its private order histories,
+the earlier 294,912 histories and a separate private run directory
+for this study. Require exact prior order replay in the reduction.
+Add complete history pairs only, giving counts 2, 4, 6 and 8.
+
+```sh
+python -BS -m unittest sss_tests.test_structured_position sss_tests.test_structured_rebinding
+python -BS -m tools.residual.structured_position "$FACTORIAL" "$REPORT" --source "$OUT" --earlier "$BEFORE" --original "$FORKS" --count "$count"
+python -BS -m tools.residual.structured_position "$FACTORIAL" "$REPORT"
+```
