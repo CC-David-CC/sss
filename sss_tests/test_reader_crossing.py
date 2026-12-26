@@ -35,3 +35,26 @@ class Crossing(unittest.TestCase):
         row["edits"]["relation"]["flips"] = 191
         with self.assertRaises(ValueError):
             check_arm(row, "cross", row)
+
+    def test_registered_crossing(self):
+        import json
+
+        from sss.records import file_sha256
+        from tools.residual.reader_binding import references
+        from tools.residual.reader_crossing import check
+        from tools.residual.reader_exchange import ROOT
+
+        path = ROOT/"crossing1.json"
+        self.assertEqual(file_sha256(path), "56b9498ea60286ed476564e8c5d3ffdfec5e0e39f30b5e8a22f8963dcaa45fd8")
+        data, refs = json.loads(path.read_bytes()), references()
+        for i, (row, ref) in enumerate(zip(data, refs, strict=True)):
+            self.assertEqual(check(row, ref), dict(eligible=i in (2, 4), passes=False))
+            self.assertEqual(row["scores"]["cross"]["groups"], 0)
+        for i, expected in ((2, [162, 8]), (4, [171, 0])):
+            pairs = data[i]["scores"]["cross"]["edits"]
+            self.assertEqual([pairs[k]["both"] for k in ("key", "relation")], expected)
+        with self.assertRaises(ValueError):
+            check(data[2], refs[4])
+        data[2]["scores"]["same"]["answers"] -= 1
+        with self.assertRaises(ValueError):
+            check(data[2], refs[2])
