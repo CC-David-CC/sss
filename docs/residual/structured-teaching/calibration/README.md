@@ -42,7 +42,13 @@ Each count is out of 48. First and recent refer to the first and most recent pra
 
 All denominators are 48. The packet learner without teaching still changed 16 answers after ID renaming. Its group counts at updates 0, 96, 384 and 768 were 0, 0, 0 and 16. Repeating with more seeds and checking new families are priorities. Forcing the correct read particularly helped the sequence learner without teaching. The intervention replaces the prompt read at every block, changing its usual computation. It gives diagnostic evidence about access and decoding.
 
-On 24 records no learner got both versions correct on any answer-changing pair at the endpoint. All four runs with new practice gave just one distinct answer each on the originals. Practice accuracy was also low. These observations leave failure to learn plausible. They do not demonstrate that a previously learned rule was lost. The taught packet learner's auxiliary practice loss averaged 0.0047 on repeated graphs and 0.0059 on new graphs over the last interval. Its final attention ranked the correct fact first just once in 48 originals in either case. Test whether the auxiliary head identifies the right fact on validation and whether the answer uses it.
+On 24 records no learner got both versions correct on any answer-changing pair at the endpoint. All four runs with new practice gave just one distinct answer each on the originals. Practice accuracy was also low. These observations leave failure to learn plausible. They do not demonstrate that a previously learned rule was lost. The taught packet learner's auxiliary practice loss averaged 0.0047 on repeated graphs and 0.0059 on new graphs over the last interval. Its final attention ranked the correct fact first just once in 48 originals in either case. The next check separates these two functions.
+
+## What did the packet learner know?
+
+On both 24-record schedules with teaching, the auxiliary head identified the correct record on all 48 validation groups, including every edit. Reading the payload directly from its chosen record gave 48/48 groups. The neural answer still passed 0/48 groups when forced to use that record. This distinguishes successful location from successful generation. A direct lookup uses an external rule and earns no neural answer credit.
+
+The [replay study](../locator/README.md), [measurements](../locator/replay.jsonl) and [audit](../../../../tools/residual/audit_structured_locator.py) cover all eight 24-record runs. The [alignment test](../../../../sss_tests/test_structured_replay_alignment.py) checks panel, order and model digests at all 32 checkpoints, individual stage counts for each edit, and the effects of forcing the correct and wrong rows. These measurements reuse the same validation examples.
 
 ## Design and replay
 
