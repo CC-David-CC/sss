@@ -107,3 +107,21 @@ class Resume(unittest.TestCase):
             self.assertEqual(last[-1]["fit"], 768)
             for edit in ("key", "relation", "needed", "order"):
                 self.assertEqual(last[-1]["edits"][edit]["both"], 0)
+
+    def test_archived_pair_196608(self):
+        from pathlib import Path
+        from tools.residual.structured_continuation import chain
+
+        root = Path(__file__).resolve().parents[1]/"docs/residual/structured-teaching/post-fit"
+        runs, pin = chain([root/"pair147456.json", root/"pair196608.json"])
+        self.assertEqual(pin, "8a69964ab55b497accd3c8a0d7f8ddc810589faae9b6701412f27163e176d004")
+        for run, expected, count in zip(runs, ([7, 3, 5, 5, 3, 4, 5, 3], [3, 5, 2, 4, 2, 4, 4, 4]),
+                                        (32, 34), strict=True):
+            rows = run["rows"]
+            self.assertEqual(len(rows), 44)
+            self.assertFalse(any(row["groups"] for row in rows))
+            self.assertEqual(sum(r["fit"] >= 730 for r in rows), count)
+            self.assertEqual([r["exact"] for r in rows[-8:]], expected)
+            self.assertEqual(rows[-1]["fit"], 768)
+            self.assertEqual(rows[-1]["edits"]["order"]["both"], 0)
+            self.assertIsNone(run["milestones"]["first_transfer"])
