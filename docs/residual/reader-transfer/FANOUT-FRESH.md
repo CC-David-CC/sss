@@ -40,3 +40,22 @@ differences against the prior grid as unpaired panel differences.
 Keep each denominator separate. This is fresh validation at fixed
 weights. It cannot establish replication across initializations,
 end-to-end learned scheduling or performance on protected assessment.
+
+## Generating the new panel
+
+[Deterministic tables](../../../sss/suites/ascii_school/reader_fanout_fresh.py) ·
+[Private inference](../../../sss_integration/reader_fanout_fresh.py) ·
+[Separation and cache checks](../../../sss_integration/test_reader_fanout_fresh.py)
+
+Follow the same practice generation and six endpoint assignments as
+[relay](RELAY.md). The pinned input digest covers every ordered token
+sequence before any reader is evaluated. The `panel` field of each
+checkpoint check identifies the original training validation panel.
+The `content` field identifies the new measurement. Verify these
+independently. Keep the response cache private.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -B -m unittest sss_integration.test_reader_fanout_fresh sss_integration.test_reader_exchange sss_integration.test_reader_chain
+python -Bu -m sss_integration.reader_fanout_fresh "$ENDPOINT_DIR" "$PRACTICE" "$name" "$SHA256" "$OUT/$name.json"
+```
