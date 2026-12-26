@@ -59,3 +59,24 @@ class Retarget(unittest.TestCase):
         self.assertFalse(any(outcome(False).values()))
         for bad in (dict(helper_single=44), dict(helper_offset=45), dict(placebo=46)):
             self.assertFalse(outcome(True, **bad)["helper_dual"])
+
+    def test_two_address_replication(self):
+        import json
+        from pathlib import Path
+        from sss.records import file_sha256
+        from tools.residual.reader_retarget import check, fingerprint, references
+
+        path = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/retarget1.json"
+        self.assertEqual(file_sha256(path), "269b66b0104e967719e1731db21aaa7eeeff7cd2e5b3110837228517792a3c92")
+        refs = [r for r in references() if r["cell"].startswith("packet")]
+        self.assertEqual(len(refs), 4)
+        pin = fingerprint(panel())
+        for row, ref in zip(json.loads(path.read_bytes()), refs, strict=True):
+            passed = check(row, ref, pin)
+            self.assertEqual(row["locations"]["helper"]["ordered"], 768)
+            self.assertEqual(passed["helper_dual"], row["mode"] == "repeat")
+            self.assertFalse(passed["native_dual"])
+            self.assertEqual(passed["native_single"], row["cell"] == "packet_route")
+            self.assertEqual(passed["helper_single"], passed["native_single"])
+            if not passed["eligible"]:
+                self.assertFalse(any(item["groups"] for item in row["scores"].values()))
