@@ -108,3 +108,24 @@ and independent transfer. This branch does not change earlier protocols.
 ```sh
 python -BS -m unittest sss_tests.test_reader_address sss_tests.test_reader_compose
 ```
+
+## Execution
+
+[Practice adapter](../../../sss_integration/reader_address.py) · [Field and gradient tests](../../../sss_integration/test_reader_address.py) · [Shared optimizer loop and checkpoint](../../../sss_integration/reader_credit.py)
+
+Use the [single-operation environment](CREDIT.md#local-execution).
+Set a new output directory per seed and follow `rotation(seed)` above.
+The sequence adapter recomputes block-four probabilities from the
+same query and key projection, checks against the native mass and
+removes the measurement hook before evaluation. For matched sequence
+cost it builds all three gradient paths, weighting the inactive ones
+by zero. Packet attention has only the record path. Report the extra
+sequence cost separately from the free forward. An optional dedicated
+`--checkpoint-fd` uses the [same verification](CREDIT.md#streamed-checkpoints).
+Keep each endpoint and the seven readings for the audit.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_address sss_tests.test_reader_credit sss_tests.test_reader_compose
+python -B -m unittest sss_integration.test_reader_address sss_integration.test_reader_credit sss_integration.test_reader_compose
+python -Bu -m sss_integration.reader_address "$ROOT/$seed/$cell" --seed "$seed" --cell "$cell" --device cuda
+```

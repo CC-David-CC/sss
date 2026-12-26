@@ -88,37 +88,44 @@ def run(folder, cell, device, mini=False, stream=None):
     if cell not in CELLS:
         raise ValueError("Wrong credit cell")
     begin = clock(device)
-    arch, signal = cell.split("_", 1)
-    steps = (0, 2) if mini else STEPS
     data = tables()
-    cases = training(data, True)
     ids = ordered()
     if ids[:4608] != schedule(True, SEED) or len(ids) != 8*STEPS[-1]:
         raise ValueError("Wrong prefix")
+    return train(folder, cell, device, mini, stream, begin, SEED, data, ids, update, SIGNALS[1:])
+
+
+def train(folder, cell, device, mini, stream, begin, seed, data, ids, advance, metrics):
+    """Common one-call optimizer, replay, measurements and restart state."""
+    arch, signal = cell.split("_", 1)
+    steps = (0, 2) if mini else STEPS
+    cases = training(data, True)
+    if len(ids) != 8*STEPS[-1] or len(cases) != 1536:
+        raise ValueError("Wrong practice budget")
     ids = ids[:8*steps[-1]]
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
     bank = encode(cases, device)
     index = torch.tensor(ids, device=device).view(-1, 8)
     prepared = prepare({k: v[:2] for k, v in data.items()} if mini else data, True)
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     net = Composer(arch == "packet", *((32, 64, 4, 8) if mini else ())).to(device)
     opt = optimizer(net)
     initial = identity(net)
-    proof = restart(net, opt, [take(bank, v) for v in index[:2]], signal, device, advance=update)
+    proof = restart(net, opt, [take(bank, v) for v in index[:2]], signal, device, advance=advance)
     count = sum(p.numel() for p in net.parameters())
     if opt.state or identity(net) != initial or (not mini and count != 30451712):
         raise ValueError("Changed start")
-    design = dict(cell=cell, seed=SEED, steps=list(steps), initial=initial, parameters=count,
+    design = dict(cell=cell, seed=seed, steps=list(steps), initial=initial, parameters=count,
                   device=device, torch=str(torch.__version__), restart=proof, tokens=len(ids)*100,
                   practice=digest([r.inputs() for r in cases]), order=digest(ids), tables=digest(data),
-                  metrics=["answer", "helper", "gradient", "answer_overlap", "row_overlap", *SIGNALS[1:]])
+                  metrics=["answer", "helper", "gradient", "answer_overlap", "row_overlap", *metrics])
     record = dict(design=design, setup_s=clock(device)-begin, rows=[])
     folder.mkdir()
     cursor, trained = 0, 0.
     for step in steps:
         start = clock(device)
-        events = [update(net, opt, take(bank, idx), signal) for idx in index[cursor:step]]
+        events = [advance(net, opt, take(bank, idx), signal) for idx in index[cursor:step]]
         trained += clock(device)-start
         start = clock(device)
         cursor = step
