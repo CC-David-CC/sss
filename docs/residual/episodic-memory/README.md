@@ -1,5 +1,7 @@
 # Can a 30M model ask for information and use the result?
 
+[First 10,000 lessons across all six readers](FIRST.md) · [Aggregate measurements](first.csv)
+
 Start with a memory task. A policy receives a schema and a short question. It can answer immediately, request one bounded observation or use a returned identifier to issue another read. It generates its own stop. The policy never receives the full history. All evidence here is synthetic development evidence. The original Level 0 and sealed assessments stay unchanged.
 
 [Worlds and questions](../../../sss/suites/episodic_memory/worlds.py) · [Commands and SQLite](../../../sss/suites/episodic_memory/algebra.py) · [Independent scan and interactive scoring](../../../sss/suites/episodic_memory/game.py) · [Codec](../../../sss/suites/episodic_memory/lexicon.py) · [Private preparation](../../../tools/residual/prepare_memory.py) · [Training adapter](../../../sss_integration/episodic_memory.py) · [Measurements](../../../sss_integration/episodic_probe.py)
