@@ -337,3 +337,50 @@ archive readback separately from the runner clock. The
 compare split and uninterrupted miniature chains, reject changed
 streams and check full-size order and exposure counts. Only
 measured runs can establish learning.
+
+### Pair the final schedule readings
+
+The [schedule audit](../../../tools/residual/reader_substeps_schedule_pairs.py)
+compares staged practice separately with direct and interleaved
+practice within each architecture. All arms use 49,152 updates.
+Only staged versus interleaved also matches exposure to every
+task at that point. The curricula contain the same ordered
+minibatches for each task. They differ in when each occurs.
+
+Count a group as retained if all six responses pass at both
+36,864 and 49,152. Count it as new retained if it also failed
+at 24,576. This last measure can include recovery from an earlier
+loss. Report group intersections, paired table wins, ties and
+losses, and the sample standard deviation of differences in
+retained counts per table. Report staged minus control for each
+seed and its full range. Each rate uses that reader's cumulative
+runner seconds, including restoration, evaluations and saves.
+The relay can overlap a save. Report it separately. These rates
+cannot measure the wall time of the entire experiment.
+
+Keep the [acquisition diagnostic](SUBSTEPS-STALLS.md#when-to-investigate)
+on its own clock. The last two full multiples of 12,288 composition
+updates occur at total updates 24,576 and 49,152 for interleaving
+and at 36,864 and 49,152 for staged and direct practice. This
+does not change the retention interval.
+
+For each reader and control, supply a private JSON map from seed
+strings to schedule names to the three original directories in
+ascending order, starting at 24,576. Require verified originals.
+The reducer uses the recorded group flags before removing them.
+It exports aggregate counts, checkpoint identities and digests
+of the two final native readings with adjacent turnover. Public
+replay checks those digests, margins and table bounds. Margins
+alone cannot recover the private group assignments.
+
+```sh
+out=docs/residual/reader-transfer/paired/substeps
+(set -C
+python -BS -m tools.residual.reader_substeps_schedule_pairs "$ARCH" "$CONTROL" --paths "$MAP" > "$out/schedule-pairs-$ARCH-$CONTROL.json")
+python -BS -m tools.residual.reader_substeps_schedule_pairs "$ARCH" "$CONTROL"
+python -BS -m unittest sss_tests.test_reader_substep_schedule_pairs
+```
+
+The [fixtures](../../../sss_tests/test_reader_substep_schedule_pairs.py)
+use artificial masks. No additional training or evaluation is
+needed for this audit.
