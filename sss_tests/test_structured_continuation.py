@@ -482,3 +482,35 @@ class Resume(unittest.TestCase):
                 self.assertIn(f"|{label}|{window} / {48*len(rows):,}|"+"|".join(map(str, counts))+"|", lines)
             self.assertEqual(tuple(sum(row["edits"][k]["both"] for row in arm[-1]["rows"])
                                    for k in ("key", "order", "irrelevant")), edits)
+
+    def test_archived_pair_884736(self):
+        self.check_postfit_report(
+            884736, "b1f3b01eae69825f0848c247303bd716983185526b34708c8a40e8f379945e26",
+            156, (144, 146), (5, 3), (2, 2),
+        )
+        self.check_transition_report(884736)
+        self.check_registered_window(884736)
+        import json
+        from tools.residual.structured_postfit_curve import PRIOR
+
+        arms = json.loads(PRIOR.with_name("pair884736.json").read_bytes())["runs"]
+        for arm, counts in zip(arms, ((40, 20), (16, 21)), strict=True):
+            rows = arm["rows"]
+            self.assertEqual(tuple(sum(t["patches"]["support"][k] for t in rows)
+                                   for k in ("rescued", "lost")), counts)
+            self.assertEqual([rows[-1][k] for k in ("unique", "stop", "top_row")], [12, 48, 2])
+
+    def check_registered_window(self, end):
+        import json
+        from tools.residual.structured_postfit_curve import PRIOR
+
+        lines = PRIOR.with_name(f"FIT{end//96}.md").read_text().splitlines()
+        blocks = [json.loads(PRIOR.with_name(f"pair{s}.json").read_bytes())["runs"]
+                  for s in range(884736, end+1, 49152)]
+        for label, arm in zip(("Teaching", "Full tuning"), zip(*blocks, strict=True), strict=True):
+            rows = [r for run in arm for r in run["rows"]]
+            self.assertEqual(len(rows), (end-835584)//6144)
+            counts = [sum(r["fit"] for r in rows), sum(r["exact"] for r in rows)]
+            counts.extend(sum(r["edits"][e]["both"] for r in rows)
+                          for e in ("key", "relation", "needed", "order", "ids", "irrelevant", "alternative"))
+            self.assertIn("|"+label+"|"+"|".join(map(str, counts))+"|", lines)
