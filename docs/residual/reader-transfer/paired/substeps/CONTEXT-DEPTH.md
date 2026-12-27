@@ -83,6 +83,38 @@ separately. The [follow-up design](CONTEXT-CUES.md) adds a task where
 the examples contain essential information. Keep these first-seed
 observations separate from any later replications.
 
+## Replication on 7613
+
+[Matched training and example counts](amount-rtx-12288/README.md) ·
+[Raw interventions](interventions-rtx-12288/README.md)
+
+The second seed also learned to answer standalone questions when practice
+kept them isolated. It reached the first observed 50% at update 6,144 in
+both orders. Shuffling reached that threshold sooner only on 7612.
+Shuffling therefore has a less consistent effect on learning speed than
+the gap between isolated and visible-eight training in these two seeds.
+
+|7613 training|Exact /1,152|Kept since 9,216|First 50% in training seconds|Alone /96|One prior example /96|
+|---|---:|---:|---:|---:|---:|
+|One table, isolated|1,117|966|245.9|94|0|
+|Shuffled, isolated|1,134|1,034|255.2|96|0|
+|One table, visible eight|96|0|Unreached|5|5|
+|Shuffled, visible eight|96|0|Unreached|9|8|
+
+For the shuffled isolated reader, changing only the earlier question's
+key changed 95 of 96 predictions. Editing only its displayed answer
+changed zero. With seven examples, reversing the order changed all 96
+predictions. In 91 cases the prediction followed the first example's
+answer in both orders. This intervention diagnoses a strong preference
+for the earlier request in this representation. It cannot establish that
+longer prompts are generally harmful.
+
+The shuffled isolated run resumed from 2,304 after the connection to
+the initial run ended. The grouped visible-eight run resumed from 288
+after a host I/O guard. Both restart identities were verified. Training
+seconds omit discarded work after a saved boundary. An additional seed
+and the two intermediate group lengths were pending at this reading.
+
 ## Design recorded before long training
 
 Train the same 30,451,712-weight causal sequence model through the first

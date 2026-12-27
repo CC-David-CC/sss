@@ -1,6 +1,6 @@
 # How much does the earlier example control the answer?
 
-Post-training diagnostic on 4 of 18 readers. Counts are out of 96 paired development questions from 48 tables. Unlisted conditions remain unmeasured. Each diagnostic must reproduce the original model digest and all checked baseline counts. This exploratory study was designed after seeing the first isolated result.
+Post-training diagnostic on 8 of 18 readers. Counts are out of 96 paired development questions from 48 tables. Unlisted conditions remain unmeasured. Each diagnostic must reproduce the original model digest and all checked baseline counts. This exploratory study was designed after seeing the first isolated result.
 
 [Method and replay](../CONTEXT-INTERVENTION.md) · [Parent trajectories](../depth-rtx-12288/README.md)
 
@@ -14,6 +14,10 @@ Alone uses one question. Packed keeps the example but blocks every link between 
 |7612|[grouped-open8](7612-grouped-open8.json)|15|15|0|15|15|15|
 |7612|[mixed-single](7612-mixed-single.json)|96|96|0|1|1|20|
 |7612|[mixed-open8](7612-mixed-open8.json)|4|4|0|4|4|4|
+|7613|[grouped-single](7613-grouped-single.json)|94|94|0|0|0|91|
+|7613|[grouped-open8](7613-grouped-open8.json)|5|5|0|5|5|5|
+|7613|[mixed-single](7613-mixed-single.json)|96|96|0|0|0|96|
+|7613|[mixed-open8](7613-mixed-open8.json)|9|9|0|8|9|8|
 
 ### Change the earlier key and answer independently
 
@@ -25,6 +29,10 @@ Keep the final question fixed. The demonstration changes from A to B. A, B and t
 |7612|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
 |7612|mixed-single|85 / 96|0 / 4|0 / 3|84 / 96|84 / 95|
 |7612|mixed-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7613|grouped-single|74 / 91|0 / 1|0 / 2|74 / 91|73 / 91|
+|7613|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7613|mixed-single|89 / 95|0 / 0|0 / 0|89 / 95|89 / 95|
+|7613|mixed-open8|0 / 2|0 / 1|0 / 0|0 / 2|0 / 3|
 
 ### Reverse seven demonstrations
 
@@ -36,6 +44,10 @@ Forward and reversed give exact target counts. Changed counts first-symbol flips
 |7612|grouped-open8|15|15|0|0|0|
 |7612|mixed-single|0|0|92|66|0|
 |7612|mixed-open8|4|4|0|0|0|
+|7613|grouped-single|3|3|89|72|0|
+|7613|grouped-open8|5|5|0|0|0|
+|7613|mixed-single|0|0|96|91|0|
+|7613|mixed-open8|7|6|5|0|0|
 
 ## The example uses another table
 
@@ -47,6 +59,10 @@ Alone uses one question. Packed keeps the example but blocks every link between 
 |7612|[grouped-open8](7612-grouped-open8.json)|15|15|0|15|15|15|
 |7612|[mixed-single](7612-mixed-single.json)|96|96|0|3|3|23|
 |7612|[mixed-open8](7612-mixed-open8.json)|4|4|0|4|4|4|
+|7613|[grouped-single](7613-grouped-single.json)|94|94|0|1|1|94|
+|7613|[grouped-open8](7613-grouped-open8.json)|5|5|0|5|5|5|
+|7613|[mixed-single](7613-mixed-single.json)|96|96|0|0|0|96|
+|7613|[mixed-open8](7613-mixed-open8.json)|9|9|0|8|9|8|
 
 ### Change the earlier key and answer independently
 
@@ -58,6 +74,10 @@ Keep the final question fixed. The demonstration changes from A to B. A, B and t
 |7612|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
 |7612|mixed-single|84 / 95|0 / 4|0 / 4|88 / 96|83 / 94|
 |7612|mixed-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7613|grouped-single|74 / 92|0 / 1|0 / 1|73 / 92|74 / 92|
+|7613|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7613|mixed-single|93 / 95|0 / 0|0 / 0|93 / 95|93 / 95|
+|7613|mixed-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
 
 ### Reverse seven demonstrations
 
@@ -69,3 +89,7 @@ Forward and reversed give exact target counts. Changed counts first-symbol flips
 |7612|grouped-open8|15|15|0|0|0|
 |7612|mixed-single|4|0|95|72|0|
 |7612|mixed-open8|4|4|0|0|0|
+|7613|grouped-single|2|6|90|63|0|
+|7613|grouped-open8|5|5|0|0|0|
+|7613|mixed-single|0|0|95|95|0|
+|7613|mixed-open8|6|7|4|0|0|
