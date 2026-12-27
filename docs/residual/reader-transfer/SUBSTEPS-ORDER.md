@@ -246,6 +246,24 @@ variation within the panel. They cannot establish replication
 across independent readers. Use `common_grid` on the nine fresh
 familiar counts for the common stream only.
 
+The [turnover audit](../../../tools/residual/reader_substeps_order_turnover.py)
+binds the full grid before the private reduction. Use the 49,152
+aggregates and clocks in the public tree for `bind` and `check`.
+For `reduce`, pass fifteen private sources in the exact order
+of the manifest. The first three are historical replay files in
+seed order. The rest are final block directories. Keep each
+original run manifest and compressed per-step readings together.
+The two output paths must be new. Only the paired counts and
+their public identifiers belong in the report. The [fixture](../../../sss_tests/test_reader_substep_order_turnover.py)
+checks a tie on every table with no correct request in common.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_turnover
+python -BS -m tools.residual.reader_substeps_order_turnover bind "$BINDINGS"
+python -BS -m tools.residual.reader_substeps_order_turnover reduce "$PAIRS" --manifest "$BINDINGS" --sources "${SOURCES[@]}"
+python -BS -m tools.residual.reader_substeps_order_turnover check "$PAIRS"
+```
+
 The [cost audit](../../../tools/residual/reader_substeps_order_cost.py)
 uses two timestamps for each block, taken before process launch
 and after the final verified archive readback. Pass the private
