@@ -41,7 +41,9 @@ The [24,648-parameter controller](../../../sss_integration/learned/controller.py
 
 ## E3 Successor diversity
 
-In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge. The first frozen cross-table checks passed. The paired training comparison is pending.
+In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge.
+
+With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The paired training comparison is pending.
 
 [The A–Z proposal](ALPHABET-PROPOSAL.md) would separate familiar pairs from withheld pairs that were seen in reverse and pairs never practiced in either order. It is outside this six-experiment comparison.
 
@@ -55,4 +57,4 @@ Measure 2, 3, 4 and 8 operations using the same learned caller. Contrast failure
 
 ## E6 Reader size
 
-The [30M controls](E2-READERS/README.md) establish the reference. The proposed size comparison would match lessons, seeds, controller and exposure at 3M, 30M and 100M. It would measure single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The current training study stays within the 30M class. No matched three-size ranking is available.
+The [30M controls](E2-READERS/README.md) establish the reference. The [proposed size comparison](E6-DESIGN.md) would match lessons, seeds, controller and exposure at 3M, 30M and 100M. It would measure single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The current training study stays within the 30M class. No matched three-size ranking is available.
