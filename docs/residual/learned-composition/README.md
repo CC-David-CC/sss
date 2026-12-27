@@ -55,4 +55,4 @@ Measure 2, 3, 4 and 8 operations using the same learned caller. Contrast failure
 
 ## E6 Reader size
 
-Use the same lessons, seeds, controller and exposure with 3M, 30M and 100M readers. Report single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The [30M controls](E2-READERS/README.md) establish the reference. No matched three-size ranking is available.
+The [30M controls](E2-READERS/README.md) establish the reference. The proposed size comparison would match lessons, seeds, controller and exposure at 3M, 30M and 100M. It would measure single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The current training study stays within the 30M class. No matched three-size ranking is available.
