@@ -384,3 +384,37 @@ python -BS -m unittest sss_tests.test_reader_substep_schedule_pairs
 The [fixtures](../../../sss_tests/test_reader_substep_schedule_pairs.py)
 use artificial masks. No additional training or evaluation is
 needed for this audit.
+
+### How much of the practiced computation survives edits?
+
+This descriptive check was added after the 36,864 reports
+and the first two direct packet endpoints. Keep every registered
+six-view score and gate. Two thirds of [familiar groups](paired/BA-VIEWS.md)
+contain a BA request after an operation edit. To distinguish
+a failure to use AA, AB or BB from a failure on that edit,
+also examine the original, changed key and reordered table.
+These three views keep the requested program fixed.
+
+The [edit audit](../../../tools/residual/reader_substeps_schedule_edits.py)
+uses the [existing bounds](../../../tools/residual/reader_substeps_program.py)
+at 36,864 and 49,152. Both key and order successes must be
+original successes. Their overlap contains all six-view
+successes. Kept three bounds how many groups passed those
+three views at both readings. For staged minus control,
+subtract the upper bound of the control from the lower bound
+of staged for a conservative lower bound. Reverse the choices
+for the upper bound. If zero is included, these bounds alone
+cannot resolve direction. They express missing information
+about group identity. They do not estimate sampling uncertainty.
+
+Count key flips where both answers were wrong separately
+from correct contrasts. Count unchanged wrong answers after
+reordering separately from correct invariance. Also report
+the [reordering check](../../../tools/residual/reader_substeps_middle.py)
+on all four programs together. This audit uses only saved
+development aggregates and requires no extra model calls.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_schedule_edits
+python -BS -m tools.residual.reader_substeps_schedule_edits "$ARCH" "$CONTROL"
+```
