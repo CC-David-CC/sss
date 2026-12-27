@@ -231,3 +231,32 @@ python -BS -m unittest sss_tests.test_reader_substeps sss_tests.test_reader_subs
 python -Bu -m sss_integration.reader_substeps "$RUN" 7612 packet --checkpoint-fd 7
 python -BS -m tools.residual.reader_substeps "$OUT/7612.json" --source "$RUN" --archive "$RECEIPT"
 ```
+
+### Continue the archived address states
+
+Use the P4 environment from [the original study](paired/ADDRESS.md)
+and the original seed-to-device assignments. Each parent directory
+contains the verified private run, readback and archive acknowledgment.
+Use a fresh directory per output. Stream the corresponding sealed
+parent on descriptor 8. Send descriptor 7 to a separate in-memory
+holder. Recheck the complete stream on CPU against the saved record
+before offload. The first segment repeats the original reading,
+including its private memberships, and measures the fresh panel
+before resuming. The second repeats the full 6,144 boundary.
+Training and metrics start again from zero elapsed at each segment.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_p4 sss_integration.test_reader_ba_readback
+python -Bu -m sss_integration.reader_substeps_p4 "$NEW" "$PARENT" 7612 2304 "$PIN" --source-fd 8 --checkpoint-fd 7
+python -B -m sss_integration.reader_substeps_readback "$NEW" "$PARENT" 7612 2304 < "$HELD_STREAM"
+```
+
+Use the same commands with each matching seed and again with
+6,144 as the parent step, after checking the preceding archive.
+The [test](../../../sss_integration/test_reader_substeps_p4.py)
+compares five uninterrupted miniature updates with two original
+and three resumed updates. It checks weights, moments, RNG, the
+original reading and rejection of a truncated checkpoint or
+altered shuffle. The [continuation](../../../sss_integration/reader_substeps_p4.py)
+and [CPU readback](../../../sss_integration/reader_substeps_readback.py)
+check the full-size histories separately.
