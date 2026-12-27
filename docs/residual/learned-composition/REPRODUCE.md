@@ -114,6 +114,21 @@ For each order, we regrade the saved actions on the original request, the change
 
 For example, the six-view AA test includes BA. Failure there can conceal success under the AA instruction. In the report, `panels.fresh.unchanged_instruction.AA` isolates the three AA requests. `panels.fresh.retention.AA` keeps the original six. Neither analysis reads the confirmation panel.
 
+### Which operations did the binary controller issue?
+
+Run this descriptive check on three fully verified E2 folders after the original reducer. Use the same folders and their `--by-instruction` report. The script requires the same model digest, checkpoint, episode order, decision digest and score totals at both readings. It does not read the blind or confirmation panels.
+
+```sh
+python3 -BS -m unittest sss_tests.test_composition_actions sss_tests.test_composition_instructions
+python3 -BS -m tools.residual.learned.action_pairs \
+  "$NEW_ORDER_REPORT/scores.json" "$NEW_ORDER_REPORT/actions.json" \
+  "$VERIFIED_7612" "$VERIFIED_7613" "$VERIFIED_7614"
+```
+
+The original score's `first_1_operation` counts requests whose first error was the first operation. A separate `flag_1_operation` marks the **first occurrence** of that kind of mistake. Neither tells us what happened at the second call. The new check reads both decisions directly. A caller can choose an invalid table, stop after one call or fail to get a valid key. We keep incomplete calls separate. A wrong final stop still counts as an issued operation.
+
+Read `runs → 7612-binary → 12288/fresh → views → BA` in `actions.json`. The three entries cover the original, the changed starting key and the reordered rows. Each has 576 cases. The summaries distinguish pairs requested by the controller from pairs actually executed by the reader. The second request can receive exactly the key returned by a mistaken first read. Count that as faithful transport, then grade the path against the requested instructions separately. `same_issued_pair` counts each table and starting key once when all three views use the same pair. Different pairs are labeled `varied`. The three views are dependent.
+
 ## E2–E5 online measurements
 
 Restore one dedicated device and use the same verified copy and reader census. Use the same command with `--inspect` and without the grant, source and root options first. The private controller digests form part of the locked identity.
