@@ -36,6 +36,16 @@ count stopped paths on the same groups. The
 controls from replay of recorded calls. [All 676 letter pairs](learned-composition/ALPHABET-PROPOSAL.md)
 is a proposed extension with no training results.
 
+The [live learned calls](learned-composition/E2-ONLINE/FINDINGS.md)
+reproduced the offline decisions with ordinary handoffs. The 995,328
+reader calls include unchanged and shifted key controls. The [paired counts and costs](learned-composition/E2-ONLINE/scores.json)
+include the original supplied controls once. The
+[online runner](../../sss_integration/learned/screen.py)
+and [comparison audit](../../tools/residual/learned/online.py)
+separate a correct ending from a correct path. The
+[turnover test](../../sss_tests/test_composition_turnover.py)
+checks that a tie can conceal complete replacement of the correct answers.
+
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
 cover the first episode of each split for each frozen reader.
 The [per-pair results](learned-composition/E3-CONTROLS/census.json)

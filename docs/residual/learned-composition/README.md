@@ -39,6 +39,8 @@ The [24,648-parameter controller](../../../sss_integration/learned/controller.py
 
 [The three controller histories](E2-POLICIES/FINDINGS.md) show the boundary clearly. On new tables, with the instruction held fixed, they retained **1,715, 1,728 and 1,728 of 1,728** practiced groups across the last two readings. On **BA** all three requested **AB** every time. They handed the returned key to the next call correctly. They chose the wrong operations. We verified this result on the recorded reader outputs. The direct online check for learned calls is separate.
 
+The [live learned calls](E2-ONLINE/FINDINGS.md) reproduced the recorded decisions. The callers retained **zero** six-view BA paths on both development panels. They sometimes reached the right answer by following the wrong path. On fresh tables, shifting the returned key removed all 68 correct BA endings and produced 44 different hits out of 576, for each seed at each reading. On validation the hit count stayed at 51, with no overlap. The [paired counts](E2-ONLINE/scores.json) track that turnover and include the supplied controls already counted above.
+
 ## E3 Successor diversity
 
 In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge.
