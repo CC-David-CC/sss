@@ -8,6 +8,7 @@ from .reader_substeps_control_pairs import NEGATIVES
 from .reader_substeps_curricula import ARCHES, CONTROLS, SEEDS, cohort, compare, require, table
 from .reader_substeps_field_switch import symbols
 from .reader_substeps_program import reordered
+from .reader_substeps_selection import partition
 from .reader_substeps_stalls import triggers
 from .reader_substeps_trajectories import practice_gap, retained
 
@@ -44,6 +45,37 @@ def permutation_audit(pairs):
                 require(counts[3] == sum(lost), "Wrong family breakdown")
                 out.append((seed, panel, name, 4*size, *counts, *lost))
     return table("Seed|Panel|Schedule|N|Original|Reordered|Both|Lost|Gained|Lost familiar|Lost BA", out)
+
+
+def only_key_bounds(failed, key_only, flipped):
+    """Bound a subset of failed pairs using its overlap with key-only successes."""
+    require(all(type(n) is int for n in (failed, key_only, flipped))
+            and 0 <= key_only <= failed and 0 <= flipped <= failed, "Wrong failed-pair counts")
+    return max(0, key_only+flipped-failed), min(key_only, flipped)
+
+
+def prompt_changes(panel, n):
+    """Changing prompts 29 to 30 can preserve the answer or require a new symbol."""
+    both, _, key, _ = partition(panel, n, False)
+    failed = n-both
+    for name in ("conflict", "coincide"):
+        cell = panel["selection"][name]
+        size, flips, correct = (cell[k] for k in ("n", "changed", "both"))
+        # Both stopped answers must flip on conflicts and agree on ties.
+        wrong_flips = flips-correct if name == "conflict" else flips
+        require(0 <= correct <= size and 0 <= wrong_flips <= size-correct, "Impossible prompt flips")
+        lo, hi = only_key_bounds(failed, key, wrong_flips)
+        yield name, size, flips, correct, wrong_flips, lo, hi, cell["membership"]["strict"]
+
+
+def prompt_table(runs):
+    rows = []
+    for seed in SEEDS:
+        for block in runs[seed][-2:]:
+            row = block["rows"][-1]
+            for panel, n in (("practice", 1536), ("validation", 1152), ("fresh", 1152)):
+                rows.extend((seed, row["step"], panel, *part) for part in prompt_changes(row["scores"][panel], n))
+    return table("Seed|Step|Panel|Targets|N|Flips|Both|Failed flips|Key only min|Max|Strict", rows)
 
 
 def report(arch, schedule):
@@ -89,6 +121,8 @@ def report(arch, schedule):
         "Seed|Practice 1|Fresh 1|Practice 2|Fresh 2|Practice 3|Fresh 3|Stall 1–2|Acquired 1–2|"
         "Stall 2–3|Acquired 2–3|Familiar gate|BA gate", flags)
     tables["fit"] = practice_gap(runs)
+    if schedule == "interleaved":
+        tables["prompts"] = prompt_table(runs)
     return tables
 
 

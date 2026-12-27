@@ -77,3 +77,37 @@ class MiddleRetention(unittest.TestCase):
         text = (ROOT/"DIRECT-SEQUENCE-36864.md").read_text()
         for table in report("sequence", "direct").values():
             self.assertIn(table, text)
+
+
+class PromptChanges(unittest.TestCase):
+    def test_key_only_bounds_cover_all_intersections(self):
+        from tools.residual.reader_substeps_middle import only_key_bounds
+
+        for n in range(7):
+            groups = {}
+            for keys in range(1 << n):
+                for flips in range(1 << n):
+                    sizes = keys.bit_count(), flips.bit_count()
+                    groups.setdefault(sizes, set()).add((keys & flips).bit_count())
+            for sizes, possible in groups.items():
+                lo, hi = only_key_bounds(n, *sizes)
+                self.assertEqual(possible, set(range(lo, hi+1)))
+        for args in ((1, 2, 0), (3, 1, -1), (0, 0, True)):
+            with self.assertRaises(ValueError):
+                only_key_bounds(*args)
+
+    def test_changing_prompt_does_not_always_change_the_target(self):
+        from tools.residual.reader_substeps_middle import prompt_changes
+
+        # Four correct pairs. Of the remaining six, five have only the key right.
+        panel = dict(fields={"29": dict(stages=[dict(exact=4)]), "30": dict(stages=[dict(exact=9)])},
+                     selection=dict(conflict=dict(n=7, changed=6, both=3, membership=dict(strict=1)),
+                                    coincide=dict(n=3, changed=2, both=1, membership=dict(strict=0))))
+        self.assertEqual(list(prompt_changes(panel, 10)), [
+            ("conflict", 7, 6, 3, 3, 2, 3, 1), ("coincide", 3, 2, 1, 2, 1, 2, 0)])
+        for name, bad in (("conflict", 2), ("coincide", 3)):
+            cell = panel["selection"][name]
+            saved, cell["changed"] = cell["changed"], bad
+            with self.assertRaisesRegex(ValueError, "prompt flips"):
+                list(prompt_changes(panel, 10))
+            cell["changed"] = saved
