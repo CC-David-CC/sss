@@ -4,6 +4,10 @@
 
 [Search the 30M comparisons, generators, controls and branch evidence](SEARCH-30M.md)
 
+[How many solved examples help a self-contained lookup?](reader-transfer/paired/substeps/amount-rtx-12288/README.md) · [Context protocol](reader-transfer/paired/substeps/CONTEXT-DEPTH.md) · [Matched questions and interventions](reader-transfer/paired/substeps/interventions-rtx-12288/README.md) · [Aggregate checks](../../tools/residual/reader_context_amount.py)
+
+[Six readers at one million memory examples](episodic-memory/MILLION.md) · [Practice coverage](episodic-memory/ROLES.md) · [Second-call diagnostic](episodic-memory/SECOND-CALL.md) · [Comparison checks](../../tools/residual/memory_six.py)
+
 [Frozen 30M models with Qwen4 n-gram memory](engram-reuse/README.md) · [Matched practice budgets](engram-reuse/loss.svg) · [Scores and controls](engram-reuse/scores.json)
 
 [Story and dialogue training](structured-teaching/dialogue/README.md) · [Eight schedules](structured-teaching/dialogue/schedules.svg) · [Training curves](structured-teaching/dialogue/retention.svg) · [Audit](../../tools/residual/dialogue_audit.py)
