@@ -1,0 +1,503 @@
+{
+  "apart": {
+    "follow_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "read_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_standard": {
+      "exact": 128,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 128,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "schema": {
+      "exact": 0,
+      "first": 0,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 128,
+      "unseen_first": [
+        "origin"
+      ],
+      "unseen_in_practice": [
+        "archive",
+        "author",
+        "category",
+        "channel",
+        "item",
+        "note",
+        "origin"
+      ]
+    },
+    "show_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    }
+  },
+  "base": {
+    "follow_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "read_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_standard": {
+      "exact": 64,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 64,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "schema": {
+      "exact": 0,
+      "first": 0,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 64,
+      "unseen_first": [
+        "origin"
+      ],
+      "unseen_in_practice": [
+        "archive",
+        "author",
+        "category",
+        "channel",
+        "item",
+        "note",
+        "origin"
+      ]
+    },
+    "show_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    }
+  },
+  "ordinary": {
+    "follow_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "read_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_standard": {
+      "exact": 64,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 64,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "schema": {
+      "exact": 0,
+      "first": 0,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 64,
+      "unseen_first": [
+        "origin"
+      ],
+      "unseen_in_practice": [
+        "archive",
+        "author",
+        "category",
+        "channel",
+        "item",
+        "note",
+        "origin"
+      ]
+    },
+    "show_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    }
+  },
+  "parents": [
+    "8ed44ee19866045939c203ed19cf65df8f055abba8663b55063d4b8181be9bd7",
+    "9ef0270eaccdd17871f9c972af5ba1937abaf25fed9251f6aa381b30050afbbb",
+    "6b903a384b59e2a5f541c784988e1283e3a59ca962dab4acfff13b685d39819a"
+  ],
+  "together": {
+    "follow_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "follow_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 0,
+      "n": 128,
+      "outside_body": [
+        "follow"
+      ],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": [
+        "follow"
+      ]
+    },
+    "read_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "read_standard": {
+      "exact": 128,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 128,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "schema": {
+      "exact": 0,
+      "first": 0,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 128,
+      "unseen_first": [
+        "origin"
+      ],
+      "unseen_in_practice": [
+        "archive",
+        "author",
+        "category",
+        "channel",
+        "item",
+        "note",
+        "origin"
+      ]
+    },
+    "show_moved": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_short": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    },
+    "show_standard": {
+      "exact": 0,
+      "first": 128,
+      "known_verb": 128,
+      "n": 128,
+      "outside_body": [],
+      "same_body": 0,
+      "unseen_first": [],
+      "unseen_in_practice": []
+    }
+  }
+}
