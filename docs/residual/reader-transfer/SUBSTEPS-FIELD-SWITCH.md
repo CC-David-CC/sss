@@ -119,3 +119,33 @@ python -B -m unittest sss_integration.test_reader_substeps_p4 sss_integration.te
 python -Bu -m sss_integration.reader_substeps_p4 "$NEW" "$PARENT" "$SEED" "$START" "$PIN" --field-end "$FIELD_END" --source-fd 8 --checkpoint-fd 7
 python -B -m sss_integration.reader_substeps_readback "$NEW" "$PARENT" "$SEED" "$START" --field-end "$FIELD_END" < "$HELD_STREAM"
 ```
+
+## Audit each three-seed wave
+
+The [wave audit](../../../tools/residual/reader_substeps_field_switch.py)
+reads one file per completed wave, named `switch-FIELD_END-END.jsonl`
+in [substeps](paired/substeps/). Pass the actual field endpoint and
+total updates, for example 24576 and 27648 for the first wave.
+This requires the complete preceding history for that fork.
+The [fixture](../../../sss_tests/test_reader_substep_switch_report.py)
+uses field readings to test the accounting and supplies no
+composition evidence.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_switch_report
+python -BS -m tools.residual.reader_substeps_field_switch "$FIELD_END" "$END"
+```
+
+Read strict kept, lost and new relative to the preceding 3,072-step
+reading. Use the field endpoint as the first reference. Only the
+specified pairs of milestones count toward the two primary contrasts.
+Practice denotes originals on the practice tables. BA prompts on those
+tables are still excluded from updates. Replay uses the original
+validation tables. Fresh uses the additional unseen tables.
+
+The native readings save stopped exact and correct stop counts.
+If all stops are correct, exact also gives the symbol count. Otherwise
+the possible symbol count ranges from exact through exact plus the
+number of missed stops. Response flips include the stop. Symbol-only
+flips and individual intermediate keys are unavailable from these
+aggregates. No additional hints enter the free run.
