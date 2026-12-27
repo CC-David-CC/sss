@@ -221,3 +221,49 @@ successes still requires the private recordings. The [test
 fixtures](../../../sss_tests/test_reader_substep_phase.py) use
 artificial metadata with historical score shapes and provide no
 evidence about new training.
+
+## Pairing and time accounting
+
+The [pair checks](../../../tools/residual/reader_substeps_order_pairs.py)
+join each rotation to phase zero on the same 24,576 checkpoint.
+Use `anchor` with both verified composition blocks. For historical
+phase zero, also supply the corresponding replay receipt. Use
+`reduce_pair` on private original-success flags from the two
+49,152 readings in generator order. Require both flag digests,
+including the digest from the historical replay where applicable.
+For a newly trained phase zero, use its measured flags.
+
+The resulting counts cover both correct, gained, lost and neither
+for each panel and instruction family. Positive changes favor
+the rotation. The public `rows` check requires agreement with
+both published totals. It reports how many tables improved,
+tied or regressed and the sample standard deviation of the
+differences in correct requests per table. Tables contribute
+36 familiar or 12 omitted requests each. These statistics describe
+variation within the panel. They cannot establish replication
+across independent readers. Use `common_grid` on the nine fresh
+familiar counts for the common stream only.
+
+The [cost audit](../../../tools/residual/reader_substeps_order_cost.py)
+uses two timestamps for each block, taken before process launch
+and after the final verified archive readback. Pass the private
+logs in registration order through a complete cohort of 2, 4, 16
+or 28 blocks. Each log needs those two UTC timestamps at nanosecond
+resolution and a single verification line beginning with
+`Verified`, the order block name, checkpoint digest and byte count,
+then the relay duration. Charge each prefix once. Streamed saving
+and receipt verification can overlap. Use their combined wall
+clock when comparing rates. Keep preflight, independent audits
+and failed attempts separate.
+
+```sh
+python -BS -m tools.residual.reader_substeps_order_cost "$NEW_CLOCKS" --logs "$FIRST" "$SECOND"
+python -BS -m tools.residual.reader_substeps_order_cost "$NEW_CLOCKS"
+python -BS -m unittest sss_tests.test_reader_substep_order_cost sss_tests.test_reader_substep_order_pairs
+```
+
+The [pair fixtures](../../../sss_tests/test_reader_substep_order_pairs.py)
+include unchanged totals with different successes, broken parent
+links and invalid within-table counts. The [clock fixtures](../../../sss_tests/test_reader_substep_order_cost.py)
+check overlapping costs, reversed time and duplicate claims. The
+fixtures do not measure any rotated training outcome.
