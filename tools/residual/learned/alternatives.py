@@ -5,6 +5,8 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
+from tools.residual.learned.attest import strip_change
+
 from sss.records import digest, file_sha256
 from sss.suites.ascii_school.learned.diagnose import (
     ALTERNATIVES, ERRORS, analyze, distinguish, edit_scores, need, panels, probes, truth,
@@ -47,7 +49,7 @@ def verify(data, pairs, payload):
     return summaries, indexed
 
 
-def verify_pin(payload, pin, source, run_id):
+def verify_pin(payload, pin, source, run_id, committed):
     entry = payload["entry"]
     need(pin["id"] == run_id and pin["checkpoint"] == entry["checkpoint"]
          and int(pin["size"]) == entry["size"] and payload["code"] == source
@@ -56,19 +58,21 @@ def verify_pin(payload, pin, source, run_id):
     report = json.loads(stable(doc, entry["summary_sha256"]))
     need(report["sha256"] == pin["checkpoint"] and digest(report["design"]) == pin["design"]
          and report["rows"][-1]["model"] == entry["model"]
-         and digest(report["rows"][-1]["scores"]) == payload["replay"], "Unverified historical scores")
-    return report["rows"][-1]["scores"]
+         and digest(strip_change(report["rows"][-1]["scores"])) == committed["reduced"]
+         and committed["raw"] == payload["replay"] and committed["model"] == entry["model"]
+         and committed["step"] == entry["step"] and committed["metadata"] == pin["metadata"]
+         and committed["id"] == run_id, "Unverified historical scores")
+    return committed["membership"]
 
 
 def check_masks(scores, indexed):
     for panel, (masks, _) in indexed.items():
         for family in ("omitted", "familiar"):
-            native = scores[panel]["native"]["cells"][family]
             ids = [int(r["strict"]) for (_, _, ops), r in masks.items() if (ops == "BA") == (family == "omitted")]
-            need(ids == native["groups"], "Unmatched group IDs")
+            need(digest(ids) == scores[panel][family], "Unmatched group IDs")
 
 
-def collect(root, entries, pins):
+def collect(root, entries, pins, attested):
     runs, pinset = {}, set()
     verified = {}
     by_parent = {p["checkpoint"]: p for p in pins["runs"]}
@@ -87,18 +91,18 @@ def collect(root, entries, pins):
              and value["code"] == record["code"] and x["step"] == record["step"], "Identity drift")
         label = x["checkpoint"]
         need(label not in runs, "Duplicate history")
-        verified[label] = verify_pin(value, by_parent[label], pins["source"], name)
+        verified[label] = verify_pin(value, by_parent[label], pins["source"], name, attested[name])
         runs[label] = value
         pinset.add(value["protocol"])
     need(len(pinset) == 1, "Missing data or incompatible replay protocols")
     return runs, verified
 
 
-def summarize(root, pins):
+def summarize(root, pins, attested):
     entries = json.loads((ROOT/"parents.json").read_bytes())[:18]
     data = panels()
     cases, rejected = probes()
-    runs, verified = collect(root, entries, pins)
+    runs, verified = collect(root, entries, pins, attested)
     lookup, history, links = {}, {}, {}
     for entry in entries:
         label = f'{entry["seed"]}-{entry["schedule"]}-{entry["step"]}'
@@ -185,8 +189,9 @@ if __name__ == "__main__":
     p.add_argument("ledger", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--pins", type=Path, required=True)
+    p.add_argument("--attestations", required=True, type=Path)
     args = p.parse_args()
-    summary = summarize(args.ledger, json.loads(args.pins.read_bytes()))
+    summary = summarize(args.ledger, json.loads(args.pins.read_bytes()), json.loads(args.attestations.read_bytes()))
     report = render(summary)
     args.output.mkdir()
     put(args.output/"evidence.json", summary)
