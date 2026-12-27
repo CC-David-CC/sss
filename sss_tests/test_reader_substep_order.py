@@ -44,3 +44,49 @@ class CompositionOrder(unittest.TestCase):
             common = plan(COMMON, COMMON, phase, 49152)
             for init in SEEDS[1:]:
                 self.assertEqual(plan(init, COMMON, phase, 49152), common)
+
+
+class RegisteredBlocks(unittest.TestCase):
+    def test_original_pins_and_all_edges(self):
+        from sss.suites.ascii_school.reader_substeps_order import FIELD_PINS, INITIAL, blocks, parent
+
+        original = cohort("packet", "staged", SWITCH)
+        for seed in SEEDS:
+            field = original[seed][-1]
+            self.assertEqual(FIELD_PINS[seed], field["sha256"])
+            self.assertEqual(INITIAL[seed], field["design"]["initial"])
+        cells = blocks()
+        self.assertEqual(len(cells), 28)
+        self.assertEqual(len(set(cells)), 28)
+        self.assertEqual([c[-1] for c in cells], [12288]*2+[24576]*2+[36864]*12+[49152]*12)
+        seen = {}
+        for cell in cells:
+            init, stream, phase, end = cell
+            prev = parent(*cell)
+            if prev is None:
+                self.assertNotEqual(init, stream)
+                self.assertEqual((stream, phase, end), (7612, 0, 12288))
+            elif isinstance(prev, str):
+                self.assertEqual((stream, end, prev), (init, 36864, FIELD_PINS[init]))
+            else:
+                self.assertIn(prev, seen)
+                self.assertEqual(prev[:2], (init, stream))
+                self.assertEqual(prev[2], phase if end == 49152 else 0)
+                self.assertEqual(prev[3]+12288, end)
+            seen[cell] = prev
+        for seed in SEEDS[1:]:
+            self.assertEqual({seen[seed, COMMON, p, 36864] for p in range(3)}, {(seed, COMMON, 0, 24576)})
+
+    def test_prefixes_and_no_historical_retraining(self):
+        from sss.suites.ascii_school.reader_substeps_order import block_plan
+
+        for seed in SEEDS[1:]:
+            prefix = block_plan(seed, COMMON, 0, 24576)
+            self.assertEqual(prefix, batches(COMMON, "staged", 24576))
+            self.assertEqual(prefix[:12288], block_plan(seed, COMMON, 0, 12288))
+            for phase in range(3):
+                self.assertEqual(block_plan(seed, COMMON, phase, 36864)[:24576], prefix)
+        for bad in ((7612, 7612, 0, 36864), (7613, 7613, 0, 49152), (7614, 7614, 0, 24576),
+                    (7614, 7612, 1, 12288), (7613, 7612, True, 49152), (7613, 7612, 2, 61440)):
+            with self.assertRaisesRegex(ValueError, "registered"):
+                block_plan(*bad)

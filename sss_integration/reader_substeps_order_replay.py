@@ -19,6 +19,7 @@ from .reader_substeps import PIN, initialized
 from .reader_substeps_compare import read_report
 from .reader_substeps_fields import read_frame
 from .reader_substeps_keys import generate
+from .reader_substeps_order import rng_pins
 from .structured_smoke import clock
 
 
@@ -87,6 +88,7 @@ def replay(parent, pin, size, seed, source, device):
             "Frozen checkpoint changed")
     return dict(seed=seed, stream=seed, phase=0, step=row["step"], model=row["model"], checkpoint=pin,
                 panels=PIN, order=parent["design"]["order"], native=digest(expected), hits=hits,
+                rng=rng_pins(device),
                 setup_s=ready-start, replay_s=clock(device)-ready)
 
 

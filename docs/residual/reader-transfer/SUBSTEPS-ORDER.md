@@ -131,3 +131,32 @@ bits in generator order with a checksum and owner-only permissions.
 Charge replay time separately. If any check fails, leave the paired
 counts unknown. The [tests](../../../sss_integration/test_reader_substeps_order_replay.py)
 include a reader that passes individual requests but fails every group.
+
+## Checking the shared stream
+
+The [block list](../../../sss/suites/ascii_school/reader_substeps_order.py)
+names each cell by initialization, stream, phase and endpoint.
+It excludes the historical phase-zero runs. The first four blocks
+build the two new prefixes. Every later block uses a pinned
+original field checkpoint or the specified earlier block. All
+three phases of a new parent share the very same field checkpoint.
+
+The [initialization check](../../../sss_integration/reader_substeps_order.py)
+creates the reader and empty optimizer from the initialization
+seed. For a different stream, it then reproduces the random state
+after the reference initialization, discarding the reference weights
+and optimizer. Check CPU and accelerator generator hashes against
+the original 7612 trajectory and require that the deterministic
+updates preserve those hashes. A mismatch makes the initialization
+contrast unavailable. Restoring an existing parent must restore
+its own random state and optimizer as well as its weights.
+
+The [CPU tests](../../../sss_integration/test_reader_substeps_order.py)
+check all three full-size weight identities and the next random
+draws for the two new prefixes. They do not validate accelerator
+replay or measure the effect of order.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order
+python -B -m unittest sss_integration.test_reader_substeps_order sss_integration.test_reader_substeps_order_replay
+```
