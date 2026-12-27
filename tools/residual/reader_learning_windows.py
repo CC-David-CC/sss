@@ -206,10 +206,60 @@ def report(data):
         "requests unless labeled strict or retained. The fresh development tables recur across",
         "readings. The blind evaluation remains separate.",
         "",
+    ]
+    if end >= 86016:
+        table += [
+            "## Which familiar requests still worked?",
+            "",
+            "The fresh tables use the practiced instruction orders AA, AB and BB. The first four",
+            "columns after the seed use 1,728 original requests. Both rows counts the requests",
+            "where both read locations ranked first. Joint also requires the right answer and stop.",
+            "The last three columns track six-view groups between the two latest readings.",
+            "",
+            "| Seed | First row | Second row | Both rows | Joint | Kept | Gained | Lost |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for seed in SEEDS:
+            row = [r for r in detail if r["seed"] == seed and r["family"] == "familiar"][-1]
+            fields = ("first_row", "second_row", "both_rows", "exact_both", "retained", "gained", "lost")
+            table.append(f"| {seed} | " + " | ".join(show(row[key]) for key in fields) + " |")
+        table += [
+            "",
+            "A correct answer can occur without both locations ranking first. These counts alone",
+            "cannot show that the model used a record. Six-view groups include edits that can",
+            "change the instruction order. They ask more than the original practiced question.",
+            "",
+        ]
+    table += [
         "## How do accuracy and loss move together?",
         "",
         "![Training and development losses by seed](losses.svg)",
         "",
+    ]
+    if end >= 86016:
+        table += [
+            "Training loss averages answer and stop over the preceding block. Fresh loss measures",
+            "only the answer symbol at the reading. Compare each series with its own history.",
+            "",
+            "| Seed | Training loss (nats) | Fresh familiar loss (nats) |",
+            "|---|---:|---:|",
+        ]
+        for seed in SEEDS:
+            prior, row = [r for r in detail if r["seed"] == seed and r["family"] == "familiar"][-2:]
+            fields = ("train_answer_stop_nats", "dev_symbol_nats")
+            values = [f'{prior[k]:.3f} → {row[k]:.3f}' for k in fields]
+            table.append(f"| {seed} | " + " | ".join(values) + " |")
+        table += [
+            "",
+            "At 86,016, seed 7614 confirmed its earlier gain on familiar instructions. Its fresh",
+            "accuracy rose from 1,670 to 1,684. Yet it lost 104 strict groups while gaining 111.",
+            "Seed 7613 reached the practice threshold for the first time at that reading.",
+            "It ranked the first row correctly on all 1,728 fresh originals and the second on 173.",
+            "Only 18 combined both locations with a correct answer and stop. Track this gap",
+            "under the [longer follow-up](../../../SUBSTEPS-LAG.md).",
+            "",
+        ]
+    table += [
         "Between 61,440 and 73,728, seed 7614 went from 161 to 1,670 fresh familiar successes.",
         "Practice also crossed its threshold in that interval. Seed 7613 improved on practice",
         "while losing 32 fresh successes. Its development loss on the familiar order rose",

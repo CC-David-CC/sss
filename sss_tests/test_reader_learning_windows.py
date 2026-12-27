@@ -123,3 +123,20 @@ class Published(unittest.TestCase):
                 self.assertIn(f"Seed {seed}", items[name])
         self.assertEqual(len(list(csv.DictReader(StringIO(items["readings.csv"])))), 30)
         save(Path("docs/residual/reader-transfer/paired/substeps/learning-73728"), items, check=True)
+
+    def test_second_pass_and_first_practice_fit(self):
+        data = records(86016)
+        rows, clocks, windows = data
+        self.assertEqual((len(rows), len(clocks), len(windows)), (36, 3, 60))
+        self.assertEqual([c["practice_first"] for c in clocks], [36864, 86016, 73728])
+        self.assertEqual([c["first_confirmed"] for c in clocks], [49152, None, 86016])
+        self.assertIsNone(clocks[1]["fresh_first"])
+        latest = [r for r in rows if r["total"] == 86016 and r["family"] == "familiar"]
+        self.assertEqual([r["exact"] for r in latest], [1708, 151, 1684])
+        self.assertEqual([r["exact_both"] for r in latest], [1708, 18, 1684])
+        self.assertEqual([r["retained"] for r in latest], [539, 0, 425])
+        self.assertEqual((latest[2]["gained"], latest[2]["lost"]), (111, 104))
+        items = outputs(data)
+        self.assertIn("| 7613 | 1,728 | 173 | 173 | 18 | 0 | 0 | 0 |", items["README.md"])
+        self.assertIn("0.777 → 0.165 | 7.141 → 11.564", items["README.md"])
+        save(Path("docs/residual/reader-transfer/paired/substeps/learning-86016"), items, check=True)
