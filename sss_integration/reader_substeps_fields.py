@@ -40,7 +40,11 @@ def read_frame(source, pin, size, parent, last):
         require(not last or source.read(1) == b"", "Extra bytes")
         require(sha256(buf.getbuffer()).hexdigest() == pin == parent["sha256"], "Changed parent")
         buf.seek(0)
-        saved = torch.load(buf, map_location="cpu", weights_only=True)
+        # The rollback frame follows a destructive split test with its AdamW
+        # buffers released. Decode onto the original devices to avoid keeping
+        # a second host copy of every tensor. Restore compares independent
+        # optimizer buffers before releasing this frame.
+        saved = torch.load(buf, map_location=None if last else "cpu", weights_only=True)
     row = parent["rows"][-1]
     require(saved["run"] == {k: v for k, v in parent.items() if k not in ("save_s", "elapsed", "sha256")}
             and saved["design"] == parent["design"] and saved["model"] == row["model"]
@@ -76,15 +80,23 @@ def run(folder, parent, seed, arch, pin, size, source, stream, device, *, mini=F
             and (mini or cfg["parameters"] == 30451712), "Different initial state")
     ready = clock(device)
     restore(net, opt, read_frame(source, pin, size, parent, False), device)
+    gc.collect()
+    print("verified parent", start, pin, flush=True)
     restored = clock(device)
     require(probe(net, prepared, device, True) == parent["rows"][-1]["scores"], "Boundary replay failed")
+    gc.collect()
+    print("verified boundary", start, flush=True)
     checked = clock(device)
     proof = split_test(net, opt, [batch(0), batch(1)], device)
     proof.update(split=start+1, step=start+2)
     gc.collect()
     if device == "cuda":
         torch.cuda.empty_cache()
+    print("verified split", proof, flush=True)
     restore(net, opt, read_frame(source, pin, size, parent, True), device)
+    gc.collect()
+    if device == "cuda":
+        torch.cuda.empty_cache()
     print("verified field restart", seed, arch, proof, flush=True)
     design = dict(cfg, steps=steps, start=start, order=digest(order if not mini else order[:2]+order[12288:12290]),
                   parent=pin, boundary=parent["rows"][-1]["model"], restart=proof,

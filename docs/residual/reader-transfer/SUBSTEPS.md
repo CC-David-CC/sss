@@ -285,3 +285,12 @@ uninterrupted updates.
 python -B -m unittest sss_integration.test_reader_substeps_fields
 python -Bu -m sss_integration.reader_substeps_fields "$NEW" "$RUN" "$RECEIPT" 7612 packet "$PIN" --source-fd 8 --checkpoint-fd 7
 ```
+
+The first 7612 field restart at `ef3d4a7` yielded on the host
+memory reserve after 76 seconds, before any recorded field update.
+Preserve this interrupted attempt. For all three field restarts,
+decode the second verified frame on the original devices once
+the split optimizer buffers are released. As in the earlier
+[post-fit replay](../structured-teaching/post-fit/BLOCKS.md),
+restore independent moment buffers for comparison. Keep both
+parent reads, all guards and the measured updates unchanged.
