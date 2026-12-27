@@ -1,5 +1,7 @@
 # Learning which record to read
 
+[Do earlier solved examples speed up learning?](paired/substeps/CONTEXT.md) · [30M long-run design](paired/substeps/CONTEXT-DEPTH.md)
+
 Can the same computation act on new content? We trained two 30,451,712
 parameter readers from scratch on the same explicit left and right
 requests. A request names a logical side. The records can appear in
