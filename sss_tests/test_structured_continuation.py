@@ -439,3 +439,46 @@ class Resume(unittest.TestCase):
                 counts = [sum(row["exact"] for row in rows)]
                 counts.extend(sum(row["edits"][e]["both"] for row in rows) for e in edits)
                 self.assertIn(f"|{label}|{window} / {48*len(rows):,}|"+"|".join(map(str, counts))+"|", lines)
+
+    def test_archived_pair_835584(self):
+        import json
+        from xml.etree import ElementTree
+        from tools.residual.structured_postfit_curve import PRIOR, render, summarize
+
+        digest = "8f1b0f16c94d7f6817b5b2d64ae4d2072865b377ea0156600392cf01b966fd16"
+        self.check_postfit_report(835584, digest, 148, (136, 138), (8, 4), (2, 2))
+        self.check_transition_report(835584)
+        pin, summaries = summarize(835584)
+        self.assertEqual(pin, digest)
+        svg = render(summaries)
+        self.assertEqual(svg, PRIOR.with_name("curve835584.svg").read_text())
+        ticks = [e for e in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")
+                 if e.get("text-anchor") == "middle" and e.get("font-size") == "14"]
+        self.assertEqual((ticks[0].text, ticks[-1].text), ("147,456", "835,584"))
+        xs = [float(e.get("x")) for e in ticks]
+        self.assertGreaterEqual(min(b-a for a, b in zip(xs, xs[1:])), 88)
+        lines = PRIOR.with_name("FIT8704.md").read_text().splitlines()
+        for label, source in (("Setup and resume", "startup"), ("Training", "updates"),
+                              ("Other elapsed", "other"), ("Preparation", "prepare"),
+                              ("Archive", "archive")):
+            self.assertIn("|"+label+"|"+"|".join(f"{cost[source]:.3f}" for cost, _ in summaries)+"|", lines)
+        blocks = [json.loads(PRIOR.with_name(f"pair{s}.json").read_bytes())["runs"]
+                  for s in range(147456, 835585, 49152)]
+        for label, arm, (cost, points), final, edits in zip(
+                ("Teaching", "Full tuning"), zip(*blocks, strict=True), summaries, ((6143, 0, 11), (6144, 2, 12)),
+                ((1, 1, 17), (3, 2, 17)), strict=True):
+            self.assertEqual(len(points), 15)
+            self.assertEqual(cost["positions"], 668467200)
+            end = arm[-1]["rows"][-1]
+            self.assertEqual((points[-1]["fit"], end["top_row"], end["unique"]), final)
+            self.assertEqual(end["stop"], 48)
+            for window, group in (("Cumulative", arm), ("Latest", arm[-1:])):
+                rows = [row for run in group for row in run["rows"]]
+                counts = [sum(row["exact"] for row in rows)]
+                counts.extend(sum(row["patches"][k][metric] for row in rows)
+                              for k, metric in (("support", "exact"), ("wrong", "exact"),
+                                                ("support", "rescued"), ("support", "lost")))
+                self.assertEqual(counts[0]+counts[3]-counts[4], counts[1])
+                self.assertIn(f"|{label}|{window} / {48*len(rows):,}|"+"|".join(map(str, counts))+"|", lines)
+            self.assertEqual(tuple(sum(row["edits"][k]["both"] for row in arm[-1]["rows"])
+                                   for k in ("key", "order", "irrelevant")), edits)
