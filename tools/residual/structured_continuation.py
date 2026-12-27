@@ -1,12 +1,14 @@
 """Verify both private resumes and publish only paired development totals."""
 
 import argparse
+from functools import lru_cache
+from hashlib import sha256
 import json
 from math import isfinite
 from pathlib import Path
 from random import Random
 
-from sss.records import digest, file_sha256
+from sss.records import canonical, file_sha256
 from .audit_structured_delayed import check_row, compact, milestones, read, require
 from .structured_extension import BASE, STEPS as OLD, verify as previous
 from .structured_postfit import contrast
@@ -16,9 +18,33 @@ PIN = "0bdd3aad7e39913e19e71c27b82d8fdeaaab9f94b73207a0bf23a0460d369595"
 STEPS = tuple(range(104448, 147457, 6144))
 
 
-def order(end=STEPS[-1]):
+@lru_cache(maxsize=64)
+def _order_prefix(epochs):
+    """Keep only the deterministic shuffle state and open JSON array hash.
+
+    Each 49,152-update block adds 512 epochs. Never cache evidence from
+    files or validated runs. Copy the hash before extending a prefix.
+    """
     rng = Random(7310)
-    return digest([v for _ in range(end//96) for v in rng.sample(range(768), 768)])
+    start = (epochs-1)//512*512 if epochs else 0
+    if start:
+        state, prefix = _order_prefix(start)
+        rng.setstate(state)
+        checksum = prefix.copy()
+    else:
+        checksum = sha256(b"[")
+    for epoch in range(start, epochs):
+        if epoch:
+            checksum.update(b",")
+        checksum.update(canonical(rng.sample(range(768), 768))[1:-1])
+    return rng.getstate(), checksum
+
+
+def order(end=STEPS[-1]):
+    _, prefix = _order_prefix(max(0, end//96))
+    checksum = prefix.copy()
+    checksum.update(b"]")
+    return checksum.hexdigest()
 
 
 def parents():

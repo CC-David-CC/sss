@@ -15,6 +15,15 @@ class Resume(unittest.TestCase):
         self.assertEqual(self.shuffle, "edab6d0e3f79eeb916342e93768f1f5a14aa8635ebed384dd8299d40cd5e5948")
         self.assertEqual(STEPS[-2:], (141312, 147456))
 
+    def test_streamed_order_matches_flat_shuffle_across_blocks(self):
+        from random import Random
+        from sss.records import digest
+
+        rng = Random(7310)
+        ids = [v for _ in range(1025) for v in rng.sample(range(768), 768)]
+        for epochs in (0, 1, 511, 512, 513, 1025, 1024, 512):
+            self.assertEqual(order(96*epochs), digest(ids[:768*epochs]))
+
     def test_group_intersection(self):
         a = dict(groups=[1, 0, 1, 0]*12)
         b = dict(groups=[1, 1, 0, 0]*12)

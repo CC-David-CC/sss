@@ -349,3 +349,36 @@ and any later regressions. A reversal in one intervention result
 does not establish a mechanism or change the schedule. Repeated
 exposure supplies no additional independent validation families.
 Any sustained transfer still requires fresh confirmation.
+
+### Verification cost for longer histories
+
+Keep the staged 933,888 pair unchanged. Starting with **both**
+983,040 arms, stream the expected practice order in the chain
+audit. Generate each permutation from the same private instance
+of Python's `Random(7310)`. Hash the same flat JSON integer array
+one epoch at a time, copying the open hash and shuffle state at
+512-epoch boundaries. Recheck every supplied report, checkpoint
+identity, prior observation and transition on each invocation.
+The cache holds only data derived from the seed and epoch count.
+The runner still independently constructs and verifies its own
+order. Count audit time inside restore as before.
+
+In one CPU check on the same host, the full 884,736 audit took
+33.17 s and peaked at 288,016 KiB with the flat list (`e91021d`).
+The streamed audit took 5.69 s and peaked at 49,476 KiB. Both
+recovered the [same digest](FIT9216.md) and 156 readings per
+arm. These are single observations under concurrent training.
+They measure verifier overhead only. Run the following separately
+in each revision on Linux from the repository root.
+
+```sh
+python -BS - <<'PY'
+import resource, time
+from tools.residual.structured_continuation import chain, PRIOR
+start = time.monotonic()
+runs, pin = chain([PRIOR.with_name(f"pair{s}.json") for s in range(147456, 884737, 49152)])
+assert pin == "b1f3b01eae69825f0848c247303bd716983185526b34708c8a40e8f379945e26"
+print(pin, [len(run["rows"]) for run in runs], time.monotonic()-start,
+      resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+PY
+```
