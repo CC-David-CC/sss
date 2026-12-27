@@ -226,3 +226,33 @@ python -Bu -m sss_integration.reader_substeps_compare "$NEXT" "$SEED" packet sta
 python -BS -m tools.residual.reader_substeps_compare "$REPORT" --extension --parent "$PRIOR" --source "$NEXT" --archive "$NEW_RECEIPT" --earlier "$PARENT"
 python -BS -m tools.residual.reader_substeps_compare "$REPORT" --extension --parent "$PRIOR"
 ```
+
+### Which groups recover?
+
+The [61,440 reversal](paired/substeps/EXT-61440.md) prompted
+a separate descriptive check. Define it before reviewing the
+73,728 endpoint. Count all eight possible strict pass histories
+at 49,152, 61,440 and 73,728 in chronological order. A 101
+group recovered after a loss. A 001 group first passed within
+these three readings. A 111 group passed throughout. Treat
+familiar and omitted groups separately on each panel for each
+seed. These readings alone cannot locate the update at which
+a change occurred. The original adjacent retention rule stands.
+
+The [reducer](../../../tools/residual/reader_substeps_recovery.py)
+checks each checkpoint link, reads the sealed step files and
+exports only counts and digests. The [tests](../../../sss_tests/test_reader_substep_recovery.py)
+include two different histories with identical adjacent totals.
+Public replay checks all source identities, aggregate scores,
+strict counts and adjacent intersections. Verifying the
+nonconsecutive overlap requires the original group indicators.
+
+Supply nine private staged packet directories in seed order
+7612, 7613 and 7614, with increasing steps within each seed.
+For public replay omit the sources argument.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_recovery
+python -BS -m tools.residual.reader_substeps_recovery "$REPORT" --sources "${DIRECTORIES[@]}"
+python -BS -m tools.residual.reader_substeps_recovery "$REPORT"
+```
