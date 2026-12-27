@@ -111,6 +111,11 @@ def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=
                 and (schedule != "staged" or end >= 36864)
                 and (incoming is None) == (end == 12288), "Invalid comparison")
         plan = stream_plan(seed, schedule, end, mini)
+    return _run_plan(folder, seed, arch, schedule, end, sink, device, incoming, mini, extension, begin, plan)
+
+
+def _run_plan(folder, seed, arch, schedule, end, sink, device, incoming, mini, extension, begin, plan,
+              *, lag_parents=None):
     start = len(plan)-(4 if mini else 12288)
     readings = range(start+3072, end+1, 3072) if extension else READINGS
     steps = ([len(plan)] if mini else [s for s in readings if start < s <= end])
@@ -137,6 +142,8 @@ def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=
                   tokens=(len(plan)-start)*800, order=digest(plan), practice=digest([r.inputs() for r in one]),
                   fields=digest([banks["F"][i].tolist() for i in (0, 2)]), recompute=[1, 2, 3, 5],
                   composition=digest([r.inputs() for r in two]), omitted=list(OMIT))
+    if lag_parents is not None:
+        design["lag_parents"] = lag_parents
     ready = restored = checked = clock(device)
     if incoming:
         parent, pin, size, source = incoming

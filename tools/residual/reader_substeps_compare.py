@@ -101,7 +101,7 @@ def check_panels(scores, previous, boundary, final):
 
 
 def verify(run, prior=None, *, extension=False):
-    cfg, rows, receipt = run["design"], run["rows"], run["archive"]
+    cfg = run["design"]
     seed, schedule, start = cfg["seed"], cfg["schedule"], cfg["start"]
     end = start+12288
     if extension:
@@ -117,6 +117,12 @@ def verify(run, prior=None, *, extension=False):
                 and (prior is None) == (start == 0), "Unregistered block")
         steps = tuple(s for s in READINGS if start < s <= end or start == s == 0)
         plan = batches(seed, schedule, end)
+    return _verify_plan(run, prior, plan, steps)
+
+
+def _verify_plan(run, prior, plan, steps):
+    cfg, rows, receipt = run["design"], run["rows"], run["archive"]
+    schedule, start, end = cfg["schedule"], cfg["start"], len(plan)
     require(cfg["tokens"] == 9830400 and cfg["parameters"] == 30451712 and not cfg["mini"]
             and cfg["device"] == "cuda" and cfg["recompute"] == [1, 2, 3, 5]
             and tuple(cfg["steps"]) == tuple(r["step"] for r in rows) == steps

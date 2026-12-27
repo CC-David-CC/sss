@@ -111,3 +111,37 @@ and interrupted fits before adding the continuation runner.
 ```sh
 python -BS -m unittest sss_tests.test_reader_substep_lag
 ```
+
+## Running the follow-up
+
+Use the [separate runner](../../../sss_integration/reader_substeps_lag.py).
+The [three starting digests and stream](../../../sss/suites/ascii_school/reader_substeps_lag.py)
+are fixed. The [previous runner](../../../sss_integration/reader_substeps_compare.py)
+continues to reject these endpoints. Both call the same update,
+restart and probe code. The small CPU test compares the full
+sequence of short blocks to uninterrupted updates, including
+optimizer buffers and the next random state. It cannot establish
+that a particular full-size run will resume correctly.
+
+For each seed in each cohort supply the immediately preceding
+private run directory, digest, receipt and two consecutive copies
+of its checkpoint on descriptor 8. Use a new output directory.
+Descriptor 7 streams the new checkpoint to a separate verified
+sink. Write a three-column receipt with SHA-256 digest, byte
+count and archive seconds. The [review tool](../../../tools/residual/reader_substeps_lag_check.py)
+checks the private predecessor during reduction and the preceding
+aggregate during replay. Start with the corresponding
+[98,304 aggregate](paired/substeps/EXT-98304.md) and check each
+successive link in order. Keep all four incoming digests in the
+final block's design. The aggregate alone cannot prove that an
+uninspected checkpoint contains the advertised tensors.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_lag_plan sss_tests.test_reader_substep_lag
+python -B -m unittest sss_integration.test_reader_substeps_compare.Comparison.test_lag_chain_against_uninterrupted_updates
+python -Bu -m sss_integration.reader_substeps_lag "$NEW" "$SEED" "$END" \
+  --source-fd 8 --parent "$PREV" --receipt "$OLD_RECEIPT" --pin "$PIN" --checkpoint-fd 7
+python -BS -m tools.residual.reader_substeps_lag_check "$REPORT" "$PREV_REPORT" \
+  --source "$NEW" --earlier "$PREV" --receipt "$NEW_RECEIPT"
+python -BS -m tools.residual.reader_substeps_lag_check "$REPORT" "$PREV_REPORT"
+```

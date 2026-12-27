@@ -14,6 +14,7 @@ from .reader_substeps_compare import (
     OMIT, compose, encode, field_bank, initialized, panels, read_report, run, single, stream_plan, take, training, validate,
 )
 from .reader_substeps_fields import run as fields
+from .reader_substeps_lag import run as lag
 
 
 class Comparison(unittest.TestCase):
@@ -44,7 +45,7 @@ class Comparison(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid comparison"):
                 run(None, 7612, "packet", "staged", end, None, "cpu")
 
-    def check_chain(self, arch, schedule):
+    def check_chain(self, arch, schedule, *, follow_up=False):
         seed = 7612
         with TemporaryDirectory() as root:
             path = Path(root)
@@ -58,12 +59,22 @@ class Comparison(unittest.TestCase):
                     data = second.getvalue()
                     incoming = f, f["sha256"], len(data), BytesIO(data*2)
                 ends = (36864, 49152, 61440, 73728, 86016, 98304) if arch == "packet" else (36864, 49152)
+                if follow_up:
+                    from sss.suites.ascii_school.reader_substeps_lag import BLOCKS
+                    ends += BLOCKS
             else:
                 ends = (12288, 24576)
+            history = []
             for end in ends:
                 with BytesIO() as sink:
-                    result = run(path/str(end), seed, arch, schedule, end, sink, "cpu", incoming=incoming,
-                                 mini=True, extension=end > 49152)
+                    if end > 98304:
+                        result = lag(path/str(end), seed, end, sink, "cpu", incoming, mini=True)
+                        self.assertEqual(result["design"]["lag_parents"], history)
+                    else:
+                        result = run(path/str(end), seed, arch, schedule, end, sink, "cpu", incoming=incoming,
+                                     mini=True, extension=end > 49152)
+                    if end >= 98304:
+                        history.append(result["sha256"])
                     data = sink.getvalue()
                 self.assertEqual(read_report(path/str(end)), result)
                 current = unpack(data, result["sha256"], result)
@@ -98,6 +109,9 @@ class Comparison(unittest.TestCase):
             self.assertTrue(full_match(net.state_dict(), current["net"]))
             self.assertTrue(full_match(opt.state_dict(), current["opt"]))
             self.assertTrue(torch.equal(torch.get_rng_state(), current["cpu"]))
+
+    def test_lag_chain_against_uninterrupted_updates(self):
+        self.check_chain("packet", "staged", follow_up=True)
 
     def test_staged_switch_and_second_segment(self):
         self.check_chain("packet", "staged")
