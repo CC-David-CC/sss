@@ -62,15 +62,23 @@ def population(data, total, previous):
 def validate(run):
     check(set(run) == set(TOP.split()) and set(run["design"]) == set(PLAN.split()),
           "Unexpected columns")
-    spec, rows = run["design"], run["rows"]
+    spec = run["design"]
     seed, cell = spec["seed"], spec["cell"]
     check(spec["schema"] == "sss.reader-context-depth.v1" and spec["mini"] is False
           and spec["horizon"] == END and run["parameters"] == 30451712
           and seed in SEEDS and cell in CELLS and hash_ok(run["checkpoint"])
           and run["resumed_at"] in (None, *SAVES[:-1]), "Wrong run or checkpoint")
+    validate_observations(run, cell.split("-")[0])
+    return seed, cell
+
+
+def validate_observations(run, layout, extra_observations=()):
+    """Check shared banks, clocks and counters after verifying the study identity."""
+    rows, spec = run["rows"], run["design"]
+    seed = spec["seed"]
     check(all(re.fullmatch(r"[A-Za-z0-9_ .()+-]{1,96}", spec[k])
               for k in ("hardware", "torch", "cuda")), "Unsupported runtime")
-    check(spec["order"] == order_pin(seed, cell.split("-")[0]) and spec["census"] == CENSUS
+    check(spec["order"] == order_pin(seed, layout) and spec["census"] == CENSUS
           and digest(spec["inputs"]) == BANK and digest(spec["extra"]) == EXTRA,
           "Different schedule or development data")
     check(tuple(r["step"] for r in rows) == STEPS, "Incomplete training")
@@ -81,7 +89,7 @@ def validate(run):
         if step:
             fields.update(TRAIN)
         if step in PREFIX_STEPS:
-            fields.update(("probes", "pairs"))
+            fields.update(("probes", "pairs", *extra_observations))
             reconcile(row, True, EXTRAS if step == END else ())
         check(set(row) == fields and hash_ok(row["model"]) and
               0 < row["peak_allocated_B"] <= row["peak_reserved_B"] and
@@ -99,7 +107,6 @@ def validate(run):
         prev = row
     check(finite(run["last_invocation_s"]) and run["last_invocation_s"] > 0
           and 0 < run["max_rss_KiB"] < 2**35, "Invalid resource reading")
-    return seed, cell
 
 
 def collect(runs):

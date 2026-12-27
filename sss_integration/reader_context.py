@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import partial
 import gc
 import json
+from math import log
 import os
 from pathlib import Path
 import resource
@@ -27,7 +28,7 @@ from .reader_substeps import initialized, verify_step
 from .structured_smoke import clock
 
 
-def packed_attention(q, k, v, n, *, width, mask):
+def packed_attention(q, k, v, n, *, width, mask, bias=None):
     b, h, length, d = q.shape
     if n != 24 or length != 100 or b % width:
         raise ValueError("Expected complete packs of one-read examples")
@@ -36,6 +37,8 @@ def packed_attention(q, k, v, n, *, width, mask):
         return t.transpose(1, 2).reshape(b//width, width*length, h, d).transpose(1, 2)
 
     scores = (join(q) @ join(k).transpose(-2, -1))*d**-.5
+    if bias is not None:
+        scores = scores+bias
     probs = scores.masked_fill(~mask, -torch.inf).softmax(-1)
     out = (probs @ join(v)).transpose(1, 2).reshape(b, length, h, d).transpose(1, 2)
     # Probability on the current question's own table, without renormalizing
@@ -47,7 +50,7 @@ def packed_attention(q, k, v, n, *, width, mask):
 
 
 @contextmanager
-def packing(net, width, visible):
+def packing(net, width, visible, *, local=False):
     """Segment-local role and position embeddings, one shared causal mask."""
     if type(width) is not int or not 1 <= width <= 8:
         raise ValueError("Packing width must be an integer from one through eight")
@@ -56,6 +59,8 @@ def packing(net, width, visible):
     if (net.packet or (visible and width == 1)
             or any("sequence" in vars(layer) for layer in net.layers)):
         raise ValueError("Expected an unpacked causal sequence reader")
+    if local and not visible and width != 1:
+        raise ValueError("Cannot combine locality and complete masking")
     if width == 1:
         yield
         return
@@ -64,9 +69,14 @@ def packing(net, width, visible):
     if not visible:
         group = i//100
         mask &= group[:, None] == group[None, :]
+    bias = None
+    if local:
+        from sss.suites.ascii_school.reader_context_cues import GAP_ODDS
+        gap = (i[:, None]//100-i[None, :]//100).clamp_min(0)
+        bias = gap.to(dtype=net.token.weight.dtype)*(-log(GAP_ODDS))
     try:
         for layer in net.layers:
-            layer.sequence = partial(packed_attention, width=width, mask=mask)
+            layer.sequence = partial(packed_attention, width=width, mask=mask, bias=bias)
         yield
     finally:
         for layer in net.layers:
@@ -92,7 +102,7 @@ def advance(net, opt, batch):
 
 
 @torch.inference_mode()
-def predict(net, bank, width):
+def predict(net, bank, width, *, local=False, blocked=False):
     """Return only the final question per pack. Never feed its gold symbol."""
     net.eval()
     x, op, y, _, _ = bank
@@ -101,7 +111,7 @@ def predict(net, bank, width):
     pred, logp = [], []
     # Bound evaluation scratch. Every slice starts at a pack boundary.
     chunk = (32//width)*width
-    with packing(net, width, width > 1):
+    with packing(net, width, width > 1 and not blocked, local=local and not blocked):
         for start in range(0, len(x), chunk):
             part = x[start:start+chunk]
             prev = torch.full((len(part)//width, width), MASK, device=x.device)
@@ -116,13 +126,13 @@ def predict(net, bank, width):
     return torch.cat(pred), torch.cat(logp)
 
 
-def measure(net, banks, full):
+def measure(net, banks, full, *, local=False):
     reads, outcomes, guesses = {}, {}, {}
     for name, bank in banks.items():
         if not full and name != "none":
             continue
         width = len(bank[0])//len(banks["none"][0])
-        pred, logp = predict(net, bank, width)
+        pred, logp = predict(net, bank, width, local=local)
         target = bank[2][width-1::width]
         nll = F.nll_loss(logp, target[:, 0], reduction="none")
         correct = pred == target

@@ -170,3 +170,36 @@ studied the role of clustered training data in learning from examples.
 tasks remain solvable with corrupted demonstration labels. That motivates
 the matched-answer and matched-key controls here. None of those
 results predicts a particular score for this reader.
+
+## Reproduction
+
+Use the same allocated 3070, PyTorch 2.7.1 and CUDA 11.8 as the original
+grouped-open8 series. Use the same external limits on desktop activity,
+temperature, I/O, memory and run duration. From the repository root, run
+the checks on separate CPU capacity and train one condition at a time.
+
+```sh
+export OMP_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+python -S -m unittest sss_tests.test_reader_context_cues sss_tests.test_reader_cue_report
+python -m unittest sss_integration.test_reader_context_cues
+python -Bu -m sss_integration.reader_context_depth "$new_private_dir" \
+    --seed 7612 --cell grouped-open8 --cue explicit
+```
+
+Repeat with `--cue latent` and a separate directory, then the other seeds
+in the registered order. Omitting `--cue` runs the original design.
+A deliberate split uses e.g. `--until 2304` and then `--resume-sha`
+with that boundary's verified digest. Every treatment restores only its
+own checkpoint and activation of one treatment never changes another
+directory. No probe labels, model weights or item flags enter the report.
+
+Copy completed `run.json` aggregates under names like
+`7612-local-explicit.json` to a new folder beside `depth-rtx-12288`,
+which supplies the two original grouped training references per seed.
+The reporter rejects unmatched starting weights, bank changes, impossible
+paired counts, broken seals and incomplete trajectories.
+
+```sh
+python -S -m tools.residual.reader_context_cues "$new_folder"
+python -S -m tools.residual.reader_context_cues "$new_folder" --check
+```
