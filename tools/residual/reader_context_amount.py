@@ -2,6 +2,7 @@
 
 from html import escape
 import json
+from math import isfinite, log
 from pathlib import Path
 
 from .reader_context_depth_report import CELLS, SEEDS, check, collect, crossing, verify_prefix
@@ -84,6 +85,50 @@ def series(grid, probes, seed, arm):
     return single, window, joint
 
 
+def saved_bits(loss, width=1):
+    """Difference from a uniform 12-answer model with a perfect stop."""
+    if width not in (1, 2) or not isfinite(loss) or loss < 0:
+        raise ValueError("Expected a finite mean loss and an explicit token count")
+    return (log(12)-loss*width)/log(2)
+
+
+def information(grid):
+    """Answer loss includes stops in training. At test use the recorded first symbol."""
+    text = ["## Did it learn on the examples it actually trained with?", "",
+            "A reader might do poorly on a standalone evaluation because it practiced "
+            "with context. Check its loss **during training** in that original format. "
+            "Train NLL is mean cross-entropy per token over the final 3,072 updates, "
+            "with one value and one stop token per question. This excludes the route "
+            "and hint losses. A model assigning equal probability to the 12 allowed "
+            "answers and predicting the stop perfectly would score ln(12)/2, about "
+            "1.24245 nats per token. Train bits = (ln(12) − 2 × train NLL) / ln(2). "
+            "The window spans 24,576 questions while weights are changing.", "",
+            "Practice and fresh NLL use **only the value** in a standalone question, recorded "
+            "at the final model on 1,536 and 1,152 questions respectively. Here bits = "
+            "(ln(12) − NLL) / ln(2). Positive bits mean a shorter average code for correct "
+            "targets than the baseline. Negative bits mean worse predictions. These are "
+            "comparisons to a common reference. Subtracting the training and standalone "
+            "columns would mix time, context and stop handling. Scores near zero can "
+            "also hide gains and losses that cancel across positions.", "",
+            "This exploratory analysis was added after nine completed runs. "
+            "All three savings are in bits per question.", "",
+            "|Seed|Group|Train NLL|Train bits|Practice NLL|Practice bits|Fresh NLL|Fresh bits|",
+            "|---:|---|"+"---:|"*6]
+    for s in SEEDS:
+        for arm in CELLS:
+            if (s, arm) not in grid:
+                continue
+            rows = grid[s, arm]["rows"]
+            check([r["step"] for r in rows[-2:]] == [9216, 12288], "Changed loss interval")
+            last = rows[-1]
+            fields = [(last["answer_loss"], 2), (last["practice"]["symbol_nll"], 1),
+                      (last["fresh"]["symbol_nll"], 1)]
+            link = f"[{LABELS[arm]}](../{ORIGINAL}/{s}-{arm}.json)"
+            text.append(f"|{s}|{link}|"+"".join(f"{nll:.5f}|{saved_bits(nll, w):+.4f}|"
+                                                 for nll, w in fields))
+    return [*text, ""]
+
+
 def report(grid, probes):
     seeds = cohort(grid)
     denom = 96*len(seeds)
@@ -122,7 +167,7 @@ def report(grid, probes):
                            ("unrelated", "Matched answers on another table")):
             out += ["### "+title, "",
                     f"Full out of {1152*len(seeds):,}. Columns 0 through 7 out of {denom}. "
-                    "In the second panel, all examples use an practice table "
+                    "In the second panel, all examples use a practice table "
                     "with the identical sequence of answer symbols. This also changes table familiarity.", "",
                     "|Training group|Full|0|1|2|3|4|5|6|7|", "|---|"+"---:|"*9]
             for arm in CELLS:
@@ -157,6 +202,7 @@ def report(grid, probes):
                 "the model used. A dash marks a model that never reached the row criterion.", "",
                 "|Seed|Group|Update|Row|Exact|Row only|Exact only|P(truth)|",
                 "|---:|---|"+"---:|"*6, *[r[1] for r in individual], "",
+                *information(grid),
                 "## Which question did it answer?", "",
                 "Add one previous solved question on the same table. Alone and blocked score "
                 "the target with no example or with access to the example blocked. Open scores "

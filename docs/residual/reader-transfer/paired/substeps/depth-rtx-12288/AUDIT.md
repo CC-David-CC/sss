@@ -18,6 +18,10 @@ Positions/s counts 800 input positions per update. Peak MiB reports the largest 
 |7613|[grouped-single](7613-grouped-single.json)|96 at 2,304|635 at 6,144|987 at 9,216|19,958|788.9 / 1214.0|—|
 |7613|[mixed-open8](7613-mixed-open8.json)|96 at 2,304|96 at 6,144|96 at 9,216|17,604|951.8 / 1326.0|—|
 |7613|[mixed-single](7613-mixed-single.json)|96 at 2,304|943 at 6,144|1051 at 9,216|18,415|788.5 / 1216.0|2304|
+|7614|[grouped-open8](7614-grouped-open8.json)|96 at 2,304|96 at 4,608|96 at 6,144|14,546|951.8 / 1402.0|2304|
+|7614|[grouped-single](7614-grouped-single.json)|424 at 3,072|1146 at 6,144|1106 at 12,288|21,402|788.9 / 1214.0|—|
+|7614|[mixed-open8](7614-mixed-open8.json)|96 at 2,304|96 at 6,144|96 at 9,216|16,339|951.8 / 1326.0|—|
+|7614|[mixed-single](7614-mixed-single.json)|96 at 3,072|92 at 6,144|199 at 12,288|21,068|788.5 / 1216.0|1152|
 
 ## Which answers survived?
 
@@ -33,6 +37,10 @@ Original questions on 48 fresh tables from 9,216 to 12,288 updates, without exam
 |7613|grouped-single|966|151|21|14|+130|1112|34|5|
 |7613|mixed-open8|0|96|96|960|+0|7|80|89|
 |7613|mixed-single|1034|100|17|1|+83|1134|17|0|
+|7614|grouped-open8|0|96|96|960|+0|10|86|86|
+|7614|grouped-single|1101|5|45|1|-40|1106|45|0|
+|7614|mixed-open8|0|90|96|966|-6|10|85|80|
+|7614|mixed-single|6|193|181|772|+12|199|952|0|
 
 ## Does the prediction follow the question?
 
@@ -48,3 +56,7 @@ The 96 repeated subset targets and paired controls. K changes the requested key 
 |7613|grouped-single|94|96|91|4|92|0.9796|
 |7613|mixed-open8|9|0|0|1|9|0.0835|
 |7613|mixed-single|96|96|95|0|96|0.9949|
+|7614|grouped-open8|2|0|0|0|2|0.0816|
+|7614|grouped-single|93|96|89|4|91|0.9596|
+|7614|mixed-open8|6|14|0|22|5|0.0834|
+|7614|mixed-single|13|81|0|57|4|0.1575|

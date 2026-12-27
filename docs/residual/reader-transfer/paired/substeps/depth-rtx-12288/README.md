@@ -1,6 +1,6 @@
 # Can a longer prefix speed up learning?
 
-8 of 18 trajectories on NVIDIA GeForce RTX 3070. PyTorch 2.7.1+cu118, CUDA 11.8. Each completed arm includes 98,304 questions in 12,288 updates.
+12 of 18 trajectories on NVIDIA GeForce RTX 3070. PyTorch 2.7.1+cu118, CUDA 11.8. Each completed arm includes 98,304 questions in 12,288 updates.
 
 [Design and replay](../CONTEXT-DEPTH.md) · [Short comparison](../CONTEXT.md)
 
@@ -24,12 +24,12 @@ The first two milestones are the first observed 50% correct on 1,152 questions f
 |7613|[grouped-open8](7613-grouped-open8.json)|—|—|—|—|187|96|128|618.0|108.1|
 |7613|[mixed-single](7613-mixed-single.json)|1,728 (68.8 s)|6,144 (255.2 s)|2,304 (93.8 s)|12,288 (533.8 s)|1151|1134|1517|533.8|126.5|
 |7613|[mixed-open8](7613-mixed-open8.json)|—|—|—|—|87|96|127|558.4|111.7|
-|7614|grouped-single|Pending| | | | | | | | |
+|7614|[grouped-single](7614-grouped-single.json)|1,152 (41.0 s)|4,608 (169.2 s)|1,728 (61.8 s)|6,144 (225.0 s)|1151|1106|1475|459.3|125.8|
 |7614|grouped-open2|Pending| | | | | | | | |
 |7614|grouped-open4|Pending| | | | | | | | |
-|7614|grouped-open8|Pending| | | | | | | | |
-|7614|mixed-single|Pending| | | | | | | | |
-|7614|mixed-open8|Pending| | | | | | | | |
+|7614|[grouped-open8](7614-grouped-open8.json)|—|—|—|—|96|96|128|675.8|126.4|
+|7614|[mixed-single](7614-mixed-single.json)|4,608 (166.0 s)|—|6,144 (242.3 s)|—|1151|199|347|466.6|111.2|
+|7614|[mixed-open8](7614-mixed-open8.json)|—|—|—|—|95|90|123|601.7|118.6|
 
 [See scores at equal training budgets, retention and key changes](AUDIT.md)
 
@@ -43,10 +43,10 @@ Each difference is the second condition minus the first at the endpoint. The las
 |---|---|---|---|---:|---:|
 |grouped-single|grouped-open2|Pending| | | |
 |grouped-single|grouped-open4|Pending| | | |
-|grouped-single|grouped-open8|7612, 7613|-1051, -1021|-1036.0|1.23×|
-|grouped-single|mixed-single|7612, 7613|+5, +17|+11.0|1.07×|
-|mixed-single|mixed-open8|7612, 7613|-1056, -1038|-1047.0|1.05×|
-|grouped-open8|mixed-open8|7612, 7613|+0, +0|+0.0|0.92×|
+|grouped-single|grouped-open8|7612, 7613, 7614|-1051, -1021, -1010|-1027.3|1.31×|
+|grouped-single|mixed-single|7612, 7613, 7614|+5, +17, -907|-295.0|1.05×|
+|mixed-single|mixed-open8|7612, 7613, 7614|-1056, -1038, -109|-734.3|1.13×|
+|grouped-open8|mixed-open8|7612, 7613, 7614|+0, +0, -6|-2.0|0.91×|
 
 ## How many solved examples help?
 
@@ -64,3 +64,7 @@ One fixed subset of 96 queries. Each cell shows exact answers with the requested
 |7613|grouped-single|94|0 (-1)|2 (+1)|3 (+2)|3 (+2)|3 (+2)|3 (+2)|3 (+1)|
 |7613|mixed-open8|9|8 (+0)|8 (+0)|7 (-1)|7 (-2)|8 (+0)|7 (-2)|7 (+1)|
 |7613|mixed-single|96|0 (+0)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|
+|7614|grouped-open8|2|2 (+0)|2 (+0)|2 (+0)|1 (-1)|4 (-2)|5 (+0)|5 (+0)|
+|7614|grouped-single|93|0 (-1)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|0 (+0)|
+|7614|mixed-open8|6|5 (+0)|8 (+0)|8 (+0)|8 (-1)|9 (+0)|10 (+0)|10 (+0)|
+|7614|mixed-single|13|6 (+2)|4 (-1)|6 (+1)|6 (-3)|6 (-2)|7 (+0)|6 (-1)|

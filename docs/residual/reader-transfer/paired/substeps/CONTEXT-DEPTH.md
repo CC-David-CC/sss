@@ -115,6 +115,87 @@ after a host I/O guard. Both restart identities were verified. Training
 seconds omit discarded work after a saved boundary. An additional seed
 and the two intermediate group lengths were pending at this reading.
 
+## What changed with three seeds?
+
+These comparisons change how the **same eight** training questions
+interact. All four initial conditions see 98,304 practice questions
+per seed. The final question supplies the table, operation and key.
+The [example-count matrix](amount-rtx-12288/README.md) also compares adding
+zero through seven demonstrations at test time.
+
+|Seed|Isolated, one table|Isolated, shuffled|First 50%, one table|First 50%, shuffled|
+|---:|---:|---:|---:|---:|
+|7612|1,147|1,152|9,216|4,608|
+|7613|1,117|1,134|6,144|6,144|
+|7614|1,106|199|4,608|Unreached|
+
+Exact answers are out of 1,152 fresh questions at 12,288 updates.
+The last two columns give updates. In this comparison, shuffling
+helped one seed cross halfway earlier, tied on another and failed
+to cross on the third. Keeping the table together with each question
+isolated reached at least 95% exact on every seed. The first two
+seeds alone gave a much more favorable picture of shuffling.
+
+On the third shuffled, isolated run the highest attention row matched
+the target on **every question** at steps 4,608 and 6,144. The reader
+answered only 104 and 92 correctly. From 9,216 to 12,288 the count
+improved from 187 to 199 but only **six** answers stayed correct.
+It gained 193 and lost 181. Its average probability on the true symbol
+was 16.2% at the endpoint, up from 8.3% at 6,144. Location, confidence
+and exact retention tell different parts of the story. This model
+has not established a stable solution within the comparison budget.
+
+The grouped 7614 isolated reader improved to 1,146 correct at 6,144,
+again scored 1,146 at 9,216, then gained five and lost 45. It still
+retained 1,101. On the paired subset it solved 93/96 alone and 0/96
+after one demonstration. With access to that demonstration blocked,
+it solved the same 93 questions as before.
+
+With eight questions visible in each group, the grouped models scored
+96, 96 and 96. The shuffled models scored 96, 96 and 90. **None** of
+these six runs got even one individual answer right at both 9,216 and
+12,288. These nearly identical totals conceal a complete turnover of
+correct answers. All six also had a mean answer loss of 1.24475–1.25147
+nats per token during the last 3,072 training updates in their actual
+packed format. Predicting the stop perfectly while distributing the
+answer probability uniformly would give 1.24245. We find no average
+advantage over that reference, even with the training context present.
+We have no evidence that adding examples generally hurts other tasks.
+
+On seed 7614, the grouped visible-eight run restarted from verified
+updates 576, 1,152 and 2,304 after two memory guards and an I/O guard.
+The shuffled isolated run resumed from 1,152 after another I/O guard.
+All four arms for that seed finished the same 12,288 updates.
+
+## How long did the runs actually take?
+
+The training clock omits retries, evaluation and saving. To see their
+combined cost, the last column uses the same host's UTC clock from the
+first training launch through the final file checks, rounded to whole
+seconds. It includes evaluation, saving, pauses, abandoned work and
+waits before restarts. It excludes preflight rejections, separate
+post-training probes and archiving. A launch means the trainer started.
+A planned restart also counts. Only the training and evaluation columns
+come from the aggregate JSON. Elapsed seconds and launches are independent
+measurements from the private run logs, matched on the final file digest.
+Desktop load varied. These elapsed times measure the cost of this experiment
+and cannot isolate the computational cost of a training method.
+
+|Seed|Training|Launches|Train s|Evaluation s|Elapsed s|
+|---:|---|---:|---:|---:|---:|
+|7612|[grouped-open8](depth-rtx-12288/7612-grouped-open8.json)|1|679.0|112.7|818|
+|7612|[grouped-single](depth-rtx-12288/7612-grouped-single.json)|2|567.5|104.3|776|
+|7612|[mixed-open8](depth-rtx-12288/7612-mixed-open8.json)|1|635.0|104.7|764|
+|7612|[mixed-single](depth-rtx-12288/7612-mixed-single.json)|2|600.2|121.6|990|
+|7613|[grouped-open8](depth-rtx-12288/7613-grouped-open8.json)|2|618.0|108.1|811|
+|7613|[grouped-single](depth-rtx-12288/7613-grouped-single.json)|1|492.5|106.7|621|
+|7613|[mixed-open8](depth-rtx-12288/7613-mixed-open8.json)|1|558.4|111.7|686|
+|7613|[mixed-single](depth-rtx-12288/7613-mixed-single.json)|2|533.8|126.5|862|
+|7614|[grouped-open8](depth-rtx-12288/7614-grouped-open8.json)|4|675.8|126.4|1258|
+|7614|[grouped-single](depth-rtx-12288/7614-grouped-single.json)|1|459.3|125.8|602|
+|7614|[mixed-open8](depth-rtx-12288/7614-mixed-open8.json)|1|601.7|118.6|740|
+|7614|[mixed-single](depth-rtx-12288/7614-mixed-single.json)|2|466.6|111.2|698|
+
 ## Design recorded before long training
 
 Train the same 30,451,712-weight causal sequence model through the first

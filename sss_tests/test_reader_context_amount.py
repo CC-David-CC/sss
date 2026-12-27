@@ -1,11 +1,12 @@
 """Check paired eligibility, denominators and failure cases without a ML dependency."""
 
 from copy import deepcopy
+from math import log
 import unittest
 import xml.etree.ElementTree as ET
 
 from tools.residual.reader_context_amount import (
-    CORE, chart, cohort, pool, read, render, report, series, skill,
+    CORE, chart, cohort, pool, read, render, report, series, skill, saved_bits, information,
 )
 from sss_tests.test_reader_context_depth_report import ROOT, fixture
 
@@ -61,6 +62,26 @@ class ContextAmount(unittest.TestCase):
         del grid[7613, CORE[0]]
         self.assertEqual(cohort(grid), (7612,))
         self.assertIsNotNone(pool(grid, "grouped-open2", "related"))
+
+    def test_answer_information_units(self):
+        self.assertAlmostEqual(saved_bits(log(12)/2, 2), 0.)
+        self.assertAlmostEqual(saved_bits(log(12)), 0.)
+        self.assertAlmostEqual(saved_bits(log(6)/2, 2), 1.)
+        self.assertAlmostEqual(saved_bits(log(24)), -1.)
+        self.assertAlmostEqual(saved_bits(0), log(12)/log(2))
+        for a in (float("nan"), float("inf"), -1):
+            with self.assertRaises(ValueError):
+                saved_bits(a)
+        grid = {(7612, CORE[0]): fixture()}
+        row = grid[7612, CORE[0]]["rows"][-1]
+        row["answer_loss"] = log(6)/2
+        row["practice"]["symbol_nll"] = log(3)
+        row["fresh"]["symbol_nll"] = log(24)
+        self.assertTrue(information(grid)[-2].endswith(
+            "|0.89588|+1.0000|1.09861|+2.0000|3.17805|-1.0000|"))
+        row["step"] -= 1
+        with self.assertRaises(ValueError):
+            information(grid)
 
     def test_replay(self):
         path = ROOT/"amount-rtx-12288"
