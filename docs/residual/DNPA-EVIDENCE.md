@@ -26,6 +26,19 @@
 
 [Per-step averaging and invariant structure](reader-transfer/UPDATE-AVERAGING.md) · [Six matched continuations comparing mean gradients with mean AdamW updates](reader-transfer/paired/substeps/AVERAGING-STUDY.md)
 
+**Which differences survive the same practice order?** The
+[registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
+[three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
+It separates [single reads at 12,288](reader-transfer/paired/substeps/ORDER-12288.md)
+from [field choice at 24,576](reader-transfer/paired/substeps/ORDER-24576.md).
+Rebuild the [single-read](../../tools/residual/reader_substeps_order_prefix.py)
+and [field](../../tools/residual/reader_substeps_order_fields.py) tables separately.
+The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
+which rows can respond to an earlier read. Its
+[controlled cases](../../sss/suites/ascii_school/reader_visibility.py)
+and [forward checks](../../sss_integration/test_reader_visibility.py)
+test information access without measuring trained accuracy.
+
 [First 24 two-step runs with BA omitted from practice](reader-transfer/paired/ORDERED.md) · [All 24 continuations through 49,152 updates](reader-transfer/BA-LONG.md) · [Which familiar groups require BA?](reader-transfer/paired/BA-VIEWS.md) · [First read, second read and answer use](reader-transfer/paired/BA-DIAGNOSTIC.md) · [Offline intermediate-key test](reader-transfer/BA-BRIDGE.md) · [First three pairs at 12,288 updates](reader-transfer/paired/BA12288.md) · [Next three pairs and where the second read fails](reader-transfer/paired/BA12288-4.md) · [18 histories and the constant-answer control](reader-transfer/paired/BA12288-6.md) · [All 24 at 12,288 and the paired retention test](reader-transfer/paired/BA12288-8.md) · [Does the second instruction disrupt the first lookup?](reader-transfer/paired/BA-FIRST.md) · [Supplied-key bounds from one-step responses](reader-transfer/paired/BA-ACCESS.md) · [First three pairs at 24,576 and the missing second row](reader-transfer/paired/BA24576-2.md) · [Familiar instruction changes separated from BA edits](reader-transfer/paired/BA-INSTRUCTIONS.md) · [12 histories at 24,576 and the BA stop failure](reader-transfer/paired/BA24576-4.md) · [18 histories and a lost familiar success](reader-transfer/paired/BA24576-6.md) · [Separating answer symbols and generated stops](reader-transfer/BA-SYMBOLS.md) · [All 24 at 24,576 and paired changes in key use and reordering](reader-transfer/paired/BA24576-8.md) · [First six at 36,864 and the cost of reordering](reader-transfer/paired/BA36864-2.md)
 
 [All 30 address runs and paired contrasts](reader-transfer/paired/ADDRESS-RESULTS.md) · [Learning curves](reader-transfer/paired/address.svg) · [All 22 linear probes](reader-transfer/paired/DECODING.md#tenth-rotation)
