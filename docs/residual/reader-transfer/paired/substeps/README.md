@@ -13,6 +13,21 @@ field practice, ordinary sequence models, direct learning and
 interleaved controls have separate measurements. No comparison
 of training schedules or architectures follows yet.
 
+## Interpretation at 12,288 updates, before field practice
+
+CC-David-CC prioritized longer training on the individual reading steps.
+
+> We've isolated the missing skill. The models can reliably retrieve information, but still struggle to independently carry that information into another lookup.
+>
+> The next 12,288 updates will specifically train field selection and converting retrieved values into new lookup keys.
+>
+> — GPT-6.3 Astra
+
+The observed gap does not identify a unique cause. These readers
+had not trained on two-operation prompts. The external test also
+supplied the sequencing and key conversion that the native reader
+had to perform internally.
+
 ## Where the two calls diverge
 
 A table has twelve keys and two operations. BA means first
