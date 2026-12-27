@@ -83,11 +83,13 @@ class CompositionReport(unittest.TestCase):
                 attest(root, pin)
 
     def test_acquisition_is_order_specific(self):
-        first = {(0, key, op): dict(original=op == "AA", strict=False, crossing=op in ("AA", "BB"))
+        first = {(0, key, op): dict(original=op == "AA", three=op == "AA" and key == 0,
+                                    strict=False, crossing=op in ("AA", "BB"))
                  for op in ("AA", "AB", "BB", "BA") for key in (0, 1)}
         last = deepcopy(first)
         for key, row in last.items():
             row["original"] = key[2] == "AB"
+            row["three"] = key[2] == "AB" and key[1] == 1
         a, b = by_order(first), by_order(last)
         self.assertEqual(sum(c["original"] for c in a.values()), sum(c["original"] for c in b.values()))
         self.assertEqual(a["AA"]["original"], 2)
@@ -97,6 +99,16 @@ class CompositionReport(unittest.TestCase):
         self.assertEqual(changes["AA"]["original"]["lost"], 2)
         self.assertEqual(changes["AB"]["original"]["gained"], 2)
         self.assertEqual(changes["BA"]["strict"]["retained"], 0)
+        self.assertEqual(changes["AA"]["three"]["lost"], 1)
+        self.assertEqual(changes["AB"]["three"]["gained"], 1)
+        impossible = deepcopy(first)
+        impossible[0, 1, "AA"]["strict"] = True
+        with self.assertRaises(ValueError):
+            by_order(impossible)
+        mismatch = deepcopy(last)
+        mismatch[0, 2, "AA"] = mismatch.pop((0, 0, "AA"))
+        with self.assertRaises(ValueError):
+            by_order(mismatch)
         last.pop((0, 0, "AA"))
         with self.assertRaises(ValueError):
             by_order(last)

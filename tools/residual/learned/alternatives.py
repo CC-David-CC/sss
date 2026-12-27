@@ -24,11 +24,16 @@ ORDERS = ("AA", "AB", "BB", "BA")
 def by_order(masks):
     """David's instruction-level measure. Exact originals do not require the BA crossing edits."""
     result = {}
+    keys = {(table, key) for table, key, _ in masks}
     for order in ORDERS:
         group = {key: row for key, row in masks.items() if key[2] == order}
-        need(group and len(group)*4 == len(masks), "Incomplete order panel")
+        need(group and len(group)*4 == len(masks) and {(t, k) for t, k, _ in group} == keys,
+             "Incomplete order panel")
+        need(all(r["strict"] <= r["three"] <= r["original"] for r in group.values()),
+             "Same-instruction score outside original and strict bounds")
         result[order] = dict(n=len(group), practiced=order != "BA",
                              original=sum(r["original"] for r in group.values()),
+                             three=sum(r["three"] for r in group.values()),
                              strict=sum(r["strict"] for r in group.values()),
                              crossing=sum(r["crossing"] for r in group.values()))
     return result
@@ -42,7 +47,7 @@ def order_change(left, right):
         def rows(data, field):
             return {k: v[field] for k, v in data.items() if k[2] == order}
         out[order] = {name: transitions(rows(left, name), rows(right, name))
-                      for name in ("original", "strict")}
+                      for name in ("original", "three", "strict")}
     return out
 
 
@@ -187,7 +192,7 @@ def render(summary):
         values += [a[k] for k in ERRORS[1:]]
         rows.append("| "+name+" | "+" | ".join(map(str, values))+" |")
     rows.extend(["", "## Generalization by instruction", "",
-                 "David defines grokking for an instruction as applying it on previously unseen tables. "
+                 "We measure generalization separately for each instruction on previously unseen tables. "
                  "The first three orders were practiced. BA tests transfer to a new order. "
                  "These columns score the original symbol and stop, out of 576 per order on fresh tables. "
                  "The six-view gate and delayed-rise tests stay separate. A dash means unavailable.", "",
@@ -195,6 +200,16 @@ def render(summary):
     for name, obj in summary["histories"].items():
         orders = obj.get("panels", {}).get("fresh", {}).get("orders", {})
         cells = [str(orders[k]["original"]) if orders else "—" for k in ORDERS]
+        rows.append("| "+name+" | "+" | ".join(cells)+" |")
+    rows.extend(["", "### Does that instruction still work when the key and row order change?", "",
+                 "Each group requires three correct stopped answers on the same instruction. "
+                 "One edit changes the starting key. A separate edit reorders the same facts. "
+                 "The denominator stays 576 per order on fresh tables. These are exact intersections "
+                 "from replay. They cannot be recovered from the marginal edit counts alone.", "",
+                 "| History | AA | AB | BB | BA |", "|---|---:|---:|---:|---:|"])
+    for name, obj in summary["histories"].items():
+        orders = obj.get("panels", {}).get("fresh", {}).get("orders", {})
+        cells = [str(orders[k]["three"]) if orders else "—" for k in ORDERS]
         rows.append("| "+name+" | "+" | ".join(cells)+" |")
     rows.extend(["", "## Stopped answers to both edited and original requests", "",
                  "Each cell shows how often both answers matched the alternative, both matched BA, "
