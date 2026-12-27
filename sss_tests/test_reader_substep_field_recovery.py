@@ -33,3 +33,24 @@ class Recovery(unittest.TestCase):
         for bad in ([[0]]*3, [[0]]*3+[[True]], [[0]]*3+[[]]):
             with self.assertRaises(ValueError):
                 histogram(bad, 1)
+
+    def test_final_counts(self):
+        import json
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_long import ROOT, load
+        from tools.residual.reader_substeps_field_pairs import report as paired
+        from tools.residual.reader_substeps_field_recovery import report
+
+        runs = load(49152)
+        body = (ROOT/"P4-49152.md").read_text()
+        for name, pin, fn in (
+            ("pairs", "91f30cca30f5725ee73d93e6b319b0050f3d6be3d4ea85587a32a051bbc34c09", paired),
+            ("recovery", "ba4962d7c5c2f4b03a92d2a134e607ceab511de10da5cefd74ac0553acba7ff4", report),
+        ):
+            path = ROOT/f"p4-{name}-49152.json"
+            self.assertEqual(file_sha256(path), pin)
+            data = json.loads(path.read_bytes())
+            self.assertEqual(body.count(fn(runs, data)), 1)
+            data["7614"]["pins"].reverse()
+            with self.assertRaisesRegex(ValueError, "Different"):
+                fn(runs, data)
