@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 678" width="1060" height="678" role="img">
+<title>One million JSON packet lessons with two readers</title>
+<desc>Matched development counts over time on correct prefixes. Dots mark the assessments. All calls and answers given results are scored separately on the same 32 requests.</desc>
+<rect width="1060" height="678" fill="#f8fbfd"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="40" text-anchor="start" fill="#142f46" font-size="24" font-weight="700">JSON packet memory calls through 125,000 updates</text>
+<text x="32" y="70" text-anchor="start" fill="#445e74" font-size="16" font-weight="400">Correct counts on reference prefixes  ·  26 readings per reader</text>
+<path d="M760,41 h32" stroke="#006c69" stroke-width="4" stroke-dasharray="none"/>
+<text x="799" y="46" text-anchor="start" fill="#006c69" font-size="15" font-weight="700">Packet</text>
+<path d="M904,41 h32" stroke="#5041aa" stroke-width="4" stroke-dasharray="5 4"/>
+<text x="943" y="46" text-anchor="start" fill="#5041aa" font-size="15" font-weight="700">Sequential</text>
+<text x="55" y="118" text-anchor="start" fill="#142f46" font-size="17" font-weight="700">Familiar tasks on new histories</text>
+<path d="M72,285.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="289.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">0</text>
+<path d="M72,249.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="253.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">32</text>
+<path d="M72,213.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="217.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">64</text>
+<path d="M72,177.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="181.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">96</text>
+<path d="M72,141.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="145.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">128</text>
+<text x="72.0" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">0</text>
+<text x="174.7" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">384</text>
+<text x="231.5" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">1,250</text>
+<text x="350.7" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">12,500</text>
+<text x="472.0" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">125,000</text>
+<polyline points="72.0,285.0 93.4,285.0 120.4,282.8 145.2,270.4 174.7,267.0 207.4,227.6 221.6,210.8 231.5,210.8 241.9,206.2 256.6,190.5 277.4,146.6 292.4,142.1 313.5,142.1 328.5,142.1 334.7,146.6 349.8,141.0 350.7,141.0 364.9,141.0 386.3,141.0 401.4,141.0 422.8,141.0 437.9,141.0 449.7,141.0 459.3,141.0 467.5,141.0 472.0,142.1" stroke="#006c69" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="72.0" cy="285.0" r="3.3" fill="#006c69"><title>Packet at 0 updates · 0/128</title></circle>
+<circle cx="93.4" cy="285.0" r="3.3" fill="#006c69"><title>Packet at 32 updates · 0/128</title></circle>
+<circle cx="120.4" cy="282.8" r="3.3" fill="#006c69"><title>Packet at 96 updates · 2/128</title></circle>
+<circle cx="145.2" cy="270.4" r="3.3" fill="#006c69"><title>Packet at 192 updates · 13/128</title></circle>
+<circle cx="174.7" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 384 updates · 16/128</title></circle>
+<circle cx="207.4" cy="227.6" r="3.3" fill="#006c69"><title>Packet at 768 updates · 51/128</title></circle>
+<circle cx="221.6" cy="210.8" r="3.3" fill="#006c69"><title>Packet at 1,024 updates · 66/128</title></circle>
+<circle cx="231.5" cy="210.8" r="3.3" fill="#006c69"><title>Packet at 1,250 updates · 66/128</title></circle>
+<circle cx="241.9" cy="206.2" r="3.3" fill="#006c69"><title>Packet at 1,536 updates · 70/128</title></circle>
+<circle cx="256.6" cy="190.5" r="3.3" fill="#006c69"><title>Packet at 2,048 updates · 84/128</title></circle>
+<circle cx="277.4" cy="146.6" r="3.3" fill="#006c69"><title>Packet at 3,072 updates · 123/128</title></circle>
+<circle cx="292.4" cy="142.1" r="3.3" fill="#006c69"><title>Packet at 4,096 updates · 127/128</title></circle>
+<circle cx="313.5" cy="142.1" r="3.3" fill="#006c69"><title>Packet at 6,144 updates · 127/128</title></circle>
+<circle cx="328.5" cy="142.1" r="3.3" fill="#006c69"><title>Packet at 8,192 updates · 127/128</title></circle>
+<circle cx="334.7" cy="146.6" r="3.3" fill="#006c69"><title>Packet at 9,216 updates · 123/128</title></circle>
+<circle cx="349.8" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 12,288 updates · 128/128</title></circle>
+<circle cx="350.7" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 12,500 updates · 128/128</title></circle>
+<circle cx="364.9" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 16,384 updates · 128/128</title></circle>
+<circle cx="386.3" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 24,576 updates · 128/128</title></circle>
+<circle cx="401.4" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 32,768 updates · 128/128</title></circle>
+<circle cx="422.8" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 49,152 updates · 128/128</title></circle>
+<circle cx="437.9" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 65,536 updates · 128/128</title></circle>
+<circle cx="449.7" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 81,920 updates · 128/128</title></circle>
+<circle cx="459.3" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 98,304 updates · 128/128</title></circle>
+<circle cx="467.5" cy="141.0" r="3.3" fill="#006c69"><title>Packet at 114,688 updates · 128/128</title></circle>
+<circle cx="472.0" cy="142.1" r="3.3" fill="#006c69"><title>Packet at 125,000 updates · 127/128</title></circle>
+<text x="72" y="334" text-anchor="start" fill="#006c69" font-size="15" font-weight="700">Packet  127/128</text>
+<polyline points="72.0,285.0 93.4,285.0 120.4,280.5 145.2,271.5 174.7,272.6 207.4,252.4 221.6,237.8 231.5,236.6 241.9,215.2 256.6,173.6 277.4,148.9 292.4,145.5 313.5,143.2 328.5,141.0 334.7,141.0 349.8,142.1 350.7,141.0 364.9,142.1 386.3,141.0 401.4,141.0 422.8,141.0 437.9,141.0 449.7,141.0 459.3,141.0 467.5,141.0 472.0,141.0" stroke="#5041aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="72.0" cy="285.0" r="2" fill="#5041aa"><title>Sequence at 0 updates · 0/128</title></circle>
+<circle cx="93.4" cy="285.0" r="2" fill="#5041aa"><title>Sequence at 32 updates · 0/128</title></circle>
+<circle cx="120.4" cy="280.5" r="2" fill="#5041aa"><title>Sequence at 96 updates · 4/128</title></circle>
+<circle cx="145.2" cy="271.5" r="2" fill="#5041aa"><title>Sequence at 192 updates · 12/128</title></circle>
+<circle cx="174.7" cy="272.6" r="2" fill="#5041aa"><title>Sequence at 384 updates · 11/128</title></circle>
+<circle cx="207.4" cy="252.4" r="2" fill="#5041aa"><title>Sequence at 768 updates · 29/128</title></circle>
+<circle cx="221.6" cy="237.8" r="2" fill="#5041aa"><title>Sequence at 1,024 updates · 42/128</title></circle>
+<circle cx="231.5" cy="236.6" r="2" fill="#5041aa"><title>Sequence at 1,250 updates · 43/128</title></circle>
+<circle cx="241.9" cy="215.2" r="2" fill="#5041aa"><title>Sequence at 1,536 updates · 62/128</title></circle>
+<circle cx="256.6" cy="173.6" r="2" fill="#5041aa"><title>Sequence at 2,048 updates · 99/128</title></circle>
+<circle cx="277.4" cy="148.9" r="2" fill="#5041aa"><title>Sequence at 3,072 updates · 121/128</title></circle>
+<circle cx="292.4" cy="145.5" r="2" fill="#5041aa"><title>Sequence at 4,096 updates · 124/128</title></circle>
+<circle cx="313.5" cy="143.2" r="2" fill="#5041aa"><title>Sequence at 6,144 updates · 126/128</title></circle>
+<circle cx="328.5" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 8,192 updates · 128/128</title></circle>
+<circle cx="334.7" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 9,216 updates · 128/128</title></circle>
+<circle cx="349.8" cy="142.1" r="2" fill="#5041aa"><title>Sequence at 12,288 updates · 127/128</title></circle>
+<circle cx="350.7" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 12,500 updates · 128/128</title></circle>
+<circle cx="364.9" cy="142.1" r="2" fill="#5041aa"><title>Sequence at 16,384 updates · 127/128</title></circle>
+<circle cx="386.3" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 24,576 updates · 128/128</title></circle>
+<circle cx="401.4" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 32,768 updates · 128/128</title></circle>
+<circle cx="422.8" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 49,152 updates · 128/128</title></circle>
+<circle cx="437.9" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 65,536 updates · 128/128</title></circle>
+<circle cx="449.7" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 81,920 updates · 128/128</title></circle>
+<circle cx="459.3" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 98,304 updates · 128/128</title></circle>
+<circle cx="467.5" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 114,688 updates · 128/128</title></circle>
+<circle cx="472.0" cy="141.0" r="2" fill="#5041aa"><title>Sequence at 125,000 updates · 128/128</title></circle>
+<text x="258" y="334" text-anchor="start" fill="#5041aa" font-size="15" font-weight="700">Sequential  128/128</text>
+<text x="558" y="118" text-anchor="start" fill="#142f46" font-size="17" font-weight="700">Same tasks with observations hidden</text>
+<path d="M575,285.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="289.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">0</text>
+<path d="M575,249.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="253.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">32</text>
+<path d="M575,213.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="217.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">64</text>
+<path d="M575,177.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="181.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">96</text>
+<path d="M575,141.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="145.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">128</text>
+<text x="575.0" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">0</text>
+<text x="677.7" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">384</text>
+<text x="734.5" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">1,250</text>
+<text x="853.7" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">12,500</text>
+<text x="975.0" y="308" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">125,000</text>
+<polyline points="575.0,285.0 596.4,285.0 623.4,282.8 648.2,274.9 677.7,272.6 710.4,270.4 724.6,270.4 734.5,265.9 744.9,269.2 759.6,264.8 780.4,267.0 795.4,264.8 816.5,259.1 831.5,263.6 837.7,267.0 852.8,258.0 853.7,254.6 867.9,267.0 889.3,259.1 904.4,267.0 925.8,263.6 940.9,267.0 952.7,260.2 962.3,265.9 970.5,258.0 975.0,265.9" stroke="#006c69" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="575.0" cy="285.0" r="3.3" fill="#006c69"><title>Packet at 0 updates · 0/128</title></circle>
+<circle cx="596.4" cy="285.0" r="3.3" fill="#006c69"><title>Packet at 32 updates · 0/128</title></circle>
+<circle cx="623.4" cy="282.8" r="3.3" fill="#006c69"><title>Packet at 96 updates · 2/128</title></circle>
+<circle cx="648.2" cy="274.9" r="3.3" fill="#006c69"><title>Packet at 192 updates · 9/128</title></circle>
+<circle cx="677.7" cy="272.6" r="3.3" fill="#006c69"><title>Packet at 384 updates · 11/128</title></circle>
+<circle cx="710.4" cy="270.4" r="3.3" fill="#006c69"><title>Packet at 768 updates · 13/128</title></circle>
+<circle cx="724.6" cy="270.4" r="3.3" fill="#006c69"><title>Packet at 1,024 updates · 13/128</title></circle>
+<circle cx="734.5" cy="265.9" r="3.3" fill="#006c69"><title>Packet at 1,250 updates · 17/128</title></circle>
+<circle cx="744.9" cy="269.2" r="3.3" fill="#006c69"><title>Packet at 1,536 updates · 14/128</title></circle>
+<circle cx="759.6" cy="264.8" r="3.3" fill="#006c69"><title>Packet at 2,048 updates · 18/128</title></circle>
+<circle cx="780.4" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 3,072 updates · 16/128</title></circle>
+<circle cx="795.4" cy="264.8" r="3.3" fill="#006c69"><title>Packet at 4,096 updates · 18/128</title></circle>
+<circle cx="816.5" cy="259.1" r="3.3" fill="#006c69"><title>Packet at 6,144 updates · 23/128</title></circle>
+<circle cx="831.5" cy="263.6" r="3.3" fill="#006c69"><title>Packet at 8,192 updates · 19/128</title></circle>
+<circle cx="837.7" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 9,216 updates · 16/128</title></circle>
+<circle cx="852.8" cy="258.0" r="3.3" fill="#006c69"><title>Packet at 12,288 updates · 24/128</title></circle>
+<circle cx="853.7" cy="254.6" r="3.3" fill="#006c69"><title>Packet at 12,500 updates · 27/128</title></circle>
+<circle cx="867.9" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 16,384 updates · 16/128</title></circle>
+<circle cx="889.3" cy="259.1" r="3.3" fill="#006c69"><title>Packet at 24,576 updates · 23/128</title></circle>
+<circle cx="904.4" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 32,768 updates · 16/128</title></circle>
+<circle cx="925.8" cy="263.6" r="3.3" fill="#006c69"><title>Packet at 49,152 updates · 19/128</title></circle>
+<circle cx="940.9" cy="267.0" r="3.3" fill="#006c69"><title>Packet at 65,536 updates · 16/128</title></circle>
+<circle cx="952.7" cy="260.2" r="3.3" fill="#006c69"><title>Packet at 81,920 updates · 22/128</title></circle>
+<circle cx="962.3" cy="265.9" r="3.3" fill="#006c69"><title>Packet at 98,304 updates · 17/128</title></circle>
+<circle cx="970.5" cy="258.0" r="3.3" fill="#006c69"><title>Packet at 114,688 updates · 24/128</title></circle>
+<circle cx="975.0" cy="265.9" r="3.3" fill="#006c69"><title>Packet at 125,000 updates · 17/128</title></circle>
+<text x="575" y="334" text-anchor="start" fill="#006c69" font-size="15" font-weight="700">Packet  17/128</text>
+<polyline points="575.0,285.0 596.4,285.0 623.4,280.5 648.2,272.6 677.7,273.8 710.4,270.4 724.6,265.9 734.5,271.5 744.9,265.9 759.6,264.8 780.4,253.5 795.4,255.8 816.5,259.1 831.5,268.1 837.7,260.2 852.8,269.2 853.7,259.1 867.9,267.0 889.3,268.1 904.4,258.0 925.8,270.4 940.9,270.4 952.7,269.2 962.3,269.2 970.5,261.4 975.0,271.5" stroke="#5041aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="575.0" cy="285.0" r="2" fill="#5041aa"><title>Sequence at 0 updates · 0/128</title></circle>
+<circle cx="596.4" cy="285.0" r="2" fill="#5041aa"><title>Sequence at 32 updates · 0/128</title></circle>
+<circle cx="623.4" cy="280.5" r="2" fill="#5041aa"><title>Sequence at 96 updates · 4/128</title></circle>
+<circle cx="648.2" cy="272.6" r="2" fill="#5041aa"><title>Sequence at 192 updates · 11/128</title></circle>
+<circle cx="677.7" cy="273.8" r="2" fill="#5041aa"><title>Sequence at 384 updates · 10/128</title></circle>
+<circle cx="710.4" cy="270.4" r="2" fill="#5041aa"><title>Sequence at 768 updates · 13/128</title></circle>
+<circle cx="724.6" cy="265.9" r="2" fill="#5041aa"><title>Sequence at 1,024 updates · 17/128</title></circle>
+<circle cx="734.5" cy="271.5" r="2" fill="#5041aa"><title>Sequence at 1,250 updates · 12/128</title></circle>
+<circle cx="744.9" cy="265.9" r="2" fill="#5041aa"><title>Sequence at 1,536 updates · 17/128</title></circle>
+<circle cx="759.6" cy="264.8" r="2" fill="#5041aa"><title>Sequence at 2,048 updates · 18/128</title></circle>
+<circle cx="780.4" cy="253.5" r="2" fill="#5041aa"><title>Sequence at 3,072 updates · 28/128</title></circle>
+<circle cx="795.4" cy="255.8" r="2" fill="#5041aa"><title>Sequence at 4,096 updates · 26/128</title></circle>
+<circle cx="816.5" cy="259.1" r="2" fill="#5041aa"><title>Sequence at 6,144 updates · 23/128</title></circle>
+<circle cx="831.5" cy="268.1" r="2" fill="#5041aa"><title>Sequence at 8,192 updates · 15/128</title></circle>
+<circle cx="837.7" cy="260.2" r="2" fill="#5041aa"><title>Sequence at 9,216 updates · 22/128</title></circle>
+<circle cx="852.8" cy="269.2" r="2" fill="#5041aa"><title>Sequence at 12,288 updates · 14/128</title></circle>
+<circle cx="853.7" cy="259.1" r="2" fill="#5041aa"><title>Sequence at 12,500 updates · 23/128</title></circle>
+<circle cx="867.9" cy="267.0" r="2" fill="#5041aa"><title>Sequence at 16,384 updates · 16/128</title></circle>
+<circle cx="889.3" cy="268.1" r="2" fill="#5041aa"><title>Sequence at 24,576 updates · 15/128</title></circle>
+<circle cx="904.4" cy="258.0" r="2" fill="#5041aa"><title>Sequence at 32,768 updates · 24/128</title></circle>
+<circle cx="925.8" cy="270.4" r="2" fill="#5041aa"><title>Sequence at 49,152 updates · 13/128</title></circle>
+<circle cx="940.9" cy="270.4" r="2" fill="#5041aa"><title>Sequence at 65,536 updates · 13/128</title></circle>
+<circle cx="952.7" cy="269.2" r="2" fill="#5041aa"><title>Sequence at 81,920 updates · 14/128</title></circle>
+<circle cx="962.3" cy="269.2" r="2" fill="#5041aa"><title>Sequence at 98,304 updates · 14/128</title></circle>
+<circle cx="970.5" cy="261.4" r="2" fill="#5041aa"><title>Sequence at 114,688 updates · 21/128</title></circle>
+<circle cx="975.0" cy="271.5" r="2" fill="#5041aa"><title>Sequence at 125,000 updates · 12/128</title></circle>
+<text x="761" y="334" text-anchor="start" fill="#5041aa" font-size="15" font-weight="700">Sequential  12/128</text>
+<text x="55" y="374" text-anchor="start" fill="#142f46" font-size="17" font-weight="700">New combinations · every call correct</text>
+<path d="M72,541.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="545.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">0</text>
+<path d="M72,505.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="509.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">8</text>
+<path d="M72,469.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="473.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">16</text>
+<path d="M72,433.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="437.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">24</text>
+<path d="M72,397.0 h400" stroke="#d9e1e6"/>
+<text x="62" y="401.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">32</text>
+<text x="72.0" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">0</text>
+<text x="174.7" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">384</text>
+<text x="231.5" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">1,250</text>
+<text x="350.7" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">12,500</text>
+<text x="472.0" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">125,000</text>
+<polyline points="72.0,541.0 93.4,541.0 120.4,541.0 145.2,541.0 174.7,541.0 207.4,541.0 221.6,541.0 231.5,541.0 241.9,541.0 256.6,541.0 277.4,541.0 292.4,541.0 313.5,541.0 328.5,541.0 334.7,541.0 349.8,541.0 350.7,541.0 364.9,541.0 386.3,541.0 401.4,541.0 422.8,541.0 437.9,541.0 449.7,541.0 459.3,541.0 467.5,541.0 472.0,541.0" stroke="#006c69" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="72.0" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 0 updates · 0/32</title></circle>
+<circle cx="93.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 32 updates · 0/32</title></circle>
+<circle cx="120.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 96 updates · 0/32</title></circle>
+<circle cx="145.2" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 192 updates · 0/32</title></circle>
+<circle cx="174.7" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 384 updates · 0/32</title></circle>
+<circle cx="207.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 768 updates · 0/32</title></circle>
+<circle cx="221.6" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 1,024 updates · 0/32</title></circle>
+<circle cx="231.5" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 1,250 updates · 0/32</title></circle>
+<circle cx="241.9" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 1,536 updates · 0/32</title></circle>
+<circle cx="256.6" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 2,048 updates · 0/32</title></circle>
+<circle cx="277.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 3,072 updates · 0/32</title></circle>
+<circle cx="292.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 4,096 updates · 0/32</title></circle>
+<circle cx="313.5" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 6,144 updates · 0/32</title></circle>
+<circle cx="328.5" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 8,192 updates · 0/32</title></circle>
+<circle cx="334.7" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 9,216 updates · 0/32</title></circle>
+<circle cx="349.8" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 12,288 updates · 0/32</title></circle>
+<circle cx="350.7" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 12,500 updates · 0/32</title></circle>
+<circle cx="364.9" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 16,384 updates · 0/32</title></circle>
+<circle cx="386.3" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 24,576 updates · 0/32</title></circle>
+<circle cx="401.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 32,768 updates · 0/32</title></circle>
+<circle cx="422.8" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 49,152 updates · 0/32</title></circle>
+<circle cx="437.9" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 65,536 updates · 0/32</title></circle>
+<circle cx="449.7" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 81,920 updates · 0/32</title></circle>
+<circle cx="459.3" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 98,304 updates · 0/32</title></circle>
+<circle cx="467.5" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 114,688 updates · 0/32</title></circle>
+<circle cx="472.0" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 125,000 updates · 0/32</title></circle>
+<text x="72" y="590" text-anchor="start" fill="#006c69" font-size="15" font-weight="700">Packet  0/32</text>
+<polyline points="72.0,541.0 93.4,541.0 120.4,541.0 145.2,541.0 174.7,541.0 207.4,541.0 221.6,541.0 231.5,541.0 241.9,541.0 256.6,541.0 277.4,541.0 292.4,541.0 313.5,541.0 328.5,541.0 334.7,541.0 349.8,541.0 350.7,541.0 364.9,541.0 386.3,541.0 401.4,541.0 422.8,541.0 437.9,541.0 449.7,541.0 459.3,541.0 467.5,541.0 472.0,541.0" stroke="#5041aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="72.0" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 0 updates · 0/32</title></circle>
+<circle cx="93.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 32 updates · 0/32</title></circle>
+<circle cx="120.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 96 updates · 0/32</title></circle>
+<circle cx="145.2" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 192 updates · 0/32</title></circle>
+<circle cx="174.7" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 384 updates · 0/32</title></circle>
+<circle cx="207.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 768 updates · 0/32</title></circle>
+<circle cx="221.6" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 1,024 updates · 0/32</title></circle>
+<circle cx="231.5" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 1,250 updates · 0/32</title></circle>
+<circle cx="241.9" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 1,536 updates · 0/32</title></circle>
+<circle cx="256.6" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 2,048 updates · 0/32</title></circle>
+<circle cx="277.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 3,072 updates · 0/32</title></circle>
+<circle cx="292.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 4,096 updates · 0/32</title></circle>
+<circle cx="313.5" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 6,144 updates · 0/32</title></circle>
+<circle cx="328.5" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 8,192 updates · 0/32</title></circle>
+<circle cx="334.7" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 9,216 updates · 0/32</title></circle>
+<circle cx="349.8" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 12,288 updates · 0/32</title></circle>
+<circle cx="350.7" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 12,500 updates · 0/32</title></circle>
+<circle cx="364.9" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 16,384 updates · 0/32</title></circle>
+<circle cx="386.3" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 24,576 updates · 0/32</title></circle>
+<circle cx="401.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 32,768 updates · 0/32</title></circle>
+<circle cx="422.8" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 49,152 updates · 0/32</title></circle>
+<circle cx="437.9" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 65,536 updates · 0/32</title></circle>
+<circle cx="449.7" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 81,920 updates · 0/32</title></circle>
+<circle cx="459.3" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 98,304 updates · 0/32</title></circle>
+<circle cx="467.5" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 114,688 updates · 0/32</title></circle>
+<circle cx="472.0" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 125,000 updates · 0/32</title></circle>
+<text x="258" y="590" text-anchor="start" fill="#5041aa" font-size="15" font-weight="700">Sequential  0/32</text>
+<text x="558" y="374" text-anchor="start" fill="#142f46" font-size="17" font-weight="700">New combinations · answer given results</text>
+<path d="M575,541.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="545.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">0</text>
+<path d="M575,505.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="509.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">8</text>
+<path d="M575,469.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="473.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">16</text>
+<path d="M575,433.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="437.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">24</text>
+<path d="M575,397.0 h400" stroke="#d9e1e6"/>
+<text x="565" y="401.0" text-anchor="end" fill="#445e74" font-size="13" font-weight="400">32</text>
+<text x="575.0" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">0</text>
+<text x="677.7" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">384</text>
+<text x="734.5" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">1,250</text>
+<text x="853.7" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">12,500</text>
+<text x="975.0" y="564" text-anchor="middle" fill="#445e74" font-size="13" font-weight="400">125,000</text>
+<polyline points="575.0,541.0 596.4,541.0 623.4,536.5 648.2,536.5 677.7,509.5 710.4,523.0 724.6,532.0 734.5,527.5 744.9,527.5 759.6,536.5 780.4,536.5 795.4,505.0 816.5,509.5 831.5,509.5 837.7,514.0 852.8,509.5 853.7,509.5 867.9,505.0 889.3,505.0 904.4,514.0 925.8,518.5 940.9,491.5 952.7,500.5 962.3,500.5 970.5,509.5 975.0,496.0" stroke="#006c69" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="575.0" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 0 updates · 0/32</title></circle>
+<circle cx="596.4" cy="541.0" r="3.3" fill="#006c69"><title>Packet at 32 updates · 0/32</title></circle>
+<circle cx="623.4" cy="536.5" r="3.3" fill="#006c69"><title>Packet at 96 updates · 1/32</title></circle>
+<circle cx="648.2" cy="536.5" r="3.3" fill="#006c69"><title>Packet at 192 updates · 1/32</title></circle>
+<circle cx="677.7" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 384 updates · 7/32</title></circle>
+<circle cx="710.4" cy="523.0" r="3.3" fill="#006c69"><title>Packet at 768 updates · 4/32</title></circle>
+<circle cx="724.6" cy="532.0" r="3.3" fill="#006c69"><title>Packet at 1,024 updates · 2/32</title></circle>
+<circle cx="734.5" cy="527.5" r="3.3" fill="#006c69"><title>Packet at 1,250 updates · 3/32</title></circle>
+<circle cx="744.9" cy="527.5" r="3.3" fill="#006c69"><title>Packet at 1,536 updates · 3/32</title></circle>
+<circle cx="759.6" cy="536.5" r="3.3" fill="#006c69"><title>Packet at 2,048 updates · 1/32</title></circle>
+<circle cx="780.4" cy="536.5" r="3.3" fill="#006c69"><title>Packet at 3,072 updates · 1/32</title></circle>
+<circle cx="795.4" cy="505.0" r="3.3" fill="#006c69"><title>Packet at 4,096 updates · 8/32</title></circle>
+<circle cx="816.5" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 6,144 updates · 7/32</title></circle>
+<circle cx="831.5" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 8,192 updates · 7/32</title></circle>
+<circle cx="837.7" cy="514.0" r="3.3" fill="#006c69"><title>Packet at 9,216 updates · 6/32</title></circle>
+<circle cx="852.8" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 12,288 updates · 7/32</title></circle>
+<circle cx="853.7" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 12,500 updates · 7/32</title></circle>
+<circle cx="867.9" cy="505.0" r="3.3" fill="#006c69"><title>Packet at 16,384 updates · 8/32</title></circle>
+<circle cx="889.3" cy="505.0" r="3.3" fill="#006c69"><title>Packet at 24,576 updates · 8/32</title></circle>
+<circle cx="904.4" cy="514.0" r="3.3" fill="#006c69"><title>Packet at 32,768 updates · 6/32</title></circle>
+<circle cx="925.8" cy="518.5" r="3.3" fill="#006c69"><title>Packet at 49,152 updates · 5/32</title></circle>
+<circle cx="940.9" cy="491.5" r="3.3" fill="#006c69"><title>Packet at 65,536 updates · 11/32</title></circle>
+<circle cx="952.7" cy="500.5" r="3.3" fill="#006c69"><title>Packet at 81,920 updates · 9/32</title></circle>
+<circle cx="962.3" cy="500.5" r="3.3" fill="#006c69"><title>Packet at 98,304 updates · 9/32</title></circle>
+<circle cx="970.5" cy="509.5" r="3.3" fill="#006c69"><title>Packet at 114,688 updates · 7/32</title></circle>
+<circle cx="975.0" cy="496.0" r="3.3" fill="#006c69"><title>Packet at 125,000 updates · 10/32</title></circle>
+<text x="575" y="590" text-anchor="start" fill="#006c69" font-size="15" font-weight="700">Packet  10/32</text>
+<polyline points="575.0,541.0 596.4,541.0 623.4,541.0 648.2,541.0 677.7,541.0 710.4,536.5 724.6,536.5 734.5,536.5 744.9,536.5 759.6,518.5 780.4,514.0 795.4,509.5 816.5,509.5 831.5,496.0 837.7,505.0 852.8,500.5 853.7,487.0 867.9,500.5 889.3,496.0 904.4,482.5 925.8,496.0 940.9,496.0 952.7,455.5 962.3,505.0 970.5,505.0 975.0,491.5" stroke="#5041aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="575.0" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 0 updates · 0/32</title></circle>
+<circle cx="596.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 32 updates · 0/32</title></circle>
+<circle cx="623.4" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 96 updates · 0/32</title></circle>
+<circle cx="648.2" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 192 updates · 0/32</title></circle>
+<circle cx="677.7" cy="541.0" r="2" fill="#5041aa"><title>Sequence at 384 updates · 0/32</title></circle>
+<circle cx="710.4" cy="536.5" r="2" fill="#5041aa"><title>Sequence at 768 updates · 1/32</title></circle>
+<circle cx="724.6" cy="536.5" r="2" fill="#5041aa"><title>Sequence at 1,024 updates · 1/32</title></circle>
+<circle cx="734.5" cy="536.5" r="2" fill="#5041aa"><title>Sequence at 1,250 updates · 1/32</title></circle>
+<circle cx="744.9" cy="536.5" r="2" fill="#5041aa"><title>Sequence at 1,536 updates · 1/32</title></circle>
+<circle cx="759.6" cy="518.5" r="2" fill="#5041aa"><title>Sequence at 2,048 updates · 5/32</title></circle>
+<circle cx="780.4" cy="514.0" r="2" fill="#5041aa"><title>Sequence at 3,072 updates · 6/32</title></circle>
+<circle cx="795.4" cy="509.5" r="2" fill="#5041aa"><title>Sequence at 4,096 updates · 7/32</title></circle>
+<circle cx="816.5" cy="509.5" r="2" fill="#5041aa"><title>Sequence at 6,144 updates · 7/32</title></circle>
+<circle cx="831.5" cy="496.0" r="2" fill="#5041aa"><title>Sequence at 8,192 updates · 10/32</title></circle>
+<circle cx="837.7" cy="505.0" r="2" fill="#5041aa"><title>Sequence at 9,216 updates · 8/32</title></circle>
+<circle cx="852.8" cy="500.5" r="2" fill="#5041aa"><title>Sequence at 12,288 updates · 9/32</title></circle>
+<circle cx="853.7" cy="487.0" r="2" fill="#5041aa"><title>Sequence at 12,500 updates · 12/32</title></circle>
+<circle cx="867.9" cy="500.5" r="2" fill="#5041aa"><title>Sequence at 16,384 updates · 9/32</title></circle>
+<circle cx="889.3" cy="496.0" r="2" fill="#5041aa"><title>Sequence at 24,576 updates · 10/32</title></circle>
+<circle cx="904.4" cy="482.5" r="2" fill="#5041aa"><title>Sequence at 32,768 updates · 13/32</title></circle>
+<circle cx="925.8" cy="496.0" r="2" fill="#5041aa"><title>Sequence at 49,152 updates · 10/32</title></circle>
+<circle cx="940.9" cy="496.0" r="2" fill="#5041aa"><title>Sequence at 65,536 updates · 10/32</title></circle>
+<circle cx="952.7" cy="455.5" r="2" fill="#5041aa"><title>Sequence at 81,920 updates · 19/32</title></circle>
+<circle cx="962.3" cy="505.0" r="2" fill="#5041aa"><title>Sequence at 98,304 updates · 8/32</title></circle>
+<circle cx="970.5" cy="505.0" r="2" fill="#5041aa"><title>Sequence at 114,688 updates · 8/32</title></circle>
+<circle cx="975.0" cy="491.5" r="2" fill="#5041aa"><title>Sequence at 125,000 updates · 11/32</title></circle>
+<text x="761" y="590" text-anchor="start" fill="#5041aa" font-size="15" font-weight="700">Sequential  11/32</text>
+<text x="32" y="639" text-anchor="start" fill="#445e74" font-size="15" font-weight="400">Updates on a log scale shifted by 64. The two labels below each plot give the last reading.</text>
+<text x="32" y="662" text-anchor="start" fill="#445e74" font-size="14" font-weight="400">The call score excludes the answer. The answer score uses verified calls and observations. See the table for free generation.</text>
+</g></svg>

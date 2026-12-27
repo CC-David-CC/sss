@@ -1,5 +1,7 @@
 # Can a 30M model ask for information and use the result?
 
+[All six readers at one million examples](MILLION.md) · [Comparison chart](six1m.svg) · [JSON curves](json1m.svg)
+
 [One million examples with SQL](SQL.md) · [Paired learning curves](sql1m.svg)
 
 [One million examples with compact commands](COMPACT.md)

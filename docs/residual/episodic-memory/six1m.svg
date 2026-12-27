@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="890" viewBox="0 0 1190 890" role="img">
+<title>Six readers at 100,000 and one million memory examples</title>
+<desc>Free interaction on five panels. The lower chart separates reference prompts from independent generation on the 32 new combinations.</desc>
+<rect width="1190" height="890" fill="#fafcfd"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="44" font-size="29" text-anchor="start" font-weight="700" fill="#142f46">Which memory skills transfer?</text>
+<text x="32" y="76" font-size="18" text-anchor="start" font-weight="400" fill="#142f46">Complete paths through stop, generated freely. Each cell shows 100,000 → 1,000,000 examples.</text>
+<text x="32" y="103" font-size="15" text-anchor="start" font-weight="400" fill="#445e74">A bar shows the final share of correct requests. Counts compare readers within each command format.</text>
+<text x="32" y="471" font-size="25" text-anchor="start" font-weight="700" fill="#142f46">Where does a new combination fail?</text>
+<text x="32" y="501" font-size="16" text-anchor="start" font-weight="400" fill="#142f46">Same 32 requests at one million examples. The first three scores use verified prefixes. The last two run freely.</text>
+<text x="32" y="152" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Commands</text>
+<text x="174" y="152" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Reader</text>
+<text x="368" y="152" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Familiar /128</text>
+<text x="546" y="152" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Reworded /128</text>
+<text x="724" y="152" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Aliases /128</text>
+<text x="902" y="152" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Combinations /32</text>
+<text x="1080" y="152" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">All changes /32</text>
+<rect x="20" y="165" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="190" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Compact</text>
+<text x="174" y="190" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="187" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 128</text>
+<rect x="302" y="194" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="194" width="132.0" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="187" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 11</text>
+<rect x="480" y="194" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="480" y="194" width="11.34" height="5" rx="3" fill="#006c69"/>
+<text x="724" y="187" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">29 → 32</text>
+<rect x="658" y="194" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="194" width="33.0" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="187" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="194" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="187" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="194" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="232" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="229" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 128</text>
+<rect x="302" y="236" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="236" width="132.0" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="229" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 8</text>
+<rect x="480" y="236" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="480" y="236" width="8.25" height="5" rx="3" fill="#5041aa"/>
+<text x="724" y="229" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">36 → 25</text>
+<rect x="658" y="236" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="236" width="25.78" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="229" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="236" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="229" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="236" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="20" y="249" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="274" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">SQL</text>
+<text x="174" y="274" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="271" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 128</text>
+<rect x="302" y="278" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="278" width="132.0" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="271" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 6</text>
+<rect x="480" y="278" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="480" y="278" width="6.19" height="5" rx="3" fill="#006c69"/>
+<text x="724" y="271" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">8 → 8</text>
+<rect x="658" y="278" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="278" width="8.25" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="271" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="278" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="271" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="278" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="316" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="313" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 128</text>
+<rect x="302" y="320" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="320" width="132.0" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="313" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 2</text>
+<rect x="480" y="320" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="480" y="320" width="2.06" height="5" rx="3" fill="#5041aa"/>
+<text x="724" y="313" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">2 → 6</text>
+<rect x="658" y="320" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="320" width="6.19" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="313" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="320" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="313" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="320" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="20" y="333" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="358" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">JSON packet</text>
+<text x="174" y="358" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="355" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 127</text>
+<rect x="302" y="362" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="362" width="130.97" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="355" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">2 → 3</text>
+<rect x="480" y="362" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="480" y="362" width="3.09" height="5" rx="3" fill="#006c69"/>
+<text x="724" y="355" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">22 → 24</text>
+<rect x="658" y="362" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="362" width="24.75" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="355" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="362" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="355" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="362" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="400" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="397" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">128 → 128</text>
+<rect x="302" y="404" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="404" width="132.0" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="397" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="480" y="404" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="397" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">24 → 13</text>
+<rect x="658" y="404" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="404" width="13.41" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="397" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="836" y="404" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="397" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0 → 0</text>
+<rect x="1014" y="404" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="32" y="554" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Commands</text>
+<text x="174" y="554" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Reader</text>
+<text x="368" y="554" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">First call</text>
+<text x="546" y="554" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">All calls</text>
+<text x="724" y="554" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Answer given data</text>
+<text x="902" y="554" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Free answer</text>
+<text x="1080" y="554" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">Free path</text>
+<rect x="280" y="515" width="526" height="4" rx="3" fill="#7992a6"/>
+<rect x="814" y="515" width="348" height="4" rx="3" fill="#b67727"/>
+<rect x="20" y="567" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="592" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">Compact</text>
+<text x="174" y="592" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="589" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">8</text>
+<rect x="302" y="596" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="596" width="33.0" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="589" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="596" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="589" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">20</text>
+<rect x="658" y="596" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="596" width="82.5" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="589" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="836" y="596" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="589" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="596" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="634" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="631" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">16</text>
+<rect x="302" y="638" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="638" width="66.0" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="631" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="638" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="631" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">25</text>
+<rect x="658" y="638" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="638" width="103.12" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="631" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">1</text>
+<rect x="836" y="638" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="836" y="638" width="4.12" height="5" rx="3" fill="#5041aa"/>
+<text x="1080" y="631" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="638" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="20" y="651" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="676" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">SQL</text>
+<text x="174" y="676" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="673" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">8</text>
+<rect x="302" y="680" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="680" width="33.0" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="673" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="680" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="673" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">15</text>
+<rect x="658" y="680" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="680" width="61.88" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="673" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="836" y="680" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="673" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="680" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="718" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="715" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">10</text>
+<rect x="302" y="722" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="722" width="41.25" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="715" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="722" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="715" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">30</text>
+<rect x="658" y="722" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="722" width="123.75" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="715" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">1</text>
+<rect x="836" y="722" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="836" y="722" width="4.12" height="5" rx="3" fill="#5041aa"/>
+<text x="1080" y="715" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="722" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="20" y="735" width="1150" height="41" rx="3" fill="#eaf1f5"/>
+<text x="32" y="760" font-size="16" text-anchor="start" font-weight="700" fill="#142f46">JSON packet</text>
+<text x="174" y="760" font-size="16" text-anchor="start" font-weight="700" fill="#006c69">Packet</text>
+<text x="368" y="757" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">8</text>
+<rect x="302" y="764" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="764" width="33.0" height="5" rx="3" fill="#006c69"/>
+<text x="546" y="757" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="764" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="757" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">10</text>
+<rect x="658" y="764" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="764" width="41.25" height="5" rx="3" fill="#006c69"/>
+<text x="902" y="757" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="836" y="764" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="757" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="764" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="174" y="802" font-size="16" text-anchor="start" font-weight="700" fill="#5041aa">Sequence</text>
+<text x="368" y="799" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">8</text>
+<rect x="302" y="806" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="302" y="806" width="33.0" height="5" rx="3" fill="#5041aa"/>
+<text x="546" y="799" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="480" y="806" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="724" y="799" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">11</text>
+<rect x="658" y="806" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<rect x="658" y="806" width="45.38" height="5" rx="3" fill="#5041aa"/>
+<text x="902" y="799" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="836" y="806" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="1080" y="799" font-size="16" text-anchor="middle" font-weight="700" fill="#142f46">0</text>
+<rect x="1014" y="806" width="132" height="5" rx="3" fill="#d1dfe6"/>
+<text x="32" y="846" font-size="15" text-anchor="start" font-weight="400" fill="#142f46">The third column gives the reader the correct calls and observations. A free answer can be right after a wrong call.</text>
+<text x="32" y="871" font-size="15" text-anchor="start" font-weight="400" fill="#445e74">One seed per reader and format. Training examples match across rows. Command lengths and compute costs differ.</text>
+</g></svg>

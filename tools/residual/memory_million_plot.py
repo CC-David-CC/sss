@@ -30,7 +30,7 @@ def render(book):
     text(32, 40, f"{mode} memory calls through 125,000 updates", 24, bold=True)
     text(32, 70, "Correct counts on reference prefixes  ·  26 readings per reader", 16, SLATE)
     for j, (arch, color) in enumerate(COLORS.items()):
-        x = 705 + 144*j
+        x = (760 if mode == "JSON packet" else 705) + 144*j
         lines.append(f'<path d="M{x},41 h32" stroke="{color}" stroke-width="4" stroke-dasharray="{dash(arch)}"/>')
         text(x+39, 46, "Sequential" if j else "Packet", 15, color, bold=True)
     panels = (("fresh", "Familiar tasks on new histories", 128),
