@@ -145,3 +145,32 @@ python -BS -m tools.residual.reader_substeps_lag_check "$REPORT" "$PREV_REPORT" 
   --source "$NEW" --earlier "$PREV" --receipt "$NEW_RECEIPT"
 python -BS -m tools.residual.reader_substeps_lag_check "$REPORT" "$PREV_REPORT"
 ```
+
+## Which groups survived from first fit?
+
+At each milestone the [group audit](../../../tools/residual/reader_substeps_lag_groups.py)
+uses the first practice crossing above for all panels and both
+families. It counts groups that passed all six views at both
+final readings. Of those, how many passed at every observed
+boundary since first fit, passed at fit and returned after a loss,
+or failed at fit? The last category can include groups that had
+passed before fit. A fourth count gives the groups that passed at
+fit but missed at least one of the last two readings. Without two
+later readings the counts remain unknown.
+
+Use the existing public aggregates through 98,304 and name the
+new aggregates `lag-SEED-STEP.json` in the same directory. Check
+the complete three-seed cohort first. For each seed, supply one
+private directory per composition boundary from 36,864 through
+the milestone in chronological order. Keep the masks private.
+The summary binds the ordered checkpoints. Public replay checks
+the counts against adjacent gains and losses. The
+[fixtures](../../../sss_tests/test_reader_substep_lag_groups.py)
+show why those checks alone cannot distinguish a return from
+a different group passing for the first time.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_lag_groups
+python -BS -m tools.residual.reader_substeps_lag_groups "$END" "$SEED" "$SUMMARY" --sources "${BLOCKS[@]}"
+python -BS -m tools.residual.reader_substeps_lag_groups "$END" "$SEED" "$SUMMARY"
+```
