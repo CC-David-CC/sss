@@ -84,3 +84,22 @@ Only host-guarded, single-GPU execution is intended. The CUDA allocation
 cap is an additional bound and does not reserve devices or replace the host
 lease. A final JSON file contains only aggregates, input identities and
 weight digests, published atomically after all requested arms complete.
+
+## Hardware pilot
+
+[The RTX 3070 pilot](ctx-rtx-96/README.md) is a single-seed capacity and
+arithmetic check at 96 steps on source `5ac165c`. The models answered 4 to
+9 of 96 alone. At seven demonstrations the related and unrelated counts
+matched in every arm. Training times range from 3.75 to 4.77 seconds per
+arm. These measurements say little about the onset of learning.
+
+The [source of the comparison](../../../../../tools/residual/reader_context_report.py)
+checks identities, schedules, complete paired arms, answer transitions and
+resources. To verify the tables and chart, run the following from the repo
+root. To reproduce in a new directory, copy the seed JSON files there and
+omit `--check`. Never combine GPU models or training horizons.
+
+```sh
+python -S -m tools.residual.reader_context_report --check \
+    docs/residual/reader-transfer/paired/substeps/ctx-rtx-96
+```
