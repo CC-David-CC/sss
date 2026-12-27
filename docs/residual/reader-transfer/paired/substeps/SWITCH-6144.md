@@ -26,6 +26,25 @@ switch by 485, but the second favored the earlier one by 150.
 |7614|familiar|1728|1402|-326|1722|936|-786|1722|966|-756|612|42|-570|
 |7614|omitted|0|0|0|0|0|0|47|59|12|3|2|-1|
 
+## Did finding both rows lead to a correct answer?
+
+![Location and answer outcomes by switch and seed](switch-locations-6144.svg)
+
+The chart partitions fresh originals by the top locations at
+blocks four and six and the final stopped answer. For example,
+after the later switch, 7614 missed the first location on all
+576 BA requests at the second reading. It still answered 59
+correctly. Counting those as successful two-row retrievals
+would overstate the evidence. The colors describe co-occurrence.
+They cannot tell us how forcing a different location would
+change the answer.
+
+This [breakdown](../../../../../tools/residual/reader_substeps_switch_chart.py)
+was added after inspecting these two pairs. To regenerate the
+figure, run `python -BS -m tools.residual.reader_substeps_switch_chart 6144`.
+The [tests](../../../../../sss_tests/test_reader_substep_switch_chart.py)
+reconcile the five outcomes with the original counts.
+
 ## What changed for 7614?
 
 After the earlier switch, 7614 found both rows on all 1,728
