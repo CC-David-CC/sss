@@ -1,0 +1,95 @@
+# Does longer field practice help the reader compose two operations?
+
+**Prospective comparison on the original three P4 histories.**
+The [46,080 reading](paired/substeps/P4-46080.md) showed strong
+single-field scores and supplied paths but no strict native BA
+solutions. The readers had yet to practice two-operation requests.
+Use a fork at a fixed update, independent of how well any seed
+performs. Preserve the separate [field-only endpoint](SUBSTEPS-FIELDS.md).
+
+## Two forks per seed
+
+Use 7612, 7613 and 7614, each on its original device. Both histories
+share the same 12,288 single-read updates and 12,288 field updates.
+The early fork switches to composition at 24,576 total updates.
+The late fork uses the same verified prefix, then the next 24,576
+field updates already scheduled before switching at 49,152.
+Use each archived field parent exactly as saved, including AdamW
+moments, clock, RNG and cursor. Additional training can change all
+of these. This contrast measures the effect of continuing field
+practice as a whole. It cannot isolate an effect of weights alone.
+
+|Fork|Single reads|Field batches|Composition batches|Total updates|
+|---|---:|---:|---:|---:|
+|Early|12,288|12,288|49,152|73,728|
+|Late|12,288|36,864|24,576|73,728|
+
+Reuse the [original panels, generator, oracle and Both objective](SUBSTEPS.md).
+Keep the 30,451,712-parameter packet reader, FP32, batch eight,
+100 positions, clipping, optimizer and native P4 execution without
+recomputation. Each fork starts the same seeded AA, AB, BB stream
+at its beginning. Match every example and partner through the
+first 24,576 composition batches. Never include BA, development
+or blind cases in training. Use no oracle at inference.
+
+One wave per 3,072 composition updates, with all three seeds.
+Alternate early and late within each exposure pair, starting
+early for odd pairs and late for even pairs. Finish the first
+eight pairs before the remaining eight early waves. No stops on
+loss, fit, transfer, failures of a behavioral gate or first success.
+Preserve attempts separately and mark unavailable cells pending.
+A later wave requires verified parentage. Apply the [field
+restart and readback checks](SUBSTEPS-FIELDS.md#fixed-history)
+and all capacity checks. Use the same 30 minutes and 400 MB
+per checkpoint, at most 72 new checkpoints or 28.8 GB. Separate
+the two archives at overlapping absolute steps.
+
+## Comparisons fixed before the switch
+
+1. **Equal composition exposure.** Count strict fresh successes
+   retained across 12,288 and 24,576 composition updates in each
+   fork. Compare late minus early on the same 1,728 familiar and
+   576 omitted groups separately. The late reader has spent
+   19,660,800 more positions at each comparison.
+2. **Equal total training budget.** Compare retained groups at
+   61,440 and 73,728 total updates. This matches training positions
+   and the interval between readings. The early reader now has
+   twice as much composition practice at the endpoint.
+3. For both contrasts report shared, early-only, late-only and
+   neither by seed, the full range of paired differences, table
+   wins and losses, and the original validation panel separately.
+   Require the same sign in all three seeds for a directional
+   result across seeds. A learned positive still requires at least
+   90% retained strict on each panel per seed. A familiar gain
+   alone cannot establish transfer to BA. Repeated tables and
+   shared prefixes are dependent observations.
+
+Repeat the entire free assessment at each wave. Keep these
+3,072-step trajectories distinct from the 12,288-step intersections
+above. Apply the [acquisition diagnostic](SUBSTEPS-STALLS.md#when-to-investigate)
+at consecutive 12,288 composition readings. Separate practice
+fit, fresh and replay, symbol, stop, both row locations and exact
+given both. Report trace and native evidence at every measured
+depth, margins, response diversity and dominant share. Require
+both-correct key and operation edits, order and alternative-path
+invariance, and report flips independently of correctness.
+Preserve repeated edges. Track losses of value reads, field
+selection and supplied paths. Include the solver, learned single
+read, shifted bridge, blind, constant, identity, one-read and
+reversed controls. A failed control blocks the corresponding claim.
+
+Report each fork's training, full evaluation, restart, save and
+archive costs. Show the field prefix cost, the incremental cost
+of each continuation and retained groups per second separately.
+Count shared prefix work once in total resource accounting.
+Exclude no failed attempts from the resource ledger. Keep this
+stack separate from the [direct comparison](paired/substeps/DIRECT-PAIR.md).
+No new protected evaluation. All cells pending at registration.
+
+The [generator](../../../sss/suites/ascii_school/reader_substeps_field_switch.py)
+specifies each wave. The [schedule tests](../../../sss_tests/test_reader_substep_field_switch.py)
+verify both prefixes, every shared minibatch and both time bases.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_field_switch
+```
