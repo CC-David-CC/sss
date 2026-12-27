@@ -22,25 +22,34 @@ def partition(cell, n):
     return bins
 
 
-def series(end):
-    require(type(end) is int and STRIDE <= end <= FORKS[1]-FORKS[0] and end % STRIDE == 0,
-            "Need a matched composition boundary")
+def span(end, total):
+    start = FORKS[1] if total else 0
+    require(type(total) is bool and type(end) is int and start < end <= start+8*STRIDE
+            and end % STRIDE == 0, "Need a matched boundary")
+    return start, (end-start)//STRIDE
+
+
+def series(end, *, total=False):
+    start, count = span(end, total)
     data = {}
     for fork in FORKS:
-        runs = load(fork, fork+end)
+        runs = load(fork, end if total else fork+end)
         for seed in SEEDS:
+            blocks = runs[seed][-count:]
+            origin = start if total else fork
+            require([b["rows"][0]["step"] for b in blocks] ==
+                    [origin+i*STRIDE for i in range(1, count+1)], "Shifted readings")
             for family, n in TOTAL.items():
                 data[seed, family, fork] = [
                     partition(b["rows"][0]["scores"]["fresh"]["native"]["cells"][family], n)
-                    for b in runs[seed]]
+                    for b in blocks]
     return data
 
 
-def chart(data, end):
-    """Adjacent bars share composition examples, with different preceding field budgets."""
-    count = end//STRIDE
-    require(1 <= count <= 8 and count*STRIDE == end and
-            set(data) == {(s, f, a) for s in SEEDS for f in TOTAL for a in FORKS},
+def chart(data, end, *, total=False):
+    """Pair bars by composition exposure or by total training positions."""
+    start, count = span(end, total)
+    require(set(data) == {(s, f, a) for s in SEEDS for f in TOTAL for a in FORKS},
             "Missing comparison")
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="765" viewBox="0 0 1280 765"'
            ' role="img" aria-labelledby="title desc">',
@@ -55,7 +64,8 @@ def chart(data, end):
                    f'font-weight="{weight}">{text}</text>')
 
     label(36, 42, "Where do the two-read answers fail?", 28, weight=700)
-    label(36, 76, "Each pair shows the earlier switch (left) and later switch (right) after the same composition batches.", 17)
+    match = "total updates" if total else "composition batches"
+    label(36, 76, f"Each pair shows the earlier switch (left) and later switch (right) after the same {match}.", 17)
     for j, (name, color) in enumerate(zip(LABELS, COLORS)):
         x = 36+245*j
         out.append(f'<rect x="{x}" y="104" width="18" height="18" fill="{color}"/>')
@@ -73,6 +83,8 @@ def chart(data, end):
                 curve = data[seed, family, fork]
                 require(len(curve) == count, "Missing reading")
                 for i, values in enumerate(curve):
+                    step = start+(i+1)*STRIDE
+                    exposure = f"{step} total updates, {step-fork}" if total else str(step)
                     require(len(values) == len(LABELS) and sum(values) == n and
                             all(type(x) is int and x >= 0 for x in values), "Invalid bar")
                     center = left+340*(i+.5)/count
@@ -86,14 +98,16 @@ def chart(data, end):
                         y -= height
                         out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{width:.2f}" height="{height:.2f}"'
                                    f' fill="{color}"><title>{seed}, {family}, switch {fork}, '
-                                   f'{(i+1)*STRIDE} composition updates, {name}, {amount}/{n}</title></rect>')
-    label(36, 707, f"Composition blocks of 3,072 updates   /   Last reading at {end:,}   /   Each bar covers all fresh originals", 16)
+                                   f'{exposure} composition updates, {name}, {amount}/{n}</title></rect>')
+    axis = "Blocks of 3,072 updates after 49,152" if total else "Composition blocks of 3,072 updates"
+    label(36, 707, f"{axis}   /   Last reading at {end:,}   /   Each bar covers all fresh originals", 16)
     label(36, 737, "Both green segments count correct answers. For wrong answers the first missed location takes precedence.", 16)
     return "\n".join(out+["</g>", "</svg>", ""])
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("composition", type=int)
-    end = p.parse_args().composition
-    print(chart(series(end), end), end="")
+    p.add_argument("end", type=int)
+    p.add_argument("--total", action="store_true", help="Match total updates after 49,152")
+    args = p.parse_args()
+    print(chart(series(args.end, total=args.total), args.end, total=args.total), end="")
