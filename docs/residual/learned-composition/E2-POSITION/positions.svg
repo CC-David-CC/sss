@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="940" viewBox="0 0 1096 940"
+ role="img" aria-labelledby="title description">
+<title id="title">Frozen controllers given the missing order, B then A</title>
+<desc id="description">The learned attention yields AB. With both attention positions set,
+ two controllers choose BA for all keys at both readings. The third goes from four to twelve.
+ These are conditional controller decisions without reader calls.</desc>
+<rect width="1096" height="940" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="36" text-anchor="start" font-size="13" font-weight="700" fill="#006965">SSS    /    E2      •      FROZEN CONTROLLERS</text>
+<text x="40" y="81" text-anchor="start" font-size="36" font-weight="700" fill="#152f43">Can the controller choose B, then A?</text>
+<text x="40" y="118" text-anchor="start" font-size="18" font-weight="400" fill="#152f43">Each cell counts correct decisions for all eight fields across both calls, out of 12 starting keys.</text>
+<text x="40" y="147" text-anchor="start" font-size="16" font-weight="400" fill="#496171">The smaller text gives the operations chosen. Only the attention weights change within each column.</text>
+<text x="387" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#152f43">Reader 7612</text>
+<text x="653" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#152f43">Reader 7613</text>
+<text x="919" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#152f43">Reader 7614</text>
+<text x="40" y="228" text-anchor="start" font-size="14" font-weight="700" fill="#496171">Controller updates</text>
+<text x="320" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">9,216</text>
+<text x="453" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">12,288</text>
+<text x="586" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">9,216</text>
+<text x="719" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">12,288</text>
+<text x="852" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">9,216</text>
+<text x="985" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#496171">12,288</text>
+<text x="40" y="278" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">Learned attention</text>
+<rect x="258" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="320" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="320" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="391" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="453" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="453" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="524" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="586" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="586" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="657" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="719" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="719" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="790" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="852" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="852" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="923" y="243" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="985" y="269" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="985" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<text x="40" y="343" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">Point at first only</text>
+<rect x="258" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="320" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="320" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<rect x="391" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="453" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="453" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<rect x="524" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="586" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="586" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<rect x="657" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="719" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="719" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<rect x="790" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="852" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="852" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<rect x="923" y="308" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="985" y="334" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="985" y="355" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">BB</text>
+<text x="40" y="408" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">Point at second only</text>
+<rect x="258" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="320" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="320" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<rect x="391" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="453" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="453" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<rect x="524" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="586" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="586" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<rect x="657" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="719" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="719" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<rect x="790" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="852" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="852" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<rect x="923" y="373" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="985" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="985" y="420" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AA</text>
+<text x="40" y="473" text-anchor="start" font-size="16" font-weight="700" fill="#006965">Point at both in order</text>
+<rect x="258" y="438" width="125" height="58" rx="6" fill="#d6eee9"/>
+<text x="320" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#006965">12/12</text>
+<text x="320" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#006965">BA</text>
+<rect x="391" y="438" width="125" height="58" rx="6" fill="#d6eee9"/>
+<text x="453" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#006965">12/12</text>
+<text x="453" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#006965">BA</text>
+<rect x="524" y="438" width="125" height="58" rx="6" fill="#d6eee9"/>
+<text x="586" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#006965">12/12</text>
+<text x="586" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#006965">BA</text>
+<rect x="657" y="438" width="125" height="58" rx="6" fill="#d6eee9"/>
+<text x="719" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#006965">12/12</text>
+<text x="719" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#006965">BA</text>
+<rect x="790" y="438" width="125" height="58" rx="6" fill="#ffebcc"/>
+<text x="852" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#934105">4/12</text>
+<text x="852" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#934105">BA ×4  BB ×8</text>
+<rect x="923" y="438" width="125" height="58" rx="6" fill="#d6eee9"/>
+<text x="985" y="464" text-anchor="middle" font-size="19" font-weight="700" fill="#006965">12/12</text>
+<text x="985" y="485" text-anchor="middle" font-size="13" font-weight="400" fill="#006965">BA</text>
+<text x="40" y="538" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">Point in reverse</text>
+<rect x="258" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="320" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="320" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="391" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="453" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="453" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="524" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="586" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="586" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="657" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="719" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="719" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="790" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="852" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="852" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="923" y="503" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="985" y="529" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="985" y="550" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<text x="40" y="603" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">Equal weights</text>
+<rect x="258" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="320" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="320" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="391" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="453" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="453" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="524" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="586" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="586" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="657" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="719" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="719" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="790" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="852" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="852" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<rect x="923" y="568" width="125" height="58" rx="6" fill="#eff3f6"/>
+<text x="985" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#496171">0/12</text>
+<text x="985" y="615" text-anchor="middle" font-size="13" font-weight="400" fill="#496171">AB</text>
+<text x="40" y="688" text-anchor="start" font-size="24" font-weight="700" fill="#152f43">How close was the second choice?</text>
+<text x="40" y="719" text-anchor="start" font-size="16" font-weight="400" fill="#496171">Lowest score for A minus B over the 12 keys when pointed to both slots. Positive means every key chose A.</text>
+<text x="320" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#006965">+9.263</text>
+<text x="453" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#006965">+10.866</text>
+<text x="586" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#006965">+3.583</text>
+<text x="719" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#006965">+4.502</text>
+<text x="852" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#934105">-0.227</text>
+<text x="985" y="768" text-anchor="middle" font-size="20" font-weight="700" fill="#006965">+0.249</text>
+<text x="40" y="768" text-anchor="start" font-size="16" font-weight="700" fill="#152f43">Second-call margin</text>
+<rect x="40" y="795" width="1016" height="1" rx="0" fill="#cdd9dd"/>
+<text x="40" y="833" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">On the practiced orders AA, AB and BB, pointing at both preserved all 36 complete decisions in every column.</text>
+<text x="40" y="864" text-anchor="start" font-size="16" font-weight="400" fill="#152f43">All second choices assume the first lookup returned a usable key. This figure measures the controller alone.</text>
+<text x="40" y="899" text-anchor="start" font-size="15" font-weight="400" fill="#496171">The same keys recur across checkpoints. Only three training histories are represented.</text>
+</g>
+</svg>
