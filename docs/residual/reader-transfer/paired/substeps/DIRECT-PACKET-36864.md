@@ -191,6 +191,8 @@ requested operations.
 
 ### Reordering the same records
 
+[Compare the same answers after row and key changes](REORDER-36864.md).
+
 Five views permute the full set of original calls across all
 four programs. Subtract five times the original successes from
 the count across views to recover [reordered answers](../BA-VIEWS.md).

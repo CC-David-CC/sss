@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="708" viewBox="0 0 1220 708" role="img" aria-labelledby="title desc">
+<title id="title">When should the answer change?</title>
+<desc id="desc">Staged and direct packet readers at 36,864 updates. Bars at left split successes by response to reordering. At right, correct key pairs are a subset of responses that changed. Each bar spans 2,304 fresh requests.</desc>
+<rect width="1220" height="708" fill="#fcfbf7"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#163145">
+<text x="36" y="48" font-size="30" text-anchor="start" fill="#163145" font-weight="700">When should the answer change?</text>
+<text x="36" y="82" font-size="18" text-anchor="start" fill="#163145" font-weight="400">30M packet readers    /    36,864 updates    /    2,304 fresh requests per run across all four programs</text>
+<text x="203" y="132" font-size="22" text-anchor="start" fill="#163145" font-weight="700">Reorder the rows</text>
+<text x="203" y="159" font-size="17" text-anchor="start" fill="#163145" font-weight="400">The correct answer stays the same.</text>
+<text x="751" y="132" font-size="22" text-anchor="start" fill="#163145" font-weight="700">Change the starting key</text>
+<text x="751" y="159" font-size="17" text-anchor="start" fill="#163145" font-weight="400">The correct answer must change.</text>
+<text x="36" y="203" font-size="16" text-anchor="start" fill="#163145" font-weight="700">Seed</text>
+<text x="100" y="203" font-size="16" text-anchor="start" fill="#163145" font-weight="700">Plan</text>
+<text x="540" y="203" font-size="15" text-anchor="end" fill="#007366" font-weight="700">Kept</text>
+<text x="614" y="203" font-size="15" text-anchor="end" fill="#ac390c" font-weight="700">Lost</text>
+<text x="698" y="203" font-size="15" text-anchor="end" fill="#345db2" font-weight="700">Gained</text>
+<text x="1077" y="203" font-size="15" text-anchor="end" fill="#63758f" font-weight="700">Flips</text>
+<text x="1180" y="203" font-size="15" text-anchor="end" fill="#007366" font-weight="700">Both right</text>
+<text x="203" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">0%</text>
+<path d="M203 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="335.0" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">50%</text>
+<path d="M335.0 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="467" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">100%</text>
+<path d="M467 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="751" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">0%</text>
+<path d="M751 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="875.0" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">50%</text>
+<path d="M875.0 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="999" y="203" font-size="14" text-anchor="middle" fill="#455e6e" font-weight="400">100%</text>
+<path d="M999 216v335" stroke="#d6dfe1" stroke-dasharray="3 5"/>
+<text x="36" y="251" font-size="16" text-anchor="start" fill="#163145" font-weight="700">7612</text>
+<text x="100" y="251" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Staged</text>
+<rect x="203" y="235" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="235" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="251" font-size="17" text-anchor="end" fill="#007366" font-weight="700">1,738</text>
+<rect x="203.000" y="235" width="199.146" height="20" fill="#007366"><title>7612 staged, Kept 1,738</title></rect>
+<text x="614" y="251" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">12</text>
+<rect x="402.146" y="235" width="1.375" height="20" fill="#ac390c"><title>7612 staged, Lost 12</title></rect>
+<text x="698" y="251" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">10</text>
+<rect x="403.521" y="235" width="1.146" height="20" fill="#345db2"><title>7612 staged, Gained 10</title></rect>
+<text x="1077" y="251" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">2,301</text>
+<rect x="751.000" y="235" width="247.677" height="20" fill="#63758f"><title>7612 staged, Flips 2,301</title></rect>
+<text x="1180" y="251" font-size="17" text-anchor="end" fill="#007366" font-weight="700">1,727</text>
+<rect x="751.000" y="235" width="185.892" height="20" fill="#007366"><title>7612 staged, Both right 1,727</title></rect>
+<text x="100" y="299" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Direct</text>
+<rect x="203" y="283" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="283" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="299" font-size="17" text-anchor="end" fill="#007366" font-weight="700">192</text>
+<rect x="203.000" y="283" width="22.000" height="20" fill="#007366"><title>7612 direct, Kept 192</title></rect>
+<text x="614" y="299" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">0</text>
+<text x="698" y="299" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">0</text>
+<text x="1077" y="299" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">2</text>
+<rect x="751.000" y="283" width="0.215" height="20" fill="#63758f"><title>7612 direct, Flips 2</title></rect>
+<text x="1180" y="299" font-size="17" text-anchor="end" fill="#007366" font-weight="700">0</text>
+<path d="M36 328h1144" stroke="#cbd6da"/>
+<text x="36" y="369" font-size="16" text-anchor="start" fill="#163145" font-weight="700">7613</text>
+<text x="100" y="369" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Staged</text>
+<rect x="203" y="353" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="353" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="369" font-size="17" text-anchor="end" fill="#007366" font-weight="700">160</text>
+<rect x="203.000" y="353" width="18.333" height="20" fill="#007366"><title>7613 staged, Kept 160</title></rect>
+<text x="614" y="369" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">52</text>
+<rect x="221.333" y="353" width="5.958" height="20" fill="#ac390c"><title>7613 staged, Lost 52</title></rect>
+<text x="698" y="369" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">51</text>
+<rect x="227.292" y="353" width="5.844" height="20" fill="#345db2"><title>7613 staged, Gained 51</title></rect>
+<text x="1077" y="369" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">1,737</text>
+<rect x="751.000" y="353" width="186.969" height="20" fill="#63758f"><title>7613 staged, Flips 1,737</title></rect>
+<text x="1180" y="369" font-size="17" text-anchor="end" fill="#007366" font-weight="700">19</text>
+<rect x="751.000" y="353" width="2.045" height="20" fill="#007366"><title>7613 staged, Both right 19</title></rect>
+<text x="100" y="417" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Direct</text>
+<rect x="203" y="401" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="401" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="417" font-size="17" text-anchor="end" fill="#007366" font-weight="700">80</text>
+<rect x="203.000" y="401" width="9.167" height="20" fill="#007366"><title>7613 direct, Kept 80</title></rect>
+<text x="614" y="417" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">156</text>
+<rect x="212.167" y="401" width="17.875" height="20" fill="#ac390c"><title>7613 direct, Lost 156</title></rect>
+<text x="698" y="417" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">151</text>
+<rect x="230.042" y="401" width="17.302" height="20" fill="#345db2"><title>7613 direct, Gained 151</title></rect>
+<text x="1077" y="417" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">2,056</text>
+<rect x="751.000" y="401" width="221.306" height="20" fill="#63758f"><title>7613 direct, Flips 2,056</title></rect>
+<text x="1180" y="417" font-size="17" text-anchor="end" fill="#007366" font-weight="700">23</text>
+<rect x="751.000" y="401" width="2.476" height="20" fill="#007366"><title>7613 direct, Both right 23</title></rect>
+<path d="M36 446h1144" stroke="#cbd6da"/>
+<text x="36" y="487" font-size="16" text-anchor="start" fill="#163145" font-weight="700">7614</text>
+<text x="100" y="487" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Staged</text>
+<rect x="203" y="471" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="471" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="487" font-size="17" text-anchor="end" fill="#007366" font-weight="700">116</text>
+<rect x="203.000" y="471" width="13.292" height="20" fill="#007366"><title>7614 staged, Kept 116</title></rect>
+<text x="614" y="487" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">72</text>
+<rect x="216.292" y="471" width="8.250" height="20" fill="#ac390c"><title>7614 staged, Lost 72</title></rect>
+<text x="698" y="487" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">83</text>
+<rect x="224.542" y="471" width="9.510" height="20" fill="#345db2"><title>7614 staged, Gained 83</title></rect>
+<text x="1077" y="487" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">1,151</text>
+<rect x="751.000" y="471" width="123.892" height="20" fill="#63758f"><title>7614 staged, Flips 1,151</title></rect>
+<text x="1180" y="487" font-size="17" text-anchor="end" fill="#007366" font-weight="700">9</text>
+<rect x="751.000" y="471" width="0.969" height="20" fill="#007366"><title>7614 staged, Both right 9</title></rect>
+<text x="100" y="535" font-size="16" text-anchor="start" fill="#163145" font-weight="400">Direct</text>
+<rect x="203" y="519" width="264" height="20" fill="#e7ebee"/>
+<rect x="751" y="519" width="248" height="20" fill="#e7ebee"/>
+<text x="540" y="535" font-size="17" text-anchor="end" fill="#007366" font-weight="700">83</text>
+<rect x="203.000" y="519" width="9.510" height="20" fill="#007366"><title>7614 direct, Kept 83</title></rect>
+<text x="614" y="535" font-size="17" text-anchor="end" fill="#ac390c" font-weight="700">146</text>
+<rect x="212.510" y="519" width="16.729" height="20" fill="#ac390c"><title>7614 direct, Lost 146</title></rect>
+<text x="698" y="535" font-size="17" text-anchor="end" fill="#345db2" font-weight="700">138</text>
+<rect x="229.240" y="519" width="15.812" height="20" fill="#345db2"><title>7614 direct, Gained 138</title></rect>
+<text x="1077" y="535" font-size="17" text-anchor="end" fill="#63758f" font-weight="700">2,034</text>
+<rect x="751.000" y="519" width="218.938" height="20" fill="#63758f"><title>7614 direct, Flips 2,034</title></rect>
+<text x="1180" y="535" font-size="17" text-anchor="end" fill="#007366" font-weight="700">21</text>
+<rect x="751.000" y="519" width="2.260" height="20" fill="#007366"><title>7614 direct, Both right 21</title></rect>
+<path d="M36 564h1144" stroke="#cbd6da"/>
+<text x="36" y="602" font-size="17" text-anchor="start" fill="#163145" font-weight="400">Kept, lost and gained compare the same requests before and after row reordering.</text>
+<text x="36" y="635" font-size="17" text-anchor="start" fill="#163145" font-weight="400">A flip changes either output token. Teal on the right counts flips with both answers and stops correct.</text>
+<text x="36" y="675" font-size="16" text-anchor="start" fill="#455e6e" font-weight="400">Each track spans all 2,304 requests. Small counts can be narrower than one pixel.</text>
+</g>
+</svg>
