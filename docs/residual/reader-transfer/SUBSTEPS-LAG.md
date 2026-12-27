@@ -1,0 +1,113 @@
+# Does fresh accuracy catch up after practice fit?
+
+**Proposed test on the same three staged packet readers.** At
+86,016 updates, seed 7613 answered 2,223 of 2,304 familiar
+practice requests and 151 of 1,728 familiar fresh requests.
+Seed 7612 answered 2,287 and 1,708 respectively. These two
+readings motivated the design. The third seed had not reached
+86,016 when we wrote it. We keep all three, including any
+that lose accuracy. This is a follow-up on known development
+tables, with no independent confirmation claim.
+
+## Commitments before continuing
+
+Finish the [persistence study](SUBSTEPS-PERSISTENCE.md) through
+98,304 first. Preserve the [49,152 benchmark](SUBSTEPS.md),
+the [practice-order comparison](SUBSTEPS-ORDER.md) and the
+[frozen reader studies](../learned-composition/PLAN.md).
+Give those studies their agreed slots. This separate follow-up
+has four blocks per seed. Complete each three-seed cohort
+in order 7612, 7613, 7614 before the next. A failed attempt
+keeps its own receipt. Leave missing cells pending.
+
+|Total updates|Composition updates|New positions since 98,304|Role|
+|---:|---:|---:|---|
+|110,592|86,016|9,830,400|Intermediate|
+|122,880|98,304|19,660,800|First milestone|
+|135,168|110,592|29,491,200|Intermediate|
+|147,456|122,880|39,321,600|Final milestone|
+
+Continue each 30,451,712-parameter reader from its own
+verified predecessor. Keep its weights, AdamW clock and
+moments, random states, minibatch order and partial epochs.
+Bind the 98,304 parents by digest before launching. Rebuild
+the uninterrupted order and test split restart on the original
+stack. Keep the Both objective, FP32, recomputation, eight
+requests per update and 100 input positions per request.
+Train only on AA, AB and BB. No extra hints, replay, schedule
+changes or early stopping for fit, loss or any reading.
+
+Keep the same 30-minute and 400 MB limits per block, service
+and storage checks, exclusive allocation and verified archive.
+Measure single reads every 3,072 updates, all panels every
+12,288. Preserve the full original probes, exact stopped
+answers, controls, boundary replay and checkpoint readback.
+Report training, evaluation, restart, save and transfer times
+and wall time through archive verification. Show fresh strict
+groups retained, gained and lost per training and wall second.
+Never count unobserved intervals as failures or infer a ceiling.
+
+## Primary lag test
+
+Use the [original acquisition thresholds](SUBSTEPS-STALLS.md#when-to-investigate).
+For each seed start at the first **composition** reading at
+36,864 and use every 12,288th update thereafter. Count familiar
+originals with the correct symbol and stop. Record the first
+practice fit of at least 95% (2,189 of 2,304). At that reading
+classify fresh accuracy as low below 25% (0–431 of 1,728),
+intermediate at 432–1,555, or high at 1,556 or more (90%).
+Record any earlier high fresh reading. Never move the anchor
+to a later trough.
+
+The primary outcome is **sustained late acquisition after a
+low fresh reading at first fit**. Require no earlier high fresh
+reading, practice fit at every observed boundary from first fit
+through 147,456, and fresh accuracy of at least 90% at both
+135,168 and 147,456, strictly after first fit. Report the
+first pair of consecutive post-fit readings meeting both
+thresholds and the lag in updates. A first crossing at the
+last reading lacks a second observation. Show the same
+provisional counts at 122,880, without using them to select
+runs. Keep these distinctions explicit.
+
+* High fresh accuracy by first fit gives no observed lag
+  under this definition. A low reading following earlier
+  high accuracy can be a loss and return.
+* If practice fit breaks, report the interruption and any
+  later reacquisition. Report a later drop after a qualifying
+  pair even if the last pair passes.
+* Absence of fit, an intermediate starting point and a
+  short follow-up give different limits on interpretation.
+  No claim about behavior between readings or after the
+  horizon follows from a finite trace.
+
+## Evidence beyond the threshold
+
+Report each seed and the range across seeds. Keep practice,
+original validation and fresh development tables separate.
+Check the same groups across each adjacent interval and
+from first fit through both final readings. Include losses
+and returns. A high original score can hide dependence on
+row order. Pair changed keys and operations that require a
+different answer with reordering and equivalent paths that
+preserve it. Show both-correct counts, response flips and
+true-answer margins. Use bounds for unrecorded overlap.
+
+Apply the independent 90% retained [six-view](paired/BA-VIEWS.md)
+criterion on **both** development panels for familiar programs
+and separately for omitted BA. Keep the original groups that
+cross into BA under an edit. Report correct first and second
+locations, answer at both, stop, auxiliary traces, single-read
+loss and the externally sequenced two-call test. Keep the
+solver, learned read, blind, constant, shifted, identity and
+reversed controls. A familiar increase alone cannot establish
+transfer to BA or locate the computation responsible. No blind
+items or protected results enter this study.
+
+The [classifier](../../../tools/residual/reader_substeps_lag.py)
+uses complete integer count histories. Check boundary cases
+and interrupted fits before adding the continuation runner.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_lag
+```
