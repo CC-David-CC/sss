@@ -1,0 +1,62 @@
+import unittest
+
+from tools.residual.reader_substeps_middle import stall_windows, sustained
+
+
+class MiddleRetention(unittest.TestCase):
+    def test_sharp_endpoints_on_every_subset_of_six_groups(self):
+        for n in range(7):
+            counts = {}
+            for first in range(1 << n):
+                for last in range(1 << n):
+                    pair = first.bit_count(), last.bit_count()
+                    counts.setdefault(pair, set()).add((last & ~first).bit_count())
+            for pair, values in counts.items():
+                lo, hi = sustained(n, *pair)
+                self.assertEqual(values, set(range(lo, hi+1)))
+
+    def test_reject_wrong_intersection(self):
+        for case in ((2, -1, 0), (0, 0, 1), (3, 4, 2), (1, 1, -1)):
+            with self.assertRaises(ValueError):
+                sustained(*case)
+
+    def test_interleaving_changes_the_composition_interval(self):
+        points = [(192, 144), (196, 151), (2304, 1728)]
+        self.assertEqual(stall_windows(points, "direct"), (True, False, False, False))
+        self.assertEqual(stall_windows(points, "interleaved"), ("—",)*4)
+        with self.assertRaises(ValueError):
+            stall_windows(points[:2], "direct")
+        with self.assertRaises(ValueError):
+            stall_windows(points, "staged")
+
+    def test_permutation_counts_on_verified_staged_endpoint(self):
+        from tools.residual.reader_substeps_middle import cohort, permutation_audit
+
+        runs = cohort("packet", "staged", 36864)
+        rows = permutation_audit((("staged", runs),)).splitlines()[2:]
+        self.assertEqual(len(rows), 9)
+        for row in rows:
+            seed, panel, name, *counts = row.strip("|").split("|")
+            n, original, reordered, both, lost, gained, familiar, ba = map(int, counts)
+            self.assertEqual(name, "staged")
+            self.assertEqual(n, 3072 if panel == "practice" else 2304)
+            self.assertEqual((original, reordered, lost), (both+lost, both+gained, familiar+ba))
+            if (int(seed), panel) == (7612, "fresh"):
+                self.assertEqual((original, familiar), (1727+23, 1727-1722))
+
+    def test_packet_direct_third_reading(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_middle import SEEDS, report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "0b2fe05c15232895702b6f22b69db27eebead35a57c2a47f0e8b38773b02000d",
+            "abfa411efeb033947ad64eaac0c10e145b68fb386cedfc2cdf336950b63e5543",
+            "719c88351d8b7ca968147ac26fa5162646a63aa269ec2d6884e9d0b3fdb054ac",
+        )
+        for seed, pin in zip(SEEDS, pins, strict=True):
+            name = f"compare-{seed}-packet-direct-36864.json"
+            self.assertEqual(file_sha256(ROOT/name), pin)
+        text = (ROOT/"DIRECT-PACKET-36864.md").read_text()
+        for table in report("packet", "direct").values():
+            self.assertIn(table, text)
