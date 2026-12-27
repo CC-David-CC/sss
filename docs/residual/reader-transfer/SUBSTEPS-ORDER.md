@@ -269,3 +269,35 @@ include unchanged totals with different successes, broken parent
 links and invalid within-table counts. The [clock fixtures](../../../sss_tests/test_reader_substep_order_cost.py)
 check overlapping costs, reversed time and duplicate claims. The
 fixtures do not measure any rotated training outcome.
+
+## Reading the complete rotation grid
+
+Use the [grid report](../../../tools/residual/reader_substeps_order_grid.py)
+only after the [cost audit](../../../tools/residual/reader_substeps_order_cost.py)
+has all 16 or 28 new blocks for the corresponding endpoint. It joins
+the three historical runs to the twelve new histories, checks each
+parent and requires the preceding clocks to remain unchanged. For
+each phase, compare fresh stopped answers with phase zero on the same
+field checkpoint. These marginal differences alone do not identify
+which requests changed. At 49,152 use the separate paired audit above
+for the intersections, gains and losses.
+
+At 36,864 only one composition reading exists. Leave acquisition,
+persistent stalls and sustained single-read loss open until 49,152.
+Low V then flags fewer than half of the 1,152 strict single reads
+at both composition boundaries, conditional on an earlier single-read
+pass. The BA gate uses retained strict groups on both development
+panels. A change in [auxiliary trace location](TRACE-VISIBILITY.md)
+has a different interpretation from a change in native attention
+or an answer.
+
+The [tests](../../../sss_tests/test_reader_substep_order_grid.py)
+copy historical scores to synthetic rotations to check that every
+within-parent difference vanishes. Those fixtures supply no evidence
+about the effect of changing practice order.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_grid
+python -BS -m tools.residual.reader_substeps_order_grid 36864
+python -BS -m tools.residual.reader_substeps_order_grid 49152
+```
