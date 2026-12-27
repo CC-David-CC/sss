@@ -78,6 +78,22 @@ ignores the prefix can get at most half of the individual answers right
 and zero complete pairs. Do not pool the three individual answers
 because two of them have the same correct result.
 
+### A control added before training
+
+An independent check of the first generator found the final query key
+in 37 of 48 seven-example V histories on unrelated tables, and in
+none of the U or W histories. That difference could identify the
+condition. Neither candidate answer appeared in the examples.
+
+Version 2 excludes the target key in all three histories, including
+after choosing keys to preserve the answer sequence. Keeping the old
+table pairs would leave 27 of 48 targets with only six eligible keys.
+Instead, match even and odd table indices in ascending order, allowing
+a pair only if either table supports the other with at least seven
+eligible keys for **both** anchor relations. Each table still has
+one reciprocal partner. This changes the unrelated-table probe only.
+The same-table questions and training schedule are unchanged.
+
 ## What we will measure
 
 Use the [same training milestones](CONTEXT-DEPTH.md), model and restart

@@ -42,6 +42,22 @@ class ContextCues(unittest.TestCase):
                         self.assertTrue(all(a[1] != b[1] for a, b in zip(seen[0], seen[2])))
                         self.assertNotEqual(oracle(seen[1], questions[d])[0], examples[d].answer())
 
+    def test_no_target_key_cue_and_reciprocal_support(self):
+        other = self.cases["other"]
+        pairs = {}
+        for t in other:
+            support, = {frozenset(q.table) for row in t.demos for q in row}
+            source = frozenset(t.goals[0].table)
+            self.assertNotEqual(source, support)
+            pairs[source] = support
+        self.assertEqual(len(pairs), 48)
+        for source, support in pairs.items():
+            self.assertEqual(pairs[support], source)
+        for group in self.cases.values():
+            for t in group:
+                for goal, row in zip(t.goals, t.demos, strict=True):
+                    self.assertNotIn(prompt(goal, True)[0], [prompt(q, True)[0] for q in row])
+
     def test_reject_false_contrasts(self):
         t = self.cases["same"][0]
         for d in (-1, True, 8):

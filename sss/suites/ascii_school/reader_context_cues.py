@@ -11,7 +11,7 @@ from .reader_context_depth import END, schedule
 from .reader_substeps import panels
 from .structured_teaching import ASK, MASK, PAYLOAD, STOP
 
-SCHEMA = "sss.reader-context-cues.v1"
+SCHEMA = "sss.reader-context-cues.v2"
 ARMS = ("explicit", "latent")
 GAP_ODDS = 4
 WIDTH = 8
@@ -103,6 +103,8 @@ class Triplet:
                 or [prompt(q, True) for q in a] != [prompt(q, True) for q in c]):
             raise ValueError("Broken prefix control")
         for goal, demo in zip(self.goals, self.demos, strict=True):
+            if any(q.key == goal.key for q in demo):
+                raise ValueError("Demonstration repeats the target key")
             if any(q.ops != goal.ops or q.answer() in labels for q in demo):
                 raise ValueError("Example revealed an answer or changed the rule")
             for q in demo:
@@ -110,12 +112,47 @@ class Triplet:
                     raise ValueError("Example did not identify the rule")
 
 
+def eligible(maps, key, labels, anchor):
+    """Keep the target key out of both the sampled and the answer-matched histories."""
+    return [k for k in KEYS if k != key and all(m[k]+PAYLOAD not in labels for m in maps)
+            and maps[anchor][k] != maps[1-anchor][key]]
+
+
+def partners(fresh):
+    """Pair even and odd table indices in order, before assigning the anchor relation."""
+    graphs = [functions(t) for t in fresh]
+
+    def compatible(i, j):
+        key = i % 12
+        labels = {m[key]+PAYLOAD for m in graphs[i]}
+        return all(len(eligible(graphs[j], key, labels, a)) >= 7 for a in (0, 1))
+
+    # Augment a bipartite matching. Each table is support for its own partner.
+    edges = {i: [j for j in range(1, TABLES, 2) if compatible(i, j) and compatible(j, i)]
+             for i in range(0, TABLES, 2)}
+    paired = {}
+
+    def assign(i, seen):
+        for j in edges[i]:
+            if j not in seen:
+                seen.add(j)
+                if j not in paired or assign(paired[j], seen):
+                    paired[j] = i
+                    return True
+        return False
+
+    for i in edges:
+        if not assign(i, set()):
+            raise ValueError("No complete pairing without target keys")
+    return {**paired, **{i: j for j, i in paired.items()}}
+
+
 def triplet(rows, support, i):
     key, anchor = i % 12, (i//12) % 2
     goals = tuple(Request(rows, key, (r,)) for r in (anchor, 1-anchor, 1-anchor))
     labels = {q.answer() for q in goals}
     maps = functions(support)
-    allowed = [k for k in KEYS if k != key and all(m[k]+PAYLOAD not in labels for m in maps)]
+    allowed = eligible(maps, key, labels, anchor)
     keys = Random(f"sss-cue-query-v1/{i}").sample(allowed, 7)
     mirror = [maps[1-anchor].index(maps[anchor][k]) for k in keys]
     demos = tuple(tuple(Request(support, k, q.ops) for k in indices)
@@ -131,8 +168,9 @@ def bank():
             any(topology(t) in families for split in ("practice", "validation") for t, _ in data[split])):
         raise ValueError("Leaking table families")
     plans = {name: [] for name in ("same", "other")}
+    paired = partners(fresh)
     for i, rows in enumerate(fresh):
-        alternate = fresh[(i+24) % TABLES]
+        alternate = fresh[paired[i]]
         # Other tables share the fresh split. Use a separate row rotation.
         for name, source in (("same", rows), ("other", alternate[1:]+alternate[:1])):
             case = triplet(rows, source, i)
