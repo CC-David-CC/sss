@@ -294,3 +294,46 @@ the split optimizer buffers are released. As in the earlier
 [post-fit replay](../structured-teaching/post-fit/BLOCKS.md),
 restore independent moment buffers for comparison. Keep both
 parent reads, all guards and the measured updates unchanged.
+
+### Internal composition and order controls
+
+Use the [comparison runner](../../../sss_integration/reader_substeps_compare.py)
+for staged blocks ending at 36,864 and 49,152 and all four
+blocks of the direct and interleaved controls. Keep the earlier
+V and F entry points for both staged architectures. Use a new
+directory and new archive sink per block. For the first direct or
+interleaved block omit all parent arguments. For every later block
+supply the exact previous run, its verified receipt and digest, and
+two frames from that archive as in F. The original free V, F,
+two-call and native C boundary readings must all reproduce.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_compare
+python -Bu -m sss_integration.reader_substeps_compare "$BLOCK" 7612 packet staged 36864 --checkpoint-fd 7 --source-fd 8 --parent "$FIELDS" --receipt "$RECEIPT" --pin "$PIN"
+python -Bu -m sss_integration.reader_substeps_compare "$DIRECT" 7612 packet direct 12288 --checkpoint-fd 7
+python -Bu -m sss_integration.reader_substeps_compare "$MIXED" 7612 packet interleaved 12288 --checkpoint-fd 7
+```
+
+Reconstruct the stream from initialization at every boundary,
+including partial permutations. Check the C subsequence against
+the original BA order. Each interval records the number of updates
+and mean training statistics separately for each task present.
+Use [row credit](../../../sss_integration/reader_address.py) for
+V and F and [Both](../../../sss_integration/reader_ordered.py)
+for C. No teacher runs during scoring. Check the split with native
+updates before measured recomputation. Count the host-to-device
+batch transfer in training time. The original V bank resides on
+the device. This implementation detail and the separate startup
+costs also matter when comparing elapsed times.
+
+Comparison runs keep one compressed JSON per reading. The private
+manifest contains the digest of each decoded row in step order.
+Use `read_report` to reassemble the history and check these
+identities. The archive includes the full record alongside the
+model, optimizer and RNG. Lossless packing of the private local
+copy does not change the contents of that checkpoint. Report
+archive readback separately from the runner clock. The
+[tests](../../../sss_integration/test_reader_substeps_compare.py)
+compare split and uninterrupted miniature chains, reject changed
+streams and check full-size order and exposure counts. Only
+measured runs can establish learning.
