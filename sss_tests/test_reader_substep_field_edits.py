@@ -167,3 +167,44 @@ class SeventhInterval(unittest.TestCase):
             self.assertEqual(loop["shift"]["omitted"]["exact"], int(seed == 7612))
             self.assertEqual(fresh["native"]["cells"]["omitted"]["membership"]["strict"], 0)
         self.assertIn("|7612|33792|1407|993|838|1072|1060|1014|832|54|182|", body)
+
+
+class LateFieldReports(unittest.TestCase):
+    def check_interval(self, step, digest, retained, paths):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_long import ROOT, load
+        from tools.residual.reader_substeps_field_edits import details
+
+        self.assertEqual(file_sha256(ROOT/f"p4-{step}.jsonl"), digest)
+        runs = load(step)
+        body = (ROOT/f"P4-{step}.md").read_text()
+        for key, table in details(runs).items():
+            if key in ("stages", "controls"):
+                continue
+            lines = table.splitlines()
+            if key not in ("gates", "costs"):
+                lines = lines[:2] + [s for s in lines[2:] if s.split("|")[2] == str(step)]
+                self.assertGreater(len(lines), 2)
+            self.assertIn("\n".join(lines), body)
+        self.assertEqual(set(runs), {7612, 7613, 7614})
+        for i, seed in enumerate(sorted(runs)):
+            chain = runs[seed]
+            scores = chain[-1]["rows"][-1]["scores"]
+            kept = tuple(rate(chain, panel)[0] for panel in ("validation", "fresh"))
+            self.assertEqual(kept, retained[i])
+            for panel in ("validation", "fresh"):
+                for cell in scores[panel]["fields"].values():
+                    controls = cell["controls"]
+                    self.assertEqual(controls["solver"]["strict"], 1152)
+                    for name in ("identity", "constant", "blind", "shifted"):
+                        self.assertEqual(controls[name]["strict"], 0)
+            fresh = scores["fresh"]
+            loop = fresh["reuse"]["30"]
+            self.assertEqual(loop["free"]["omitted"]["membership"]["strict"], paths[i])
+            self.assertEqual(loop["shift"]["omitted"]["exact"], 0)
+            self.assertEqual(fresh["native"]["cells"]["omitted"]["membership"]["strict"], 0)
+
+    def test_ninth_interval(self):
+        self.check_interval(
+            39936, "4e0835a923cfb6e92b28c608b4702ac1d45a3a5c2080a995d224bcb0deef57f6",
+            ((968, 944), (1005, 1028), (1054, 1067)), (574, 576, 576))
