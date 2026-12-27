@@ -9,6 +9,8 @@ from sss.suites.ascii_school.learned.comparisons import (ScoreRow, bridge_contra
                                                          four_arms, pair, select)
 from sss.suites.ascii_school.learned.curriculum import READINGS, SEEDS
 from sss.suites.ascii_school.learned.diagnose import need
+from sss.suites.ascii_school.learned.grading import METRICS
+from sss.suites.ascii_school.reader_compose import KEYS
 from sss.suites.ascii_school.learned.ledger import key, put, stable
 
 ROOT = Path(__file__).resolve().parents[3]/"docs/residual/learned-composition"
@@ -144,12 +146,37 @@ def load_panel(folders, parent, split, policies):
     return data, costs
 
 
-def stopped_control(entries, reference=None):
+def four_counts(row, arm):
+    """Check the sixteen ordered programs against their group IDs before publishing counts."""
+    pairs = [a+b for a in "ABCD" for b in "ABCD"]
+    tables = {k[0] for k in row.members}
+    need(tables and tables == set(range(len(tables))) and
+         len(row.members) == len(tables)*len(KEYS)*len(pairs) and
+         all(t in tables and k in KEYS and seq in pairs and seq == label
+             for t, k, seq, label in row.members), "Expected a complete four-operation panel")
+    result = {}
+    for name in (*pairs, "all", "familiar", "held", "same_table", "cross_table", "common"):
+        selected = select(row.members, name, arm)
+        counts = {metric: sum(v[metric] for v in selected.values()) for metric in METRICS}
+        counts["groups"] = len(selected)
+        if name == "common":
+            # The original scorer has no aggregate for these five orders.
+            result[name] = counts
+            continue
+        existing = row["scores"].get(name, {})
+        need(all(type(existing.get(k)) is int and existing[k] == v for k, v in counts.items()),
+             f"Wrong path total for {name}")
+        result[name] = existing
+    return result
+
+
+def stopped_control(entries, reference=None, *, arm="binary"):
     """Keep interventions, original gold and changed targets separate."""
     controls = {}
     for label, row in entries.items():
         scores = row["scores"]
-        out = {k: scores[k] for k in ("all", "held", "familiar", "BA", "common") if k in scores}
+        out = (four_counts(row, arm) if arm != "binary" else
+               {k: scores[k] for k in ("all", "held", "familiar", "BA", "common") if k in scores})
         controls[label] = dict(counts=out, costs=row["cost"], against_changed=row["counterfactual"],
                                valid_bridges=row["valid_bridges"], vector_bytes=row["vector_bytes"],
                                entropy_nats=row["entropy_nats"], different=row["different"], received=row["received"])
@@ -195,7 +222,7 @@ def consolidate(data):
         if tag not in data:
             out["pending"].append(list(tag))
             continue
-        out["supplied"][arm] = stopped_control(data[tag])
+        out["supplied"][arm] = stopped_control(data[tag], arm=arm)
     callers = {}
     for arm in ("binary", "concentrated", "balanced", "curriculum"):
         missing = [(arm, s, "learned", 2) for s in READ if (arm, s, "learned", 2) not in data]
@@ -207,7 +234,7 @@ def consolidate(data):
         if arm != "binary":
             names.extend(["common", "same_table", "cross_table"])
         value = compare(*rows, names, arm=arm)
-        out["controller"][arm] = dict(retention=value, panels={s: stopped_control(data[arm, s, "learned", 2])
+        out["controller"][arm] = dict(retention=value, panels={s: stopped_control(data[arm, s, "learned", 2], arm=arm)
                                                               for s in READ})
         if arm == "binary":
             out["controller"][arm]["key_shift"] = {
@@ -221,7 +248,8 @@ def consolidate(data):
             out["pending"].extend([list(k) for k in tags if k not in data])
             continue
         out["transfers"][edit] = {s: stopped_control(data[tag],
-                                      data.get(("balanced", s, "ordinary", 2)) if edit != "ordinary" else None)
+                                      data.get(("balanced", s, "ordinary", 2)) if edit != "ordinary" else None,
+                                      arm="balanced")
                                   for s, tag in zip(READ, tags, strict=True)}
         if edit == "ordinary":
             token, latent = (pair("balanced", edit, 2, k) for k in ("token", "latent"))
