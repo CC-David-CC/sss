@@ -18,6 +18,34 @@ from sss.suites.ascii_school.structured_teaching import STOP
 ROOT = Path(__file__).resolve().parents[3]/"docs/residual/learned-composition"
 
 
+ORDERS = ("AA", "AB", "BB", "BA")
+
+
+def by_order(masks):
+    """David's instruction-level measure. Exact originals do not require the BA crossing edits."""
+    result = {}
+    for order in ORDERS:
+        group = {key: row for key, row in masks.items() if key[2] == order}
+        need(group and len(group)*4 == len(masks), "Incomplete order panel")
+        result[order] = dict(n=len(group), practiced=order != "BA",
+                             original=sum(r["original"] for r in group.values()),
+                             strict=sum(r["strict"] for r in group.values()),
+                             crossing=sum(r["crossing"] for r in group.values()))
+    return result
+
+
+def order_change(left, right):
+    """Same keys within the same order, independent of totals in other orders."""
+    from sss.suites.ascii_school.learned.diagnose import transitions
+    out = {}
+    for order in ORDERS:
+        def rows(data, field):
+            return {k: v[field] for k, v in data.items() if k[2] == order}
+        out[order] = {name: transitions(rows(left, name), rows(right, name))
+                      for name in ("original", "strict")}
+    return out
+
+
 def intervention_intervals(cases, outputs):
     groups = defaultdict(lambda: defaultdict(list))
     for (t, key, focus, move, first, second), (a, b) in zip(cases, outputs, strict=True):
@@ -45,7 +73,7 @@ def verify(data, pairs, payload):
             need(row["omitted"]["original"] == entry["ba"] and row["familiar"]["original"] == entry["fam"]
                  and row["omitted"]["strict"] == entry["strict"], "Anchor mismatch")
         indexed[k] = (mask, labels)
-        summaries[k] = scores
+        summaries[k] = dict(scores, orders=by_order(mask))
     return summaries, indexed
 
 
@@ -130,7 +158,8 @@ def summarize(root, pins, attested):
                 if left is None or right is None:
                     links[name] = None
                     continue
-                links[name] = {k: trajectory(left[k][0], right[k][0], left[k][1], right[k][1]) for k in data}
+                links[name] = {k: dict(trajectory(left[k][0], right[k][0], left[k][1], right[k][1]),
+                                       orders=order_change(left[k][0], right[k][0])) for k in data}
     if "7612-staged-36864-49152" in links and links["7612-staged-36864-49152"]:
         p = links["7612-staged-36864-49152"]["fresh"]
         need((p["familiar_strict"]["retained"], p["omitted_strict"]["retained"]) == (549, 0),
@@ -157,6 +186,16 @@ def render(summary):
         values = [counts["familiar"]["original"], a["correct"], counts["omitted"]["strict"]]
         values += [a[k] for k in ERRORS[1:]]
         rows.append("| "+name+" | "+" | ".join(map(str, values))+" |")
+    rows.extend(["", "## Generalization by instruction", "",
+                 "David defines grokking for an instruction as applying it on previously unseen tables. "
+                 "The first three orders were practiced. BA tests transfer to a new order. "
+                 "These columns score the original symbol and stop, out of 576 per order on fresh tables. "
+                 "The six-view gate and delayed-rise tests stay separate. A dash means unavailable.", "",
+                 "| History | AA | AB | BB | BA |", "|---|---:|---:|---:|---:|"])
+    for name, obj in summary["histories"].items():
+        orders = obj.get("panels", {}).get("fresh", {}).get("orders", {})
+        cells = [str(orders[k]["original"]) if orders else "—" for k in ORDERS]
+        rows.append("| "+name+" | "+" | ".join(cells)+" |")
     rows.extend(["", "## Stopped answers to both edited and original requests", "",
                  "Each cell shows how often both answers matched the alternative, both matched BA, "
                  "and the number of eligible probes. Moving BA holds the alternative fixed. "

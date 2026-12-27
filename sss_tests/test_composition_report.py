@@ -11,7 +11,7 @@ from sss.records import digest, file_sha256
 from tools.residual.learned.attest import attest, strip_change
 from sss.suites.ascii_school.learned.diagnose import ERRORS
 from sss.suites.ascii_school.learned.statistics import trajectory
-from tools.residual.learned.alternatives import ROOT, check_masks, render, verify_pin
+from tools.residual.learned.alternatives import ROOT, by_order, check_masks, order_change, render, verify_pin
 
 
 class CompositionReport(unittest.TestCase):
@@ -81,3 +81,22 @@ class CompositionReport(unittest.TestCase):
             frame.write_bytes(gzip.compress(json.dumps(row).encode()))
             with self.assertRaises(ValueError):
                 attest(root, pin)
+
+    def test_acquisition_is_order_specific(self):
+        first = {(0, key, op): dict(original=op == "AA", strict=False, crossing=op in ("AA", "BB"))
+                 for op in ("AA", "AB", "BB", "BA") for key in (0, 1)}
+        last = deepcopy(first)
+        for key, row in last.items():
+            row["original"] = key[2] == "AB"
+        a, b = by_order(first), by_order(last)
+        self.assertEqual(sum(c["original"] for c in a.values()), sum(c["original"] for c in b.values()))
+        self.assertEqual(a["AA"]["original"], 2)
+        self.assertEqual(a["AA"]["strict"], 0)
+        self.assertFalse(b["BA"]["practiced"])
+        changes = order_change(first, last)
+        self.assertEqual(changes["AA"]["original"]["lost"], 2)
+        self.assertEqual(changes["AB"]["original"]["gained"], 2)
+        self.assertEqual(changes["BA"]["strict"]["retained"], 0)
+        last.pop((0, 0, "AA"))
+        with self.assertRaises(ValueError):
+            by_order(last)
