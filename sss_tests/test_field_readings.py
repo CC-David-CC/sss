@@ -72,27 +72,33 @@ class FieldReadings(unittest.TestCase):
                     self.assertEqual(int(r["n"]), FAMILIES[r["task"]])
                     self.assertEqual(int(r["exact"]), 8 if r["task"] == "follow_actor" else 0)
 
-    def test_packet_ordinary_matches_budget_and_start(self):
+    def check_ordinary_from_parent(self, targeted_arm, ordinary_arm, times, answers, minimum):
         def rows(arm):
             return {int(r["update"]): r for r in read_table("curve")
                     if (r["reader"], r["schedule"]) == arm}
 
-        together, ordinary = rows(ORDER[0]), rows(ORDER[2])
+        targeted, ordinary = rows(targeted_arm), rows(ordinary_arm)
         self.assertEqual(tuple(ordinary), STEPS)
         for k in ("prefix_path", "prefix_first", "prefix_calls", "prefix_answer", "familiar"):
-            self.assertEqual(ordinary[0][k], together[0][k])
+            self.assertEqual(ordinary[0][k], targeted[0][k])
         for k, row in ordinary.items():
-            self.assertEqual(row["examples"], together[k]["examples"])
+            self.assertEqual(row["examples"], targeted[k]["examples"])
             self.assertEqual((row["prefix_path"], row["prefix_first"], row["prefix_calls"]), ("0", "32", "0"))
-        self.assertEqual([int(ordinary[k]["prefix_answer"]) for k in (0, 9216, 12288)], [32, 4, 19])
-        self.assertEqual(min(int(r["familiar"]) for r in ordinary.values()), 127)
-        for arm, tokens, labels in ((ordinary, 3212194, 1008629), (together, 3505737, 1145024)):
+        self.assertEqual([int(ordinary[k]["prefix_answer"]) for k in times], answers)
+        self.assertEqual(min(int(r["familiar"]) for r in ordinary.values()), minimum)
+        for arm, tokens, labels in ((ordinary, 3212194, 1008629), (targeted, 3505737, 1145024)):
             self.assertEqual([int(arm[12288][k]) for k in ("examples", "tokens", "labels")],
                              [98304, tokens, labels])
 
-    def test_packet_ordinary_second_request(self):
+    def test_packet_ordinary_matches_budget_and_start(self):
+        self.check_ordinary_from_parent(ORDER[0], ORDER[2], (0, 9216, 12288), [32, 4, 19], 127)
+
+    def test_sequence_ordinary_matches_budget_and_start(self):
+        self.check_ordinary_from_parent(ORDER[1], ORDER[3], (0, 6144, 9216, 12288), [30, 24, 28, 29], 128)
+
+    def check_ordinary_calls(self, ordinary_arm, hidden_number):
         def rows(name):
-            return [r for r in read_table(name) if (r["reader"], r["schedule"]) == ORDER[2]]
+            return [r for r in read_table(name) if (r["reader"], r["schedule"]) == ordinary_arm]
 
         live = rows("live")
         self.assertEqual(tuple(int(r["update"]) for r in live), LIVE)
@@ -101,18 +107,25 @@ class FieldReadings(unittest.TestCase):
                                                   "exact_actor", "exact_strict")], [128, 64, 32, 0, 0])
         self.assertEqual(live[-1]["kept_both"], "0")
         second = rows("second")
+        self.assertEqual(sum(r["condition"] == "given" for r in second), len(LIVE))
         for r in second:
             if r["condition"] == "given":
                 self.assertEqual([int(r[k]) for k in ("default_text", "id_items", "field_items",
                                                       "call_items", "call_strict")], [64, 128, 64, 64, 0])
         self.assertEqual({r["condition"]: [int(r[k]) for k in ("field_items", "id_items", "call_items")]
                           for r in second if r["update"] == "12288"},
-                         {"given": [64, 128, 64], "hidden_id": [64, 8, 4], "hidden_field": [64, 128, 64]})
+                         {"given": [64, 128, 64], "hidden_id": hidden_number, "hidden_field": [64, 128, 64]})
         self.assertTrue(all(r["exact_strict"] == "0" for r in rows("transfer")))
         self.assertTrue(all(r["exact"] == "0" for r in rows("outside")))
         self.assertEqual({r["condition"]: (int(r["count_correct"]), int(r["count_first"]))
                           for r in rows("transfer") if r["update"] == "12288"},
                          {"changed": (64, 128), "wording": (4, 0), "schema": (0, 0)})
+
+    def test_packet_ordinary_second_request(self):
+        self.check_ordinary_calls(ORDER[2], [64, 8, 4])
+
+    def test_sequence_ordinary_second_request(self):
+        self.check_ordinary_calls(ORDER[3], [0, 0, 0])
 
     def test_practice_exposure(self):
         evidence = json.loads((DATA / "field-coverage.json").read_bytes())

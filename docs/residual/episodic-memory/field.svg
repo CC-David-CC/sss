@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="689" viewBox="0 0 1360 689" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="786" viewBox="0 0 1360 786" role="img" aria-labelledby="title description">
 <title id="title">Requesting the right field on new histories</title>
 <desc id="description">Each history must pass text and actor requests with the original and renamed record numbers. Teal counts complete paths at both primary checkpoints. Changed values, wording and schema are separate final checks. Only completed runs have plotted measurements.</desc>
-<rect width="1360" height="689" fill="#f6f9fb"/>
+<rect width="1360" height="786" fill="#f6f9fb"/>
 <g font-family="DejaVu Sans, sans-serif">
 <text x="36" y="41" fill="#142e40" font-size="29" text-anchor="start" font-weight="bold">Can the reader switch from text to actor?</text>
 <text x="36" y="73" fill="#456072" font-size="18" text-anchor="start">Each point counts complete successes out of 32 new histories. Each history requires four correct paths.</text>
-<text x="1324" y="40" fill="#006550" font-size="18" text-anchor="end" font-weight="bold">3 of 6 runs</text>
+<text x="1324" y="40" fill="#006550" font-size="18" text-anchor="end" font-weight="bold">4 of 6 runs</text>
 <text x="1324" y="70" fill="#456072" font-size="16" text-anchor="end">Seed 7701</text>
 <path d="M37 109 L69 109" stroke="#996021" stroke-width="2"/>
 <rect x="50" y="106" width="6" height="6" fill="#996021"/>
@@ -185,9 +185,60 @@
 <text x="1104" y="457" fill="#142e40" font-size="24" text-anchor="middle">32</text>
 <text x="1194" y="457" fill="#142e40" font-size="24" text-anchor="middle">0</text>
 <text x="1285" y="457" fill="#142e40" font-size="24" text-anchor="middle">0</text>
-<text x="36" y="537" fill="#006550" font-size="17" text-anchor="start" font-weight="bold">Both counts the same histories solved at 6,144 and 12,288. The 9,216 reading is plotted separately.</text>
-<text x="36" y="570" fill="#456072" font-size="16" text-anchor="start">The reader must make both calls, answer and stop for text and actor, before and after renaming the record.</text>
-<text x="36" y="599" fill="#456072" font-size="16" text-anchor="start">Together puts the pair in one update. Apart separates it by four updates. Ordinary continues the earlier lessons.</text>
-<text x="36" y="628" fill="#456072" font-size="16" text-anchor="start">The horizontal scale expands early updates. Lines connect measurements. Where curves coincide the circles cover the squares.</text>
-<text x="36" y="658" fill="#456072" font-size="15" text-anchor="start">Awaiting measurements for packet apart, sequence together, sequence ordinary.</text>
+<rect x="26" y="499" width="1308" height="94" rx="5" fill="white"/>
+<text x="40" y="538" fill="#142e40" font-size="18" text-anchor="start" font-weight="bold">Sequence</text>
+<text x="40" y="564" fill="#456072" font-size="16" text-anchor="start">Ordinary</text>
+<rect x="951" y="505" width="78" height="82" rx="4" fill="#e1f5ed"/>
+<path d="M1047 509 L1047 583" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M236.0 578 L727.0 578" stroke="#d5e2e9" stroke-width="1"/>
+<text x="219" y="582" fill="#456072" font-size="12" text-anchor="end">0</text>
+<path d="M236.0 546 L727.0 546" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M236.0 514 L727.0 514" stroke="#d5e2e9" stroke-width="1"/>
+<text x="219" y="518" fill="#456072" font-size="12" text-anchor="end">32</text>
+<path d="M425.59 514 L425.59 578" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M515.33 514 L515.33 578" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M588.16 514 L588.16 578" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M680.66 514 L680.66 578" stroke="#d5e2e9" stroke-width="1"/>
+<path d="M727.0 514 L727.0 578" stroke="#d5e2e9" stroke-width="1"/>
+<polyline points="236.0,578 282.38,578 309.51,578 343.7,578 383.03,578 425.59,578 469.97,578 496.42,578 515.33,578 542.12,578 561.2,578 588.16,578 607.32,578 634.37,578 653.57,578 680.66,578 699.89,578 707.76,578 727.0,578" fill="none" stroke="#996021" stroke-linejoin="round" stroke-width="1.8"/>
+<rect x="233.00" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +0 updates, 0 of 32</title></rect>
+<rect x="279.38" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +8 updates, 0 of 32</title></rect>
+<rect x="306.51" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +16 updates, 0 of 32</title></rect>
+<rect x="340.70" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +32 updates, 0 of 32</title></rect>
+<rect x="380.03" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +64 updates, 0 of 32</title></rect>
+<rect x="422.59" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +128 updates, 0 of 32</title></rect>
+<rect x="466.97" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +256 updates, 0 of 32</title></rect>
+<rect x="493.42" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +384 updates, 0 of 32</title></rect>
+<rect x="512.33" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +512 updates, 0 of 32</title></rect>
+<rect x="539.12" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +768 updates, 0 of 32</title></rect>
+<rect x="558.20" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +1024 updates, 0 of 32</title></rect>
+<rect x="585.16" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +1536 updates, 0 of 32</title></rect>
+<rect x="604.32" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +2048 updates, 0 of 32</title></rect>
+<rect x="631.37" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +3072 updates, 0 of 32</title></rect>
+<rect x="650.57" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +4096 updates, 0 of 32</title></rect>
+<rect x="677.66" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +6144 updates, 0 of 32</title></rect>
+<rect x="696.89" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +8192 updates, 0 of 32</title></rect>
+<rect x="704.76" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +9216 updates, 0 of 32</title></rect>
+<rect x="724.00" y="575" width="6" height="6" fill="#996021"><title>sequence ordinary prefix, +12288 updates, 0 of 32</title></rect>
+<polyline points="236.0,578 343.7,578 425.59,578 515.33,578 588.16,578 634.37,578 680.66,578 707.76,578 727.0,578" fill="none" stroke="#006588" stroke-linejoin="round" stroke-width="2.4"/>
+<circle cx="236.0" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +0 updates, 0 of 32</title></circle>
+<circle cx="343.7" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +32 updates, 0 of 32</title></circle>
+<circle cx="425.59" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +128 updates, 0 of 32</title></circle>
+<circle cx="515.33" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +512 updates, 0 of 32</title></circle>
+<circle cx="588.16" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +1536 updates, 0 of 32</title></circle>
+<circle cx="634.37" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +3072 updates, 0 of 32</title></circle>
+<circle cx="680.66" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +6144 updates, 0 of 32</title></circle>
+<circle cx="707.76" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +9216 updates, 0 of 32</title></circle>
+<circle cx="727.0" cy="578" r="4.5" stroke-width="2.5" stroke="#006588" fill="white"><title>sequence ordinary free, +12288 updates, 0 of 32</title></circle>
+<text x="808" y="554" fill="#006588" font-size="24" text-anchor="middle">0</text>
+<text x="898" y="554" fill="#006588" font-size="24" text-anchor="middle">0</text>
+<text x="990" y="554" fill="#006550" font-size="24" text-anchor="middle" font-weight="bold">0</text>
+<text x="1104" y="554" fill="#142e40" font-size="24" text-anchor="middle">0</text>
+<text x="1194" y="554" fill="#142e40" font-size="24" text-anchor="middle">0</text>
+<text x="1285" y="554" fill="#142e40" font-size="24" text-anchor="middle">0</text>
+<text x="36" y="634" fill="#006550" font-size="17" text-anchor="start" font-weight="bold">Both counts the same histories solved at 6,144 and 12,288. The 9,216 reading is plotted separately.</text>
+<text x="36" y="667" fill="#456072" font-size="16" text-anchor="start">The reader must make both calls, answer and stop for text and actor, before and after renaming the record.</text>
+<text x="36" y="696" fill="#456072" font-size="16" text-anchor="start">Together puts the pair in one update. Apart separates it by four updates. Ordinary continues the earlier lessons.</text>
+<text x="36" y="725" fill="#456072" font-size="16" text-anchor="start">The horizontal scale expands early updates. Lines connect measurements. Where curves coincide the circles cover the squares.</text>
+<text x="36" y="755" fill="#456072" font-size="15" text-anchor="start">Awaiting measurements for packet apart, sequence together.</text>
 </g></svg>
