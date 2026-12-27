@@ -1,0 +1,425 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1020" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">
+<title id="title">How did the loss change as training continued?</title><desc id="desc">Loss in nats. Training averages two positions over 384 updates. The lower panels score the first answer symbol at each reading.</desc>
+<rect width="1440" height="1020" fill="#f4f7f6"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#162f43">
+<text x="44.0" y="42.0" font-size="15" font-weight="bold" text-anchor="start" fill="#006e66">SSS    /    30M STAGED PACKET READER     •     61,440 TO 73,728 UPDATES</text>
+<text x="42.0" y="98.0" font-size="41" font-weight="bold" text-anchor="start" fill="#162f43">How did the loss change as training continued?</text>
+<text x="45.0" y="136.0" font-size="19" font-weight="normal" text-anchor="start" fill="#496477">Loss in nats. Training averages two positions over 384 updates. The lower panels score the first answer symbol at each reading.</text>
+<text x="44.0" y="194.0" font-size="23" font-weight="bold" text-anchor="start" fill="#162f43">A    Training loss</text>
+<polyline points="421.00,188.00 465.00,188.00" stroke="#374da1" stroke-width="4" fill="none" stroke-linejoin="round"><title>Mean for answer and stop</title></polyline>
+<text x="475.0" y="194.0" font-size="17" font-weight="bold" text-anchor="start" fill="#374da1">Mean for answer and stop</text>
+<text x="44.0" y="562.0" font-size="23" font-weight="bold" text-anchor="start" fill="#162f43">B    Symbol loss</text>
+<polyline points="421.00,556.00 465.00,556.00" stroke="#a96007" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"><title>Practice tables</title></polyline>
+<text x="475.0" y="562.0" font-size="17" font-weight="bold" text-anchor="start" fill="#a96007">Practice tables</text>
+<polyline points="822.00,556.00 866.00,556.00" stroke="#006e66" stroke-width="4" fill="none" stroke-linejoin="round"><title>Fresh tables</title></polyline>
+<text x="876.0" y="562.0" font-size="17" font-weight="bold" text-anchor="start" fill="#006e66">Fresh tables</text>
+<text x="100.0" y="245.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7612</text>
+<text x="100.0" y="612.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7612</text>
+<polyline points="101.00,274.00 461.00,274.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="279.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">1.2</text>
+<polyline points="101.00,372.00 461.00,372.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="377.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0.6</text>
+<polyline points="101.00,470.00 461.00,470.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="475.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="101.00,470.00 101.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="101.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="191.00,470.00 191.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="191.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="281.00,470.00 281.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="281.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="371.00,470.00 371.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="371.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="461.00,470.00 461.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="461.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="101.00,642.00 461.00,642.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="647.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">7.2</text>
+<polyline points="101.00,740.00 461.00,740.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="745.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">3.6</text>
+<polyline points="101.00,838.00 461.00,838.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="92.0" y="843.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="101.00,838.00 101.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="101.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="191.00,838.00 191.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="191.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="281.00,838.00 281.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="281.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="371.00,838.00 371.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="371.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="461.00,838.00 461.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="461.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="112.25,446.57 123.50,448.99 134.75,447.17 146.00,450.48 157.25,444.94 168.50,426.45 179.75,447.52 191.00,453.19 202.25,462.10 213.50,464.71 224.75,467.02 236.00,461.28 247.25,462.29 258.50,467.31 269.75,458.47 281.00,466.40 292.25,457.78 303.50,462.15 314.75,461.58 326.00,464.71 337.25,462.10 348.50,458.56 359.75,466.47 371.00,454.04 382.25,462.42 393.50,458.93 404.75,461.31 416.00,467.96 427.25,463.36 438.50,465.74 449.75,460.05 461.00,443.59" stroke="#374da1" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Training</title></polyline>
+<circle cx="112.25" cy="446.57" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 61,824, 0.14344 nats</title></circle>
+<circle cx="123.50" cy="448.99" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,208, 0.12860 nats</title></circle>
+<circle cx="134.75" cy="447.17" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,592, 0.13977 nats</title></circle>
+<circle cx="146.00" cy="450.48" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,976, 0.11950 nats</title></circle>
+<circle cx="157.25" cy="444.94" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,360, 0.15344 nats</title></circle>
+<circle cx="168.50" cy="426.45" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,744, 0.26664 nats</title></circle>
+<circle cx="179.75" cy="447.52" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,128, 0.13766 nats</title></circle>
+<circle cx="191.00" cy="453.19" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,512, 0.10292 nats</title></circle>
+<circle cx="202.25" cy="462.10" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,896, 0.04837 nats</title></circle>
+<circle cx="213.50" cy="464.71" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,280, 0.03236 nats</title></circle>
+<circle cx="224.75" cy="467.02" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,664, 0.01827 nats</title></circle>
+<circle cx="236.00" cy="461.28" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,048, 0.05340 nats</title></circle>
+<circle cx="247.25" cy="462.29" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,432, 0.04721 nats</title></circle>
+<circle cx="258.50" cy="467.31" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,816, 0.01647 nats</title></circle>
+<circle cx="269.75" cy="458.47" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,200, 0.07060 nats</title></circle>
+<circle cx="281.00" cy="466.40" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,584, 0.02204 nats</title></circle>
+<circle cx="292.25" cy="457.78" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,968, 0.07479 nats</title></circle>
+<circle cx="303.50" cy="462.15" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,352, 0.04808 nats</title></circle>
+<circle cx="314.75" cy="461.58" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,736, 0.05154 nats</title></circle>
+<circle cx="326.00" cy="464.71" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,120, 0.03238 nats</title></circle>
+<circle cx="337.25" cy="462.10" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,504, 0.04836 nats</title></circle>
+<circle cx="348.50" cy="458.56" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,888, 0.07006 nats</title></circle>
+<circle cx="359.75" cy="466.47" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,272, 0.02164 nats</title></circle>
+<circle cx="371.00" cy="454.04" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,656, 0.09771 nats</title></circle>
+<circle cx="382.25" cy="462.42" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,040, 0.04640 nats</title></circle>
+<circle cx="393.50" cy="458.93" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,424, 0.06776 nats</title></circle>
+<circle cx="404.75" cy="461.31" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,808, 0.05322 nats</title></circle>
+<circle cx="416.00" cy="467.96" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,192, 0.01247 nats</title></circle>
+<circle cx="427.25" cy="463.36" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,576, 0.04063 nats</title></circle>
+<circle cx="438.50" cy="465.74" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,960, 0.02608 nats</title></circle>
+<circle cx="449.75" cy="460.05" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,344, 0.06095 nats</title></circle>
+<circle cx="461.00" cy="443.59" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,728, 0.16171 nats</title></circle>
+<polyline points="101.00,832.40 112.25,832.08 123.50,829.29 134.75,829.98 146.00,833.60 157.25,831.74 168.50,826.78 179.75,835.54 191.00,837.96 202.25,836.87 213.50,836.11 224.75,837.84 236.00,837.19 247.25,837.90 258.50,832.98 269.75,837.08 281.00,837.94 292.25,836.19 303.50,834.42 314.75,837.91 326.00,837.96 337.25,828.80 348.50,836.28 359.75,837.82 371.00,836.26 382.25,834.89 393.50,833.09 404.75,837.65 416.00,837.23 427.25,837.66 438.50,836.20 449.75,832.41 461.00,837.85" stroke="#a96007" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"><title>Practice symbol</title></polyline>
+<circle cx="101.00" cy="832.40" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,440, 0.20584 nats</title></circle>
+<circle cx="112.25" cy="832.08" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,824, 0.21735 nats</title></circle>
+<circle cx="123.50" cy="829.29" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,208, 0.31999 nats</title></circle>
+<circle cx="134.75" cy="829.98" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,592, 0.29459 nats</title></circle>
+<circle cx="146.00" cy="833.60" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,976, 0.16149 nats</title></circle>
+<circle cx="157.25" cy="831.74" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,360, 0.22991 nats</title></circle>
+<circle cx="168.50" cy="826.78" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,744, 0.41209 nats</title></circle>
+<circle cx="179.75" cy="835.54" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,128, 0.09055 nats</title></circle>
+<circle cx="191.00" cy="837.96" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,512, 0.00160 nats</title></circle>
+<circle cx="202.25" cy="836.87" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,896, 0.04148 nats</title></circle>
+<circle cx="213.50" cy="836.11" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,280, 0.06961 nats</title></circle>
+<circle cx="224.75" cy="837.84" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,664, 0.00571 nats</title></circle>
+<circle cx="236.00" cy="837.19" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,048, 0.02969 nats</title></circle>
+<circle cx="247.25" cy="837.90" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,432, 0.00385 nats</title></circle>
+<circle cx="258.50" cy="832.98" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,816, 0.18433 nats</title></circle>
+<circle cx="269.75" cy="837.08" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,200, 0.03396 nats</title></circle>
+<circle cx="281.00" cy="837.94" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,584, 0.00207 nats</title></circle>
+<circle cx="292.25" cy="836.19" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,968, 0.06631 nats</title></circle>
+<circle cx="303.50" cy="834.42" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,352, 0.13146 nats</title></circle>
+<circle cx="314.75" cy="837.91" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,736, 0.00342 nats</title></circle>
+<circle cx="326.00" cy="837.96" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,120, 0.00147 nats</title></circle>
+<circle cx="337.25" cy="828.80" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,504, 0.33794 nats</title></circle>
+<circle cx="348.50" cy="836.28" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,888, 0.06314 nats</title></circle>
+<circle cx="359.75" cy="837.82" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,272, 0.00656 nats</title></circle>
+<circle cx="371.00" cy="836.26" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,656, 0.06407 nats</title></circle>
+<circle cx="382.25" cy="834.89" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,040, 0.11414 nats</title></circle>
+<circle cx="393.50" cy="833.09" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,424, 0.18046 nats</title></circle>
+<circle cx="404.75" cy="837.65" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,808, 0.01273 nats</title></circle>
+<circle cx="416.00" cy="837.23" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,192, 0.02824 nats</title></circle>
+<circle cx="427.25" cy="837.66" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,576, 0.01232 nats</title></circle>
+<circle cx="438.50" cy="836.20" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,960, 0.06605 nats</title></circle>
+<circle cx="449.75" cy="832.41" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,344, 0.20552 nats</title></circle>
+<circle cx="461.00" cy="837.85" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,728, 0.00539 nats</title></circle>
+<polyline points="101.00,830.19 112.25,829.42 123.50,827.87 134.75,828.04 146.00,830.08 157.25,826.56 168.50,825.51 179.75,835.13 191.00,837.57 202.25,837.03 213.50,836.29 224.75,837.31 236.00,837.31 247.25,837.87 258.50,830.75 269.75,837.12 281.00,837.95 292.25,836.05 303.50,832.89 314.75,837.62 326.00,837.83 337.25,831.47 348.50,834.66 359.75,837.72 371.00,834.37 382.25,835.04 393.50,831.62 404.75,837.32 416.00,837.17 427.25,837.22 438.50,836.06 449.75,828.30 461.00,837.77" stroke="#006e66" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Fresh symbol</title></polyline>
+<circle cx="101.00" cy="830.19" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,440, 0.28700 nats</title></circle>
+<circle cx="112.25" cy="829.42" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,824, 0.31522 nats</title></circle>
+<circle cx="123.50" cy="827.87" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,208, 0.37225 nats</title></circle>
+<circle cx="134.75" cy="828.04" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,592, 0.36600 nats</title></circle>
+<circle cx="146.00" cy="830.08" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,976, 0.29093 nats</title></circle>
+<circle cx="157.25" cy="826.56" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,360, 0.42030 nats</title></circle>
+<circle cx="168.50" cy="825.51" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,744, 0.45866 nats</title></circle>
+<circle cx="179.75" cy="835.13" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,128, 0.10534 nats</title></circle>
+<circle cx="191.00" cy="837.57" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,512, 0.01587 nats</title></circle>
+<circle cx="202.25" cy="837.03" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,896, 0.03562 nats</title></circle>
+<circle cx="213.50" cy="836.29" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,280, 0.06269 nats</title></circle>
+<circle cx="224.75" cy="837.31" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,664, 0.02526 nats</title></circle>
+<circle cx="236.00" cy="837.31" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,048, 0.02530 nats</title></circle>
+<circle cx="247.25" cy="837.87" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,432, 0.00488 nats</title></circle>
+<circle cx="258.50" cy="830.75" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,816, 0.26635 nats</title></circle>
+<circle cx="269.75" cy="837.12" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,200, 0.03240 nats</title></circle>
+<circle cx="281.00" cy="837.95" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,584, 0.00186 nats</title></circle>
+<circle cx="292.25" cy="836.05" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,968, 0.07158 nats</title></circle>
+<circle cx="303.50" cy="832.89" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,352, 0.18756 nats</title></circle>
+<circle cx="314.75" cy="837.62" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,736, 0.01411 nats</title></circle>
+<circle cx="326.00" cy="837.83" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,120, 0.00614 nats</title></circle>
+<circle cx="337.25" cy="831.47" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,504, 0.23996 nats</title></circle>
+<circle cx="348.50" cy="834.66" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,888, 0.12254 nats</title></circle>
+<circle cx="359.75" cy="837.72" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,272, 0.01039 nats</title></circle>
+<circle cx="371.00" cy="834.37" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,656, 0.13322 nats</title></circle>
+<circle cx="382.25" cy="835.04" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,040, 0.10868 nats</title></circle>
+<circle cx="393.50" cy="831.62" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,424, 0.23452 nats</title></circle>
+<circle cx="404.75" cy="837.32" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,808, 0.02493 nats</title></circle>
+<circle cx="416.00" cy="837.17" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,192, 0.03067 nats</title></circle>
+<circle cx="427.25" cy="837.22" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,576, 0.02875 nats</title></circle>
+<circle cx="438.50" cy="836.06" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,960, 0.07108 nats</title></circle>
+<circle cx="449.75" cy="828.30" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,344, 0.35618 nats</title></circle>
+<circle cx="461.00" cy="837.77" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,728, 0.00842 nats</title></circle>
+<text x="562.0" y="245.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7613</text>
+<text x="562.0" y="612.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7613</text>
+<polyline points="563.00,274.00 923.00,274.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="279.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">1.2</text>
+<polyline points="563.00,372.00 923.00,372.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="377.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0.6</text>
+<polyline points="563.00,470.00 923.00,470.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="475.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="563.00,470.00 563.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="563.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="653.00,470.00 653.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="653.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="743.00,470.00 743.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="743.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="833.00,470.00 833.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="833.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="923.00,470.00 923.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="923.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="563.00,642.00 923.00,642.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="647.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">7.2</text>
+<polyline points="563.00,740.00 923.00,740.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="745.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">3.6</text>
+<polyline points="563.00,838.00 923.00,838.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="554.0" y="843.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="563.00,838.00 563.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="563.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="653.00,838.00 653.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="653.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="743.00,838.00 743.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="743.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="833.00,838.00 833.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="833.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="923.00,838.00 923.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="923.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="574.25,299.70 585.50,300.19 596.75,300.86 608.00,305.79 619.25,305.97 630.50,307.51 641.75,311.64 653.00,312.25 664.25,311.10 675.50,317.79 686.75,321.70 698.00,318.66 709.25,326.33 720.50,326.79 731.75,330.23 743.00,338.16 754.25,335.41 765.50,338.30 776.75,348.48 788.00,350.67 799.25,354.85 810.50,359.77 821.75,359.04 833.00,367.85 844.25,373.99 855.50,378.19 866.75,382.02 878.00,391.02 889.25,394.07 900.50,397.08 911.75,403.50 923.00,408.92" stroke="#374da1" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Training</title></polyline>
+<circle cx="574.25" cy="299.70" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 61,824, 1.04263 nats</title></circle>
+<circle cx="585.50" cy="300.19" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,208, 1.03963 nats</title></circle>
+<circle cx="596.75" cy="300.86" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,592, 1.03554 nats</title></circle>
+<circle cx="608.00" cy="305.79" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,976, 1.00535 nats</title></circle>
+<circle cx="619.25" cy="305.97" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,360, 1.00425 nats</title></circle>
+<circle cx="630.50" cy="307.51" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,744, 0.99486 nats</title></circle>
+<circle cx="641.75" cy="311.64" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,128, 0.96957 nats</title></circle>
+<circle cx="653.00" cy="312.25" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,512, 0.96581 nats</title></circle>
+<circle cx="664.25" cy="311.10" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,896, 0.97284 nats</title></circle>
+<circle cx="675.50" cy="317.79" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,280, 0.93192 nats</title></circle>
+<circle cx="686.75" cy="321.70" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,664, 0.90794 nats</title></circle>
+<circle cx="698.00" cy="318.66" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,048, 0.92660 nats</title></circle>
+<circle cx="709.25" cy="326.33" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,432, 0.87961 nats</title></circle>
+<circle cx="720.50" cy="326.79" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,816, 0.87677 nats</title></circle>
+<circle cx="731.75" cy="330.23" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,200, 0.85572 nats</title></circle>
+<circle cx="743.00" cy="338.16" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,584, 0.80721 nats</title></circle>
+<circle cx="754.25" cy="335.41" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,968, 0.82403 nats</title></circle>
+<circle cx="765.50" cy="338.30" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,352, 0.80630 nats</title></circle>
+<circle cx="776.75" cy="348.48" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,736, 0.74398 nats</title></circle>
+<circle cx="788.00" cy="350.67" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,120, 0.73061 nats</title></circle>
+<circle cx="799.25" cy="354.85" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,504, 0.70497 nats</title></circle>
+<circle cx="810.50" cy="359.77" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,888, 0.67485 nats</title></circle>
+<circle cx="821.75" cy="359.04" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,272, 0.67935 nats</title></circle>
+<circle cx="833.00" cy="367.85" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,656, 0.62540 nats</title></circle>
+<circle cx="844.25" cy="373.99" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,040, 0.58783 nats</title></circle>
+<circle cx="855.50" cy="378.19" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,424, 0.56209 nats</title></circle>
+<circle cx="866.75" cy="382.02" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,808, 0.53867 nats</title></circle>
+<circle cx="878.00" cy="391.02" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,192, 0.48355 nats</title></circle>
+<circle cx="889.25" cy="394.07" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,576, 0.46491 nats</title></circle>
+<circle cx="900.50" cy="397.08" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,960, 0.44644 nats</title></circle>
+<circle cx="911.75" cy="403.50" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,344, 0.40713 nats</title></circle>
+<circle cx="923.00" cy="408.92" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,728, 0.37398 nats</title></circle>
+<polyline points="563.00,782.80 574.25,783.77 585.50,785.20 596.75,784.33 608.00,785.94 619.25,787.00 630.50,786.91 641.75,787.85 653.00,788.92 664.25,788.50 675.50,791.81 686.75,791.42 698.00,792.34 709.25,792.46 720.50,795.45 731.75,796.07 743.00,798.51 754.25,798.05 765.50,799.80 776.75,800.40 788.00,803.92 799.25,803.30 810.50,804.91 821.75,807.78 833.00,809.15 844.25,811.94 855.50,813.15 866.75,816.38 878.00,816.34 889.25,819.37 900.50,818.15 911.75,820.76 923.00,821.40" stroke="#a96007" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"><title>Practice symbol</title></polyline>
+<circle cx="563.00" cy="782.80" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,440, 2.02764 nats</title></circle>
+<circle cx="574.25" cy="783.77" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,824, 1.99201 nats</title></circle>
+<circle cx="585.50" cy="785.20" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,208, 1.93974 nats</title></circle>
+<circle cx="596.75" cy="784.33" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,592, 1.97154 nats</title></circle>
+<circle cx="608.00" cy="785.94" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,976, 1.91256 nats</title></circle>
+<circle cx="619.25" cy="787.00" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,360, 1.87354 nats</title></circle>
+<circle cx="630.50" cy="786.91" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,744, 1.87693 nats</title></circle>
+<circle cx="641.75" cy="787.85" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,128, 1.84228 nats</title></circle>
+<circle cx="653.00" cy="788.92" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,512, 1.80289 nats</title></circle>
+<circle cx="664.25" cy="788.50" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,896, 1.81835 nats</title></circle>
+<circle cx="675.50" cy="791.81" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,280, 1.69682 nats</title></circle>
+<circle cx="686.75" cy="791.42" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,664, 1.71095 nats</title></circle>
+<circle cx="698.00" cy="792.34" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,048, 1.67729 nats</title></circle>
+<circle cx="709.25" cy="792.46" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,432, 1.67299 nats</title></circle>
+<circle cx="720.50" cy="795.45" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,816, 1.56298 nats</title></circle>
+<circle cx="731.75" cy="796.07" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,200, 1.54033 nats</title></circle>
+<circle cx="743.00" cy="798.51" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,584, 1.45057 nats</title></circle>
+<circle cx="754.25" cy="798.05" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,968, 1.46771 nats</title></circle>
+<circle cx="765.50" cy="799.80" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,352, 1.40345 nats</title></circle>
+<circle cx="776.75" cy="800.40" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,736, 1.38129 nats</title></circle>
+<circle cx="788.00" cy="803.92" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,120, 1.25206 nats</title></circle>
+<circle cx="799.25" cy="803.30" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,504, 1.27479 nats</title></circle>
+<circle cx="810.50" cy="804.91" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,888, 1.21558 nats</title></circle>
+<circle cx="821.75" cy="807.78" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,272, 1.11019 nats</title></circle>
+<circle cx="833.00" cy="809.15" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,656, 1.05985 nats</title></circle>
+<circle cx="844.25" cy="811.94" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,040, 0.95730 nats</title></circle>
+<circle cx="855.50" cy="813.15" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,424, 0.91285 nats</title></circle>
+<circle cx="866.75" cy="816.38" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,808, 0.79437 nats</title></circle>
+<circle cx="878.00" cy="816.34" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,192, 0.79585 nats</title></circle>
+<circle cx="889.25" cy="819.37" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,576, 0.68442 nats</title></circle>
+<circle cx="900.50" cy="818.15" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,960, 0.72909 nats</title></circle>
+<circle cx="911.75" cy="820.76" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,344, 0.63345 nats</title></circle>
+<circle cx="923.00" cy="821.40" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,728, 0.60983 nats</title></circle>
+<polyline points="563.00,760.09 574.25,748.33 585.50,756.91 596.75,756.25 608.00,738.76 619.25,741.48 630.50,755.44 641.75,753.16 653.00,735.10 664.25,753.64 675.50,743.12 686.75,740.27 698.00,737.95 709.25,734.93 720.50,738.98 731.75,744.78 743.00,729.81 754.25,736.72 765.50,728.43 776.75,716.56 788.00,720.44 799.25,718.70 810.50,717.59 821.75,709.51 833.00,698.61 844.25,687.48 855.50,679.48 866.75,680.68 878.00,669.92 889.25,671.83 900.50,672.28 911.75,652.83 923.00,643.61" stroke="#006e66" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Fresh symbol</title></polyline>
+<circle cx="563.00" cy="760.09" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,440, 2.86195 nats</title></circle>
+<circle cx="574.25" cy="748.33" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,824, 3.29407 nats</title></circle>
+<circle cx="585.50" cy="756.91" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,208, 2.97886 nats</title></circle>
+<circle cx="596.75" cy="756.25" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,592, 3.00288 nats</title></circle>
+<circle cx="608.00" cy="738.76" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,976, 3.64540 nats</title></circle>
+<circle cx="619.25" cy="741.48" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,360, 3.54573 nats</title></circle>
+<circle cx="630.50" cy="755.44" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,744, 3.03288 nats</title></circle>
+<circle cx="641.75" cy="753.16" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,128, 3.11674 nats</title></circle>
+<circle cx="653.00" cy="735.10" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,512, 3.77996 nats</title></circle>
+<circle cx="664.25" cy="753.64" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,896, 3.09907 nats</title></circle>
+<circle cx="675.50" cy="743.12" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,280, 3.48546 nats</title></circle>
+<circle cx="686.75" cy="740.27" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,664, 3.59024 nats</title></circle>
+<circle cx="698.00" cy="737.95" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,048, 3.67530 nats</title></circle>
+<circle cx="709.25" cy="734.93" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,432, 3.78608 nats</title></circle>
+<circle cx="720.50" cy="738.98" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,816, 3.63751 nats</title></circle>
+<circle cx="731.75" cy="744.78" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,200, 3.42429 nats</title></circle>
+<circle cx="743.00" cy="729.81" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,584, 3.97430 nats</title></circle>
+<circle cx="754.25" cy="736.72" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,968, 3.72040 nats</title></circle>
+<circle cx="765.50" cy="728.43" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,352, 4.02493 nats</title></circle>
+<circle cx="776.75" cy="716.56" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,736, 4.46124 nats</title></circle>
+<circle cx="788.00" cy="720.44" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,120, 4.31870 nats</title></circle>
+<circle cx="799.25" cy="718.70" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,504, 4.38246 nats</title></circle>
+<circle cx="810.50" cy="717.59" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,888, 4.42339 nats</title></circle>
+<circle cx="821.75" cy="709.51" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,272, 4.72017 nats</title></circle>
+<circle cx="833.00" cy="698.61" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,656, 5.12061 nats</title></circle>
+<circle cx="844.25" cy="687.48" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,040, 5.52929 nats</title></circle>
+<circle cx="855.50" cy="679.48" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,424, 5.82323 nats</title></circle>
+<circle cx="866.75" cy="680.68" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,808, 5.77927 nats</title></circle>
+<circle cx="878.00" cy="669.92" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,192, 6.17440 nats</title></circle>
+<circle cx="889.25" cy="671.83" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,576, 6.10436 nats</title></circle>
+<circle cx="900.50" cy="672.28" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,960, 6.08781 nats</title></circle>
+<circle cx="911.75" cy="652.83" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,344, 6.80231 nats</title></circle>
+<circle cx="923.00" cy="643.61" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,728, 7.14099 nats</title></circle>
+<text x="1024.0" y="245.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7614</text>
+<text x="1024.0" y="612.0" font-size="20" font-weight="bold" text-anchor="start" fill="#162f43">Seed 7614</text>
+<polyline points="1025.00,274.00 1385.00,274.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="279.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">1.2</text>
+<polyline points="1025.00,372.00 1385.00,372.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="377.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0.6</text>
+<polyline points="1025.00,470.00 1385.00,470.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="475.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="1025.00,470.00 1025.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1025.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="1115.00,470.00 1115.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1115.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="1205.00,470.00 1205.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1205.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="1295.00,470.00 1295.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1295.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="1385.00,470.00 1385.00,274.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1385.0" y="494.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="1025.00,642.00 1385.00,642.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="647.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">7.2</text>
+<polyline points="1025.00,740.00 1385.00,740.00" stroke="#d5dfdf" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="745.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">3.6</text>
+<polyline points="1025.00,838.00 1385.00,838.00" stroke="#496477" stroke-width="1.5" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1016.0" y="843.0" font-size="14" font-weight="normal" text-anchor="end" fill="#496477">0</text>
+<polyline points="1025.00,838.00 1025.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1025.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">61,440</text>
+<polyline points="1115.00,838.00 1115.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1115.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">64,512</text>
+<polyline points="1205.00,838.00 1205.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1205.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">67,584</text>
+<polyline points="1295.00,838.00 1295.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1295.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">70,656</text>
+<polyline points="1385.00,838.00 1385.00,642.00" stroke="#d5dfdf" stroke-width="1" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="1385.0" y="862.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#496477">73,728</text>
+<polyline points="1036.25,276.26 1047.50,277.62 1058.75,276.97 1070.00,278.76 1081.25,276.73 1092.50,276.08 1103.75,277.18 1115.00,278.54 1126.25,276.62 1137.50,278.81 1148.75,278.07 1160.00,279.08 1171.25,280.68 1182.50,278.73 1193.75,278.61 1205.00,279.78 1216.25,279.89 1227.50,280.24 1238.75,282.64 1250.00,282.62 1261.25,283.44 1272.50,286.62 1283.75,291.79 1295.00,299.57 1306.25,306.70 1317.50,313.20 1328.75,336.64 1340.00,405.99 1351.25,444.27 1362.50,459.17 1373.75,446.51 1385.00,458.95" stroke="#374da1" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Training</title></polyline>
+<circle cx="1036.25" cy="276.26" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 61,824, 1.18614 nats</title></circle>
+<circle cx="1047.50" cy="277.62" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,208, 1.17783 nats</title></circle>
+<circle cx="1058.75" cy="276.97" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,592, 1.18181 nats</title></circle>
+<circle cx="1070.00" cy="278.76" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 62,976, 1.17086 nats</title></circle>
+<circle cx="1081.25" cy="276.73" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,360, 1.18330 nats</title></circle>
+<circle cx="1092.50" cy="276.08" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 63,744, 1.18726 nats</title></circle>
+<circle cx="1103.75" cy="277.18" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,128, 1.18050 nats</title></circle>
+<circle cx="1115.00" cy="278.54" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,512, 1.17219 nats</title></circle>
+<circle cx="1126.25" cy="276.62" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 64,896, 1.18393 nats</title></circle>
+<circle cx="1137.50" cy="278.81" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,280, 1.17054 nats</title></circle>
+<circle cx="1148.75" cy="278.07" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 65,664, 1.17506 nats</title></circle>
+<circle cx="1160.00" cy="279.08" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,048, 1.16889 nats</title></circle>
+<circle cx="1171.25" cy="280.68" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,432, 1.15910 nats</title></circle>
+<circle cx="1182.50" cy="278.73" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 66,816, 1.17105 nats</title></circle>
+<circle cx="1193.75" cy="278.61" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,200, 1.17176 nats</title></circle>
+<circle cx="1205.00" cy="279.78" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,584, 1.16462 nats</title></circle>
+<circle cx="1216.25" cy="279.89" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 67,968, 1.16392 nats</title></circle>
+<circle cx="1227.50" cy="280.24" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,352, 1.16180 nats</title></circle>
+<circle cx="1238.75" cy="282.64" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 68,736, 1.14713 nats</title></circle>
+<circle cx="1250.00" cy="282.62" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,120, 1.14724 nats</title></circle>
+<circle cx="1261.25" cy="283.44" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,504, 1.14219 nats</title></circle>
+<circle cx="1272.50" cy="286.62" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 69,888, 1.12273 nats</title></circle>
+<circle cx="1283.75" cy="291.79" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,272, 1.09107 nats</title></circle>
+<circle cx="1295.00" cy="299.57" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 70,656, 1.04347 nats</title></circle>
+<circle cx="1306.25" cy="306.70" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,040, 0.99982 nats</title></circle>
+<circle cx="1317.50" cy="313.20" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,424, 0.96003 nats</title></circle>
+<circle cx="1328.75" cy="336.64" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 71,808, 0.81651 nats</title></circle>
+<circle cx="1340.00" cy="405.99" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,192, 0.39190 nats</title></circle>
+<circle cx="1351.25" cy="444.27" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,576, 0.15754 nats</title></circle>
+<circle cx="1362.50" cy="459.17" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 72,960, 0.06633 nats</title></circle>
+<circle cx="1373.75" cy="446.51" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,344, 0.14383 nats</title></circle>
+<circle cx="1385.00" cy="458.95" r="2.2" stroke="#374da1" stroke-width="1.6" fill="#374da1"><title>Training, update 73,728, 0.06766 nats</title></circle>
+<polyline points="1025.00,774.34 1036.25,774.77 1047.50,774.17 1058.75,775.14 1070.00,775.63 1081.25,774.63 1092.50,774.26 1103.75,775.25 1115.00,774.54 1126.25,775.52 1137.50,775.03 1148.75,775.36 1160.00,775.21 1171.25,775.41 1182.50,774.73 1193.75,775.35 1205.00,775.60 1216.25,776.32 1227.50,776.71 1238.75,776.98 1250.00,777.04 1261.25,777.78 1272.50,778.63 1283.75,783.08 1295.00,784.24 1306.25,788.52 1317.50,793.81 1328.75,810.03 1340.00,828.32 1351.25,834.56 1362.50,823.25 1373.75,836.34 1385.00,834.38" stroke="#a96007" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"><title>Practice symbol</title></polyline>
+<circle cx="1025.00" cy="774.34" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,440, 2.33837 nats</title></circle>
+<circle cx="1036.25" cy="774.77" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 61,824, 2.32279 nats</title></circle>
+<circle cx="1047.50" cy="774.17" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,208, 2.34467 nats</title></circle>
+<circle cx="1058.75" cy="775.14" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,592, 2.30899 nats</title></circle>
+<circle cx="1070.00" cy="775.63" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 62,976, 2.29117 nats</title></circle>
+<circle cx="1081.25" cy="774.63" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,360, 2.32778 nats</title></circle>
+<circle cx="1092.50" cy="774.26" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 63,744, 2.34132 nats</title></circle>
+<circle cx="1103.75" cy="775.25" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,128, 2.30501 nats</title></circle>
+<circle cx="1115.00" cy="774.54" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,512, 2.33123 nats</title></circle>
+<circle cx="1126.25" cy="775.52" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 64,896, 2.29507 nats</title></circle>
+<circle cx="1137.50" cy="775.03" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,280, 2.31329 nats</title></circle>
+<circle cx="1148.75" cy="775.36" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 65,664, 2.30115 nats</title></circle>
+<circle cx="1160.00" cy="775.21" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,048, 2.30645 nats</title></circle>
+<circle cx="1171.25" cy="775.41" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,432, 2.29915 nats</title></circle>
+<circle cx="1182.50" cy="774.73" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 66,816, 2.32421 nats</title></circle>
+<circle cx="1193.75" cy="775.35" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,200, 2.30154 nats</title></circle>
+<circle cx="1205.00" cy="775.60" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,584, 2.29226 nats</title></circle>
+<circle cx="1216.25" cy="776.32" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 67,968, 2.26571 nats</title></circle>
+<circle cx="1227.50" cy="776.71" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,352, 2.25155 nats</title></circle>
+<circle cx="1238.75" cy="776.98" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 68,736, 2.24168 nats</title></circle>
+<circle cx="1250.00" cy="777.04" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,120, 2.23930 nats</title></circle>
+<circle cx="1261.25" cy="777.78" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,504, 2.21201 nats</title></circle>
+<circle cx="1272.50" cy="778.63" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 69,888, 2.18088 nats</title></circle>
+<circle cx="1283.75" cy="783.08" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,272, 2.01745 nats</title></circle>
+<circle cx="1295.00" cy="784.24" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 70,656, 1.97483 nats</title></circle>
+<circle cx="1306.25" cy="788.52" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,040, 1.81768 nats</title></circle>
+<circle cx="1317.50" cy="793.81" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,424, 1.62313 nats</title></circle>
+<circle cx="1328.75" cy="810.03" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 71,808, 1.02735 nats</title></circle>
+<circle cx="1340.00" cy="828.32" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,192, 0.35575 nats</title></circle>
+<circle cx="1351.25" cy="834.56" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,576, 0.12618 nats</title></circle>
+<circle cx="1362.50" cy="823.25" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 72,960, 0.54166 nats</title></circle>
+<circle cx="1373.75" cy="836.34" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,344, 0.06096 nats</title></circle>
+<circle cx="1385.00" cy="834.38" r="3.4" stroke="#a96007" stroke-width="1.6" fill="#fff"><title>Practice symbol, update 73,728, 0.13306 nats</title></circle>
+<polyline points="1025.00,769.04 1036.25,767.82 1047.50,763.54 1058.75,765.43 1070.00,766.92 1081.25,766.96 1092.50,767.62 1103.75,767.94 1115.00,766.82 1126.25,766.76 1137.50,767.21 1148.75,767.81 1160.00,767.62 1171.25,764.93 1182.50,767.94 1193.75,765.84 1205.00,765.41 1216.25,766.32 1227.50,766.69 1238.75,765.81 1250.00,765.94 1261.25,764.81 1272.50,764.62 1283.75,767.34 1295.00,769.94 1306.25,771.37 1317.50,779.60 1328.75,791.05 1340.00,798.46 1351.25,831.49 1362.50,816.55 1373.75,836.43 1385.00,831.45" stroke="#006e66" stroke-width="3.3" fill="none" stroke-linejoin="round"><title>Fresh symbol</title></polyline>
+<circle cx="1025.00" cy="769.04" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,440, 2.53305 nats</title></circle>
+<circle cx="1036.25" cy="767.82" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 61,824, 2.57815 nats</title></circle>
+<circle cx="1047.50" cy="763.54" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,208, 2.73518 nats</title></circle>
+<circle cx="1058.75" cy="765.43" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,592, 2.66578 nats</title></circle>
+<circle cx="1070.00" cy="766.92" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 62,976, 2.61105 nats</title></circle>
+<circle cx="1081.25" cy="766.96" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,360, 2.60950 nats</title></circle>
+<circle cx="1092.50" cy="767.62" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 63,744, 2.58549 nats</title></circle>
+<circle cx="1103.75" cy="767.94" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,128, 2.57358 nats</title></circle>
+<circle cx="1115.00" cy="766.82" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,512, 2.61465 nats</title></circle>
+<circle cx="1126.25" cy="766.76" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 64,896, 2.61715 nats</title></circle>
+<circle cx="1137.50" cy="767.21" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,280, 2.60027 nats</title></circle>
+<circle cx="1148.75" cy="767.81" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 65,664, 2.57834 nats</title></circle>
+<circle cx="1160.00" cy="767.62" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,048, 2.58552 nats</title></circle>
+<circle cx="1171.25" cy="764.93" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,432, 2.68435 nats</title></circle>
+<circle cx="1182.50" cy="767.94" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 66,816, 2.57355 nats</title></circle>
+<circle cx="1193.75" cy="765.84" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,200, 2.65083 nats</title></circle>
+<circle cx="1205.00" cy="765.41" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,584, 2.66675 nats</title></circle>
+<circle cx="1216.25" cy="766.32" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 67,968, 2.63305 nats</title></circle>
+<circle cx="1227.50" cy="766.69" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,352, 2.61955 nats</title></circle>
+<circle cx="1238.75" cy="765.81" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 68,736, 2.65196 nats</title></circle>
+<circle cx="1250.00" cy="765.94" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,120, 2.64704 nats</title></circle>
+<circle cx="1261.25" cy="764.81" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,504, 2.68870 nats</title></circle>
+<circle cx="1272.50" cy="764.62" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 69,888, 2.69571 nats</title></circle>
+<circle cx="1283.75" cy="767.34" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,272, 2.59573 nats</title></circle>
+<circle cx="1295.00" cy="769.94" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 70,656, 2.50015 nats</title></circle>
+<circle cx="1306.25" cy="771.37" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,040, 2.44753 nats</title></circle>
+<circle cx="1317.50" cy="779.60" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,424, 2.14547 nats</title></circle>
+<circle cx="1328.75" cy="791.05" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 71,808, 1.72451 nats</title></circle>
+<circle cx="1340.00" cy="798.46" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,192, 1.45233 nats</title></circle>
+<circle cx="1351.25" cy="831.49" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,576, 0.23902 nats</title></circle>
+<circle cx="1362.50" cy="816.55" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 72,960, 0.78783 nats</title></circle>
+<circle cx="1373.75" cy="836.43" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,344, 0.05784 nats</title></circle>
+<circle cx="1385.00" cy="831.45" r="2.2" stroke="#006e66" stroke-width="1.6" fill="#006e66"><title>Fresh symbol, update 73,728, 0.24073 nats</title></circle>
+<polyline points="44.00,911.00 1396.00,911.00" stroke="#d5dfdf" stroke-width="2" fill="none" stroke-linejoin="round"><title></title></polyline>
+<text x="44.0" y="945.0" font-size="18" font-weight="bold" text-anchor="start" fill="#162f43">The two rows have different scales. The panels use the familiar instructions AA, AB and BB.</text>
+<text x="44.0" y="979.0" font-size="16" font-weight="normal" text-anchor="start" fill="#496477">Horizontal axis in optimizer updates. Each seed has 33 readings spaced 384 updates apart. Lines can coincide. Development data only.</text>
+</g>
+</svg>
