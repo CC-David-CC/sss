@@ -56,3 +56,48 @@ class P4Resume(unittest.TestCase):
             parent["design"]["order"] = "wrong"
             with self.assertRaisesRegex(ValueError, "address order"):
                 run(out/"bad", seed, 2, parent, archive, result, "cpu", mini=True)
+
+    def test_matched_composition_restarts(self):
+        from .reader_ordered import update as compose
+        from sss.suites.ascii_school.reader_compose import OMIT
+        from sss.suites.ascii_school.reader_substeps_field_switch import FORKS
+
+        # The mini fixture shortens both field prefixes to the same two batches.
+        # Test the labels independently and replay two resumed C blocks.
+        seed = 7612
+        with TemporaryDirectory() as root:
+            out = Path(root)
+            source = BytesIO()
+            parent = original(out/"orig", "packet_route", seed, "cpu", True, source)
+            for name, start in (("value", 2), ("field", 5)):
+                stream = BytesIO()
+                parent = run(out/name, seed, start, parent, BytesIO(source.getvalue()), stream, "cpu", mini=True)
+                source = stream
+            expected = unpack(source.getvalue(), parent["sha256"], parent)
+            branches = []
+            for fork in FORKS:
+                record, data = parent, source.getvalue()
+                for start in (7, 9):
+                    with BytesIO() as sink:
+                        result = run(out/f"{fork}-{start}", seed, start, record, BytesIO(data),
+                                     sink, "cpu", mini=True, fork=fork)
+                        data = sink.getvalue()
+                    self.assertEqual(result["design"]["field_parent"], parent["sha256"])
+                    self.assertEqual(result["design"]["fork"], fork)
+                    self.assertEqual(result["design"]["parent"], record["sha256"])
+                    self.assertEqual(result["design"]["objective"], "both")
+                    self.assertEqual(result["boundary"], record["rows"][-1]["scores"])
+                    validate_checkpoint(data, result, mini=True)
+                    record = result
+                branches.append(unpack(data, record["sha256"], record))
+            from .reader_ba_long import restore
+            bank = encode(training(panels(), False, OMIT), "cpu")
+            net, opt = initialized(seed, True, "cpu", True)
+            restore(net, opt, expected, "cpu")
+            for _, ids in batches(seed, "direct", 12288)[:4]:
+                compose(net, opt, take(bank, torch.tensor(ids)), "both")
+            for state in branches:
+                self.assertEqual(state["cursor"], 11)
+                self.assertTrue(full_match(net.state_dict(), state["net"]))
+                self.assertTrue(full_match(opt.state_dict(), state["opt"]))
+                self.assertTrue(torch.equal(torch.get_rng_state(), state["cpu"]))

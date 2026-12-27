@@ -10,8 +10,9 @@ import torch
 
 from sss.records import digest
 from sss.suites.ascii_school.reader_address import SEEDS, order, tables
-from sss.suites.ascii_school.reader_compose import training
+from sss.suites.ascii_school.reader_compose import OMIT, training
 from sss.suites.ascii_school.reader_substeps import batches, panels
+from sss.suites.ascii_school.reader_substeps_field_switch import FORKS, STRIDE, check_parent, plan as switched, waves
 from sss.suites.ascii_school.reader_substeps_long import ANCHORS, FIELD_STEPS, field_plan
 from .dnpa_probe import identity
 from .dnpa_regularization import full_match
@@ -42,17 +43,26 @@ def original_scores(boundary):
     return scores
 
 
-def run(folder, seed, start, parent, source, target, device, *, mini=False):
+def run(folder, seed, start, parent, source, target, device, *, mini=False, fork=None):
     begin = clock(device)
+    composing = fork is not None
+    if composing:
+        check_parent(parent, fork, start, seed, mini=mini)
     data = panels()
-    extended = start in FIELD_STEPS or (mini and start == 5)
-    plan = field_plan(seed) if extended else batches(seed, "staged", 12288)
-    if mini and extended:
-        plan = plan[:5]+plan[12288:12290]
+    extended = composing or start in FIELD_STEPS or (mini and start == 5)
+    if composing:
+        plan = switched(seed, fork)
+        if mini:
+            plan = plan[:5]+plan[12288:12290]+plan[fork:fork+4]
+        steps = (start+(2 if mini else STRIDE),)
+    else:
+        plan = field_plan(seed) if extended else batches(seed, "staged", 12288)
+        if mini and extended:
+            plan = plan[:5]+plan[12288:12290]
+        steps = ((7,) if extended else (3, 5)) if mini else STEPS[start]
     cases = training(data, True)
     cfg = parent["design"]
     first = start == (2 if mini else 2304)
-    steps = ((7,) if extended else (3, 5)) if mini else STEPS[start]
     practice = digest([r.inputs() for r in cases])
     require(cfg["cell"] == "packet_route" and cfg["seed"] == seed and cfg["device"] == device
             and cfg["torch"] == str(torch.__version__) and cfg["practice"] == practice
@@ -61,6 +71,9 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
         ids = [i for _, b in plan[:start] for i in b]
         require(cfg["tables"] == digest(tables()) and cfg["order"] == digest(ids)
                 and ids == order(seed)[:start*8], "Changed address order")
+    elif composing:
+        require(cfg["order"] == digest(plan[:start]) and cfg["panels"] == PIN
+                and cfg["arch"] == "packet", "Different switch prefix")
     elif extended:
         require(cfg["order"] == digest(plan[:start]) and cfg["panels"] == PIN and cfg["mini"] == mini
                 and cfg["schedule"] == ("p4_resume" if start in (5, 12288) else "p4_fields")
@@ -71,7 +84,22 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
                 and cfg["root"] == reference(seed, "packet_route", [])["sha256"], "Wrong stream")
     net, opt = initialized(seed, True, device, mini)
     require(identity(net) == cfg["initial"] and (mini or cfg["parameters"] == 30451712), "Wrong start")
-    if extended:
+    advance, condition = update, "route"
+    if composing:
+        from .reader_ordered import update as compose
+        from .reader_substeps_fields import field_bank
+        fields = field_bank(cases)
+        field_digest = digest([fields[i].tolist() for i in (0, 2)])
+        two = training(data, False, OMIT)
+        require(cfg["fields"] == field_digest and len(two) == 2304 and all(r.ops != OMIT for r in two),
+                "Wrong switch practice")
+        composition = digest([r.inputs() for r in two])
+        if cfg["schedule"] == "p4_compose":
+            require(cfg["composition"] == composition and cfg["omitted"] == list(OMIT)
+                    and cfg["objective"] == "both", "Changed composition practice")
+        bank = encode(two, device)
+        advance, condition = compose, "both"
+    elif extended:
         from .reader_substeps_fields import field_bank
         bank = field_bank(cases)
         field_digest = digest([bank[0].tolist(), bank[2].tolist()])
@@ -85,11 +113,11 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
     state = unpack(source.read(400000001), parent["sha256"], parent)
     restore(net, opt, state, device)
     restored = clock(device)
-    boundary = probe(net, prepared, device, extended and not mini)
+    boundary = probe(net, prepared, device, composing or (extended and not mini))
     require((original_scores(boundary) if first else boundary) == parent["rows"][-1]["scores"],
             "Original reading changed")
     checked = clock(device)
-    proof = restart(net, opt, [take(bank, i) for i in indices[start:start+2]], "route", device, advance=update)
+    proof = restart(net, opt, [take(bank, i) for i in indices[start:start+2]], condition, device, advance=advance)
     require(full_match(snapshot(net, opt, cfg, state["run"], device), state), "Failed rollback")
     del state
     proof.update(split=start+1, step=start+2)
@@ -100,6 +128,9 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
                   tokens=(steps[-1]-start)*800, practice=practice, mini=mini)
     if extended:
         design.update(schedule="p4_fields", fields=field_digest, anchor=cfg.get("anchor", parent["sha256"]))
+    if composing:
+        design.update(schedule="p4_compose", fork=fork, field_parent=cfg.get("field_parent", parent["sha256"]),
+                      composition=composition, omitted=list(OMIT), objective=condition)
     report = dict(design=design, setup_s=ready-begin, restore_s=restored-ready,
                   boundary_s=checked-restored, split_s=clock(device)-checked, boundary=boundary, rows=[])
     folder.mkdir()
@@ -109,7 +140,7 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
         mark = clock(device)
         events = []
         for i, v in enumerate(indices[cursor:step], cursor):
-            events.append(update(net, opt, take(bank, v), "route"))
+            events.append(advance(net, opt, take(bank, v), condition))
             if extended and i == start+1:
                 verify_step(net, opt, start+2)
                 require(identity(net) == proof["model"], "First two measured updates diverged")
@@ -143,11 +174,13 @@ def main():
     p.add_argument("folder", type=Path)
     p.add_argument("parent", type=Path)
     p.add_argument("seed", type=int, choices=SEEDS)
-    p.add_argument("start", type=int, choices=STEPS)
+    p.add_argument("start", type=int)
+    p.add_argument("--field-end", type=int, choices=FORKS)
     p.add_argument("pin")
     p.add_argument("--source-fd", type=int, required=True)
     p.add_argument("--checkpoint-fd", type=int, required=True)
     a = p.parse_args()
+    require(a.start in STEPS if a.field_end is None else (a.field_end, a.start) in waves(), "Wrong block")
     require(min(a.source_fd, a.checkpoint_fd) >= 3 and a.source_fd != a.checkpoint_fd, "Separate streams")
     torch.use_deterministic_algorithms(True)
     require(torch.cuda.device_count() == 1, "One GPU required")
@@ -162,7 +195,7 @@ def main():
         require(public["sha256"] == pin, "Original seal mismatch")
         check_private({k: v for k, v in record.items() if k not in ("sha256", "save_s", "elapsed")}, public)
     with os.fdopen(a.source_fd, "rb") as source, os.fdopen(a.checkpoint_fd, "wb") as target:
-        run(a.folder, a.seed, a.start, record, source, target, "cuda")
+        run(a.folder, a.seed, a.start, record, source, target, "cuda", fork=a.field_end)
 
 
 if __name__ == "__main__":

@@ -37,3 +37,37 @@ class FieldSwitch(unittest.TestCase):
                 plan(*args)
         with self.assertRaises(ValueError):
             readings(24576, "selected")
+
+    def test_exact_whole_field_checkpoint_pins(self):
+        import json
+        from sss.suites.ascii_school.reader_substeps_field_switch import PINS, check_parent
+        from tools.residual.reader_substeps_long import ROOT
+
+        for fork in FORKS:
+            rows = (ROOT/f"p4-{fork}.jsonl").read_bytes().splitlines()
+            self.assertEqual(len(rows), 3)
+            for seed, line in zip(SEEDS, rows, strict=True):
+                record = json.loads(line)
+                self.assertEqual(record["archive"]["sha256"], PINS[fork][seed])
+                check_parent(record, fork, fork, seed)
+                record["sha256"] = PINS[fork][7613 if seed == 7612 else 7612]
+                with self.assertRaisesRegex(ValueError, "checkpoint"):
+                    check_parent(record, fork, fork, seed)
+                for start in (fork-3072, fork+1, 73728):
+                    with self.assertRaisesRegex(ValueError, "Unregistered"):
+                        check_parent(record, fork, start, seed)
+
+    def test_overlapping_clock_does_not_allow_parent_swap(self):
+        from sss.suites.ascii_school.reader_substeps_field_switch import PINS, check_parent
+        from sss.suites.ascii_school.reader_substeps_long import ANCHORS
+
+        for fork, wrong in ((24576, 49152), (49152, 24576)):
+            parent = dict(design=dict(schedule="p4_compose", fork=fork, start=49152, mini=False, seed=7612,
+                                      anchor=ANCHORS[7612], field_parent=PINS[fork][7612]),
+                          rows=[dict(step=52224)])
+            check_parent(parent, fork, 52224, 7612)
+            with self.assertRaisesRegex(ValueError, "Crossed"):
+                check_parent(parent, wrong, 52224, 7612)
+            parent["design"]["field_parent"] = PINS[wrong][7612]
+            with self.assertRaisesRegex(ValueError, "Crossed"):
+                check_parent(parent, fork, 52224, 7612)

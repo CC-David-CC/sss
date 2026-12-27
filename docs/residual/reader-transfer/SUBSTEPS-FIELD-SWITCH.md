@@ -93,3 +93,29 @@ verify both prefixes, every shared minibatch and both time bases.
 ```sh
 python -BS -m unittest sss_tests.test_reader_substep_field_switch
 ```
+
+## Reproduce a switch block
+
+Use the [training adapter](../../../sss_integration/reader_substeps_p4.py)
+and [independent CPU verification](../../../sss_integration/reader_substeps_readback.py)
+with the same explicit field endpoint. Select the next pair of
+FIELD_END and START from the registered wave order. Use each
+seed's original field directory at the switch and the previous
+composition directory for the same fork thereafter. The six
+initial parent hashes are pinned in the generator. These are
+the [early](paired/substeps/p4-24576.jsonl) and
+[late](paired/substeps/p4-49152.jsonl) receipts.
+
+Follow the [previous streaming procedure](SUBSTEPS-FIELDS.md#reproduction).
+Use separate destinations by field endpoint, total updates and
+seed. Require the same saved data and assessment at replay,
+reproduce the split restart and validate the held checkpoint
+before archival. The small CPU fixture shortens both field
+prefixes identically and checks that split composition updates
+match uninterrupted AdamW. It cannot measure a field-budget effect.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_p4 sss_integration.test_reader_ba_readback
+python -Bu -m sss_integration.reader_substeps_p4 "$NEW" "$PARENT" "$SEED" "$START" "$PIN" --field-end "$FIELD_END" --source-fd 8 --checkpoint-fd 7
+python -B -m sss_integration.reader_substeps_readback "$NEW" "$PARENT" "$SEED" "$START" --field-end "$FIELD_END" < "$HELD_STREAM"
+```
