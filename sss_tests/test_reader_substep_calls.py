@@ -58,3 +58,22 @@ class Calls(unittest.TestCase):
                 self.assertTrue(line.endswith("|False|False|"))
                 self.assertEqual(line.split("|")[4:11], ["0"]*7)
         self.assertIn("|7612|staged|26|0|0|0|0|0|0|0|56|14|44|44|15|", body)
+
+    def test_interleaved_call_paths(self):
+        from tools.residual.reader_substeps_trajectories import ROOT, cohort
+
+        index = (ROOT/"CALLS-49152.md").read_text()
+        passing = []
+        for arch in ("packet", "sequence"):
+            name = f"INTERLEAVED-{arch.upper()}-49152.md"
+            self.assertIn(f"]({name})", index)
+            rows = report(arch, "interleaved", cohort(arch, "staged"), cohort(arch, "interleaved"))
+            self.assertIn(rows, (ROOT/name).read_text())
+            for row in rows.splitlines()[2:]:
+                cells = row.strip("|").split("|")
+                if cells[1] != "interleaved":
+                    continue
+                self.assertEqual((cells[9], cells[-1]), ("0", "False"))
+                if cells[-2] == "True":
+                    passing.append((arch, *cells[:4], cells[6]))
+        self.assertEqual(passing, [("packet", "7612", "interleaved", "26", "546", "536")])
