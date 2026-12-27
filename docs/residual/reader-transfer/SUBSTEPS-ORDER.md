@@ -189,3 +189,34 @@ masks stay private. The [small restart tests](../../../sss_integration/test_read
 compare model parameters, optimizer state and RNG against native
 uninterrupted updates for a new prefix and a restored field parent.
 They provide no full-size learning evidence.
+
+## Audit a saved block
+
+Use the [receipt checker](../../../tools/residual/reader_substeps_phase.py)
+after each verified transfer. Use the frozen replay record for
+the **stream** seed. Both common-order prefixes must match the
+random generator states from 7612 even when their initial
+parameters come from 7613 or 7614. Check each private replay
+against its recorded digest before use. For public checks, supply
+the same replay metadata with the private hits removed.
+
+Use the original predecessor directory during reduction and its
+checked aggregate during replay. Omit the entire parent option
+for a fresh prefix. Always write a new report file.
+
+```sh
+python -BS -m tools.residual.reader_substeps_phase "$REPORT" "$REPLAY" --source "$NEW" --archive "$SEAL" --parent "$PARENT"
+python -BS -m tools.residual.reader_substeps_phase "$REPORT" "$REPLAY_METADATA" --parent "$PARENT_REPORT"
+python -BS -m unittest sss_tests.test_reader_substep_phase sss_tests.test_reader_substep_order
+```
+
+The checker rebuilds the exact batch order, checks the predecessor,
+restart and measurement schedule and reconstructs adjacent turnover.
+At 49,152 it also checks that original successes sum to stopped
+answer totals and cover every strict hit. It exports a digest of
+those flags. Aggregate replay checks consistency of the recorded
+counts and identifiers. Independent verification of individual
+successes still requires the private recordings. The [test
+fixtures](../../../sss_tests/test_reader_substep_phase.py) use
+artificial metadata with historical score shapes and provide no
+evidence about new training.
