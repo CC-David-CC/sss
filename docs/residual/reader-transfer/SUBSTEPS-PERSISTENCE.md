@@ -74,3 +74,37 @@ optimizer equivalence on the small CPU fixture before launch.
 python -BS -m unittest sss_tests.test_reader_substep_persistence sss_tests.test_reader_substep_extension
 python -B -m unittest sss_integration.test_reader_substeps_compare
 ```
+
+## Checking persistence after the final reading
+
+The [recovery audit](../../../tools/residual/reader_substeps_recovery.py)
+uses the three strict membership vectors in chronological order.
+For example, 101 counts a loss followed by recovery and 111 counts
+uninterrupted success at the measured boundaries. Both contribute
+to the overlap of 73,728 with 98,304. Only 111 contributes to
+survival across all three. Divide by the successes at 73,728,
+displaying a dash when there were none. Check all three totals
+and both adjacent intersections against the public receipts.
+Those summaries alone cannot reconstruct nonadjacent overlap.
+
+Use the nine original run directories in seed order, then step
+order within each seed. Keep the masks private. For the
+[clock audit](../../../tools/residual/reader_substeps_extension_cost.py),
+use six successful serial logs in step order, then seed order
+within each step. The clocks cover training alone and the full
+launch through archive readback. Transfer can overlap the run.
+Account for failed attempts and gaps separately. Report fresh
+strict groups kept, gained and lost relative to the preceding
+boundary per second of each clock. The two-block balance counts
+011 minus 100 over the sum of both verified launch durations.
+
+After collecting all required inputs, run from the repository root.
+Omit the input arrays and their flags to replay saved aggregates.
+The original reports still default to the window ending at 73,728.
+
+```sh
+out=docs/residual/reader-transfer/paired/substeps
+python -BS -m tools.residual.reader_substeps_recovery "$out/recovery-98304.json" --end 98304 --sources "${runs[@]}"
+python -BS -m tools.residual.reader_substeps_extension_cost --end 98304 --logs "${logs[@]}"
+python -BS -m unittest sss_tests.test_reader_substep_recovery sss_tests.test_reader_substep_extension_cost
+```

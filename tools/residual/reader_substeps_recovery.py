@@ -10,6 +10,7 @@ from .reader_substeps import SIZES, aggregates, require
 from .reader_substeps_compare import read
 
 STEPS = (49152, 61440, 73728)
+FOLLOWUP = (73728, 86016, 98304)
 FAMILIES = ("familiar", "omitted")
 LABELS = tuple(format(i, "03b") for i in range(8))
 
@@ -55,11 +56,26 @@ def endpoint(block, seed, step):
     return row["scores"]
 
 
-def extract(seed, sources):
+def window(end):
+    require(end in (STEPS[-1], FOLLOWUP[-1]), "Unregistered three-reading window")
+    return STEPS if end == STEPS[-1] else FOLLOWUP
+
+
+def survival(values):
+    """Count the original successes still correct at each later reading and at both."""
+    require(len(values) == 8 and all(type(n) is int and n >= 0 for n in values), "Bad bins")
+    original = sum(values[4:])
+    always = values[7]
+    return (original, values[6]+always, values[5]+always, always,
+            f"{100*always/original:.2f}" if original else "—")
+
+
+def extract(seed, sources, end=STEPS[-1]):
     """Read private directories in order. Return only counts and identity checks."""
     require(seed in SEEDS and len(sources) == 3, "Missing endpoint")
+    steps = window(end)
     blocks = [read(folder) for folder in sources]
-    scores = [endpoint(b, seed, step) for b, step in zip(blocks, STEPS)]
+    scores = [endpoint(b, seed, step) for b, step in zip(blocks, steps, strict=True)]
     for a, b in zip(blocks, blocks[1:]):
         require(b["design"]["parent"] == a["sha256"] and
                 b["design"]["boundary"] == a["rows"][-1]["model"], "Broken continuity")
@@ -71,17 +87,18 @@ def extract(seed, sources):
                 scores=[score_pin(s) for s in scores], counts=counts)
 
 
-def audit(records):
+def audit(records, end=STEPS[-1]):
     from .reader_substeps_field_summary import table
     from .reader_substeps_trajectories import extended_cohort
 
     require(tuple(r["seed"] for r in records) == SEEDS, "Incomplete or reordered cohort")
-    runs, _ = extended_cohort(STEPS[-1])
-    rows = []
+    steps = window(end)
+    runs, _ = extended_cohort(end)
+    rows, kept = [], []
     for record in records:
         seed = record["seed"]
         blocks = runs[seed][-3:]
-        scores = [endpoint(b, seed, step) for b, step in zip(blocks, STEPS, strict=True)]
+        scores = [endpoint(b, seed, step) for b, step in zip(blocks, steps, strict=True)]
         counts = record["counts"]
         require(set(record) == {"seed", "pins", "scores", "counts"} and set(counts) == set(SIZES)
                 and record["pins"] == [b["sha256"] for b in blocks]
@@ -92,18 +109,24 @@ def audit(records):
                 values = counts[panel][family]
                 check(values, [s[panel]["native"]["cells"][family] for s in scores])
                 rows.append((seed, panel, family, *values))
-    return table("Seed|Panel|Programs|"+"|".join(LABELS), rows)
+                if steps == FOLLOWUP:
+                    kept.append((seed, panel, family, *survival(values)))
+    result = table("Seed|Panel|Programs|"+"|".join(LABELS), rows)
+    if kept:
+        result += "\n\n" + table("Seed|Panel|Programs|At 73728|Also 86016|Also 98304|All|All %", kept)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("report", type=Path)
     parser.add_argument("--sources", nargs=9, type=Path, help="Seed first, then increasing step")
+    parser.add_argument("--end", type=int, choices=(STEPS[-1], FOLLOWUP[-1]), default=STEPS[-1])
     args = parser.parse_args()
     if args.sources:
-        result = [extract(seed, args.sources[3*i:3*i+3]) for i, seed in enumerate(SEEDS)]
-        print(audit(result))
+        result = [extract(seed, args.sources[3*i:3*i+3], args.end) for i, seed in enumerate(SEEDS)]
+        print(audit(result, args.end))
         with args.report.open("x") as out:
             print(json.dumps(result, separators=(",", ":")), file=out)
     else:
-        print(audit(json.loads(args.report.read_bytes())))
+        print(audit(json.loads(args.report.read_bytes()), args.end))

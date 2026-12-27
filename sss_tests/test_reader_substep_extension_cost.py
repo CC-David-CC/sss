@@ -44,3 +44,12 @@ class MeasuredExtensionCost(unittest.TestCase):
         self.assertEqual((ROOT/"EXT-73728.md").read_text().count(table), 1)
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             report(list(reversed(entries)), data)
+
+
+class FollowupClock(unittest.TestCase):
+    def test_require_explicit_followup(self):
+        line = f"verified 7612-packet-staged-86016 ['{'a'*64}', '365806867', '15.0'] 242.3 378.6 799280640"
+        log = f"2026-12-27T00:00:00.900000000Z\n{line}\n2026-12-27T00:06:29.500000000Z\n"
+        with self.assertRaises(ValueError):
+            capture(log, 7612, 86016)
+        self.assertEqual(capture(log, 7612, 86016, 98304)["wall_ns"], 388_600_000_000)
