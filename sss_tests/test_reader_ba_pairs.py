@@ -120,7 +120,6 @@ class PairedContinuation(unittest.TestCase):
 
     def test_complete_12288(self):
         from hashlib import sha256
-        from tools.residual.reader_ba_diagnostic import describe
         from tools.residual.reader_ba_long import audit_block
 
         paths = [ROOT/f"ba12288-{p}.jsonl" for p in ("6", "rotation4", "rotation6", "rotation8")]
@@ -140,7 +139,15 @@ class PairedContinuation(unittest.TestCase):
         self.assertEqual(len(diagnostic.splitlines()), 865)
         self.assertEqual(sha256(diagnostic).hexdigest(),
                          "c6eb2e80da7662f0a27b84721f7431c2e5aa31a2a5704269cad226f00cffece5")
-        lines = (ROOT/"BA12288-8.md").read_text().splitlines()
+        self.check_complete_report(runs, 12288, digest, [
+            (7612, "packet_trace", 2592, "practice", "familiar"),
+            (7614, "packet_answer", 12288, "validation", "familiar"),
+        ])
+
+    def check_complete_report(self, runs, step, digest, successes):
+        from tools.residual.reader_ba_diagnostic import describe
+
+        lines = (ROOT/f"BA{step}-8.md").read_text().splitlines()
         self.assertIn(f"`{digest}`.", lines)
         strata = [(s, k) for s in ("practice", "validation") for k in ("familiar", "omitted")]
         for arch in ("packet", "sequence"):
@@ -163,10 +170,9 @@ class PairedContinuation(unittest.TestCase):
                     cell = row["scores"][s]["cells"][k]
                     if cell["stages"][-1]["strict"]:
                         nonzero.append((d["seed"], d["cell"], row["step"], s, k))
-                    if row["step"] == 12288:
+                    if row["step"] == step:
                         self.assertEqual(cell["change"]["retained"], 0)
-        self.assertEqual(nonzero, [(7612, "packet_trace", 2592, "practice", "familiar"),
-                                   (7614, "packet_answer", 12288, "validation", "familiar")])
+        self.assertEqual(nonzero, successes)
         for r in runs[-6:]:
             seed = str(r["design"]["seed"])
             arch = r["design"]["cell"].split("_")[0].title()
@@ -331,3 +337,60 @@ class PairedContinuation(unittest.TestCase):
                 self.assertEqual(last["scores"]["practice"]["cells"]["familiar"]["change"]["lost"], 1)
         seed, step = ("7613", 21504) if rotation == 4 else ("7614", 15360)
         self.assertEqual(strict, [(seed, "Packet", step, "practice", "familiar", 1)])
+
+    def test_complete_24576(self):
+        from hashlib import sha256
+        from tools.residual.reader_ba_diagnostic import describe, original
+        from tools.residual.reader_ba_instructions import measurements
+        from tools.residual.reader_ba_long import audit_block
+
+        parent, retained = anchors()
+        earlier = original([f"ba12288-{p}.jsonl" for p in ("6", "rotation4", "rotation6", "rotation8")],
+                           "d0a56ab3aae9fbfc400a4fe686eefd8d6117c4cc01ebd8c183c7bf413744f66d")
+        pin = "9a6bdf7b73e530e765920a6f058539ad5bd6d2ce3e19ad6af9d400eb237e494e"
+        runs = original([f"ba24576-rotation{i}.jsonl" for i in (2, 4, 6, 8)], pin)
+        effects = audit_block(earlier, runs, 12288)
+        self.assertEqual(len(effects), 6)
+        for value in effects.values():
+            self.assertEqual(value, dict(delta=[0, 0, 0], low=0, high=0))
+        self.assertTrue(all(map(controls_pass, runs)))
+        self.assertEqual(chart(parent, runs, [earlier]), (ROOT/"ba24576-rotation8.svg").read_text())
+        self.assertEqual(csv(runs[-6:], retained), (ROOT/"ba24576-rotation8.csv").read_bytes())
+        self.assertEqual(sha256(csv(runs, retained)).hexdigest(),
+                         "8490f4caee7ceca44b4ee469764ef5514ddd91f6c3b7dfa01be55f46d8d304af")
+        self.check_complete_report(runs, 24576, pin, [
+            (7613, "packet_trace", 21504, "practice", "familiar"),
+            (7614, "sequence_both", 24576, "practice", "familiar"),
+            (7613, "packet_both", 21504, "practice", "familiar"),
+            (7614, "packet_answer", 15360, "practice", "familiar"),
+            (7612, "packet_shift", 18432, "practice", "familiar"),
+            (7614, "packet_trace", 21504, "practice", "familiar"),
+            (7613, "sequence_answer", 24576, "practice", "familiar"),
+        ])
+        lines = (ROOT/"BA24576-8.md").read_text().splitlines()
+        for run in runs:
+            for row in run["rows"]:
+                for panel in row["scores"].values():
+                    for cell in panel["cells"].values():
+                        self.assertLessEqual(cell["stages"][-1]["strict"], 1)
+                        self.assertEqual(cell.get("change", {}).get("retained", 0), 0)
+        for run in runs[-6:]:
+            arch = run["design"]["cell"].split("_")[0].title()
+            seed = str(run["design"]["seed"])
+            pairs = [f"{a['both']}/{b['both']}" for s, layer, _, a, b in
+                     measurements(run["rows"][-1], {"practice": 768, "validation": 576})
+                     if s == "validation" and layer == 8]
+            self.assertIn("|"+"|".join([seed, arch, *pairs])+"|", lines)
+        for split in ("practice", "validation"):
+            for group, label in (("familiar", "Familiar"), ("omitted", "BA")):
+                for arch in ("packet", "sequence"):
+                    cols = [split.title(), label, arch.title()]
+                    sets = [[describe(r["rows"][-1]["scores"][split]["cells"][group]) for r in block
+                             if r["design"]["cell"].startswith(arch+"_")] for block in (earlier, runs)]
+                    for field in ("exact", "key_both", "order_both"):
+                        before, after = [[x[field] for x in block] for block in sets]
+                        diffs = [b-a for a, b in zip(before, after, strict=True)]
+                        if split == "practice" and group == "familiar" and field != "order_both":
+                            self.assertGreater(min(diffs), 0)
+                        cols.append(f"{sum(before)}→{sum(after)} ({sum(d > 0 for d in diffs)}/{sum(d < 0 for d in diffs)})")
+                    self.assertIn("|"+"|".join(cols)+"|", lines)
