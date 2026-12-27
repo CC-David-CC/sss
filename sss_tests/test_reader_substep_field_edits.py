@@ -133,3 +133,37 @@ class SixthInterval(unittest.TestCase):
             self.assertEqual(fresh["fields"]["29"]["block4"]["right"], 1152)
             kept = [rate(chain, split)[0] for split in ("validation", "fresh")]
             self.assertEqual(kept[0] >= 949 and kept[1] >= 965, seed in (7613, 7614))
+
+
+class SeventhInterval(unittest.TestCase):
+    def test_recovery_and_supplied_loop(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_long import ROOT, load
+        from tools.residual.reader_substeps_field_edits import details
+
+        self.assertEqual(file_sha256(ROOT/"p4-33792.jsonl"),
+                         "8378b20a13ce837cc3f998e493dd07226f2ad07c34b165d681034fc7e2455273")
+        runs = load(33792)
+        body = (ROOT/"P4-33792.md").read_text()
+        for key, table in details(runs).items():
+            if key in ("stages", "controls"):
+                continue
+            lines = table.splitlines()
+            if key not in ("gates", "costs"):
+                lines = lines[:2]+[s for s in lines[2:] if s.split("|")[2] == "33792"]
+            self.assertIn("\n".join(lines), body)
+        for seed, chain in runs.items():
+            fresh = chain[-1]["rows"][0]["scores"]["fresh"]
+            for cell in fresh["fields"].values():
+                controls = cell["controls"]
+                self.assertEqual(controls["solver"]["strict"], 1152)
+                for name in ("identity", "constant", "blind", "shifted"):
+                    self.assertEqual(controls[name]["strict"], 0)
+            for split, gate in (("validation", 949), ("fresh", 965)):
+                self.assertEqual(rate(chain, split)[0] >= gate, seed != 7612)
+            loop = fresh["reuse"]["30"]
+            self.assertEqual(loop["free"]["omitted"]["membership"]["strict"],
+                             558 if seed == 7612 else 576)
+            self.assertEqual(loop["shift"]["omitted"]["exact"], int(seed == 7612))
+            self.assertEqual(fresh["native"]["cells"]["omitted"]["membership"]["strict"], 0)
+        self.assertIn("|7612|33792|1407|993|838|1072|1060|1014|832|54|182|", body)
