@@ -167,6 +167,75 @@ updates 576, 1,152 and 2,304 after two memory guards and an I/O guard.
 The shuffled isolated run resumed from 1,152 after another I/O guard.
 All four arms for that seed finished the same 12,288 updates.
 
+## All six training conditions
+
+David asked whether seeing more solved examples would speed up learning. Here
+the question itself already tells the reader what to do. The
+[count matrix](amount-rtx-12288/README.md) separates training group size
+from how many examples appear before a test question. A group of two
+trains one unassisted request and another that can see one worked example.
+All eight questions in each update receive supervision in every condition.
+
+|Group|7612|7613|7614|Total / 3,456|Retained / prior hits|Net answers per training second, by seed|
+|---|---:|---:|---:|---:|---:|---|
+|Same table, 1|1147|1117|1106|3370 (97.5%)|3214 / 3285|1.852 · 2.073 · 2.199|
+|Same table, 2|108|101|101|310 (9.0%)|51 / 280|0.022 · 0.010 · 0.009|
+|Same table, 4|104|91|96|291 (8.4%)|1 / 279|0.015 · -0.010 · 0.000|
+|Same table, 8|96|96|96|288 (8.3%)|0 / 290|0.000 · 0.000 · 0.000|
+|Shuffled, 1|1152|1134|199|2485 (71.9%)|2188 / 2386|1.760 · 1.944 · 0.221|
+|Shuffled, 8|96|96|90|282 (8.2%)|0 / 288|0.000 · 0.000 · -0.010|
+
+Every count in a seed column uses the 1,152 standalone questions. The
+retention column follows the same individual answers from 9,216 updates
+to 12,288. There are 48 fresh tables, each tested on multiple queries.
+Predicting a constant valid symbol and stop solves 96 per seed. Our
+descriptive efficiency column subtracts those 96 answers from each final
+count and divides by that run’s synchronized training seconds. It measures
+the endpoint margin over a trivial baseline per second invested, with the
+three rates in seed order. It cannot predict future gains. See the
+[equal-time audit](depth-rtx-12288/AUDIT.md) for sampled scores.
+
+The sharpest split is between **scheduling related questions together**
+and **letting them see each other**. The first setting by itself worked
+well. Giving a request access to just one earlier request in its pair
+was enough to change the outcome on all three seeds. In the pair-trained
+models, the highest attention weight selected the target row in 3,284
+of 3,456 standalone trials. Just 297 of those trials gave the right
+answer and stop. Finding a row by this measure did not imply using it.
+This is a diagnostic of the fourth block, not a test of every head.
+
+The [interventions](interventions-rtx-12288/README.md) help interpret the
+isolated models. On 288 matched trials, they answered **283** correctly
+alone. Adding one solved example on the same table left **two** correct.
+They gave the earlier question's answer 248 times. Changing only the
+earlier key changed 278 predictions. Changing only its displayed answer
+changed **two**. Masking just the displayed answer still left two correct.
+Blocking all cross-example links restored every standalone prediction.
+With seven examples in both orders, 220 predictions followed the first
+example's answer as it moved, and none tracked the last by the same rule.
+These are dependent tests on the same 96 questions per seed. The effect
+is consistent with answering a different request. Simply copying the displayed
+answer would have predicted a different response to the key edit.
+
+The paired score can also hide offsetting changes. In the pair-trained
+readers, adding one example moved 27 correct to 25 by repairing 12
+mistakes and introducing 14 others. The [paired counts](amount-rtx-12288/README.md)
+also track the corresponding change in probability on the true symbol,
+with every length measured against the same reference.
+
+For fully specified questions, try isolating requests first. The
+[follow-up design](CONTEXT-CUES.md) tests whether a preference for the
+current question helps and whether the reader learns to use earlier
+examples when they provide missing information. The mechanism and
+budget matter. These runs cannot tell us how many examples a larger
+model should receive or whether further training would change the ranking.
+
+The last group-of-four run on seed 7614 hit a host memory guard while
+saving update 9,216. Its temporary file had no verified seal. We restarted
+from the previous verified save at 6,144. The repeated 9,216 measurement
+matched the earlier key, relation, location and exact counts. Only the
+verified trajectory enters the tables. Elapsed time includes the retry.
+
 ## How long did the runs actually take?
 
 The training clock omits retries, evaluation and saving. To see their
@@ -183,14 +252,20 @@ and cannot isolate the computational cost of a training method.
 
 |Seed|Training|Launches|Train s|Evaluation s|Elapsed s|
 |---:|---|---:|---:|---:|---:|
+|7612|[grouped-open2](depth-rtx-12288/7612-grouped-open2.json)|1|554.4|136.1|710|
+|7612|[grouped-open4](depth-rtx-12288/7612-grouped-open4.json)|1|543.6|109.4|675|
 |7612|[grouped-open8](depth-rtx-12288/7612-grouped-open8.json)|1|679.0|112.7|818|
 |7612|[grouped-single](depth-rtx-12288/7612-grouped-single.json)|2|567.5|104.3|776|
 |7612|[mixed-open8](depth-rtx-12288/7612-mixed-open8.json)|1|635.0|104.7|764|
 |7612|[mixed-single](depth-rtx-12288/7612-mixed-single.json)|2|600.2|121.6|990|
+|7613|[grouped-open2](depth-rtx-12288/7613-grouped-open2.json)|1|493.6|111.1|625|
+|7613|[grouped-open4](depth-rtx-12288/7613-grouped-open4.json)|1|515.9|108.3|645|
 |7613|[grouped-open8](depth-rtx-12288/7613-grouped-open8.json)|2|618.0|108.1|811|
 |7613|[grouped-single](depth-rtx-12288/7613-grouped-single.json)|1|492.5|106.7|621|
 |7613|[mixed-open8](depth-rtx-12288/7613-mixed-open8.json)|1|558.4|111.7|686|
 |7613|[mixed-single](depth-rtx-12288/7613-mixed-single.json)|2|533.8|126.5|862|
+|7614|[grouped-open2](depth-rtx-12288/7614-grouped-open2.json)|1|562.5|132.0|716|
+|7614|[grouped-open4](depth-rtx-12288/7614-grouped-open4.json)|2|523.1|109.8|957|
 |7614|[grouped-open8](depth-rtx-12288/7614-grouped-open8.json)|4|675.8|126.4|1258|
 |7614|[grouped-single](depth-rtx-12288/7614-grouped-single.json)|1|459.3|125.8|602|
 |7614|[mixed-open8](depth-rtx-12288/7614-mixed-open8.json)|1|601.7|118.6|740|

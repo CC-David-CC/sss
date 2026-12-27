@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from tools.residual.reader_context_amount import (
-    CORE, chart, cohort, pool, read, render, report, series, skill, saved_bits, information,
+    CORE, chart, cohort, pool, read, render, report, series, skill, saved_bits, information, prefix_effect,
 )
 from sss_tests.test_reader_context_depth_report import ROOT, fixture
 
@@ -82,6 +82,38 @@ class ContextAmount(unittest.TestCase):
         row["step"] -= 1
         with self.assertRaises(ValueError):
             information(grid)
+
+    def test_prefix_effect(self):
+        grid = controls()
+        arm = CORE[0]
+        for other in CORE:
+            grid[7613, other] = deepcopy(grid[7612, other])
+        for seed in (7612, 7613):
+            row = grid[seed, arm]["rows"][-1]
+            row["probes"] = {
+                "none": dict(count=96, exact=33, symbol_nll=log(8)),
+                "unrelated2": dict(count=96, exact=38, symbol_nll=log(2)),
+                "related2": dict(count=96, exact=33, symbol_nll=log(4)),
+            }
+            row["pairs"] = {
+                "none->related2": dict(kept=30, gained=3, lost=3, neither=60),
+                "unrelated2->related2": dict(kept=32, gained=1, lost=6, neither=57),
+            }
+        gain, loss, bits = prefix_effect(grid, arm, 2)
+        self.assertEqual((gain, loss), (6, 6))
+        self.assertAlmostEqual(bits, 1.)
+        gain, loss, bits = prefix_effect(grid, arm, 2, matched=True)
+        self.assertEqual((gain, loss), (2, 12))
+        self.assertAlmostEqual(bits, -1.)
+        grid[7613, arm]["rows"][-1]["probes"]["related2"]["symbol_nll"] = log(16)
+        self.assertAlmostEqual(prefix_effect(grid, arm, 2)[2], 0.)
+        self.assertIsNone(prefix_effect(grid, "grouped-open2", 2))
+        for bad in (0, 8, True, 2.5):
+            with self.assertRaises(ValueError):
+                prefix_effect(grid, arm, bad)
+        row["pairs"]["none->related2"]["lost"] -= 1
+        with self.assertRaises(ValueError):
+            prefix_effect(grid, arm, 2)
 
     def test_replay(self):
         path = ROOT/"amount-rtx-12288"

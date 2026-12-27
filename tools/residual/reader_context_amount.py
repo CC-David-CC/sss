@@ -129,6 +129,69 @@ def information(grid):
     return [*text, ""]
 
 
+def prefix_effect(grid, arm, n, *, matched=False):
+    """Change on the same 96 prompts per seed at the same endpoint."""
+    check(type(n) is int and 1 <= n <= 7, "Unsupported prefix length")
+    seeds = cohort(grid)
+    if not seeds or any((s, arm) not in grid for s in seeds):
+        return None
+    left = f"unrelated{n}" if matched else "none"
+    right = f"related{n}"
+    gained = lost = 0
+    bits = 0.
+    for s in seeds:
+        row = grid[s, arm]["rows"][-1]
+        before, after = (row["probes"][k] for k in (left, right))
+        pair = row["pairs"][left+"->"+right]
+        check(before["count"] == after["count"] == 96 and
+              all(type(pair[k]) is int and 0 <= pair[k] <= 96
+                  for k in ("gained", "lost", "kept", "neither")) and
+              pair["kept"] + pair["lost"] == before["exact"] and
+              pair["kept"] + pair["gained"] == after["exact"] and
+              before["exact"] + pair["gained"] + pair["neither"] == 96,
+              "Inconsistent paired results")
+        gained += pair["gained"]
+        lost += pair["lost"]
+        bits += saved_bits(after["symbol_nll"]) - saved_bits(before["symbol_nll"])
+    return gained, lost, bits/len(seeds)
+
+
+def reversals(grid):
+    """Count the two directions separately even when accuracy is flat."""
+    seeds = cohort(grid)
+    if not seeds:
+        return []
+    out = ["## Did the examples fix mistakes or create new ones?", "",
+           "The same net score can hide gains and losses on different questions. "
+           f"Each cell counts {96*len(seeds)} matched trials. Read **+gained / −lost** as "
+           "wrong to correct and correct to wrong, requiring the value and stop. "
+           "The next row gives the change in bits per question for the correct first "
+           "symbol, (reference NLL − same-table NLL) / ln(2). Positive values mean a higher "
+           "geometric mean probability of the true symbol. This can disagree with "
+           "the change in exact answers.", "",
+           "These exploratory breakdowns were added after the twelve original "
+           "isolated and visible-eight runs. Each column uses a fixed reference, "
+           "so changes across columns cannot be added. A value near zero may hide "
+           "different effects by seed. Raw per-seed pairs are linked below.", ""]
+    for matched, title in ((False, "Adding same-table examples to a bare question"),
+                           (True, "Replacing another table with the requested table")):
+        out.extend(["### "+title, ""])
+        if matched:
+            out.extend(["Here both prompts have the same number of worked examples "
+                        "and the same displayed answers. The table, "
+                        "example keys and table familiarity can all change.", ""])
+        out.extend(["|Group|1|2|3|4|5|6|7|", "|---|"+"---:|"*7])
+        for arm in CELLS:
+            values = [prefix_effect(grid, arm, n, matched=matched) for n in range(1, 8)]
+            if values[0] is None:
+                out.append("|"+LABELS[arm]+"|Pending|"+" |"*6)
+                continue
+            out.append("|"+LABELS[arm]+"|"+"".join(f"+{g} / −{l}|" for g, l, _ in values))
+            out.append("|Δ bits|"+"".join(f"{x:+.3f}|" for _, _, x in values))
+        out.append("")
+    return out
+
+
 def report(grid, probes):
     seeds = cohort(grid)
     denom = 96*len(seeds)
@@ -177,6 +240,7 @@ def report(grid, probes):
             out.append("")
     else:
         out += ["Combined rows are pending a seed with all four controls.", ""]
+    out.extend(reversals(grid))
     individual = [series(grid, probes, s, c) for s in SEEDS for c in CELLS if (s, c) in grid]
     out.extend(["## How quickly did the answer improve?", "",
                 "Each crossing shows **update / training seconds** at the first recorded reading. "
