@@ -7,9 +7,10 @@ import json
 
 from sss.records import digest
 from sss.suites.ascii_school.reader_substeps_field_switch import readings
+from sss_tests.test_reader_substep_switch_clock import fixture as clock_fixture
 from tools.residual.reader_substeps import aggregates
 from tools.residual.reader_substeps_switch_pairs import (
-    FORKS, PANELS, PINS, SEEDS, WIDTH, endpoints, masks, reconcile, report, summarize,
+    FORKS, PANELS, PINS, SEEDS, WIDTH, endpoints, masks, reconcile, report, summarize, sustained_rates,
 )
 
 
@@ -25,7 +26,7 @@ def example():
                 cfg = dict(seed=seed, fork=fork, field_parent=PINS[fork][seed], schedule="p4_compose")
                 cells = {n: dict(membership=dict(strict=0), stages=[dict(exact=0)]) for n in WIDTH}
                 panel = dict(native=dict(cells=cells), fields={"26": dict(membership=dict(strict=576))})
-                scores = {p: panel for p in ("practice", *PANELS)}
+                scores = {p: deepcopy(panel) for p in ("practice", *PANELS)}
                 history.append(dict(sha256=digest([fork, seed, end]), design=cfg,
                                     rows=[dict(step=end, scores=scores)]))
     counts = {p: {n: summarize(zeros(w), w) for n, w in WIDTH.items()} for p in PANELS}
@@ -35,6 +36,43 @@ def example():
 
 
 class SwitchPairs(unittest.TestCase):
+    def test_rates_use_both_milestones_and_only_the_selected_waves(self):
+        for match, count, early in (("composition", 16, 832), ("total", 24, 1664)):
+            groups, clock = clock_fixture(count)
+            runs, record = example()
+            record["match"] = match
+            by_step = {(fork, seed, point["rows"][0]["step"]): point
+                       for fork in FORKS for seed in SEEDS for point in runs[fork][seed]}
+            for group in groups:
+                for run in group:
+                    design = run["design"]
+                    key = design["fork"], design["seed"], run["rows"][0]["step"]
+                    if key in by_step:
+                        point = by_step[key]
+                        design.update(point["design"])
+                        point["sha256"] = run["sha256"]
+                        scores = point["rows"][0]["scores"]
+                        for cell in scores["fresh"]["native"]["cells"].values():
+                            cell["change"] = dict(retained=0, gained=0, lost=0)
+                        run["rows"] = point["rows"]
+            for seed in SEEDS:
+                points = endpoints(runs, seed, match)
+                record["seeds"][str(seed)]["pins"] = [r["sha256"] for r in points]
+                rows = zeros(12)
+                for row, point, n in zip(rows, points, (5, 2, 1, 3)):
+                    row[:n] = [1]*n
+                    point["rows"][0]["scores"]["fresh"]["native"]["cells"]["omitted"]["membership"]["strict"] = n
+                record["seeds"][str(seed)]["counts"]["fresh"]["omitted"] = summarize(rows, 12)
+            rates = sustained_rates(groups, clock, record, match)
+            self.assertIn(f"|24576|omitted|2|2|2|6|9159|{early}|{9159+early}|"
+                          f"{6/early:.6f}|{6/(9159+early):.6f}|", rates)
+            self.assertIn("|49152|omitted|1|1|1|3|22386|832|23218|", rates)
+            with self.assertRaisesRegex(ValueError, "comparison endpoints"):
+                sustained_rates(groups[:-1], clock[:-1], record, match)
+            record["seeds"]["7613"]["pins"].reverse()
+            with self.assertRaisesRegex(ValueError, "Changed endpoints"):
+                sustained_rates(groups, clock, record, match)
+
     def test_groups_and_tables_have_different_denominators(self):
         rows = zeros(12)
         # Four shared, three late-only, two early-only. Two tables improve,

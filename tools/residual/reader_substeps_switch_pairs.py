@@ -12,6 +12,7 @@ from .reader_substeps_field_pairs import PANELS
 from .reader_substeps_field_recovery import histogram
 from .reader_substeps_field_switch import ROOT, load, table
 from .reader_substeps_stalls import triggers
+from . import reader_substeps_switch_clock as clock
 
 WIDTH = {"familiar": 36, "omitted": 12}
 TABLES = 48
@@ -131,11 +132,45 @@ def report(runs, record, match):
         ranges=table("Panel|Family|Minimum|Maximum|Consistent sign favors", ranges))
 
 
+def sustained_rates(groups, records, record, match):
+    """Charge each fork's prefix and verified waves for the two milestone intersections."""
+    clock.summary(groups, records)
+    runs = {f: {s: [] for s in SEEDS} for f in FORKS}
+    used = dict.fromkeys(FORKS, 0)
+    prefix = clock.offsets()
+    for group, entry in zip(groups, records, strict=True):
+        fork = entry["fork"]
+        times = entry["times"]
+        used[fork] += max(t[-1] for t in times) - min(t[0] for t in times)
+        for run in group:
+            runs[fork][run["design"]["seed"]].append(run)
+    for fork in FORKS:
+        require(runs[fork][SEEDS[0]] and runs[fork][SEEDS[0]][-1]["rows"][0]["step"] ==
+                readings(fork, match)[1], "Clock must end at both comparison endpoints")
+    report(runs, record, match)
+    rows = []
+    for i, fork in enumerate(FORKS):
+        seconds = prefix[fork] + used[fork]
+        for family in WIDTH:
+            mask = 12 if i == 0 else 3
+            kept = []
+            for seed in SEEDS:
+                hist = record["seeds"][str(seed)]["counts"]["fresh"][family]["patterns"]
+                kept.append(sum(n for flags, n in enumerate(hist) if flags & mask == mask))
+            rows.append((fork, family, *kept, sum(kept), prefix[fork], used[fork], seconds,
+                         f"{sum(kept)/used[fork]:.6f}", f"{sum(kept)/seconds:.6f}"))
+    return table("Fork|Family|7612|7613|7614|Retained|Prefix s|Waves s|Total s|"
+                 "Retained/waves s|Retained/total s", rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("match", choices=("composition", "total"))
     parser.add_argument("--sources", nargs=4, type=Path, metavar=("EARLY1", "EARLY2", "LATE1", "LATE2"))
+    parser.add_argument("--rates", action="store_true", help="Include verified milestone costs")
     args = parser.parse_args()
+    if args.sources and args.rates:
+        parser.error("Use --rates with the saved aggregate")
     histories = {f: load(f, readings(f, args.match)[1]) for f in FORKS}
     if args.sources:
         result = reduce(histories, args.sources, args.match)
@@ -144,3 +179,7 @@ if __name__ == "__main__":
     else:
         result = json.loads((ROOT/f"switch-pairs-{args.match}.json").read_bytes())
         print("\n\n".join(report(histories, result, args.match).values()))
+        if args.rates:
+            count = sum((readings(f, args.match)[1]-f)//clock.STRIDE for f in FORKS)
+            records = [json.loads(line) for line in (ROOT/f"switch-clock-{count}.jsonl").read_bytes().splitlines()]
+            print("\n"+sustained_rates(clock.history(count), records, result, args.match))

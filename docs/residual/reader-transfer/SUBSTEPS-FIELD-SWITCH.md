@@ -228,3 +228,17 @@ python -BS -m tools.residual.reader_substeps_switch_clock "$COUNT" --sources "$F
 python -BS -m tools.residual.reader_substeps_switch_clock "$COUNT"
 python -BS -m unittest sss_tests.test_reader_substep_switch_clock
 ```
+
+### Cost of retaining the same groups at both milestones
+
+Use the saved paired counts and the clock through exactly 16 waves
+for equal composition exposure or 24 waves for equal total training.
+The [paired audit](../../../tools/residual/reader_substeps_switch_pairs.py)
+counts a fresh group once per seed if strict at both registered readings
+of that fork. It reports rates per second of composition waves alone
+and with the field prefix. A pass at both readings can include a loss
+and recovery between them. These rates do not measure first acquisition.
+
+```sh
+python -BS -m tools.residual.reader_substeps_switch_pairs "$MATCH" --rates
+```
