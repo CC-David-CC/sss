@@ -203,3 +203,70 @@ paired counts, broken seals and incomplete trajectories.
 python -S -m tools.residual.reader_context_cues "$new_folder"
 python -S -m tools.residual.reader_context_cues "$new_folder" --check
 ```
+
+## Six completed runs
+
+[Chart and paired outcomes](cue-rtx-12288/README.md) ·
+[Costs and trajectories](cue-rtx-12288/DETAIL.md)
+
+**None of the six readers passed even one complete hidden-rule triple**
+on either table panel at any length from one to seven demonstrations
+at update 12,288. There were occasional correct individual answers.
+At seven examples on the same table, no reader solved a U,W pair.
+Changing only the worked answers did not get the reader to output
+both required values correctly.
+
+The readers also struggled when the standalone question gave them
+the instruction. The three explicit runs answered 287 of 3,456
+questions correctly and kept two between the final readings. The three
+latent runs answered 296 correctly and kept none. A constant valid
+symbol followed by a stop earns 288 on this balanced set across seeds.
+All six produced a stop every time. We cannot isolate a failure to
+infer a rule when using the correct rule is already difficult.
+
+Two cases show how a good intermediate measurement can hide a poor answer.
+
+- With seed 7613 the [explicit reader](cue-rtx-12288/7613-local-explicit.json)
+  gave the most attention to a row with the right instruction on all
+  1,152 trials. Just 99 of those rows had the right key. The
+  [latent reader](cue-rtx-12288/7613-local-latent.json) matched the
+  key on all 1,152 but the instruction only 569 times.
+- The [7614 explicit reader](cue-rtx-12288/7614-local-explicit.json)
+  scored the right row highest in 1,140 cases with no ties. Of those,
+  95 produced the correct value and 1,045 did not. This reader emitted
+  only two distinct first symbols across all questions. The attention
+  measurement alone cannot show which information reached the answer.
+
+These are development results at a fixed training budget. The
+[two-rule test](CONTEXT-CHOICE.md) separately asks whether readers
+trained with isolated examples can score candidate instructions.
+
+The first explicit run resumed from update 9,216 after an I/O guard
+stopped it. The first latent run yielded during startup, waited for
+available memory and later resumed from 4,608 after a pressure event.
+The second explicit run resumed from 2,304 after the host paged in
+32 KiB. Each restart verified the last complete checkpoint. The long
+wait for capacity dominates the first latent run's elapsed clock.
+
+## How long did the runs actually take?
+
+The training clock omits retries, evaluation and saving. To see their
+combined cost, the last column uses the same host's UTC clock from the
+first training launch through the final file checks, rounded to whole
+seconds. It includes evaluation, saving, pauses, abandoned work and
+waits before restarts. It excludes preflight rejections, separate
+post-training probes and archiving. A launch means the trainer started.
+A planned restart also counts. Only the training and evaluation columns
+come from the aggregate JSON. Elapsed seconds and launches are independent
+measurements from the private run logs, matched on the final file digest.
+Desktop load varied. These elapsed times measure the cost of this experiment
+and cannot isolate the computational cost of a training method.
+
+|Seed|Training|Launches|Train s|Evaluation s|Elapsed s|
+|---:|---|---:|---:|---:|---:|
+|7612|[local-explicit](cue-rtx-12288/7612-local-explicit.json)|2|618.7|211.2|1041|
+|7612|[local-latent](cue-rtx-12288/7612-local-latent.json)|3|647.3|197.7|7453|
+|7613|[local-explicit](cue-rtx-12288/7613-local-explicit.json)|2|568.6|191.5|1035|
+|7613|[local-latent](cue-rtx-12288/7613-local-latent.json)|1|593.1|197.0|808|
+|7614|[local-explicit](cue-rtx-12288/7614-local-explicit.json)|1|705.0|215.8|939|
+|7614|[local-latent](cue-rtx-12288/7614-local-latent.json)|1|591.3|194.0|803|
