@@ -73,12 +73,49 @@ def new_bounds(base, final):
 
 
 def report(runs):
+    return _tables(runs, ENDPOINTS)
+
+
+def extended_cohort(end):
+    """Continue all locked packet histories without widening the original benchmark."""
+    from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS
+
+    require(end in EXTENSIONS, "Unregistered continuation")
+    steps = EXTENSIONS[:EXTENSIONS.index(end)+1]
+    runs = cohort("packet", "staged")
+    for seed, blocks in runs.items():
+        for step in steps:
+            path = ROOT/f"compare-{seed}-packet-staged-{step}.json"
+            block = comparison(json.loads(path.read_bytes()), blocks[-1], extension=True)
+            require(block["rows"][-1]["step"] == step, "Wrong continuation endpoint")
+            blocks.append(block)
+    return runs, ENDPOINTS+steps
+
+
+def extended_report(end):
+    from .reader_substeps_stalls import triggers
+
+    runs, endpoints = extended_cohort(end)
+    flags = []
+    for seed, blocks in runs.items():
+        points = []
+        for block in blocks[-2:]:
+            scores = block["rows"][-1]["scores"]
+            points.append(tuple(scores[p]["native"]["cells"]["familiar"]["stages"][-1]["exact"]
+                                for p in ("practice", "fresh")))
+        flags.append((seed, *points[0], *points[1], *triggers(points)))
+    tables = _tables(runs, endpoints)
+    tables["flags"] = table("Seed|Prior practice|Prior fresh|Practice|Fresh|Stall|Acquired", flags)
+    return tables
+
+
+def _tables(runs, endpoints):
     require(tuple(runs) == SEEDS and len({(b["design"]["arch"], b["design"]["schedule"])
             for blocks in runs.values() for b in blocks}) == 1, "Mixed or incomplete cohort")
     acquisition, edits, reads, use, timing, solve, orders = [], [], [], [], [], [], []
     rates, controls, layers, field = [], [], [], []
     for seed, blocks in runs.items():
-        require(tuple(b["rows"][-1]["step"] for b in blocks) == ENDPOINTS and
+        require(tuple(b["rows"][-1]["step"] for b in blocks) == endpoints and
                 all(b["design"]["seed"] == seed for b in blocks), "Incomplete history")
         current = blocks[-1]
         for row in current["rows"]:
@@ -153,5 +190,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arch", choices=("packet", "sequence"))
     p.add_argument("schedule", choices=SCHEDULES)
+    p.add_argument("--extension", type=int, help="Separate registered staged packet continuation")
     args = p.parse_args()
-    print("\n\n".join(report(cohort(args.arch, args.schedule)).values()))
+    if args.extension is not None:
+        if (args.arch, args.schedule) != ("packet", "staged"):
+            p.error("Only the staged packet reader has registered extensions")
+        tables = extended_report(args.extension)
+    else:
+        tables = report(cohort(args.arch, args.schedule))
+    print("\n\n".join(tables.values()))
