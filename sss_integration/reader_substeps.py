@@ -1,12 +1,14 @@
 """First 12,288-update block of sustained single-read practice."""
 
 import argparse
+from functools import partial
 import gc
 import json
 import os
 from pathlib import Path
 
 import torch
+from torch.utils.checkpoint import checkpoint
 
 from sss.records import digest
 from sss.suites.ascii_school.reader_address import SEEDS, order
@@ -26,7 +28,28 @@ PIN = "8bf63e4620ab4e5770d10b668e86cea0bc38cbaa62693000005603eda595610e"
 
 
 def advance(net, opt, batch):
-    return update(net, opt, batch, "route")
+    # Keep block four intact for the sequence field-probability hook.
+    layers = [net.layers[i] for i in (0, 1, 2, 4)]
+    for layer in layers:
+        layer.forward = partial(checkpoint, layer.forward, use_reentrant=False)
+    try:
+        return update(net, opt, batch, "route")
+    finally:
+        for layer in layers:
+            del layer.forward
+
+
+def split_test(net, opt, schedule, device):
+    # First two calls form a native reference. Replay and actual training
+    # must reproduce it using recomputation under the original memory cap.
+    native = iter((True, True, False))
+
+    def step(model, optimizer, batch):
+        if next(native):
+            return update(model, optimizer, batch, "route")
+        return advance(model, optimizer, batch)
+
+    return check_split(net, opt, schedule, device, advance=step)
 
 
 def initialized(seed, packet, device, mini):
@@ -67,7 +90,7 @@ def run(folder, seed, arch, stream, device="cuda", *, mini=False):
     if not mini and params != 30451712:
         raise ValueError("Parameter count changed")
     ready = clock(device)
-    proof = check_split(net, opt, [take(bank, v) for v in index[:2]], device, advance=advance)
+    proof = split_test(net, opt, [take(bank, v) for v in index[:2]], device)
     del net, opt
     gc.collect()
     if device == "cuda":
@@ -79,7 +102,7 @@ def run(folder, seed, arch, stream, device="cuda", *, mini=False):
     design = dict(seed=seed, arch=arch, schedule="staged", start=0, steps=steps, initial=initial,
                   restart=proof, parameters=params, torch=str(torch.__version__), device=device,
                   tokens=steps[-1]*800, panels=PIN, order=digest(plan[:steps[-1]]),
-                  practice=digest([r.inputs() for r in cases]), mini=mini)
+                  practice=digest([r.inputs() for r in cases]), recompute=[1, 2, 3, 5], mini=mini)
     report = dict(design=design, setup_s=ready-start, split_s=clock(device)-ready, rows=[])
     trained = 0.
     cursor = 0
