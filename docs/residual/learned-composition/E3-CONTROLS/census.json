@@ -1,0 +1,916 @@
+{
+  "version": "supplied-four-controls-v1",
+  "source": "fed3d47c299833855fd1208f6e6b79e0dca48e3cc94d1933d48011f663ade5b1",
+  "reference": "p4_fields",
+  "seeds": {
+    "7612": {
+      "model": "46ba1f985bd21347a995a89379b7e958375a9d93a68b67b951d95b1378723822",
+      "parent": "fd117da9060a39c3c05b42c254e7210db135c827ad1c7fdc19207b7d22def7f5",
+      "run": "1192ad615054cd5a38193346e97be2bdfd3fa3836211a2719e4dd6d9f4484936",
+      "receipt": "afd90089bd1781dcff680a606295d80e00ff195815e5df2ad55e7aa8061d894d",
+      "readback": "c1fe7058499612cfdfe7e48e71bfdc4bab9013ad138afa798d74dd4574de211d",
+      "hardware": "Tesla P4",
+      "setup_s": 5.733719109091908,
+      "evaluation_s": 132.63300850102678,
+      "peak_B": 365420544,
+      "reserved_B": 509607936,
+      "calls": 23808,
+      "splits": {
+        "practice": {
+          "episodes_in_census": 64,
+          "primitive_calls": 12288,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "8230448cb1f06eab6a4dbef95b27c965214819c9c00fdbda51f029c81d039e3b",
+          "census": "c05444099a56c6796cc65f7e647f67e45115f894a9d82178bcf4a879b08bf2df",
+          "decisions": "e1f05763011dade2a2a4f3bdb376d79a10acf711bdc0b42cf017c4b4e272941b"
+        },
+        "validation": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "48d5dd8c3f23b98c7f0c2078002d35cc1e0a503ffc8fd532dbc07b7e4ba1a773",
+          "census": "24df92542909a16555473164ba3889c00ce1cbc59d8cdc65cdce454111abaa89",
+          "decisions": "d930e74ebe0cd920b4696ea237388b97d2a543143aadb912c454a98157dfa528"
+        },
+        "fresh": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 188,
+          "within": 94,
+          "cross": 94,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 11
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 11
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 11
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 11
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "4861585355c3dcc5324aa3823ac00d13c99b9ab460c617d94c764f43ab21a4b1",
+          "census": "f628371abd6c7d62871de6c6c59f51914d9a6a741efdf8872e8ff7120c6d3e31",
+          "decisions": "c612280f49362a73e46f76f6fff1b9599e954ffdf5df8d8c47abd898daa41c87"
+        }
+      }
+    },
+    "7613": {
+      "model": "1d4e639240425e41ddbbbeda44f3da3cc4049d4ecd079d043ee8e39de93fe649",
+      "parent": "9f0b27b9a432848a260e806116b1781dd678bc464775a7ae49d0680c510c4ec8",
+      "run": "96cd67da19994017f9c7a38caccee48923f5bb5142e43a31935a6f45b6a6854d",
+      "receipt": "23b756d91efd4d4201522aad1ff45fe55bbab04c47bae58fdfcaf565487e6569",
+      "readback": "a892328aa0303190f9168f4ea76b201dc291f5561eb50443aa121accf4b9f1bc",
+      "hardware": "Tesla P4",
+      "setup_s": 6.398749985033646,
+      "evaluation_s": 132.4918408759404,
+      "peak_B": 365420544,
+      "reserved_B": 509607936,
+      "calls": 23808,
+      "splits": {
+        "practice": {
+          "episodes_in_census": 64,
+          "primitive_calls": 12288,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "8230448cb1f06eab6a4dbef95b27c965214819c9c00fdbda51f029c81d039e3b",
+          "census": "4aeb3202dc1af741aabc926985b5429dbf40c0f7eae08146e3e52747c6e977d1",
+          "decisions": "e1f05763011dade2a2a4f3bdb376d79a10acf711bdc0b42cf017c4b4e272941b"
+        },
+        "validation": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "48d5dd8c3f23b98c7f0c2078002d35cc1e0a503ffc8fd532dbc07b7e4ba1a773",
+          "census": "ddd65e84e5cd528952e6df241c4f60ec310f2286c097e2efd5a7f9703762e263",
+          "decisions": "d930e74ebe0cd920b4696ea237388b97d2a543143aadb912c454a98157dfa528"
+        },
+        "fresh": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "4861585355c3dcc5324aa3823ac00d13c99b9ab460c617d94c764f43ab21a4b1",
+          "census": "c28a2c43531f31e9d74d414f84eb973c828a5e49406ba72f27be6d523b1696ad",
+          "decisions": "e2e509444c0e124162dbf953eb765a549da0c228b6d72628ee602a40d55013f0"
+        }
+      }
+    },
+    "7614": {
+      "model": "d352952d7b1aee318aa60cdd768ac07152f45dd54d089999d2a96dc9c0cc9f87",
+      "parent": "31d286fcca479e412b1b71853c95e19e6a0ce98a1e779cfef4ebdac6565076e8",
+      "run": "b71e7190261c0f2552bc12da44a042f867be19f80c0a7e08d10f8b131a488d4b",
+      "receipt": "4e5d1705b7c78f2cee2e282d4c18f5ad19a701a4ae1d3b9bfe817901022ec811",
+      "readback": "1fe5997932a1f623ec246ae04f017e9a47e7a3269a38f997a55d73ee3d72accd",
+      "hardware": "Tesla P4",
+      "setup_s": 5.596489959862083,
+      "evaluation_s": 131.37762760510668,
+      "peak_B": 365420544,
+      "reserved_B": 509607936,
+      "calls": 23808,
+      "splits": {
+        "practice": {
+          "episodes_in_census": 64,
+          "primitive_calls": 12288,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "8230448cb1f06eab6a4dbef95b27c965214819c9c00fdbda51f029c81d039e3b",
+          "census": "4aeb3202dc1af741aabc926985b5429dbf40c0f7eae08146e3e52747c6e977d1",
+          "decisions": "e1f05763011dade2a2a4f3bdb376d79a10acf711bdc0b42cf017c4b4e272941b"
+        },
+        "validation": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "48d5dd8c3f23b98c7f0c2078002d35cc1e0a503ffc8fd532dbc07b7e4ba1a773",
+          "census": "ddd65e84e5cd528952e6df241c4f60ec310f2286c097e2efd5a7f9703762e263",
+          "decisions": "d930e74ebe0cd920b4696ea237388b97d2a543143aadb912c454a98157dfa528"
+        },
+        "fresh": {
+          "episodes_in_census": 12,
+          "primitive_calls": 2304,
+          "checked_episodes": 1,
+          "supplied_calls": 2304,
+          "all": 192,
+          "originals": 192,
+          "strict": 192,
+          "within": 96,
+          "cross": 96,
+          "per_pair": {
+            "AA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "AD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "BD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "CD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DA": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DB": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DC": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            },
+            "DD": {
+              "n": 12,
+              "originals": 12,
+              "strict": 12
+            }
+          },
+          "tables": "4861585355c3dcc5324aa3823ac00d13c99b9ab460c617d94c764f43ab21a4b1",
+          "census": "c28a2c43531f31e9d74d414f84eb973c828a5e49406ba72f27be6d523b1696ad",
+          "decisions": "e2e509444c0e124162dbf953eb765a549da0c228b6d72628ee602a40d55013f0"
+        }
+      }
+    }
+  }
+}
