@@ -17,6 +17,34 @@ The original task, model, optimizer and inference definitions are unchanged at t
 
 Use a single archive of the frozen base plus its signed-off study files. Record the actual tree digest printed by the adapter. A release checkout with later unrelated Python files need not have the same source digest. Reuse an exact verified snapshot for a replay. Stop on any mismatched identity. Never substitute another history with a matching step count.
 
+### Assemble the exact inference trees from published commits
+
+The replay and policy adapters use different Python files. For each new private directory, choose **one** tree. These two public overlays reproduce the original file identities against the same SSS base. Later additions to unrelated Python modules can change the attested identity.
+
+| Use | Overlay commit | SHA-256 of the canonical Python file map |
+|---|---|---|
+| Historical replay and E2 bare reference | `91e2ccc69ba737120ddf231e48d9206208ccbd1e` | `dab1050f8d2eda7d90ba9a0214886fa3ed5d2e160379e516be3b9101b171d62c` |
+| Controller, bridge and online checks | `a56473069a987742bfb22da21606c322e008d2ec` | `fed3d47c299833855fd1208f6e6b79e0dca48e3cc94d1933d48011f663ade5b1` |
+
+Run this Bash fragment from a separate analysis clone with `PRIVATE` set to an existing private scratch directory. Set `OVERLAY` from the table. Use the generated tree for the model commands and the analysis checkout for the later reports. The two analysis roles share only the verified receipts.
+
+```bash
+set -euo pipefail
+umask 077
+base=dc16b6e32a0336a91c8027a3880f966f7d9a8c81
+tree=$(mktemp -d "${PRIVATE:?}/composition.XXXXXXXX")
+sub=docs/residual/reader-transfer/paired/substeps
+mapfile -t refs < <(git ls-tree -r --name-only "$base" -- "$sub" |
+  grep -E '/(p4-49152[.]jsonl|compare-761[234]-packet-(direct-(36864|49152)|staged-(36864|49152|61440|73728))[.]json)$')
+test "${#refs[@]}" -eq 19
+git archive "$base" sss sss_integration "${refs[@]}" | tar -x -C "$tree"
+git archive "${OVERLAY:?}" sss/suites/ascii_school/learned sss_integration/learned \
+  docs/residual/learned-composition/{banks,parents}.json | tar -x -C "$tree"
+printf '%s\n' "$tree"
+```
+
+Check the reported source digest and requested identity with `--inspect` in the assigned environment. Each of the 19 public summaries has a separate entry in the reader register. No private checkpoint is in these archives.
+
 ## Synthetic checks
 
 From the repository root under an allocated CPU with one thread and no accelerator visibility, run the following. The test double checks handling of the requested inputs and trace outputs. Its answers are inadmissible as model results.
@@ -39,6 +67,13 @@ python -BS -m tools.residual.learned.attest "$REPLAY_INDEX" \
   docs/residual/learned-composition/parents.json "$HISTORY_1" "$HISTORY_2" > "$NEW_PROOF"
 python -BS -m tools.residual.learned.alternatives "$REPLAY_ROOT" "$NEW_E1" \
   --pins "$REPLAY_INDEX" --attestations "$NEW_PROOF"
+```
+
+For the [independent P4 check](E2-READERS/README.md), provide a private `delivery.json` keyed by the three `parent_replay` IDs in the privately attested `policy-lock-1.json` alongside the replay directory. Its public fields must match [controller.json](controller.json). Do not export its private entries. Each entry contains `private` and `complete`, the separate SHA-256 digests of `private.json` and `complete.json` under that run ID. Obtain them from the original owner and compare after copying. The reducer checks historical primitive, conflict, joined path and shifted-key counts before writing any table.
+
+```sh
+python -BS -m unittest sss_tests.test_composition_anchors
+python -BS -m tools.residual.learned.anchors "$REPLAY_ROOT" "$PRIVATE/delivery.json" "$NEW_ANCHORS"
 ```
 
 ## E2 and E3
