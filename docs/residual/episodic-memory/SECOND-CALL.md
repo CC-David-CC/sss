@@ -1,5 +1,7 @@
 # Does a reader carry an ID into the right operation?
 
+[Second-call results across six readers](LINKS.md) · [Which field did they ask for?](link1m.svg)
+
 The [practice audit](ROLES.md) found that all second calls in the million examples read text. An unfamiliar question may require looking up the actor, following a second link or joining to another record. Two mistakes can look identical in the [end-to-end measure](README.md). The reader can lose the identifier between steps or keep it and ask for the wrong thing.
 
 ## Fixed comparison before looking at the new decisions
