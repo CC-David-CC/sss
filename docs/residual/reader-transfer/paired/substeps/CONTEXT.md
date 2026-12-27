@@ -1,0 +1,86 @@
+# Does a longer prefix teach the reader faster?
+
+David proposed varying the number of solved examples before a question.
+This is a short **development** screen on the one-read prerequisite, from
+scratch. No blind tasks, saved candidates, or promotion decisions. Separate
+two questions.
+
+1. Do visible examples in training help the model answer a new question
+   **alone** earlier? Compare paired learning curves against examples processed
+   individually, both at equal updates and on the training clock.
+2. Does a trained model answer better **with** demonstrations? Compare the
+   very same targets with 0, 1, 3 and 7 solved examples, including a different
+   table that produces exactly the same answer sequence. Evaluate every
+   trained arm at every prefix length, including lengths unseen in training.
+
+## Fixed design
+
+Each update contains eight distinct keys in the same table and relation.
+One example uses 99 prompt positions and a previous answer position. Train
+on all eight answer and stop pairs. The 800 input positions and 16 target
+positions per update do not change. Positions within a table restart at
+each boundary. No segment IDs or additional parameters.
+
+| Training arm | Total positions per sequence | Visible *prior* examples | Mean prior |
+|---|---:|---:|---:|
+| single | 100 | 0 | 0 |
+| masked8 | 800 | 0, isolated by causal block masks | 0 |
+| open2 | 200 | 0 to 1 | 0.5 |
+| open4 | 400 | 0 to 3 | 1.5 |
+| open8 | 800 | 0 to 7 | 3.5 |
+
+Use the existing 30,451,712-parameter causal reader. All weights train in
+FP32 with AdamW at 0.0003, betas (0.9, 0.95), weight decay 0.01 and gradient
+norm clipping at 1. Use the existing answer and stop loss plus 0.25 times
+each of the field hints and current-table route loss. The route probability
+does not redistribute mass spent on other examples. This is a particular
+supervision choice, so a decrease could reflect that incentive. No new
+positional encoding, optimizer or vocabulary. Identical initialization and
+identical ordered query batches within each seed. One practice cycle covers
+all 1,536 training queries twice in 384 updates. Prefixes of a cycle need
+not be balanced. No change to the long-running curriculum.
+
+Development targets are two queries per table across 48 unseen tables,
+plus a row permutation and a changed key with a different correct answer.
+Neither targeted key is a demonstration for its relation. All demonstrations
+use distinct answers and exclude the target answer. This creates an
+elimination shortcut. Under uniform guessing among remaining payloads,
+the rates at 0, 1, 3 and 7 demonstrations would be 1/12, 1/11, 1/9 and
+1/5. Compare related prefixes to **equally long** practice-table prefixes
+with identical demonstrated answers. This control also changes the
+familiarity of the table. The main metric is the whole answer, including
+the stop produced after feeding back the model's own prediction. The
+question's gold symbol is never a context input.
+
+Predeclare capacity at 96 updates, then a paired screen at 1,152 where
+possible. Read at step 0, 96, 288, 576 and 1,152. Report 2,304 separately
+if extended. Seeds 7612, 7613 and 7614 are the independent units. Progress
+on unassisted development accuracy drives the comparison. Record gains,
+losses, correct-symbol probability and time separately. Also compare
+unassisted row permutation and changed-key probes at the horizon. Report
+the step of the first sampled 50% crossing, if any. Time excludes probes
+and initialization, with total process time reported separately. Compare
+hardware separately. Keep incomplete sets visible and avoid treating 96
+paired questions as 96 independent tables. Early screens do not establish
+a learning ceiling, delayed generalization or multi-read transfer.
+
+## Replay
+
+Use the project's existing PyTorch integration environment on an allocated
+device. The output must be new. Reverse or rotate arm order across seeds
+with `--arms`, keeping all other arguments paired. Each invocation is a new
+scratch run. No checkpoint or archive read or write.
+
+```sh
+python -S -m unittest sss_tests.test_reader_context
+OMP_NUM_THREADS=1 python -m unittest sss_integration.test_reader_context
+CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1 python -Bu -m sss_integration.reader_context \
+    /path/to/new-result.json --seed 7612 --end 96
+```
+
+Input definitions are in [reader_context.py](../../../../../sss/suites/ascii_school/reader_context.py)
+and execution in [the integration](../../../../../sss_integration/reader_context.py).
+Only host-guarded, single-GPU execution is intended. The CUDA allocation
+cap is an additional bound and does not reserve devices or replace the host
+lease. A final JSON file contains only aggregates, input identities and
+weight digests, published atomically after all requested arms complete.
