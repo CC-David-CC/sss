@@ -12,6 +12,7 @@ from sss.records import digest
 from sss.suites.ascii_school.reader_address import SEEDS, order, tables
 from sss.suites.ascii_school.reader_compose import training
 from sss.suites.ascii_school.reader_substeps import batches, panels
+from sss.suites.ascii_school.reader_substeps_long import ANCHORS, FIELD_STEPS, field_plan
 from .dnpa_probe import identity
 from .dnpa_regularization import full_match
 from .reader_address import update
@@ -25,7 +26,7 @@ from .reader_substeps_eval import prepare_tests, probe
 from .structured_horizon import snapshot
 from .structured_smoke import clock
 
-STEPS = {2304: (3072, 4608, 6144), 6144: (9216, 12288)}
+STEPS = {2304: (3072, 4608, 6144), 6144: (9216, 12288), **FIELD_STEPS}
 
 
 def original_scores(boundary):
@@ -44,11 +45,14 @@ def original_scores(boundary):
 def run(folder, seed, start, parent, source, target, device, *, mini=False):
     begin = clock(device)
     data = panels()
-    plan = batches(seed, "staged", 12288)
+    extended = start in FIELD_STEPS or (mini and start == 5)
+    plan = field_plan(seed) if extended else batches(seed, "staged", 12288)
+    if mini and extended:
+        plan = plan[:5]+plan[12288:12290]
     cases = training(data, True)
     cfg = parent["design"]
     first = start == (2 if mini else 2304)
-    steps = (3, 5) if mini else STEPS[start]
+    steps = ((7,) if extended else (3, 5)) if mini else STEPS[start]
     practice = digest([r.inputs() for r in cases])
     require(cfg["cell"] == "packet_route" and cfg["seed"] == seed and cfg["device"] == device
             and cfg["torch"] == str(torch.__version__) and cfg["practice"] == practice
@@ -57,19 +61,31 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
         ids = [i for _, b in plan[:start] for i in b]
         require(cfg["tables"] == digest(tables()) and cfg["order"] == digest(ids)
                 and ids == order(seed)[:start*8], "Changed address order")
+    elif extended:
+        require(cfg["order"] == digest(plan[:start]) and cfg["panels"] == PIN and cfg["mini"] == mini
+                and cfg["schedule"] == ("p4_resume" if start in (5, 12288) else "p4_fields")
+                and (mini or (parent["sha256"] if start == 12288 else cfg["anchor"]) == ANCHORS[seed]),
+                "Wrong field parent")
     else:
         require(cfg["order"] == digest(plan[:start]) and cfg["panels"] == PIN
                 and cfg["root"] == reference(seed, "packet_route", [])["sha256"], "Wrong stream")
     net, opt = initialized(seed, True, device, mini)
     require(identity(net) == cfg["initial"] and (mini or cfg["parameters"] == 30451712), "Wrong start")
-    bank = encode(cases, device)
+    if extended:
+        from .reader_substeps_fields import field_bank
+        bank = field_bank(cases)
+        field_digest = digest([bank[0].tolist(), bank[2].tolist()])
+        require(start in (5, 12288) or cfg["fields"] == field_digest, "Changed field targets")
+        bank = tuple(v.to(device) if v is not None else None for v in bank)
+    else:
+        bank = encode(cases, device)
     indices = torch.tensor([b for _, b in plan[:steps[-1]]], device=device)
     prepared = prepare_tests({k: v[:2] for k, v in data.items()} if mini else data)
     ready = clock(device)
     state = unpack(source.read(400000001), parent["sha256"], parent)
     restore(net, opt, state, device)
     restored = clock(device)
-    boundary = probe(net, prepared, device, False)
+    boundary = probe(net, prepared, device, extended and not mini)
     require((original_scores(boundary) if first else boundary) == parent["rows"][-1]["scores"],
             "Original reading changed")
     checked = clock(device)
@@ -82,6 +98,8 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
                   torch=str(torch.__version__), device=device, panels=PIN, parent=parent["sha256"],
                   root=cfg.get("root", parent["sha256"]), order=digest(plan[:steps[-1]]),
                   tokens=(steps[-1]-start)*800, practice=practice, mini=mini)
+    if extended:
+        design.update(schedule="p4_fields", fields=field_digest, anchor=cfg.get("anchor", parent["sha256"]))
     report = dict(design=design, setup_s=ready-begin, restore_s=restored-ready,
                   boundary_s=checked-restored, split_s=clock(device)-checked, boundary=boundary, rows=[])
     folder.mkdir()
@@ -89,12 +107,18 @@ def run(folder, seed, start, parent, source, target, device, *, mini=False):
     cursor, trained = start, 0.
     for step in steps:
         mark = clock(device)
-        events = [update(net, opt, take(bank, v), "route") for v in indices[cursor:step]]
+        events = []
+        for i, v in enumerate(indices[cursor:step], cursor):
+            events.append(update(net, opt, take(bank, v), "route"))
+            if extended and i == start+1:
+                verify_step(net, opt, start+2)
+                require(identity(net) == proof["model"], "First two measured updates diverged")
+                print("verified measured AdamW step", start+2, proof["model"], flush=True)
         trained += clock(device)-mark
         mark = clock(device)
         verify_step(net, opt, step)
         pin = identity(net)
-        scores = probe(net, prepared, device, step == 12288)
+        scores = probe(net, prepared, device, extended or step == 12288)
         require(identity(net) == pin and all(p.grad is None for p in net.parameters()), "Probe drift")
         row = dict(step=step, model=pin, train_s=trained, scores=scores,
                    interval=torch.stack(events).mean(0).tolist(),
