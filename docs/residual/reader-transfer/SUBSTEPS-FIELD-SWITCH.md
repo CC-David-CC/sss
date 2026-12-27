@@ -182,3 +182,9 @@ python -BS -m unittest sss_tests.test_reader_substep_switch_pairs
 python -BS -m tools.residual.reader_substeps_switch_pairs "$MATCH" --sources "$EARLY1" "$EARLY2" "$LATE1" "$LATE2"
 python -BS -m tools.residual.reader_substeps_switch_pairs "$MATCH"
 ```
+
+The [shared prefix clock](paired/substeps/P4-PREFIX-CLOCK.md)
+accounts for field practice, interrupted attempts, verification
+and overlaps before the two forks. It begins at the original
+2,304-update models and keeps calendar time separate from the
+sum of the three runner clocks.
