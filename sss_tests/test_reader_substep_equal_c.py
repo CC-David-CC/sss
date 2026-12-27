@@ -79,3 +79,22 @@ class SameComposition(TestCase):
         total = report("packet", "interleaved", 24576)
         for section in ("native", "deltas"):
             self.assertIn(total[section], body)
+
+    def test_sequence_measured_histories(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_curricula import report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "af70db5e9202d0c39cf9e93acd039927a8a736f2315272fe5045c716696628dd",
+            "293a399e9035b88cdd68eb42f81f1eb4c69de7e1ed24a0d8036e2637dc07348e",
+            "0cbd85f3058f3015cfa77355cadb6a907c5f52693f29fcfe20b958b3980fb632",
+        )
+        for seed, pin in zip(matched.SEEDS, pins, strict=True):
+            self.assertEqual(file_sha256(ROOT/f"compare-{seed}-sequence-interleaved-24576.json"), pin)
+        body = (ROOT/"EQUAL-C-SEQUENCE.md").read_text()
+        for section in matched.report("sequence").values():
+            self.assertIn(section, body)
+        total = report("sequence", "interleaved", 24576)
+        for section in ("native", "deltas"):
+            self.assertIn(total[section], body)
