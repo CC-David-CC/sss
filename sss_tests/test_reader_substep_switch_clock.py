@@ -63,3 +63,28 @@ class SwitchClock(unittest.TestCase):
         for count in (0, 25, True):
             with self.assertRaises(ValueError):
                 history(count)
+
+    def test_second_wave_each_fork(self):
+        import json
+
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_field_switch import ROOT, exposure, report
+
+        for filename, pin in (
+            ("switch-49152-55296.jsonl", "73a81a61a8c42c14385a98ed989f835426e1750e0011320d285b0785fc6d10cd"),
+            ("switch-24576-30720.jsonl", "c350152e6223fd4d2e6049796b05c9d234968b6482805db2f79734c2e158c3e0"),
+            ("switch-clock-4.jsonl", "4f72072d31609583e561593c57dfddc98e8839443f52bca062725ebe0ba2acce"),
+        ):
+            self.assertEqual(file_sha256(ROOT/filename), pin)
+        body = (ROOT/"SWITCH-6144.md").read_text()
+        waves_seen = history(4)
+        clock = [json.loads(line) for line in (ROOT/"switch-clock-4.jsonl").read_bytes().splitlines()]
+        paired = {fork: {s: [run for batch in waves_seen for run in batch
+                             if (run["design"]["fork"], run["design"]["seed"]) == (fork, s)]
+                         for s in SEEDS} for fork in (24576, 49152)}
+        for tables in (summary(waves_seen, clock), report(paired[24576]), report(paired[49152])):
+            for section in tables.values():
+                self.assertIn(section, body)
+        self.assertIn(exposure(paired[24576], paired[49152]), body)
+        self.assertEqual([r["rows"][0]["scores"]["fresh"]["native"]["cells"]["familiar"]["change"]["retained"]
+                          for r in waves_seen[2]], [0, 16, 0])
