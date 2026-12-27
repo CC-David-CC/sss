@@ -35,6 +35,18 @@ is a proposed extension with no training results.
 
 [Per-step averaging and invariant structure](reader-transfer/UPDATE-AVERAGING.md) · [Six matched continuations comparing mean gradients with mean AdamW updates](reader-transfer/paired/substeps/AVERAGING-STUDY.md)
 
+**Did fresh answers improve when both correct rows already ranked first?**
+In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
+seed 7614 gained 673 fresh stopped answers and lost 76 between
+71,808 and 72,192 updates. Both correct rows already ranked first and
+remained there on at least 585 of those gains. Over the whole replay,
+7613 improved on practice while losing 32 fresh answers on balance.
+The [audit](../../tools/residual/reader_interval.py) checks the 33
+readings per seed. The [replay protocol](reader-transfer/paired/substeps/TIMING-61440.md)
+anchors each trajectory at four historical model fingerprints.
+These retrospective observations cannot establish that the reader
+used the locations to compute its answers.
+
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
 [three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
