@@ -1,8 +1,8 @@
 # Learning which field to read next
 
-**Both readers learned to use the returned record number and the requested field together.** Before this continuation, each could find the right parent but always asked for its text, even when the question asked for the actor. After practice on both operations, each solved all four requests on all 32 new histories. Both still failed when the question used a previously unseen word.
+**From the same packet checkpoint, targeted lessons led to 32 of 32 complete histories. Ordinary practice led to zero.** Both continuations could follow a returned record number. They differed on the very next decision. When asked for the actor, the ordinary reader kept asking for text. The taught reader used the requested field on all 128 second calls at the endpoint.
 
-This is an interim development result from the [registered comparison](FIELD-PRACTICE.md). Both readers have 30,482,944 parameters. They started from their respective [million-example checkpoints](MILLION.md) at update 125,000. Each ran all 12,288 additional updates with its original optimizer state. The initial two runs differ in both architecture and schedule. **Neither comparison of schedules within a reader is complete.**
+This is an interim development result from the [registered comparison](FIELD-PRACTICE.md). Both readers have 30,482,944 parameters. They started from their respective [million-example checkpoints](MILLION.md) at update 125,000. Each ran all 12,288 additional updates with its original optimizer state. Three of six runs are complete. The sequence reader also learned with targeted lessons. Its ordinary control and the two remaining targeted runs are pending. The comparison between together and apart still confounds the reader with the schedule.
 
 ![Learning curves for the two-field task, with separate tests for a change of values, wording or schema](field.svg)
 
@@ -14,17 +14,25 @@ A question asks for the text or the actor of an event's parent. The reader must 
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Packet | Together | 0 | 0 | 30 | 32 | 32 | 32 | 32 | 32 |
 | Sequence | Apart | 0 | 25 | 32 | 32 | 32 | 32 | 32 | 32 |
-| Packet | Ordinary | — | — | — | — | — | — | — | — |
+| Packet | Ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sequence | Ordinary | — | — | — | — | — | — | — | — |
 | Packet | Apart | — | — | — | — | — | — | — | — |
 | Sequence | Together | — | — | — | — | — | — | — | — |
 
-Dashes mark pending runs. The final column counts histories solved at both +6,144 and +12,288. Each pair of text and actor questions belonged to one update for the first reader and two updates four steps apart for the second. The two schedules present identical sets of examples over each eight-update block. Both runs saw 98,304 additional examples. The ordinary schedule continues the earlier practice without any parent-to-actor examples.
+Dashes mark pending runs. The final column counts histories solved at both +6,144 and +12,288. Each pair of text and actor questions belonged to one update for the first reader and two updates four steps apart for the second. The two schedules present identical sets of examples over each eight-update block. Each run saw 98,304 additional examples. The ordinary schedule continues the earlier practice without any parent-to-actor examples.
 
-### When did it work?
+### What did ordinary practice change?
 
-- At +32 the packet reader passed 67 of 128 individual requests. None of the 32 histories had four successes. The sequence reader passed 116 individual requests and 25 complete histories.
-- The sequence reader first generated 32 complete successes at +128. The packet reader first did so at +512. The preceding free readings were +32 and +128 respectively. The precise update when each skill emerged is unknown.
+Both packet continuations used seed 7701, the same AdamW history and 12,288 updates. They differed in both the practice task and the token budget. Together used 3,505,737 tokens and 1,145,024 supervised positions. Ordinary used 3,212,194 tokens and 1,008,629 supervised positions. This comparison measures the effect of the complete lesson change at equal updates and examples. It cannot isolate the effect of presenting the two questions in one batch.
+
+At all nine free readings, ordinary practice yielded the correct first call on all 128 requests and complete paths on just the 64 text requests. Even when given the right first observation, it requested text on all 64 actor questions. The familiar atomic tasks scored at least 127 of 128 with correct prefixes.
+
+The final answer can deteriorate independently of the first call. In an exploratory reading of the ordinary arm, **with all preceding tokens supplied**, the answer portion passed 32 of 32 histories initially, 4 at +9,216 and 19 at +12,288. The complete path stayed at zero on this measure. A missed call had already made the ordinary reader fail the full task. This diagnostic alone cannot tell us how much of the answer skill would return if the reader learned the missing call.
+
+### When did targeted lessons work?
+
+- At +32 the taught packet reader passed 67 of 128 individual requests. None of the 32 histories had four successes. The sequence reader passed 116 individual requests and 25 complete histories.
+- With targeted practice, the sequence reader first generated 32 complete successes at +128. The packet reader first did so at +512. The preceding free readings were +32 and +128 respectively. The precise update when each skill emerged is unknown.
 - A separate test supplies the correct preceding tokens at each prediction. This reached 32 for the sequence reader at +64 and the packet reader at +256. The packet result dipped to 29 at +768 and recovered at +1,024. No free reading was taken at +768.
 - On 128 earlier atomic tasks with correct prefixes, accuracy fell from 128 to 114 for the packet reader and 116 for the sequence reader at +8. Both returned to 128 at +128 and ended there. The complete trajectories include later fluctuations.
 
@@ -40,14 +48,17 @@ With the first result supplied, score the second request on its own. Each cell b
 | Sequence apart | None | 128 | 128 | 128 | 32 |
 | Sequence apart | Field word | 64 | 128 | 64 | 0 |
 | Sequence apart | Returned number | 0 | 0 | 0 | 0 |
+| Packet ordinary | None | 64 | 128 | 64 | 0 |
+| Packet ordinary | Field word | 64 | 128 | 64 | 0 |
+| Packet ordinary | Returned number | 64 | 8 | 4 | 0 |
 
 Hiding a distinguishing input makes opposing requests indistinguishable. Zero strict passes are expected. The difference in field scores with a hidden number deserves a separate check. An incomplete command can lose field credit even if it begins with the right field name. The mask can also disrupt generation. These counts alone cannot tell us which happened.
 
 ## What transferred?
 
-- **Different data.** At both primary readings, changing the retrieved values while keeping the commands fixed preserved all 32 successes in both readers. The expected answers changed.
-- **Different wording and schema.** Both readers made zero correct first calls out of 128 on each panel at the endpoint. With the new wording, the packet reader still returned 9 correct answers and the sequence reader returned 2. With the new schema the counts were 14 and 22. A correct answer alone would overstate retrieval.
-- **Other operation pairs.** Each reader passed all eight examples of the newly taught actor combination on the earlier composition panel. Each passed zero of eight next-parent, zero of eight grandparent and zero of the five empty and three nonempty conditional cases.
+- **Different data.** At both primary readings, changing the retrieved values while keeping the commands fixed preserved all 32 histories for both targeted runs. The ordinary continuation still completed zero histories. The expected answers changed.
+- **Different wording and schema.** All three runs made zero correct first calls out of 128 on each panel at the endpoint. With new wording, packet together, sequence apart and packet ordinary still returned 9, 2 and 4 correct answers respectively. With the new schema the counts were 14, 22 and 0. A correct answer alone would overstate retrieval.
+- **Other operation pairs.** Each targeted reader passed all eight examples of the newly taught actor combination on the earlier composition panel. Each passed zero of eight next-parent, zero of eight grandparent and zero of the five empty and three nonempty conditional cases. Ordinary passed none of those 32 tasks.
 
 ### A confound in the wording test
 
@@ -61,7 +72,7 @@ The [practice audit](field-coverage.json) reconstructs all one million compact l
 
 Counts include the two forms of each history. They count exact tokenized prompts with their schema header. Every correct first command for the reworded requests appeared in practice. The novel words have vocabulary entries, but neither occurred anywhere in the compact lessons, including the observations and labels. This limits what a zero score tells us about the ability to use familiar words in a different order.
 
-A separate diagnostic can move the event phrase while keeping the same words, vary only the first verb and inspect the generated field token before requiring a complete command. These questions arose after seeing these scores. They do not change the registered measures or use protected evaluation.
+A [separate diagnostic](FIELD-WORDING.md) can move the event phrase while keeping the same words, vary only the first verb and inspect the generated field token before requiring a complete command. These questions arose after seeing these scores. They do not change the registered measures or use protected evaluation.
 
 ## Reproduce locally
 
@@ -74,13 +85,13 @@ python -BS -m unittest sss_tests.test_field_report sss_tests.test_field_plot sss
 python -BS -m tools.residual.field_plot --check docs/residual/episodic-memory/field.svg
 ```
 
-To regenerate from private outputs, follow the [training instructions](FIELD-PRACTICE.md). Give one complete run directory per schedule, in registered order. OUT points outside the repository. The example uses the two completed runs.
+To regenerate from private outputs, follow the [training instructions](FIELD-PRACTICE.md). Give one complete run directory per schedule, in registered order. OUT points outside the repository. The example uses the three completed runs.
 
 ```sh
-python -BS -m tools.residual.field_report --out "$OUT/summary" "$OUT/packet-together/run.json" "$OUT/sequence-apart/run.json"
+python -BS -m tools.residual.field_report --out "$OUT/summary" "$OUT/packet-together/run.json" "$OUT/sequence-apart/run.json" "$OUT/packet-ordinary/run.json"
 python -BS -m tools.residual.field_plot "$OUT/summary" > "$OUT/summary/field.svg"
 python -BS -m tools.residual.field_coverage "$OUT/practice" --verify-all > "$OUT/summary/field-coverage.json"
 for path in "$OUT"/summary/field*; do cmp "$path" "docs/residual/episodic-memory/$(basename "$path")"; done
 ```
 
-The two schedules use one seed and the same underlying histories. This is evidence for acquisition on the practiced interface. Broader composition, robustness to vocabulary changes and any advantage from pairing the losses remain open.
+These comparisons use one seed and the same underlying histories. This is evidence for acquisition on the practiced interface. Broader composition, robustness to vocabulary changes and any advantage from pairing the losses remain open.
