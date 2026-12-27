@@ -149,17 +149,85 @@ def summarize(readings):
                                                             if d == max(changes)])
 
 
-def read(path):
+PROGRAMS = ("AA", "AB", "BB", "BA")
+FLAGS = ("exact", "same", "strict", "linked", "joint")
+
+
+def check_instruction(row, before, n):
+    """Same-instruction edits are nested between single answers and six-view groups."""
+    exact_keys(row, ("first", "second", *FLAGS))
+    count(row["first"], n)
+    count(row["second"], n)
+    for key in FLAGS:
+        link_count(row[key], before[key] if before is not None else None, n)
+    for key in (("now", "kept") if before is not None else ("now",)):
+        exact, same, strict, linked, joint = [row[k][key] for k in FLAGS]
+        require(strict <= same <= exact and joint <= min(exact, linked), "Inconsistent subsets")
+        if key == "now":
+            require(max(0, row["first"]+row["second"]-n) <= linked <= min(row["first"], row["second"])
+                    and joint >= exact+linked-n, "Impossible overlap")
+    if before is not None:
+        for inner, outer in (("strict", "same"), ("same", "exact"),
+                             ("joint", "exact"), ("joint", "linked")):
+            kept = row[outer]["kept"]
+            require(kept >= row[inner]["kept"] >=
+                    before[inner]["now"]+row[inner]["now"]-before[outer]["now"]-row[outer]["now"]+kept,
+                    "Impossible retained subset")
+
+
+def check_split(orders, previous, panel, n):
+    exact_keys(orders, PROGRAMS)
+    for code, row in orders.items():
+        check_instruction(row, previous[code] if previous is not None else None, n)
+    for family, codes in (("familiar", PROGRAMS[:3]), ("omitted", PROGRAMS[3:])):
+        total = panel[family]
+        for metric in TRACKED:
+            for measure, count_value in total[metric].items():
+                require(sum(orders[c][metric][measure] for c in codes) == count_value,
+                        "Order totals differ")
+        for name in ("first", "second"):
+            require(sum(orders[c][name] for c in codes) == total[name], "Location totals differ")
+        require(sum(orders[c]["joint"]["now"] for c in codes) == total["linked_exact"],
+                "Linked totals differ")
+
+
+def verify_orders(data, extra, root=ROOT):
+    from sss.records import digest
+    verify(data, root)
+    exact_keys(extra, ("schema", "seed", "timing", "orders"))
+    require(type(extra["schema"]) is int and extra["schema"] == 1
+            and type(extra["seed"]) is int and extra["seed"] == data["seed"]
+            and extra["timing"] == digest(data), "Unmatched timing report")
+    rows = extra["orders"]
+    require(type(rows) is list and len(rows) == len(STEPS), "Missing order reading")
+    for i, (base, row) in enumerate(zip(data["readings"], rows, strict=True)):
+        exact_keys(row, ("step", *TOTALS))
+        require(type(row["step"]) is int and row["step"] == base["step"], "Order clock changed")
+        for split, tables in TOTALS.items():
+            check_split(row[split], rows[i-1][split] if i else None, base[split], 12*tables)
+    return rows
+
+
+def load_json(path):
     def unique(pairs):
         table = dict(pairs)
         require(len(table) == len(pairs), "Repeated field")
         return table
     require(path.is_file() and not path.is_symlink() and path.stat().st_size < 400000, "Bad aggregate file")
-    return verify(json.loads(path.read_bytes(), object_pairs_hook=unique))
+    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+
+
+def read(path):
+    return verify(load_json(path))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("aggregate", type=Path)
-    checked = read(parser.parse_args().aggregate)
+    parser.add_argument("--orders", type=Path)
+    args = parser.parse_args()
+    checked = read(args.aggregate)
+    if args.orders:
+        extra = verify_orders(checked, load_json(args.orders))
+        print("Verified original and fixed-instruction readings", len(extra))
     print(checked["seed"], summarize(checked["readings"]))

@@ -132,6 +132,45 @@ def predict(net, bank, device):
     return tuple(torch.cat(values) for values in zip(*chunks, strict=True))
 
 
+def split_orders(panel, predictions, masks, previous):
+    """Count success on each original program and on the edits preserving both operations."""
+    (x, op, y, loc, _), strata, _, _, nt = panel
+    answers, _, rows = predictions
+    correct = (answers == y).all(1)
+    counts, state = {}, {}
+    for family, (names, indices) in strata.items():
+        require(names == ("original", "key", "first", "order", "alternative", "second"),
+                "Different edit order")
+        raw = indices[:, 0]
+        require(torch.equal(correct[raw], masks[family]["exact"])
+                and torch.equal(correct[indices].all(1), masks[family]["strict"]),
+                "Different response order")
+        # Split by encoded operations, independent of answer, location and model internals.
+        for code, a, b in (("AA", 12, 12), ("AB", 12, 13), ("BB", 13, 13), ("BA", 13, 12)):
+            at = (x[raw, 1] == a) & (op[raw] == b)
+            if (family == "omitted") != (code == "BA"):
+                require(not at.any(), "Wrong instruction family")
+                continue
+            selected = indices[at]
+            base = selected[:, 0]
+            trio = selected[:, [0, 1, 3]]
+            require(len(base) == nt*12 and (x[trio, 1] == a).all() and (op[trio] == b).all()
+                    and torch.equal(x[base, 0], torch.arange(12).repeat(nt))
+                    and torch.equal(x[trio[:, 1], 0], (x[base, 0] + 1) % 12)
+                    and torch.equal(x[trio[:, 2], 0], x[base, 0])
+                    and torch.equal(y[base], y[trio[:, 2]]), "Unmatched instruction views")
+            first, second = (rows[base] == loc[base]).unbind(1)
+            hit = correct[base]
+            flags = dict(exact=hit, same=correct[trio].all(1), strict=correct[selected].all(1),
+                         linked=first & second, joint=first & second & hit)
+            prior = previous.get(code, {})
+            counts[code] = dict(first=int(first.sum()), second=int(second.sum()),
+                                **{k: outcome(v, prior.get(k)) for k, v in flags.items()})
+            state[code] = flags
+    require(set(state) == {"AA", "AB", "BB", "BA"}, "Missing instruction")
+    return counts, state
+
+
 class Observer:
     """Installed only during one synchronous replay in a dedicated process."""
 
@@ -143,6 +182,7 @@ class Observer:
         self.reference = {r["step"]: r for r in target["rows"]}
         self.anchors = {self.start: boundary, self.end: target["rows"][-1]}
         self.banks = None
+        self.orders, self.order_state = None, {}
         self.metrics, self.curve, self.pending, self.checked = {}, [], [], []
         self.advance = trainer.advance
         self.prepare = trainer.prepare_tests
@@ -169,6 +209,7 @@ class Observer:
             # Same CE over the two teacher-forced output positions as in reader_ordered.
             row["train_answer"] = float(torch.stack(self.pending).mean(0)[0])
             self.pending.clear()
+        reading = dict(step=step)
         modes = [(m, m.training) for m in net.modules()]
         try:
             net.eval()
@@ -176,6 +217,9 @@ class Observer:
                 expected = anchor["scores"][name]["native"] if anchor else None
                 output = predict(net, panel[0], self.device)
                 row[name], self.metrics[name] = score(panel, output, self.metrics.get(name, {}), expected)
+                if self.orders is not None:
+                    reading[name], self.order_state[name] = split_orders(
+                        panel, output, self.metrics[name], self.order_state.get(name, {}))
         finally:
             for module, mode in modes:
                 module.training = mode
@@ -184,6 +228,8 @@ class Observer:
         trainer.verify_step(net, opt, step)
         row["observation_s"] = clock(self.device)-mark
         self.curve.append(row)
+        if self.orders is not None:
+            self.orders.append(reading)
 
     def update(self, net, opt, item, **options):
         # The original restart proof explicitly chooses its recomputation mode.
@@ -210,7 +256,7 @@ class Observer:
         self.write(folder, row)
 
 
-def replay(folder, parent, target, size, source, sink, *, mini=False):
+def replay(folder, parent, target, size, source, sink, *, mini=False, orders=None):
     """Return the aggregate only after full equality, excluding costs and output file digest."""
     seed = parent["design"]["seed"]
     device, stride = ("cpu", 1) if mini else ("cuda", STRIDE)
@@ -219,6 +265,8 @@ def replay(folder, parent, target, size, source, sink, *, mini=False):
             and parent["design"]["mini"] is mini and target["design"]["mini"] is mini,
             "Wrong parent")
     observer = Observer(parent, target, device, stride)
+    require(orders is None or type(orders) is list and not orders, "Expected empty output")
+    observer.orders = orders
     incoming = parent, parent["sha256"], size, source
     mark = clock(device)
     # Keep the historical module unmodified, including its split proof and standard readings.
@@ -245,6 +293,7 @@ def main():
     p.add_argument("original", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--source-fd", type=int, required=True)
+    p.add_argument("--orders", action="store_true", help="Also count fixed-instruction edits")
     args = p.parse_args()
     require(args.source_fd >= 3 and torch.cuda.device_count() == 1, "Need one stream and GPU")
     previous, original, size = historical(args.seed, args.previous, args.original)
@@ -252,12 +301,18 @@ def main():
     torch.use_deterministic_algorithms(True)
     torch.cuda.set_per_process_memory_fraction(.0081)
     args.output.mkdir(mode=0o700)
+    orders = [] if args.orders else None
     with os.fdopen(args.source_fd, "rb") as source, open(os.devnull, "wb") as sink:
-        report = replay(args.output/"private", previous, original, size, source, sink)
+        report = replay(args.output/"private", previous, original, size, source, sink, orders=orders)
     historical(args.seed, args.previous, args.original)
     with (args.output/"aggregate.json").open("x") as f:
         json.dump(report, f, sort_keys=True, allow_nan=False, separators=(",", ":"))
     require(json.loads((args.output/"aggregate.json").read_bytes()) == report, "Output changed")
+    if orders is not None:
+        extra = dict(schema=1, seed=args.seed, timing=digest(report), orders=orders)
+        with (args.output/"orders.json").open("x") as f:
+            json.dump(extra, f, sort_keys=True, allow_nan=False, separators=(",", ":"))
+        require(json.loads((args.output/"orders.json").read_bytes()) == extra, "Order output changed")
     print("verified timing", args.seed, report["checked"], digest(report), flush=True)
 
 

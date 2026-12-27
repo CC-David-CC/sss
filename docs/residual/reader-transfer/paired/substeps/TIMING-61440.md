@@ -98,3 +98,39 @@ checks the two published endpoint records, intermediate model digests,
 interval loss reconciliation, costs, turnover and feasibility of every
 reported count. It rejects extra fields including individual examples.
 The public summaries alone cannot reproduce the private mask checks.
+
+## Which instruction improved?
+
+Use the optional order report to distinguish a gain on one practiced
+program from a gain shared by AA, AB and BB. Keep BA separate.
+The observer splits the existing predictions by the two operation
+tokens. It makes no extra model calls. This is an exploratory breakdown
+of the same replay, with the original acquisition and timing rules intact.
+
+Each reading has 768 practice and 576 fresh questions per instruction.
+Practice here describes the tables. BA stays out of training, even on
+practice tables. Count each of the following on the same requests.
+
+* **Exact** requires the correct original symbol and stop.
+* **Same** also requires a changed key and a reordered table. All three
+  versions use the same pair of operations. Other edits can change
+  which program the reader must execute.
+* **Strict** requires all six views. For example, changing the first
+  operation of AA to B crosses into BA. A drop here can coexist with
+  successful generalization to new tables for AA.
+* **Linked** requires both correct original row locations. **Joint**
+  also requires the correct answer and stop. Report each location
+  separately. Location scores alone leave causal use unresolved.
+
+For each metric track kept, gained and lost groups between readings.
+The [validator](../../../../../tools/residual/reader_substeps_zoom.py)
+reconciles counts with the original trajectory and checks that strict
+successes are a subset of same-instruction successes, which are a subset
+of original successes. The aggregate cannot recover individual identities.
+Use a fresh output directory for this form of the command.
+
+```sh
+OMP_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -Bu -m sss_integration.reader_substeps_zoom \
+  7614 "$PREVIOUS" "$ORIGINAL" "$OUTPUT" --source-fd 3 --orders
+python -BS -m tools.residual.reader_substeps_zoom "$OUTPUT/aggregate.json" --orders "$OUTPUT/orders.json"
+```

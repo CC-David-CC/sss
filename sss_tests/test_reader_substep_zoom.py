@@ -135,3 +135,77 @@ class Timing(unittest.TestCase):
             altered["readings"][i][k] = value
             with self.subTest(key=k), self.assertRaises(ValueError):
                 z.verify(altered)
+
+
+class InstructionCounts(unittest.TestCase):
+    def test_crossing_edits_are_separate(self):
+        n = 576
+        def item(code):
+            row = {k: dict(now=n) for k in z.FLAGS}
+            row.update(first=n, second=n)
+            if code == "BA":
+                row["exact"]["now"] = row["same"]["now"] = row["joint"]["now"] = 0
+            if code != "AB":
+                row["strict"]["now"] = 0
+            return row
+        data = {k: item(k) for k in z.PROGRAMS}
+        panel = {"familiar": sample(n*3, n*3), "omitted": sample(n, 0)}
+        panel["familiar"]["strict"]["now"] = n
+        panel["omitted"].update(first=n, second=n, linked=dict(now=n))
+        z.check_split(data, None, panel, n)
+        for code, field, bad in (("BA", "same", 1), ("AA", "strict", 1),
+                                 ("AB", "same", 0), ("AB", "joint", False)):
+            edited = deepcopy(data)
+            edited[code][field]["now"] = bad
+            with self.subTest(code=code, field=field), self.assertRaises(ValueError):
+                z.check_split(edited, None, panel, n)
+        data["AA"]["per_request"] = []
+        with self.assertRaises(ValueError):
+            z.check_split(data, None, panel, n)
+
+    def test_subsets_cannot_rotate_beyond_union(self):
+        formerly = dict(first=12, second=12, **{k: dict(now=12) for k in z.FLAGS})
+        now = dict(first=12, second=12, **{
+            k: dict(now=12, kept=12, lost=0, gained=0) for k in z.FLAGS})
+        z.check_instruction(now, formerly, 12)
+        formerly["strict"]["now"] = 10
+        now["strict"].update(now=10, kept=8, lost=2, gained=2)
+        z.check_instruction(now, formerly, 12)
+        formerly["same"]["now"] = 10
+        now["same"].update(now=10, kept=10, lost=0, gained=0)
+        with self.assertRaises(ValueError):
+            z.check_instruction(now, formerly, 12)
+
+    def test_order_file_is_bound_to_one_clock(self):
+        from unittest.mock import patch
+        from sss.records import digest
+
+        main, supplement = [], []
+        for i, step in enumerate(z.STEPS):
+            row, extra = dict(step=step), dict(step=step)
+            for split, tables in z.TOTALS.items():
+                def transition(n):
+                    return dict(now=n, kept=n, lost=0, gained=0) if i else dict(now=n)
+
+                def full(n):
+                    return dict(first=n, second=n, linked_exact=n, **{k: transition(n) for k in z.TRACKED})
+
+                n = tables*12
+                row[split] = dict(familiar=full(3*n), omitted=full(n))
+                extra[split] = {k: dict(first=n, second=n, **{f: transition(n) for f in z.FLAGS})
+                                for k in z.PROGRAMS}
+            main.append(row)
+            supplement.append(extra)
+        base = dict(seed=7613, readings=main)
+        report = dict(schema=1, seed=7613, timing=digest(base), orders=supplement)
+        # This fixture supplies just the fields used after the complete timing verification.
+        with patch.object(z, "verify", return_value=base) as verify:
+            self.assertIs(z.verify_orders(base, report), supplement)
+            verify.assert_called_once_with(base, z.ROOT)
+            for key, value in (("schema", True), ("seed", 7612), ("timing", "0"*64),
+                               ("orders", supplement[:-1]), ("orders", supplement[::-1])):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    z.verify_orders(base, {**report, key: value})
+            supplement[15]["practice"]["AA"]["same"]["now"] = 575
+            with self.assertRaises(ValueError):
+                z.verify_orders(base, report)

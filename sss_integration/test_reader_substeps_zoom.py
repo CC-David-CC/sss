@@ -73,6 +73,29 @@ class Timing(unittest.TestCase):
         self.assertEqual(miss["familiar"]["exact"]["now"], 0)
         self.assertEqual(miss["familiar"]["strict"]["lost"], 72)
 
+    def test_split_instructions(self):
+        panel = trainer.prepare_tests({"fresh": trainer.panels()["fresh"][:2]})[1]["fresh"]
+        x, op, y, loc, _ = panel[0]
+        logits = torch.zeros(len(y), 256)
+        correct = y, logits, loc
+        _, masks = zoom.score(panel, correct, {}, None)
+        result, state = zoom.split_orders(panel, correct, masks, {})
+        for row in result.values():
+            self.assertEqual(row["same"]["now"], 24)
+        altered = y.clone()
+        altered[(x[:, 1] == 13) & (op == 12), 1] = 0
+        predictions = altered, logits, loc
+        _, update = zoom.score(panel, predictions, masks, None)
+        result, _ = zoom.split_orders(panel, predictions, update, state)
+        self.assertEqual(result["BA"]["same"]["lost"], 24)
+        self.assertEqual(result["AB"]["strict"]["kept"], 24)
+        for code in ("AA", "BB"):
+            self.assertEqual(result[code]["same"]["kept"], 24)
+            self.assertEqual(result[code]["strict"]["lost"], 24)
+        x[0, 1] = 13
+        with self.assertRaises(ValueError):
+            zoom.split_orders(panel, correct, masks, {})
+
     def test_training_identity(self):
         with TemporaryDirectory() as root:
             root = Path(root)
@@ -94,7 +117,16 @@ class Timing(unittest.TestCase):
             functions = trainer.prepare_tests, trainer.advance, trainer.write_row
             expected = unpack(sink.getvalue(), actual["sha256"], actual)
             replay = BytesIO()
-            out = zoom.replay(root/"trace", parent, actual, len(data), BytesIO(data*2), replay, mini=True)
+            orders = []
+            out = zoom.replay(root/"trace", parent, actual, len(data), BytesIO(data*2), replay,
+                              mini=True, orders=orders)
+            self.assertEqual([r["step"] for r in orders], [r["step"] for r in out["readings"]])
+            for record, reading in zip(orders, out["readings"], strict=True):
+                for name in ("practice", "fresh"):
+                    for k in ("exact", "strict", "linked"):
+                        total = sum(record[name][code][k]["now"] for code in ("AA", "AB", "BB"))
+                        self.assertEqual(total, reading[name]["familiar"][k]["now"])
+                        self.assertEqual(record[name]["BA"][k], reading[name]["omitted"][k])
             self.assertEqual(len(out["readings"]), 5)
             self.assertEqual(out["checked"], actual["design"]["steps"])
             observed = trainer.read_report(root/"trace")
