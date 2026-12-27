@@ -79,3 +79,26 @@ class BlockMeans(unittest.TestCase):
         root = ElementTree.fromstring(picture)
         self.assertEqual(len(root.findall(".//{*}circle")), 96)
         self.assertEqual(len(root.findall(".//{*}polyline")), 12)
+
+    def test_measured_sequence_pair(self):
+        from xml.etree import ElementTree
+
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_direct_fit import SEEDS, chart, report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "2035c5715f0955d8b2234539404c45d6a84bd055c3c93312c79dc0b3e619bce8",
+            "b7176e42c1274c14167ebc1a6ccc07df3109b5026b53a53de7a4aacf575000a0",
+            "08d10efec70e25198ae0dfccf7dff0968cd921d9aaa099273ad0b12774ec7e69",
+        )
+        for seed, pin in zip(SEEDS, pins, strict=True):
+            self.assertEqual(file_sha256(ROOT/f"compare-{seed}-sequence-direct-24576.json"), pin)
+        body = (ROOT/"FIT-SEQUENCE.md").read_text()
+        for section in report("sequence").values():
+            self.assertIn(section, body)
+        picture = chart("sequence")
+        self.assertEqual((ROOT/"fit-sequence.svg").read_bytes(), picture.encode())
+        root = ElementTree.fromstring(picture)
+        self.assertEqual(len(root.findall(".//{*}circle")), 96)
+        self.assertEqual(len(root.findall(".//{*}polyline")), 12)
