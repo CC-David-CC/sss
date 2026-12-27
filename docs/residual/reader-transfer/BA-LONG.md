@@ -220,3 +220,35 @@ python -B -m sss_integration.reader_ba_handoff "$BLOCK24576" "$OUT/BA8.jsonl" "$
 python -B -m sss_integration.reader_ba_handoff "$BLOCK24576" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl" "$OUT/ba24576-24.jsonl"
 python -B -m sss_integration.reader_ba_handoff "$BLOCK36864" "$OUT/BA8.jsonl" "$OUT/ba12288-24.jsonl" "$OUT/ba24576-24.jsonl" "$OUT/ba36864-24.jsonl"
 ```
+
+## Strict retention across a checkpoint boundary
+
+The within-block curves start each continuation with a fresh
+report. A strict count of one on each side of a save can be one
+retained success or one loss and one gain. Check this separately
+using the [boundary audit](../../../tools/residual/reader_ba_boundary.py).
+The question arose after seeing equal familiar practice counts
+on the 7614 Both sequence reader at 24,576 and 27,648. Apply
+the same check to every pair, split and stratum. This descriptive
+audit leaves the registered final-two-probe tests and clocks intact.
+
+Use two consecutive verified run directories with the original
+per-arm logs. Pass completed public blocks starting with 12,288
+and ending with the later block. Only the last block may be a
+partial cohort of complete architecture pairs. Recheck the
+log digest, each step record, independent readback, archive
+acknowledgment, original identities and order. Join the last
+private flags to the first flags after the save by their unchanged
+generator positions. Keep individual memberships private. With
+only public counts the intersection is generally unknown.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_ba_boundary
+python -BS -m tools.residual.reader_ba_boundary "$BLOCK12288" "$BLOCK24576" "$OUT/ba12288-24.jsonl" "$OUT/ba24576-24.jsonl"
+```
+
+The 24 comparisons from 12,288 to 15,360 gave one familiar
+practice gain and one familiar validation loss on the 7614
+Answer packet reader. All other transitions were zero. This
+reproduces the [earlier observation](paired/BA24576-6.md)
+without running the model again.
