@@ -1,0 +1,174 @@
+# Can a reader learn the parts before combining them?
+
+Register this separate development study before the first new
+update. At 2,304 updates, the [7612 packet reader](paired/ADDRESS.md)
+found the right row on 1,148 of 1,152 originals but answered
+only 190. The [7613 and 7614 readers](paired/BA-ACCESS.md)
+answered 1,144 and 1,145. The [ongoing two-read study](BA-LONG.md)
+has its own checkpoints, gates and clocks. Preserve all of them.
+This study starts again from initialization, including the weak
+seed. No result from it is available at registration.
+
+## Equal total training
+
+Use the same [30,451,712 parameter reader](../../../sss_integration/reader_compose.py)
+in packet and ordinary causal sequence modes, the same starting
+weights per seed, FP32, batch eight, the original AdamW, clipping
+and 100 positions per example. Use seeds 7612, 7613 and 7614.
+Keep one execution stack within a paired comparison. Test and
+start the staged packet reader on 7612 first, then 7613 and 7614.
+Run sequence counterparts and direct controls for every seed.
+Give each reader **49,152 updates**, 39,321,600 input positions.
+Add a third schedule with identical examples to staged, interleaved
+in time, to separate ordering from the change in task mix.
+
+Use [the same practice tables](../../../sss/suites/ascii_school/reader_address.py)
+and [request semantics](../../../sss/suites/ascii_school/reader_compose.py).
+Let V denote one read, F field practice and C internal composition.
+Draw full permutations of the corresponding practice census using
+a separate Random(seed) per task. Continue partial permutations.
+No validation table, probe output, predicted or true validation
+key goes into training.
+
+|Schedule|First 24,576 updates|Final 24,576 updates|
+|---|---|---|
+|Staged|12,288 V then 12,288 F|C|
+|Direct|C|C|
+|Interleaved|Repeat V, F, C, C for all 49,152 updates|Continue the same cycle|
+
+* **V** uses the existing 1,536 requests, both operations,
+  every key and 64 tables. Keep the [row objective](../../../sss_integration/reader_address.py)
+  including the original trace, native block-four row and generated
+  value and stop. Verify the first 2,304 updates' example order.
+  This gives 64 epochs of practice before varying the field.
+* **F** uses every V request in three modes. Keep the prompt
+  token 26 for the value, use 29 for the third field (destination
+  ID) and 30 for the fourth field recoded as the next key. The
+  third field is **not** the next key. If the row is (k,r,d,v)
+  the targets are v, d and v−14 respectively. All require stop.
+  Change only the final prompt and the practice answer. Use the
+  same row loss as V. Each mode has the same frequency over a
+  full 4,608-example permutation. Count accidental d = v−14
+  separately, and report selection on the conflict subset.
+* **C** uses the 2,304 AA, AB and BB examples, never BA.
+  Use the existing [Both objective](../../../sss_integration/reader_ordered.py)
+  and original [BA ordering](../../../sss/suites/ascii_school/reader_ba_long.py).
+  Match the first 24,576 C updates by example across schedules.
+  Compare both after 24,576 C updates and at equal total cost.
+  A staged advantage over direct alone cannot identify a benefit
+  of *order*. Require the interleaved comparison for that claim.
+
+Probe at 0, 96, 288, 576, 1,152, 1,728, 2,304, 3,072, 4,608,
+6,144, 9,216 and 12,288, then every 3,072 through 49,152.
+Never stop on training fit, helper accuracy, an isolated rise,
+a flat curve or a failed gate. Keep the same weights, AdamW
+moments, RNG and order across task and save boundaries. Verify
+the incoming bytes, model and order, reproduce the boundary,
+test a two-update split and roll back before continuing. Archive
+independently checked endpoints at each 12,288 updates. Limit
+each launch to 30 minutes and 400 MB per checkpoint. Preserve
+partial attempts separately. Report setup, checks, updates,
+probes and save/transfer time separately. Count actual wall time
+as well as positions. Do not pool timings across devices.
+
+## Independent tests of location, selection and use
+
+At every reading score V on all 64 practice tables and the 48
+existing unseen address validation tables. These are replayed
+development panels. Add a fresh 48-table validation panel generated
+by the same graph and encoding functions from indices 240000–240047.
+Reject topologies already in either address split, the original
+composition screen or earlier draws. Use the first valid attempt,
+at most 100. Permute rows independently and preserve row contents.
+Count 1,536 practice and 1,152 originals per validation panel.
+Keep all panels separate. At the four save boundaries also score
+F, C and external reuse on these same tables, even for arms that
+have not practiced the task. No blind access or stage selection.
+
+1. **Identify.** At blocks 2, 4, 6 and 8 count whether the
+   highest-weight record has the right source key, operation
+   and joint row, and score the trace head separately. Report
+   native mass, output margin, and changes in the prompt state
+   and route on edits. Neither location nor helper success counts
+   as an answer. These estimates do not identify a causal path.
+2. **Select and copy.** Report the first generated symbol,
+   generated stop, both and neither, and exact given a correct
+   block-four row versus a missed row. Feed each block its own
+   free symbol for stop. Check paired F destination and next-key
+   requests on conflicts. Count both correct and symbol changes.
+   Compare value and next-key responses after recoding. Report
+   raw and recoded correctness separately.
+3. **Reuse.** For each program, run V or next-key F on the
+   first operation and feed only that reader's emitted key into
+   a second V call. Require two correct stopped responses for
+   path success. Invalid keys or missing stops fail the path.
+   Report first success, final success, both and failure after
+   a correct first call. Compare with shifting the emitted key
+   by one modulo twelve, and with the learned single read applied
+   to the original key. Report the extra call cost. External
+   sequencing measures a supplied control flow. Keep native C
+   separate, with no routing, row, intermediate or stop hints.
+4. **Compose.** Score native C on familiar (2,304 practice,
+   1,728 per validation panel) and omitted BA (768 and 576)
+   separately, preserving repeated edges. Count both native
+   locations at blocks four and six, helper locations, full
+   answers, and losses after a correct first location.
+
+Use the same key, changed instruction, order and alternative-path
+edits as the address and BA studies. For F apply the single-read
+edits, which preserve a destination iff they preserve its value.
+Check every oracle with the independent permutation solver.
+Count both-correct contrasts, correct invariance, symbol and
+whole-response flips, and exact success on **all** views. Include
+constant, identity, input-blind, shifted-table, wrong-key and
+single-operation shortcuts. The solver must be perfect. A shortcut
+matching the learned gain or an oracle mismatch blocks a transfer
+claim. Report dominant response share and diversity to distinguish
+collapse from low fit. Compare native success after reordering
+to the same original requests. Keep original groups for retention.
+
+## Interpretation fixed before training
+
+Use the last two readings in V for the first retained comparison.
+Report the intersection of strict successes and losses and gains
+at each reading. For boundary-only probes use adjacent boundaries.
+A learned positive requires at least 90% retained strict on **both**
+validation panels, by seed. Apply the same gate separately to field
+selection on conflicts, two-call paths and native C, keeping
+familiar and omitted separate. Failure of a substep does not
+shorten any other measurement.
+
+Call a rise delayed in V only if the reader first fits at least
+95% of practice originals for two consecutive readings, stays
+below 50% strict on fresh validation at both, then first attains
+the retained validation gate at least 3,072 updates after the
+second fit reading and maintains it through the V endpoint.
+Report early transfer, late loss and unresolved cases separately.
+After switching, track loss of each earlier skill. Keep delayed
+V transfer distinct from recovery under a new objective. Compare
+staged minus direct and staged minus interleaved in retained
+familiar and omitted native C at the last two boundaries, alongside
+practice fit, cost and seed range. Require replication on all
+three seeds for a general statement. Repeated tables and edited
+views are paired observations, not independent replications.
+
+## Rebuild the panels and compare schedules
+
+The [generator](../../../sss/suites/ascii_school/reader_substeps.py)
+draws fresh graphs in index order. Within F, enumerate all requests
+in V order for prompt 26, then 29, then 30, before shuffling.
+The destination differs from the next key on 1,424/1,536 practice,
+1,054/1,152 original validation and 1,072/1,152 fresh requests.
+The [tests](../../../sss_tests/test_reader_substeps.py) verify
+topology exclusion, oracle edits, earlier practice order, equality
+of each shuffled task stream within the staged and interleaved
+schedules and preservation of the direct BA practice stream.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substeps sss_tests.test_reader_address sss_tests.test_reader_ba_access
+python -BS -c 'from sss.records import digest; from sss.suites.ascii_school.reader_substeps import panels; print(digest(panels()))'
+```
+
+Expected panel digest
+`8bf63e4620ab4e5770d10b668e86cea0bc38cbaa62693000005603eda595610e`.
+These are generator checks. The training cells are pending.
