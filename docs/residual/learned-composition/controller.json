@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "source_digest": "fed3d47c299833855fd1208f6e6b79e0dca48e3cc94d1933d48011f663ade5b1",
+  "torch": "2.7.1+cu118",
+  "controller_parameters": 24648,
+  "readings": [
+    0,
+    3072,
+    6144,
+    9216,
+    12288
+  ],
+  "seeds": {
+    "7612": {
+      "initial_model": "ce61d60b1163ee0c35646460b3b01edd38d39bd59ee5c044465a685125c51fdf",
+      "paired_draws": "a2f1cf5e48a86ce6d54c39dbca0a486cf8f51645521abe8f082a2cad4b495a44",
+      "examples_per_arm": 98304,
+      "requests_by_arm": {
+        "binary": "44723a30ea944d49e3244779c4795c464a97bd5473c0e20f6872cff1de1e32ab",
+        "concentrated": "3a6d5eb8fc85dccee92c5189da1e59d0087dd9dadc953e9f848413d9da3efbfd",
+        "balanced": "d569e47c9792489cf41b903bb8afadb7a72805d400079039a41af3d8e393e173",
+        "curriculum": "dca6cddc3d7f7e4587961214255951b7c9fb1cdb70576f564b02b0e6470ebf0c"
+      }
+    },
+    "7613": {
+      "initial_model": "41500b6e8577b3faf6989eb86fa814fbc26b810566cc528a1b06c995591733c4",
+      "paired_draws": "d3113d3176120dd04b2142c0dac8b0ee8520a01b892bafbfe1e171c05b5675bf",
+      "examples_per_arm": 98304,
+      "requests_by_arm": {
+        "binary": "068a4b3d5654e3ba19e21f2dd4fcf71a250b1d06644986d9a4f385cf07fb134d",
+        "concentrated": "604f356563d1e58cdf895701b4204bda42ddc4c1ef921cca71e25150766463a0",
+        "balanced": "647653b310da394090e44edd9d27a35a70a7cb8a0490598684566eeaaadaabcf",
+        "curriculum": "fcffd27bbef29fab91089bf8655f84b652c356fcfe08034e8be5e89cac3ac0e8"
+      }
+    },
+    "7614": {
+      "initial_model": "02739a7f5760310ce9b9e78d49dd563b246ffc8face133203cf592fac43d7a50",
+      "paired_draws": "8b6d968cc3f92c36186a5fd98ba4ec05fdc353d95d39b9aeb9d5f12310392b38",
+      "examples_per_arm": 98304,
+      "requests_by_arm": {
+        "binary": "0001d60441c63c2259f602db14bcede392f6fe1b7b26a373a81ee049d83f27cc",
+        "concentrated": "4a0c62c3d05443087f9e709e25454aab7971f5c14cf5c5c5709bf91e963e0aec",
+        "balanced": "7854f47eef13eca62e52571bd16a8189d3e6a6617ab1e62d0504d62a433b582c",
+        "curriculum": "09f283fdeadc375e502d8b87a51fce04a2140189b4666108ea52de6537320479"
+      }
+    }
+  }
+}

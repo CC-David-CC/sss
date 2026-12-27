@@ -11,7 +11,19 @@ from .grading import METRICS
 from .statistics import report_change
 
 
+class ScoreRow(dict):
+    """Keep only validated summaries after verifying every underlying view in memory."""
+
+    def __init__(self, raw):
+        need(type(raw) is dict, "Expected raw decisions")
+        self.members = decode(raw)
+        self.endings = [(v[-1][4], v[-1][6], v[-1][7]) for v in raw["events"]]
+        super().__init__((k, v) for k, v in raw.items() if k not in ("events", "transport", "groups"))
+
+
 def decode(row):
+    if isinstance(row, ScoreRow):
+        return row.members
     records = {(t, k, op, label): flags for t, k, op, label, flags in row["groups"]}
     need(len(records) == len(row["groups"]) == row["scores"]["all"]["groups"]
          and digest(list(records)) == row["ids"] and digest(row["events"]) == row["decisions"],
@@ -33,6 +45,18 @@ def select(records, name, arm="balanced"):
             arm = "balanced"
         known = set(map(program, block(arm)))
         return {k: v for k, v in records.items() if (k[2] in known) == (name == "familiar")}
+    if name in ("familiar_only", "familiar_crossing", "held_only", "held_crossing"):
+        family, cross = name.split("_")
+        kept = select(records, family, arm)
+        practiced = set(map(program, block("balanced" if arm == "curriculum" else arm)))
+        flips = dict(zip("ABCD", "BADC", strict=True))
+
+        def changed(seq):
+            need(len(seq) == 2, "Family edits require a two-step panel")
+            return any((edited in practiced) != (seq in practiced)
+                       for edited in (flips[seq[0]] + seq[1], seq[0] + flips[seq[1]]))
+
+        return {k: v for k, v in kept.items() if changed(k[2]) == (cross == "crossing")}
     if name == "common":
         return {k: v for k, v in records.items() if k[2] in COMMON}
     if name in ("same_table", "cross_table"):
@@ -62,8 +86,12 @@ def compare(first, second, selections, *, arm="balanced"):
     result = {}
     for name in selections:
         l, r = [select(x, name, arm) for x in (a, b)]
-        score = pair(l, r)
         count = len(l)
+        if not count:
+            need(not r, "Inconsistent empty group")
+            result[name] = dict(n=0, gate=None)
+            continue
+        score = pair(l, r)
         result[name] = dict(before={k: sum(v[k] for v in l.values()) for k in METRICS},
                             after={k: sum(v[k] for v in r.values()) for k in METRICS},
                             strict=score, original=pair(l, r, "original", detailed=False), n=count,
@@ -108,12 +136,15 @@ def bridge_contrast(left, right):
     for a, b in zip(left, right, strict=True):
         need((a["channel"], b["channel"]) == ("token", "latent") and
              a["intervention"] == b["intervention"] == "unchanged", "Unmatched transport")
-        n = len(a["events"])
-        need(len(b["events"]) == n, "Different coverage")
-        stopped = lambda row: (row[-1][4], row[-1][6], row[-1][7])
+        def endings(row):
+            if isinstance(row, ScoreRow):
+                return row.endings
+            return [(v[-1][4], v[-1][6], v[-1][7]) for v in row["events"]]
+        ea, eb = endings(a), endings(b)
+        n = len(ea)
+        need(len(eb) == n, "Different coverage")
         channels.append(dict(views=n, bridge_vectors=b["valid_bridges"], different_vectors=b["different"],
-                             different_responses=sum(stopped(u) != stopped(v)
-                                                     for u, v in zip(a["events"], b["events"], strict=True)),
+                             different_responses=sum(u != v for u, v in zip(ea, eb, strict=True)),
                              entropy=b["entropy_nats"], embedding_width=b["width"],
                              dtype=b["dtype"], embedding_bytes=b["vector_bytes"], symbol_bytes=a["symbol_bytes"],
                              token=a["cost"], latent=b["cost"]))

@@ -10,7 +10,10 @@ from torch import nn
 from torch.nn.functional import one_hot
 
 from sss.records import digest
-from sss.suites.ascii_school.learned.comparisons import compare, four_arms, depth_contrast, bridge_contrast
+from sss.suites.ascii_school.learned.comparisons import (ScoreRow, compare, four_arms,
+                                                          depth_contrast, bridge_contrast)
+from tools.residual.learned.policies import coverage, render
+from tools.residual.learned.online import verify_scores, consolidate, render as online_render
 from sss.suites.ascii_school.learned.curriculum import bank
 from sss.suites.ascii_school.learned.diagnose import probes, truth, edit_scores, PAYLOAD, STOP
 from tools.residual.learned.alternatives import intervention_intervals
@@ -129,3 +132,52 @@ class System(unittest.TestCase):
         self.assertEqual(sum(x["n"] for x in summary.values()), len(cases))
         stats = intervention_intervals(cases, responses)
         self.assertTrue(all(s["mean"] == 1. for s in stats.values()))
+
+    def test_report(self):
+        boot = ("practice", "validation", "fresh")
+        for arm in ("binary", "concentrated", "balanced"):
+            if arm == "binary":
+                tape = Census(self.tape.tokens[:, :1])
+                tables = tuple((p[0],) for p in self.episodes)
+            else:
+                tape = self.tape
+                tables = self.episodes
+            raw = evaluate(None, tape, tables, arm)
+            compact = ScoreRow(raw)
+            self.assertNotIn("events", compact)
+            with self.assertRaises(ValueError):
+                ScoreRow({**raw, "events": raw["events"][:-1]})
+            record = dict(arm=arm, seed=7612, size=30451712, parent="a"*64, order="b"*64, bank="c"*64)
+            fixture = dict(panels=dict.fromkeys(boot, compact), intervals=[])
+            report = coverage(record, dict.fromkeys((0, 3072, 6144, 9216, 12288), fixture), {})
+            totals = report["panels"]["fresh"]["retention"]
+            for family in ("familiar", "held"):
+                for suffix in ("_only", "_crossing"):
+                    label = family+suffix
+                    self.assertEqual(totals[label]["n"], raw["scores"].get(label, {}).get("groups", 0))
+            self.assertEqual(totals["BA"]["strict"]["retained"], 12)
+            self.assertIn("| 12/12 |", render({f"7612-{arm}": report}))
+
+    def test_online_summary(self):
+        empty = consolidate({})
+        self.assertIn("Pending".lower(), online_render({"7612/fresh": empty}))
+        targets = self.episodes
+        chan = lambda mode, change="unchanged": evaluate(None, Live(self.net, targets, mode, change),
+                                                         targets, "balanced")
+        simple = chan("plain")
+        perfect = dict(token=chan("token"), onehot=chan("onehot"), latent=chan("latent"))
+        ref = verify_scores(dict(plain=simple, token=chan("token", "shift")), dict(
+            bundle="supplied", arm="balanced", length=2))
+        frozen = verify_scores(perfect, dict(bundle="ordinary", arm="balanced", length=2), simple)
+        policies = {("balanced", 12288, "supplied", 2): ref}
+        for step in (9216, 12288):
+            policies["balanced", step, "ordinary", 2] = frozen
+            for name in ("balanced", "concentrated"):
+                policies[name, step, "learned", 2] = verify_scores(dict(
+                    plain=simple, token=perfect["token"]), dict(bundle="learned", arm=name, length=2), simple)
+        panel = consolidate(policies)
+        self.assertEqual(panel["transfers"]["comparison"]["contrasts"]["BA"]["retained"], 12)
+        self.assertIn("12/12", online_render({"7612/fresh": panel}))
+        invalid = dict(perfect, onehot=chan("onehot", "shift"))
+        with self.assertRaisesRegex(ValueError, "Channel"):
+            verify_scores(invalid, dict(bundle="ordinary", arm="balanced", length=2))
