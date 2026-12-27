@@ -85,3 +85,24 @@ class SwitchReport(unittest.TestCase):
         self.assertEqual(symbols(dict(exact=0, stop=0), 6), "0–6")
         with self.assertRaises(ValueError):
             symbols(dict(exact=4, stop=3), 6)
+
+
+class MeasuredSwitch(unittest.TestCase):
+    def test_first_early_fork(self):
+        from sss.records import file_sha256
+
+        self.assertEqual(file_sha256(ROOT/"switch-24576-27648.jsonl"),
+                         "41255bdaeb3f7c9849245a0c3c390b292802acbb26c12593fde2dc1b89fac03c")
+        runs = load(24576, 27648)
+        rendered = report(runs)
+        body = (ROOT/"SWITCH-24576-27648.md").read_text()
+        for part in rendered.values():
+            self.assertIn(part, body)
+        for seed, hit, single in zip(SEEDS, (215, 1026, 1680), (96, 59, 83), strict=True):
+            panel = runs[seed][0]["rows"][0]["scores"]["fresh"]
+            self.assertEqual(panel["native"]["cells"]["familiar"]["stages"][-1]["exact"], hit)
+            self.assertEqual(panel["fields"]["26"]["stages"][-1]["exact"], single)
+            self.assertTrue(all(x["membership"]["strict"] == 0 for x in panel["fields"].values()))
+            self.assertEqual(panel["selection"]["conflict"]["membership"]["strict"], 0)
+            ba = panel["native"]["cells"]["omitted"]
+            self.assertLess(ba["membership"]["strict"], ba["controls"]["reversed"]["strict"])

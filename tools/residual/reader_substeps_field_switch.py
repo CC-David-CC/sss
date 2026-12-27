@@ -77,6 +77,15 @@ def symbols(stage, n):
     return str(exact) if stop == n else f"{exact}–{exact+n-stop}"
 
 
+def single_reads(panels, seed):
+    """Separate a location failure from a lost symbol or stop after the change."""
+    for prompt, cell in sorted(panels["fresh"]["fields"].items()):
+        q = cell["stages"][-1]
+        p = q["parts"]
+        yield (seed, prompt, cell["block4"]["right"], p["symbol"], q["stop"], q["exact"],
+               p["symbol_only"], p["stop_only"], p["neither"], q["strict"])
+
+
 def report(runs):
     """Show a single three-seed wave. Adjacent changes do not define a milestone."""
     require(tuple(runs) == SEEDS, "Incomplete cohort")
@@ -130,6 +139,9 @@ def report(runs):
         depth=table("Seed|Family|Block|Row 1|Row 2|Trace 1|Trace 2|Exact|Strict|Margin|NLL", depth),
         retention=table("Seed|V|Lost|Field|Lost|First|Both calls|Path strict|Lost|Shift|Start", retention),
         checks=table("Seed|Family|Solver|Constant|Blind|Shift|ID|First|Last|AB|Reverse", checks),
+        singles=table("Seed|Prompt|Row|Symbol|Stop|Exact|Symbol only|Stop only|Neither|Strict",
+                      [item for seed, run in zip(SEEDS, entries, strict=True)
+                       for item in single_reads(run["rows"][0]["scores"], seed)]),
         cost=table("Seed|Setup|Restore|Replay|Split|Train|Probe|Save|Run|Archive", cost))
 
 
