@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1280" viewBox="0 0 1440 1280" role="img" aria-labelledby="heading description">
+<title id="heading">Did the same answers survive more practice?</title><desc id="description">Three 30M packet readers after 49,152 updates. Each practiced one field at a time. Each line connects measured checkpoints. The practice and fresh panels have different criteria. Seed 7612 retained 1052 of 1,072 fresh conflicts. Of 576 B then A groups, the supplied loop solved 571 and the direct request solved 0. Seed 7613 retained 1072 of 1,072 fresh conflicts. Of 576 B then A groups, the supplied loop solved 576 and the direct request solved 0. Seed 7614 retained 1071 of 1,072 fresh conflicts. Of 576 B then A groups, the supplied loop solved 576 and the direct request solved 0.</desc>
+<rect width="1440" height="1280" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152e43">
+<rect x="0" y="0" width="1440" height="8" fill="#007563"/>
+<text x="52" y="50" font-size="16" fill="#007563" text-anchor="start" font-weight="bold">SSS    /    30M PACKET READERS     ·     ISOLATED FIELD PRACTICE</text>
+<text x="1388" y="50" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">FINAL CHECKPOINT    /    49,152 UPDATES</text>
+<text x="50" y="105" font-size="41" fill="#152e43" text-anchor="start" font-weight="bold">Did the same answers survive more practice?</text>
+<text x="52" y="143" font-size="18" fill="#475f70" text-anchor="start">Ask for the destination ID or the next key when the two differ. A strict pass needs both correct answers and stops on all five views.</text>
+<text x="52" y="174" font-size="18" fill="#475f70" text-anchor="start">Retained means the same group passed at this check and the previous one, 3,072 updates earlier.</text>
+<path d="M52 219h50" fill="none" stroke="#6c5b8a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="73" y="215" width="8" height="8" fill="#6c5b8a"/>
+<text x="117" y="225" font-size="18" fill="#6c5b8a" text-anchor="start" font-weight="bold">Practice originals   /   1,424</text>
+<path d="M512 219h50" fill="none" stroke="#2663ad" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="537" cy="219" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<text x="577" y="225" font-size="18" fill="#2663ad" text-anchor="start" font-weight="bold">Fresh strict   /   1,072</text>
+<path d="M970 219h50" fill="none" stroke="#007563" stroke-width="3" stroke-linejoin="round"/>
+<path d="M995 215l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<text x="1035" y="225" font-size="18" fill="#007563" text-anchor="start" font-weight="bold">Fresh retained   /   1,072</text>
+<text x="52" y="276" font-size="23" fill="#152e43" text-anchor="start" font-weight="bold">Seed 7612</text>
+<text x="462" y="276" font-size="19" fill="#007563" text-anchor="end" font-weight="bold">1,052 retained</text>
+<path d="M102 533h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="92" y="538" font-size="14" fill="#475f70" text-anchor="end">0%</text>
+<path d="M102 477h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="92" y="482" font-size="14" fill="#475f70" text-anchor="end">25%</text>
+<path d="M102 422h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="92" y="427" font-size="14" fill="#475f70" text-anchor="end">50%</text>
+<path d="M102 366h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="92" y="371" font-size="14" fill="#475f70" text-anchor="end">75%</text>
+<path d="M102 310h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="92" y="315" font-size="14" fill="#475f70" text-anchor="end">100%</text>
+<path d="M102 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="102" y="560" font-size="15" fill="#475f70" text-anchor="middle">15,360</text>
+<path d="M196 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="196" y="560" font-size="15" fill="#475f70" text-anchor="middle">24,576</text>
+<path d="M321 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="321" y="560" font-size="15" fill="#475f70" text-anchor="middle">36,864</text>
+<path d="M446 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="446" y="560" font-size="15" fill="#475f70" text-anchor="middle">49,152</text>
+<path d="M102.0 475.53 L133.27 454.86 L164.55 347.27 L195.82 312.35 L227.09 314.85 L258.36 319.24 L289.64 312.66 L320.91 314.38 L352.18 310.31 L383.45 338.81 L414.73 310.31 L446.0 310.63" fill="none" stroke="#6c5b8a" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="98.0" y="471.53" width="8" height="8" fill="#6c5b8a"/>
+<rect x="129.27" y="450.86" width="8" height="8" fill="#6c5b8a"/>
+<rect x="160.55" y="343.27" width="8" height="8" fill="#6c5b8a"/>
+<rect x="191.82" y="308.35" width="8" height="8" fill="#6c5b8a"/>
+<rect x="223.09" y="310.85" width="8" height="8" fill="#6c5b8a"/>
+<rect x="254.36" y="315.24" width="8" height="8" fill="#6c5b8a"/>
+<rect x="285.64" y="308.66" width="8" height="8" fill="#6c5b8a"/>
+<rect x="316.91" y="310.38" width="8" height="8" fill="#6c5b8a"/>
+<rect x="348.18" y="306.31" width="8" height="8" fill="#6c5b8a"/>
+<rect x="379.45" y="334.81" width="8" height="8" fill="#6c5b8a"/>
+<rect x="410.73" y="306.31" width="8" height="8" fill="#6c5b8a"/>
+<rect x="442.0" y="306.63" width="8" height="8" fill="#6c5b8a"/>
+<path d="M102.0 531.54 L133.27 528.01 L164.55 436.89 L195.82 319.78 L227.09 326.85 L258.36 348.69 L289.64 322.07 L320.91 334.96 L352.18 311.66 L383.45 401.74 L414.73 311.04 L446.0 313.12" fill="none" stroke="#2663ad" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="102.0" cy="531.54" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="133.27" cy="528.01" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="164.55" cy="436.89" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="195.82" cy="319.78" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="227.09" cy="326.85" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="258.36" cy="348.69" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="289.64" cy="322.07" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="320.91" cy="334.96" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="352.18" cy="311.66" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="383.45" cy="401.74" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="414.73" cy="311.04" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="446.0" cy="313.12" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<path d="M102.0 533.0 L133.27 533.0 L164.55 530.92 L195.82 442.3 L227.09 336.0 L258.36 363.05 L289.64 359.93 L320.91 346.4 L352.18 336.63 L383.45 403.19 L414.73 401.74 L446.0 314.16" fill="none" stroke="#007563" stroke-width="3" stroke-linejoin="round"/>
+<path d="M102.0 529.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M133.27 529.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M164.55 526.92l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M195.82 438.3l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M227.09 332.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M258.36 359.05l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M289.64 355.93l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M320.91 342.4l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M352.18 332.63l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M383.45 399.19l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M414.73 397.74l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M446.0 310.16l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<text x="508" y="276" font-size="23" fill="#152e43" text-anchor="start" font-weight="bold">Seed 7613</text>
+<text x="918" y="276" font-size="19" fill="#007563" text-anchor="end" font-weight="bold">1,072 retained</text>
+<path d="M558 533h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="548" y="538" font-size="14" fill="#475f70" text-anchor="end">0%</text>
+<path d="M558 477h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="548" y="482" font-size="14" fill="#475f70" text-anchor="end">25%</text>
+<path d="M558 422h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="548" y="427" font-size="14" fill="#475f70" text-anchor="end">50%</text>
+<path d="M558 366h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="548" y="371" font-size="14" fill="#475f70" text-anchor="end">75%</text>
+<path d="M558 310h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="548" y="315" font-size="14" fill="#475f70" text-anchor="end">100%</text>
+<path d="M558 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="558" y="560" font-size="15" fill="#475f70" text-anchor="middle">15,360</text>
+<path d="M652 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="652" y="560" font-size="15" fill="#475f70" text-anchor="middle">24,576</text>
+<path d="M777 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="777" y="560" font-size="15" fill="#475f70" text-anchor="middle">36,864</text>
+<path d="M902 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="902" y="560" font-size="15" fill="#475f70" text-anchor="middle">49,152</text>
+<path d="M558.0 492.13 L589.27 418.52 L620.55 320.65 L651.82 311.88 L683.09 310.31 L714.36 310.0 L745.64 310.0 L776.91 311.57 L808.18 310.0 L839.45 328.64 L870.73 310.0 L902.0 310.0" fill="none" stroke="#6c5b8a" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="554.0" y="488.13" width="8" height="8" fill="#6c5b8a"/>
+<rect x="585.27" y="414.52" width="8" height="8" fill="#6c5b8a"/>
+<rect x="616.55" y="316.65" width="8" height="8" fill="#6c5b8a"/>
+<rect x="647.82" y="307.88" width="8" height="8" fill="#6c5b8a"/>
+<rect x="679.09" y="306.31" width="8" height="8" fill="#6c5b8a"/>
+<rect x="710.36" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="741.64" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="772.91" y="307.57" width="8" height="8" fill="#6c5b8a"/>
+<rect x="804.18" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="835.45" y="324.64" width="8" height="8" fill="#6c5b8a"/>
+<rect x="866.73" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="898.0" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<path d="M558.0 532.58 L589.27 514.28 L620.55 363.25 L651.82 314.99 L683.09 321.03 L714.36 310.42 L745.64 310.0 L776.91 319.15 L808.18 310.0 L839.45 392.58 L870.73 310.0 L902.0 310.0" fill="none" stroke="#2663ad" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="558.0" cy="532.58" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="589.27" cy="514.28" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="620.55" cy="363.25" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="651.82" cy="314.99" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="683.09" cy="321.03" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="714.36" cy="310.42" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="745.64" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="776.91" cy="319.15" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="808.18" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="839.45" cy="392.58" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="870.73" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="902.0" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<path d="M558.0 533.0 L589.27 533.0 L620.55 517.4 L651.82 365.13 L683.09 324.77 L714.36 321.23 L745.64 310.42 L776.91 319.15 L808.18 319.15 L839.45 392.58 L870.73 392.58 L902.0 310.0" fill="none" stroke="#007563" stroke-width="3" stroke-linejoin="round"/>
+<path d="M558.0 529.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M589.27 529.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M620.55 513.4l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M651.82 361.13l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M683.09 320.77l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M714.36 317.23l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M745.64 306.42l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M776.91 315.15l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M808.18 315.15l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M839.45 388.58l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M870.73 388.58l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M902.0 306.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<text x="964" y="276" font-size="23" fill="#152e43" text-anchor="start" font-weight="bold">Seed 7614</text>
+<text x="1374" y="276" font-size="19" fill="#007563" text-anchor="end" font-weight="bold">1,071 retained</text>
+<path d="M1014 533h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1004" y="538" font-size="14" fill="#475f70" text-anchor="end">0%</text>
+<path d="M1014 477h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1004" y="482" font-size="14" fill="#475f70" text-anchor="end">25%</text>
+<path d="M1014 422h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1004" y="427" font-size="14" fill="#475f70" text-anchor="end">50%</text>
+<path d="M1014 366h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1004" y="371" font-size="14" fill="#475f70" text-anchor="end">75%</text>
+<path d="M1014 310h344" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1004" y="315" font-size="14" fill="#475f70" text-anchor="end">100%</text>
+<path d="M1014 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1014" y="560" font-size="15" fill="#475f70" text-anchor="middle">15,360</text>
+<path d="M1108 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1108" y="560" font-size="15" fill="#475f70" text-anchor="middle">24,576</text>
+<path d="M1233 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1233" y="560" font-size="15" fill="#475f70" text-anchor="middle">36,864</text>
+<path d="M1358 533v5" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="1358" y="560" font-size="15" fill="#475f70" text-anchor="middle">49,152</text>
+<path d="M1014.0 429.8 L1045.27 342.1 L1076.55 317.52 L1107.82 312.35 L1139.09 311.1 L1170.36 310.47 L1201.64 310.31 L1232.91 310.0 L1264.18 310.0 L1295.45 310.0 L1326.73 310.0 L1358.0 310.31" fill="none" stroke="#6c5b8a" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="1010.0" y="425.8" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1041.27" y="338.1" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1072.55" y="313.52" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1103.82" y="308.35" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1135.09" y="307.1" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1166.36" y="306.47" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1197.64" y="306.31" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1228.91" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1260.18" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1291.45" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1322.73" y="306.0" width="8" height="8" fill="#6c5b8a"/>
+<rect x="1354.0" y="306.31" width="8" height="8" fill="#6c5b8a"/>
+<path d="M1014.0 519.69 L1045.27 415.26 L1076.55 340.79 L1107.82 326.02 L1139.09 321.86 L1170.36 316.24 L1201.64 311.46 L1232.91 311.04 L1264.18 310.0 L1295.45 312.08 L1326.73 310.21 L1358.0 310.0" fill="none" stroke="#2663ad" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="1014.0" cy="519.69" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1045.27" cy="415.26" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1076.55" cy="340.79" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1107.82" cy="326.02" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1139.09" cy="321.86" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1170.36" cy="316.24" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1201.64" cy="311.46" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1232.91" cy="311.04" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1264.18" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1295.45" cy="312.08" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1326.73" cy="310.21" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<circle cx="1358.0" cy="310.0" r="5" fill="white" stroke="#2663ad" stroke-width="2.5"/>
+<path d="M1014.0 533.0 L1045.27 523.85 L1076.55 422.96 L1107.82 354.72 L1139.09 332.05 L1170.36 324.15 L1201.64 317.49 L1232.91 312.5 L1264.18 311.04 L1295.45 312.08 L1326.73 312.29 L1358.0 310.21" fill="none" stroke="#007563" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1014.0 529.0l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1045.27 519.85l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1076.55 418.96l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1107.82 350.72l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1139.09 328.05l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1170.36 320.15l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1201.64 313.49l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1232.91 308.5l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1264.18 307.04l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1295.45 308.08l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1326.73 308.29l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<path d="M1358.0 306.21l4 4 -4 4 -4 -4Z" fill="#007563"/>
+<text x="720" y="599" font-size="16" fill="#475f70" text-anchor="middle">Total optimizer updates   ·   one measurement per marker</text>
+<path d="M52 625H1388" fill="none" stroke="#cbd7dc" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="671" font-size="28" fill="#152e43" text-anchor="start" font-weight="bold">What persisted across four checkpoints?</text>
+<text x="52" y="706" font-size="17" fill="#475f70" text-anchor="start">Early requires a pass at both 21,504 and 24,576. Late requires both 46,080 and 49,152. The overlap counts groups that passed all four.</text>
+<text x="72" y="754" font-size="16" fill="#475f70" text-anchor="start" font-weight="bold">Seed</text>
+<text x="286" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Panel</text>
+<text x="431" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Early</text>
+<text x="592" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">All four</text>
+<text x="720" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Lost</text>
+<text x="846" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Gained</text>
+<text x="984" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Late</text>
+<text x="1139" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Net</text>
+<text x="1309" y="754" font-size="16" fill="#475f70" text-anchor="end" font-weight="bold">Late ≥ 90%</text>
+<rect x="52" y="764" width="1336" height="66" fill="#f0f5f6"/>
+<text x="72" y="801" font-size="19" fill="#152e43" text-anchor="start" font-weight="bold">7612</text>
+<text x="286" y="787" font-size="17" fill="#152e43" text-anchor="end">Fresh</text>
+<text x="431" y="787" font-size="17" fill="#152e43" text-anchor="end">436</text>
+<text x="592" y="787" font-size="17" fill="#152e43" text-anchor="end">426</text>
+<text x="720" y="787" font-size="17" fill="#aa4527" text-anchor="end">10</text>
+<text x="846" y="787" font-size="17" fill="#007563" text-anchor="end">626</text>
+<text x="984" y="787" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,052</text>
+<text x="1139" y="787" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+616</text>
+<text x="1309" y="787" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<text x="286" y="815" font-size="17" fill="#152e43" text-anchor="end">Replay</text>
+<text x="431" y="815" font-size="17" fill="#152e43" text-anchor="end">481</text>
+<text x="592" y="815" font-size="17" fill="#152e43" text-anchor="end">471</text>
+<text x="720" y="815" font-size="17" fill="#aa4527" text-anchor="end">10</text>
+<text x="846" y="815" font-size="17" fill="#007563" text-anchor="end">554</text>
+<text x="984" y="815" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,025</text>
+<text x="1139" y="815" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+544</text>
+<text x="1309" y="815" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<text x="72" y="873" font-size="19" fill="#152e43" text-anchor="start" font-weight="bold">7613</text>
+<text x="286" y="859" font-size="17" fill="#152e43" text-anchor="end">Fresh</text>
+<text x="431" y="859" font-size="17" fill="#152e43" text-anchor="end">807</text>
+<text x="592" y="859" font-size="17" fill="#152e43" text-anchor="end">807</text>
+<text x="720" y="859" font-size="17" fill="#aa4527" text-anchor="end">0</text>
+<text x="846" y="859" font-size="17" fill="#007563" text-anchor="end">265</text>
+<text x="984" y="859" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,072</text>
+<text x="1139" y="859" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+265</text>
+<text x="1309" y="859" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<text x="286" y="887" font-size="17" fill="#152e43" text-anchor="end">Replay</text>
+<text x="431" y="887" font-size="17" fill="#152e43" text-anchor="end">765</text>
+<text x="592" y="887" font-size="17" fill="#152e43" text-anchor="end">762</text>
+<text x="720" y="887" font-size="17" fill="#aa4527" text-anchor="end">3</text>
+<text x="846" y="887" font-size="17" fill="#007563" text-anchor="end">287</text>
+<text x="984" y="887" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,049</text>
+<text x="1139" y="887" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+284</text>
+<text x="1309" y="887" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<rect x="52" y="908" width="1336" height="66" fill="#f0f5f6"/>
+<text x="72" y="945" font-size="19" fill="#152e43" text-anchor="start" font-weight="bold">7614</text>
+<text x="286" y="931" font-size="17" fill="#152e43" text-anchor="end">Fresh</text>
+<text x="431" y="931" font-size="17" fill="#152e43" text-anchor="end">857</text>
+<text x="592" y="931" font-size="17" fill="#152e43" text-anchor="end">856</text>
+<text x="720" y="931" font-size="17" fill="#aa4527" text-anchor="end">1</text>
+<text x="846" y="931" font-size="17" fill="#007563" text-anchor="end">215</text>
+<text x="984" y="931" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,071</text>
+<text x="1139" y="931" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+214</text>
+<text x="1309" y="931" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<text x="286" y="959" font-size="17" fill="#152e43" text-anchor="end">Replay</text>
+<text x="431" y="959" font-size="17" fill="#152e43" text-anchor="end">835</text>
+<text x="592" y="959" font-size="17" fill="#152e43" text-anchor="end">824</text>
+<text x="720" y="959" font-size="17" fill="#aa4527" text-anchor="end">11</text>
+<text x="846" y="959" font-size="17" fill="#007563" text-anchor="end">218</text>
+<text x="984" y="959" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">1,042</text>
+<text x="1139" y="959" font-size="17" fill="#152e43" text-anchor="end" font-weight="bold">+207</text>
+<text x="1309" y="959" font-size="17" fill="#007563" text-anchor="end">Yes</text>
+<text x="52" y="1008" font-size="18" fill="#152e43" text-anchor="start" font-weight="bold">3 of 3 readers retained at least 90% on both panels at 49,152. Fresh has 1,072 groups and replay has 1,054.</text>
+<rect x="0" y="1040" width="1440" height="240" fill="#152e43"/>
+<text x="52" y="1084" font-size="26" fill="#ffffff" text-anchor="start" font-weight="bold">Who connects the two lookups?</text>
+<text x="52" y="1119" font-size="17" fill="#d9e7f2" text-anchor="start">B then A was withheld from practice. The loop passes the first predicted key to a second call. Direct asks for both steps at once.</text>
+<text x="52" y="1168" font-size="17" fill="#b3c9d6" text-anchor="start" font-weight="bold">7612</text>
+<text x="129" y="1168" font-size="18" fill="#83ead3" text-anchor="start" font-weight="bold">Loop 571 / 576</text>
+<text x="305" y="1168" font-size="18" fill="#ffffff" text-anchor="start" font-weight="bold">Direct 0 / 576</text>
+<text x="508" y="1168" font-size="17" fill="#b3c9d6" text-anchor="start" font-weight="bold">7613</text>
+<text x="585" y="1168" font-size="18" fill="#83ead3" text-anchor="start" font-weight="bold">Loop 576 / 576</text>
+<text x="761" y="1168" font-size="18" fill="#ffffff" text-anchor="start" font-weight="bold">Direct 0 / 576</text>
+<text x="964" y="1168" font-size="17" fill="#b3c9d6" text-anchor="start" font-weight="bold">7614</text>
+<text x="1041" y="1168" font-size="18" fill="#83ead3" text-anchor="start" font-weight="bold">Loop 576 / 576</text>
+<text x="1217" y="1168" font-size="18" fill="#ffffff" text-anchor="start" font-weight="bold">Direct 0 / 576</text>
+<text x="52" y="1217" font-size="16" fill="#d9e7f2" text-anchor="start">All six views of a group must pass. Loop requires both calls to be correct. Direct scores the final stopped answer.</text>
+<text x="52" y="1249" font-size="16" fill="#d9e7f2" text-anchor="start">These readers practiced the components separately. Repeated checks on the same groups are development evidence.</text>
+</g>
+</svg>
