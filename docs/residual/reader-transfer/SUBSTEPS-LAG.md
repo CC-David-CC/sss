@@ -199,3 +199,47 @@ python -BS -m unittest sss_tests.test_reader_substep_lag_cost
 python -BS -m tools.residual.reader_substeps_lag_cost "$END" "$CLOCKS" --logs "${LOGS[@]}"
 python -BS -m tools.residual.reader_substeps_lag_cost "$END" "$CLOCKS"
 ```
+
+## Did the same requests survive key changes and shuffling?
+
+At both registered milestones, keep a descriptive check separate
+from the acquisition and six-view criteria. A request passes the
+three views if it answers the original, the changed key and the
+row shuffle correctly, including each stop. This keeps the requested
+operations fixed. A response change alone earns no credit.
+
+We saved the number correct on each pair. Which requests passed
+both pairs is generally unknown. Use the [existing intersection
+bounds](../../../tools/residual/reader_substeps_program.py) within
+each family. An additional upper bound counts all six-view passes
+plus the misses among correct originals on each remaining edit.
+Every three-view pass outside the strict set must miss at least one
+of those edits.
+
+For continuity from first practice fit, include the fit reading
+and every observed boundary through the milestone. Require at least
+two subsequent readings. Count continuous six-view passes as a
+lower bound. Also subtract the sum of the maximum possible misses
+at all readings from the panel size. Use the larger lower bound.
+For the upper bound, use the smallest adjacent upper bound and
+the following additional constraint. Any continuous three-view
+pass outside the continuous strict set needed a three-view pass
+without a strict success at some reading. Add the maximum possible
+number of those passes at each reading to the continuous strict
+count. Use the smaller upper bound. These are containment bounds
+on observed panels, without assumptions of independence or of
+performance between readings.
+
+Save each verified group summary above as
+`lag-groups-SEED-END.json` beside its block reports. The
+[panel audit](../../../tools/residual/reader_substeps_lag_panels.py)
+rechecks each summary and includes gains, losses, edits, native
+and trace locations, controls and earlier skills. The
+[tests](../../../sss_tests/test_reader_substep_lag_panels.py)
+enumerate small possible histories and reuse an earlier low-fit
+score to check the table layout. They add no training evidence.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_lag_panels
+python -BS -m tools.residual.reader_substeps_lag_panels "$END"
+```
