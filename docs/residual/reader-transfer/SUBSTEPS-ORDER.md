@@ -106,3 +106,28 @@ teaching or replay frequency belongs in a separate contrast.
 ```sh
 python -BS -m unittest sss_tests.test_reader_substep_order
 ```
+
+## Recovering the phase-zero reference
+
+The historical group flags require all six views to pass. They cannot
+identify which originals alone were correct. Before pairing, use the
+[frozen replay](../../../sss_integration/reader_substeps_order_replay.py)
+once per [pinned 49,152 checkpoint](../../../sss/suites/ascii_school/reader_substeps_extension.py).
+This is a planned inference check with no optimizer updates. Use the
+original runtime and a private stream on descriptor 8. Supply the
+original report directory, checksum and size receipt, seed and a new
+private output path outside Git.
+
+```sh
+python -Bu -m sss_integration.reader_substeps_order_replay "$PARENT" "$RECEIPT" "$SEED" "$NEW_PRIVATE_HITS" --source-fd 8
+python -B -m unittest sss_integration.test_reader_substeps_order_replay
+```
+
+Require exact reproduction of every saved native composition score
+on each development panel, including strict flags and controls. Compare
+both generated tokens for every request across the two replay paths.
+Check the final model and random states, then seal original correctness
+bits in generator order with a checksum and owner-only permissions.
+Charge replay time separately. If any check fails, leave the paired
+counts unknown. The [tests](../../../sss_integration/test_reader_substeps_order_replay.py)
+include a reader that passes individual requests but fails every group.
