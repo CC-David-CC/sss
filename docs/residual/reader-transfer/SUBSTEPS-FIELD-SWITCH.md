@@ -149,3 +149,36 @@ the possible symbol count ranges from exact through exact plus the
 number of missed stops. Response flips include the stop. Symbol-only
 flips and individual intermediate keys are unavailable from these
 aggregates. No additional hints enter the free run.
+
+## Reconstruct the two primary contrasts
+
+The [paired reducer](../../../tools/residual/reader_substeps_switch_pairs.py)
+checks the SHA-256 of each original run against its recorded digest
+before aggregating the group flags. Keep the original digest printed
+at training completion as `archive.run_sha256` in the wave receipt.
+Recheck the endpoint, saved reading and aggregate. Swapping cases
+can preserve adjacent totals while changing cross-fork retention.
+The [tests](../../../sss_tests/test_reader_substep_switch_pairs.py)
+cover that failure and use constructed examples for both clocks.
+
+For each program family and panel, count the 16 strict success
+patterns in early-first, early-second, late-first, late-second
+order, with the earliest bit most significant. Compare groups that
+pass at both readings within each fork. Take late minus early
+within each table of 36 familiar or 12 omitted requests. Store the
+histogram in increasing order from minus the table width to plus
+the table width. Wins, ties and losses count tables. The minimum
+and maximum differences use the three seeds. A tie within even
+one seed precludes a consistent direction.
+
+Use the four wave directories in bit order, each containing one
+directory per seed with the original packet records. Without
+`--sources` the command checks the saved aggregate and renders
+the tables. Use `composition` or `total` for `MATCH`. Both
+contrasts remain pending until all their inputs have been checked.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_switch_pairs
+python -BS -m tools.residual.reader_substeps_switch_pairs "$MATCH" --sources "$EARLY1" "$EARLY2" "$LATE1" "$LATE2"
+python -BS -m tools.residual.reader_substeps_switch_pairs "$MATCH"
+```

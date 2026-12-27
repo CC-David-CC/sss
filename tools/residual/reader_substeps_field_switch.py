@@ -40,6 +40,7 @@ def verify(run, previous, seed, fork, start):
             and run["boundary"] == without_changes(last["scores"]), "Different restart or replay")
     require(receipt["aggregate"] == digest({k: v for k, v in run.items() if k != "archive"})
             and receipt["sha256"] == run["sha256"] != cfg["parent"]
+            and len(bytes.fromhex(receipt["run_sha256"])) == 32
             and len(bytes.fromhex(run["sha256"])) == 32 and 365000000 < receipt["size"] < 400000000
             and isfinite(receipt["seconds"]) and receipt["seconds"] > 0, "Different readback")
     row, = run["rows"]

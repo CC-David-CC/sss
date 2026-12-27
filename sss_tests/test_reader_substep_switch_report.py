@@ -26,6 +26,7 @@ def fixture():
                              order=digest(plan(seed, 24576)[:27648]), composition=composition(),
                              omitted=list(OMIT), objective="both")
         run["rows"][0]["interval"] = [0.]*14
+        run["archive"]["run_sha256"] = digest(run)
         records[seed] = old, reseal(run)
     return records
 
