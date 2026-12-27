@@ -72,3 +72,33 @@ class OriginalReaders(unittest.TestCase):
         d = row["scores"]["fresh"]["fields"]["29"]
         self.assertEqual(d["controls"]["shifted"]["strict"], 1)
         self.assertEqual(d["membership"]["strict"], 547)
+
+
+class FirstRetention(unittest.TestCase):
+    def test_fifth_interval(self):
+        from tools.residual.reader_substeps_long import ROOT, load
+        from tools.residual.reader_substeps_field_edits import details
+        from sss.records import file_sha256
+
+        self.assertEqual(file_sha256(ROOT/"p4-27648.jsonl"),
+                         "927150cfaade80efbfb57c8df7779883015d14b96b62a47f9db198357567ff4a")
+        runs = load(27648)
+        text = (ROOT/"P4-27648.md").read_text()
+        for key, section in details(runs).items():
+            if key in ("gates", "costs"):
+                self.assertIn(section, text)
+            elif key in ("transitions", "edits", "timing", "rates", "readings"):
+                prefix = "|27648|29|" if key in ("transitions", "edits") else "|27648|"
+                lines = [line for line in section.splitlines() if prefix in line]
+                self.assertEqual(len(lines), 3)
+                for line in lines:
+                    self.assertIn(line, text)
+        expected = {7612: (947, 931), 7613: (1001, 951), 7614: (966, 937)}
+        for seed, chain in runs.items():
+            self.assertEqual(tuple(rate(chain, p)[0] for p in ("fresh", "validation")), expected[seed])
+            end = chain[-1]["rows"][-1]["scores"]
+            for split in ("fresh", "validation"):
+                for cell in end[split]["fields"].values():
+                    c = cell["controls"]
+                    self.assertEqual(c["solver"]["strict"], 1152)
+                    self.assertTrue(all(c[k]["strict"] == 0 for k in ("identity", "blind", "constant", "shifted")))
