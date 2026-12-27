@@ -10,6 +10,68 @@ unrelated initializations, arbitrary hidden units or final checkpoints.
 Decoding is greedy. The experimental seed selects training history and
 ordering. It does not simulate a user's sampling setting.
 
+## What happened in the six continuations?
+
+[Chart, paired scores and verified aggregates](averaging-rtx-2304/README.md)
+
+All six children started at the intended parent clock. Within a seed,
+both methods reproduced the same pre-update measurements on the 3070.
+Across the move between runtimes the strict parent groups showed no
+gains or losses, and the original correct **counts** matched. Equal
+counts alone cannot establish identical logits.
+
+Each row below tests fresh tables. In the familiar column the two
+operations appear in one of the three orders used in practice. In BA
+they run in the omitted order. Each cell gives mean gradient first,
+then mean signed change. A retained BA group needs six correct stopped
+answers at each of the final two readings.
+
+|Parent|Familiar /1,728|BA /576|Retained BA groups /576|Original single lookup /1,152|
+|---:|---:|---:|---:|---:|
+|7612|987 / 678|55 / 56|0 / 0|59 / 111|
+|7613|169 / 391|37 / 38|0 / 0|157 / 154|
+|7614|1,727 / 1,666|98 / 0|2 / 0|155 / 76|
+
+The familiar advantage changed direction across parents. After 1,152
+updates both children of 7614 had jumped, from 137 to 1,516 and from
+230 to 1,474 over the previous 576 updates. The other four children
+were still between 141 and 149. At that reading the two 7614 children
+answered only 89 and 13 of 576 BA requests. The fast rise on familiar
+orders failed to carry across to reliable order reversal.
+
+### Was the zero just a stopping problem?
+
+The [7614 mean-change run](averaging-rtx-2304/7614-mean_delta.json)
+gave 53 → 41 → 13 → 4 → 0 correct BA answers out of 576 at successive
+readings. From +576 to +2,304 its mean negative log probability of the
+correct **first symbol** rose from 2.58 to 14.56 nats for BA while it
+fell from 2.41 to 0.17 for familiar orders. The first symbol is scored
+[before checking the stop](../../../../../sss_integration/reader_averaging_eval.py).
+If that symbol won on every question, its probability would be at least
+1/32 each time, using the [32-token vocabulary](../../../../../sss_integration/structured_teaching.py).
+The mean loss could then be at most ln(32), about 3.47 nats.
+So stopping alone cannot explain this zero. The aggregate does not
+tell us which wrong operation the reader used, or how many stops failed.
+
+The other 7614 child also became less confident on BA on a geometric-mean
+basis, even as its exact count went from 49 to 98 over that interval.
+Its BA loss rose from 2.56 to 12.41 nats. A few more successful cases
+can coexist with more severe mistakes elsewhere.
+
+Every child lost much of its original single-lookup performance.
+The parents answered 1,137, 1,150 and 1,149 of 1,152 before the fork.
+All 6,912 view gradients were clipped in each 7612 and 7613 run.
+For 7614, the counts were 4,207 and 5,502. These are observations from
+the same trajectories. They do not tell us whether clipping caused
+the difference between parents.
+
+This tests whether to average gradients or the resulting updates for
+three matched renderings. We still need a matched single-view baseline
+to measure the value of adding views, a shuffled-view comparison to
+isolate their alignment and a fixed-rate comparison to isolate the rate
+decline. These measurements do not show mastery, a ceiling or a speed
+advantage across new devices.
+
 ## Fixed before training
 
 Use the [staged packet parents](FIELDS.md) at AdamW step 24,576. The
@@ -128,3 +190,26 @@ bank, renaming maps, exposure, step counts, learning rates, timing and
 retention identities. It rejects partial learning curves. A missing
 method leaves a visible pending pair. Reproducing one such report
 does not establish a benefit from averaging over single-view training.
+
+## How long did the runs actually take?
+
+The training clock omits retries, evaluation and saving. To see their
+combined cost, the last column uses the same host's UTC clock from the
+first training launch through the final file checks, rounded to whole
+seconds. It includes evaluation, saving, pauses, abandoned work and
+waits before restarts. It excludes preflight rejections, separate
+post-training probes and archiving. A launch means the trainer started.
+A planned restart also counts. Only the training and evaluation columns
+come from the aggregate JSON. Elapsed seconds and launches are independent
+measurements from the private run logs, matched on the final file digest.
+Desktop load varied. These elapsed times measure the cost of this experiment
+and cannot isolate the computational cost of a training method.
+
+|Seed|Training|Launches|Train s|Evaluation s|Elapsed s|
+|---:|---|---:|---:|---:|---:|
+|7612|[mean_delta](averaging-rtx-2304/7612-mean_delta.json)|1|362.3|464.5|880|
+|7612|[mean_gradient](averaging-rtx-2304/7612-mean_gradient.json)|1|336.8|488.3|858|
+|7613|[mean_delta](averaging-rtx-2304/7613-mean_delta.json)|1|381.6|433.7|870|
+|7613|[mean_gradient](averaging-rtx-2304/7613-mean_gradient.json)|1|366.4|478.7|883|
+|7614|[mean_delta](averaging-rtx-2304/7614-mean_delta.json)|1|373.0|438.1|865|
+|7614|[mean_gradient](averaging-rtx-2304/7614-mean_gradient.json)|1|349.5|479.9|866|

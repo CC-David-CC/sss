@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="920" viewBox="0 0 1140 920" role="img" aria-labelledby="title desc">
+<title id="title">Should we average gradients or the updates they produce?</title>
+<desc id="desc">The top row counts retained six-view groups. Small multiples compare exact original answers at five readings for each starting model. All values appear in the accompanying tables.</desc>
+<rect width="1140" height="920" fill="#f1f5f7"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="40" font-size="27" fill="#182f45" font-weight="700" text-anchor="start">Should we average gradients or the updates they produce?</text>
+<text x="29" y="70" font-size="16" fill="#455f76" font-weight="400" text-anchor="start">30.45M parameters   /   Three views of each request   /   2,304 updates from a shared starting point per pair</text>
+<text x="28" y="110" font-size="20" fill="#182f45" font-weight="700" text-anchor="start">BA retained across all six views at updates 1,728 and 2,304</text>
+<text x="1110" y="110" font-size="15" fill="#455f76" font-weight="400" text-anchor="end">Groups out of 576</text>
+<rect x="25" y="126" width="352" height="98" rx="10" fill="#fff"/>
+<text x="40" y="156" font-size="17" fill="#182f45" font-weight="700" text-anchor="start">Parent 7612</text>
+<rect x="42" y="174" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>Mean gradient</title></rect>
+<text x="61" y="183" font-size="16" fill="#006b67" font-weight="400" text-anchor="start">Mean gradient</text>
+<text x="353" y="183" font-size="18" fill="#006b67" font-weight="700" text-anchor="end">0</text>
+<circle cx="46" cy="204" r="3.4" fill="#b44809"><title>Mean update</title></circle>
+<text x="61" y="209" font-size="16" fill="#b44809" font-weight="400" text-anchor="start">Mean update</text>
+<text x="353" y="209" font-size="18" fill="#b44809" font-weight="700" text-anchor="end">0</text>
+<rect x="393" y="126" width="352" height="98" rx="10" fill="#fff"/>
+<text x="408" y="156" font-size="17" fill="#182f45" font-weight="700" text-anchor="start">Parent 7613</text>
+<rect x="410" y="174" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>Mean gradient</title></rect>
+<text x="429" y="183" font-size="16" fill="#006b67" font-weight="400" text-anchor="start">Mean gradient</text>
+<text x="721" y="183" font-size="18" fill="#006b67" font-weight="700" text-anchor="end">0</text>
+<circle cx="414" cy="204" r="3.4" fill="#b44809"><title>Mean update</title></circle>
+<text x="429" y="209" font-size="16" fill="#b44809" font-weight="400" text-anchor="start">Mean update</text>
+<text x="721" y="209" font-size="18" fill="#b44809" font-weight="700" text-anchor="end">0</text>
+<rect x="761" y="126" width="352" height="98" rx="10" fill="#fff"/>
+<text x="776" y="156" font-size="17" fill="#182f45" font-weight="700" text-anchor="start">Parent 7614</text>
+<rect x="778" y="174" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>Mean gradient</title></rect>
+<text x="797" y="183" font-size="16" fill="#006b67" font-weight="400" text-anchor="start">Mean gradient</text>
+<text x="1089" y="183" font-size="18" fill="#006b67" font-weight="700" text-anchor="end">2</text>
+<circle cx="782" cy="204" r="3.4" fill="#b44809"><title>Mean update</title></circle>
+<text x="797" y="209" font-size="16" fill="#b44809" font-weight="400" text-anchor="start">Mean update</text>
+<text x="1089" y="209" font-size="18" fill="#b44809" font-weight="700" text-anchor="end">0</text>
+<text x="28" y="262" font-size="20" fill="#182f45" font-weight="700" text-anchor="start">Exact answers on the original questions</text>
+<polyline points="705,256 743,256" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<rect x="720" y="252" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>Mean gradient</title></rect>
+<text x="754" y="262" font-size="16" fill="#006b67" font-weight="700" text-anchor="start">Mean gradient</text>
+<polyline points="917,256 955,256" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle cx="936" cy="256" r="3.4" fill="#b44809"><title>Mean update</title></circle>
+<text x="966" y="262" font-size="16" fill="#b44809" font-weight="700" text-anchor="start">Mean update</text>
+<text x="201" y="296" font-size="16" fill="#182f45" font-weight="700" text-anchor="middle">Practice  /  2,304</text>
+<rect x="25" y="309" width="352" height="165" rx="10" fill="#fff"/>
+<text x="37" y="333" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7612</text>
+<text x="80" y="446" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 94 442 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="396" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 94 392 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="346" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 94 342 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="94.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="156.25" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="218.5" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="280.75" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="343.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="142" y="332" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 1,346</text>
+<text x="269" y="332" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 1,026</text>
+<polyline points="94.0,432.76 156.25,433.67 218.5,433.80 280.75,410.06 343.0,383.58" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="94.0,432.76 156.25,433.62 218.5,432.49 280.75,430.15 343.0,397.47" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="90.0" y="428.7552083333333" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 0 updates, 213/2,304</title></rect>
+<rect x="152.25" y="429.6666666666667" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 576 updates, 192/2,304</title></rect>
+<rect x="214.5" y="429.796875" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,152 updates, 189/2,304</title></rect>
+<rect x="276.75" y="406.05555555555554" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,728 updates, 736/2,304</title></rect>
+<rect x="339.0" y="379.5798611111111" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 2,304 updates, 1,346/2,304</title></rect>
+<circle cx="94.0" cy="432.7552083333333" r="3.4" fill="#b44809"><title>7612 Mean update at 0 updates, 213/2,304</title></circle>
+<circle cx="156.25" cy="433.6232638888889" r="3.4" fill="#b44809"><title>7612 Mean update at 576 updates, 193/2,304</title></circle>
+<circle cx="218.5" cy="432.4947916666667" r="3.4" fill="#b44809"><title>7612 Mean update at 1,152 updates, 219/2,304</title></circle>
+<circle cx="280.75" cy="430.1510416666667" r="3.4" fill="#b44809"><title>7612 Mean update at 1,728 updates, 273/2,304</title></circle>
+<circle cx="343.0" cy="397.46875" r="3.4" fill="#b44809"><title>7612 Mean update at 2,304 updates, 1,026/2,304</title></circle>
+<rect x="25" y="484" width="352" height="165" rx="10" fill="#fff"/>
+<text x="37" y="508" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7613</text>
+<text x="80" y="621" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 94 617 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="571" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 94 567 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="521" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 94 517 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="94.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="156.25" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="218.5" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="280.75" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="343.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="142" y="507" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 270</text>
+<text x="269" y="507" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 644</text>
+<polyline points="94.0,607.93 156.25,608.28 218.5,608.49 280.75,607.28 343.0,605.28" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="94.0,607.93 156.25,607.15 218.5,607.10 280.75,606.02 343.0,589.05" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="90.0" y="603.9288194444445" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 0 updates, 209/2,304</title></rect>
+<rect x="152.25" y="604.2760416666666" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 576 updates, 201/2,304</title></rect>
+<rect x="214.5" y="604.4930555555555" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,152 updates, 196/2,304</title></rect>
+<rect x="276.75" y="603.2777777777778" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,728 updates, 224/2,304</title></rect>
+<rect x="339.0" y="601.28125" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 2,304 updates, 270/2,304</title></rect>
+<circle cx="94.0" cy="607.9288194444445" r="3.4" fill="#b44809"><title>7613 Mean update at 0 updates, 209/2,304</title></circle>
+<circle cx="156.25" cy="607.1475694444445" r="3.4" fill="#b44809"><title>7613 Mean update at 576 updates, 227/2,304</title></circle>
+<circle cx="218.5" cy="607.1041666666666" r="3.4" fill="#b44809"><title>7613 Mean update at 1,152 updates, 228/2,304</title></circle>
+<circle cx="280.75" cy="606.0190972222222" r="3.4" fill="#b44809"><title>7613 Mean update at 1,728 updates, 253/2,304</title></circle>
+<circle cx="343.0" cy="589.0486111111111" r="3.4" fill="#b44809"><title>7613 Mean update at 2,304 updates, 644/2,304</title></circle>
+<rect x="25" y="659" width="352" height="165" rx="10" fill="#fff"/>
+<text x="37" y="683" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7614</text>
+<text x="80" y="796" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 94 792 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="746" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 94 742 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="80" y="696" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 94 692 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="94.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="156.25" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="218.5" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="280.75" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="343.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="142" y="682" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 2,304</text>
+<text x="269" y="682" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 2,246</text>
+<polyline points="94.0,783.06 156.25,782.58 218.5,702.29 280.75,694.17 343.0,692.00" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="94.0,783.06 156.25,777.33 218.5,705.37 280.75,697.95 343.0,694.52" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="90.0" y="779.0590277777778" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 0 updates, 206/2,304</title></rect>
+<rect x="152.25" y="778.5815972222222" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 576 updates, 217/2,304</title></rect>
+<rect x="214.5" y="698.2864583333334" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,152 updates, 2,067/2,304</title></rect>
+<rect x="276.75" y="690.1701388888889" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,728 updates, 2,254/2,304</title></rect>
+<rect x="339.0" y="688.0" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 2,304 updates, 2,304/2,304</title></rect>
+<circle cx="94.0" cy="783.0590277777778" r="3.4" fill="#b44809"><title>7614 Mean update at 0 updates, 206/2,304</title></circle>
+<circle cx="156.25" cy="777.3298611111111" r="3.4" fill="#b44809"><title>7614 Mean update at 576 updates, 338/2,304</title></circle>
+<circle cx="218.5" cy="705.3680555555555" r="3.4" fill="#b44809"><title>7614 Mean update at 1,152 updates, 1,996/2,304</title></circle>
+<circle cx="280.75" cy="697.9461805555555" r="3.4" fill="#b44809"><title>7614 Mean update at 1,728 updates, 2,167/2,304</title></circle>
+<circle cx="343.0" cy="694.5173611111111" r="3.4" fill="#b44809"><title>7614 Mean update at 2,304 updates, 2,246/2,304</title></circle>
+<text x="569" y="296" font-size="16" fill="#182f45" font-weight="700" text-anchor="middle">Fresh, trained orders  /  1,728</text>
+<rect x="393" y="309" width="352" height="165" rx="10" fill="#fff"/>
+<text x="405" y="333" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7612</text>
+<text x="448" y="446" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 462 442 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="396" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 462 392 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="346" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 462 342 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="462.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="524.25" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="586.5" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="648.75" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="711.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="510" y="332" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 987</text>
+<text x="637" y="332" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 678</text>
+<polyline points="462.0,434.71 524.25,433.67 586.5,433.78 648.75,411.27 711.0,384.88" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="462.0,434.71 524.25,433.67 586.5,433.38 648.75,430.77 711.0,402.76" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="458.0" y="430.7083333333333" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 0 updates, 126/1,728</title></rect>
+<rect x="520.25" y="429.6666666666667" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 576 updates, 144/1,728</title></rect>
+<rect x="582.5" y="429.7824074074074" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,152 updates, 142/1,728</title></rect>
+<rect x="644.75" y="407.2708333333333" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,728 updates, 531/1,728</title></rect>
+<rect x="707.0" y="380.88194444444446" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 2,304 updates, 987/1,728</title></rect>
+<circle cx="462.0" cy="434.7083333333333" r="3.4" fill="#b44809"><title>7612 Mean update at 0 updates, 126/1,728</title></circle>
+<circle cx="524.25" cy="433.6666666666667" r="3.4" fill="#b44809"><title>7612 Mean update at 576 updates, 144/1,728</title></circle>
+<circle cx="586.5" cy="433.37731481481484" r="3.4" fill="#b44809"><title>7612 Mean update at 1,152 updates, 149/1,728</title></circle>
+<circle cx="648.75" cy="430.77314814814815" r="3.4" fill="#b44809"><title>7612 Mean update at 1,728 updates, 194/1,728</title></circle>
+<circle cx="711.0" cy="402.7638888888889" r="3.4" fill="#b44809"><title>7612 Mean update at 2,304 updates, 678/1,728</title></circle>
+<rect x="393" y="484" width="352" height="165" rx="10" fill="#fff"/>
+<text x="405" y="508" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7613</text>
+<text x="448" y="621" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 462 617 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="571" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 462 567 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="521" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 462 517 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="462.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="524.25" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="586.5" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="648.75" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="711.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="510" y="507" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 169</text>
+<text x="637" y="507" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 391</text>
+<polyline points="462.0,609.48 524.25,607.86 586.5,608.55 648.75,608.49 711.0,607.22" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="462.0,609.48 524.25,608.61 586.5,608.84 648.75,609.19 711.0,594.37" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="458.0" y="605.4768518518518" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 0 updates, 130/1,728</title></rect>
+<rect x="520.25" y="603.8564814814815" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 576 updates, 158/1,728</title></rect>
+<rect x="582.5" y="604.550925925926" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,152 updates, 146/1,728</title></rect>
+<rect x="644.75" y="604.4930555555555" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,728 updates, 147/1,728</title></rect>
+<rect x="707.0" y="603.2199074074074" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 2,304 updates, 169/1,728</title></rect>
+<circle cx="462.0" cy="609.4768518518518" r="3.4" fill="#b44809"><title>7613 Mean update at 0 updates, 130/1,728</title></circle>
+<circle cx="524.25" cy="608.6087962962963" r="3.4" fill="#b44809"><title>7613 Mean update at 576 updates, 145/1,728</title></circle>
+<circle cx="586.5" cy="608.8402777777778" r="3.4" fill="#b44809"><title>7613 Mean update at 1,152 updates, 141/1,728</title></circle>
+<circle cx="648.75" cy="609.1875" r="3.4" fill="#b44809"><title>7613 Mean update at 1,728 updates, 135/1,728</title></circle>
+<circle cx="711.0" cy="594.3726851851852" r="3.4" fill="#b44809"><title>7613 Mean update at 2,304 updates, 391/1,728</title></circle>
+<rect x="393" y="659" width="352" height="165" rx="10" fill="#fff"/>
+<text x="405" y="683" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7614</text>
+<text x="448" y="796" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 462 792 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="746" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 462 742 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="448" y="696" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 462 692 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="462.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="524.25" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="586.5" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="648.75" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="711.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="510" y="682" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 1,727</text>
+<text x="637" y="682" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 1,666</text>
+<polyline points="462.0,784.25 524.25,784.07 586.5,704.27 648.75,694.14 711.0,692.06" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="462.0,784.25 524.25,778.69 586.5,706.70 648.75,698.37 711.0,695.59" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="458.0" y="780.2453703703703" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 0 updates, 134/1,728</title></rect>
+<rect x="520.25" y="780.0717592592592" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 576 updates, 137/1,728</title></rect>
+<rect x="582.5" y="700.2685185185185" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,152 updates, 1,516/1,728</title></rect>
+<rect x="644.75" y="690.1412037037037" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,728 updates, 1,691/1,728</title></rect>
+<rect x="707.0" y="688.0578703703703" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 2,304 updates, 1,727/1,728</title></rect>
+<circle cx="462.0" cy="784.2453703703703" r="3.4" fill="#b44809"><title>7614 Mean update at 0 updates, 134/1,728</title></circle>
+<circle cx="524.25" cy="778.6898148148148" r="3.4" fill="#b44809"><title>7614 Mean update at 576 updates, 230/1,728</title></circle>
+<circle cx="586.5" cy="706.6990740740741" r="3.4" fill="#b44809"><title>7614 Mean update at 1,152 updates, 1,474/1,728</title></circle>
+<circle cx="648.75" cy="698.3657407407408" r="3.4" fill="#b44809"><title>7614 Mean update at 1,728 updates, 1,618/1,728</title></circle>
+<circle cx="711.0" cy="695.5879629629629" r="3.4" fill="#b44809"><title>7614 Mean update at 2,304 updates, 1,666/1,728</title></circle>
+<text x="937" y="296" font-size="16" fill="#182f45" font-weight="700" text-anchor="middle">Fresh, unseen BA  /  576</text>
+<rect x="761" y="309" width="352" height="165" rx="10" fill="#fff"/>
+<text x="773" y="333" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7612</text>
+<text x="816" y="446" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 830 442 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="396" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 830 392 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="346" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 830 342 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="830.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="892.25" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="954.5" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="1016.75" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="1079.0" y="464" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="878" y="332" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 55</text>
+<text x="1005" y="332" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 56</text>
+<polyline points="830.0,432.62 892.25,433.67 954.5,433.67 1016.75,430.19 1079.0,432.45" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="830.0,432.62 892.25,433.32 954.5,434.36 1016.75,431.93 1079.0,432.28" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="826.0" y="428.625" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 0 updates, 54/576</title></rect>
+<rect x="888.25" y="429.6666666666667" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 576 updates, 48/576</title></rect>
+<rect x="950.5" y="429.6666666666667" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,152 updates, 48/576</title></rect>
+<rect x="1012.75" y="426.19444444444446" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 1,728 updates, 68/576</title></rect>
+<rect x="1075.0" y="428.4513888888889" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7612 Mean gradient at 2,304 updates, 55/576</title></rect>
+<circle cx="830.0" cy="432.625" r="3.4" fill="#b44809"><title>7612 Mean update at 0 updates, 54/576</title></circle>
+<circle cx="892.25" cy="433.31944444444446" r="3.4" fill="#b44809"><title>7612 Mean update at 576 updates, 50/576</title></circle>
+<circle cx="954.5" cy="434.3611111111111" r="3.4" fill="#b44809"><title>7612 Mean update at 1,152 updates, 44/576</title></circle>
+<circle cx="1016.75" cy="431.93055555555554" r="3.4" fill="#b44809"><title>7612 Mean update at 1,728 updates, 58/576</title></circle>
+<circle cx="1079.0" cy="432.27777777777777" r="3.4" fill="#b44809"><title>7612 Mean update at 2,304 updates, 56/576</title></circle>
+<rect x="761" y="484" width="352" height="165" rx="10" fill="#fff"/>
+<text x="773" y="508" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7613</text>
+<text x="816" y="621" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 830 617 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="571" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 830 567 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="521" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 830 517 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="830.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="892.25" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="954.5" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="1016.75" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="1079.0" y="639" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="878" y="507" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 37</text>
+<text x="1005" y="507" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 38</text>
+<polyline points="830.0,607.97 892.25,608.32 954.5,608.49 1016.75,609.36 1079.0,610.58" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="830.0,607.97 892.25,608.32 954.5,609.53 1016.75,610.06 1079.0,610.40" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="826.0" y="603.9722222222222" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 0 updates, 52/576</title></rect>
+<rect x="888.25" y="604.3194444444445" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 576 updates, 50/576</title></rect>
+<rect x="950.5" y="604.4930555555555" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,152 updates, 49/576</title></rect>
+<rect x="1012.75" y="605.3611111111111" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 1,728 updates, 44/576</title></rect>
+<rect x="1075.0" y="606.5763888888889" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7613 Mean gradient at 2,304 updates, 37/576</title></rect>
+<circle cx="830.0" cy="607.9722222222222" r="3.4" fill="#b44809"><title>7613 Mean update at 0 updates, 52/576</title></circle>
+<circle cx="892.25" cy="608.3194444444445" r="3.4" fill="#b44809"><title>7613 Mean update at 576 updates, 50/576</title></circle>
+<circle cx="954.5" cy="609.5347222222222" r="3.4" fill="#b44809"><title>7613 Mean update at 1,152 updates, 43/576</title></circle>
+<circle cx="1016.75" cy="610.0555555555555" r="3.4" fill="#b44809"><title>7613 Mean update at 1,728 updates, 40/576</title></circle>
+<circle cx="1079.0" cy="610.4027777777778" r="3.4" fill="#b44809"><title>7613 Mean update at 2,304 updates, 38/576</title></circle>
+<rect x="761" y="659" width="352" height="165" rx="10" fill="#fff"/>
+<text x="773" y="683" font-size="14" fill="#455f76" font-weight="700" text-anchor="start">7614</text>
+<text x="816" y="796" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">0%</text>
+<path d="M 830 792 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="746" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">50%</text>
+<path d="M 830 742 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="816" y="696" font-size="12" fill="#455f76" font-weight="400" text-anchor="end">100%</text>
+<path d="M 830 692 h 249" stroke="#d6e1e8" fill="none"/>
+<text x="830.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">0</text>
+<text x="892.25" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">576</text>
+<text x="954.5" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,152</text>
+<text x="1016.75" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">1,728</text>
+<text x="1079.0" y="814" font-size="12" fill="#455f76" font-weight="400" text-anchor="middle">2,304</text>
+<text x="878" y="682" font-size="13" fill="#006b67" font-weight="700" text-anchor="middle">End 98</text>
+<text x="1005" y="682" font-size="13" fill="#b44809" font-weight="700" text-anchor="middle">End 0</text>
+<polyline points="830.0,782.80 892.25,783.49 954.5,776.55 1016.75,779.33 1079.0,774.99" fill="none" stroke="#006b67" stroke-width="2.5"/>
+<polyline points="830.0,782.80 892.25,784.88 954.5,789.74 1016.75,791.31 1079.0,792.00" fill="none" stroke="#b44809" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="826.0" y="778.7986111111111" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 0 updates, 53/576</title></rect>
+<rect x="888.25" y="779.4930555555555" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 576 updates, 49/576</title></rect>
+<rect x="950.5" y="772.5486111111111" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,152 updates, 89/576</title></rect>
+<rect x="1012.75" y="775.3263888888889" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 1,728 updates, 73/576</title></rect>
+<rect x="1075.0" y="770.9861111111111" width="8" height="8" fill="#fff" stroke="#006b67" stroke-width="2"><title>7614 Mean gradient at 2,304 updates, 98/576</title></rect>
+<circle cx="830.0" cy="782.7986111111111" r="3.4" fill="#b44809"><title>7614 Mean update at 0 updates, 53/576</title></circle>
+<circle cx="892.25" cy="784.8819444444445" r="3.4" fill="#b44809"><title>7614 Mean update at 576 updates, 41/576</title></circle>
+<circle cx="954.5" cy="789.7430555555555" r="3.4" fill="#b44809"><title>7614 Mean update at 1,152 updates, 13/576</title></circle>
+<circle cx="1016.75" cy="791.3055555555555" r="3.4" fill="#b44809"><title>7614 Mean update at 1,728 updates, 4/576</title></circle>
+<circle cx="1079.0" cy="792.0" r="3.4" fill="#b44809"><title>7614 Mean update at 2,304 updates, 0/576</title></circle>
+<text x="28" y="861" font-size="15" fill="#455f76" font-weight="400" text-anchor="start">Horizontal axis shows additional updates. Each line starts at the restored weights. End counts include a stop.</text>
+<text x="28" y="889" font-size="15" fill="#455f76" font-weight="400" text-anchor="start">Practice uses AA, AB and BB. A single correct answer on BA can fail after a table edit or a new label.</text>
+</g></svg>

@@ -3,12 +3,13 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import xml.etree.ElementTree as ET
 
 from sss.suites.ascii_school.reader_averaging_study import (
     METHODS, PARENTS, PARENT_STEP, READINGS, SCHEMA, SEEDS, learning_rate,
 )
 from tools.residual.reader_averaging_study import (
-    COUNTS, ROOT, TYPES, compare, endpoint, expected, origins, render, report, validate,
+    COUNTS, ROOT, TYPES, compare, endpoint, expected, new_retained, origins, render, report, validate,
 )
 
 
@@ -108,6 +109,45 @@ class Evidence(unittest.TestCase):
                 validate(damaged)
         self.assertEqual(validate(good), (7613, "mean_delta"))
 
+    def test_new_learning_bounds(self):
+        one = fixture(7612, "mean_gradient")
+        self.assertEqual(new_retained(one, "omitted"), (3, 3))
+        self.assertIn("|BA|576|0|3|3|80.00|0.0375|", report(compare([one])))
+        # Overlap with the starting successes cannot be inferred from marginals.
+        entry = one["rows"][0]["metrics"]["fresh/omitted"]["count"]
+        for before, bounds in ((1, (2, 3)), (3, (0, 3)), (575, (0, 1)), (576, (0, 0))):
+            entry["strict"] = before
+            self.assertEqual(new_retained(one, "omitted"), bounds)
+
+    def test_field_changes_and_new_alphabet(self):
+        one = fixture(7612, "mean_gradient")
+        rows = one["rows"]
+        # Rename accuracy is independent of the six required probes.
+        last = rows[-1]["metrics"]["fresh/omitted"]
+        last["count"]["renamed"] = 1
+        last["transition"]["renamed"] = change(3, 1, 576)
+        text = report(compare([one]))
+        self.assertIn("|7612|mean_gradient|0|0 / 0|0 / 0|0 / 0|—|—|", text)
+        self.assertIn("|7612|mean_gradient|576|1 / 1|1 / 1|1 / 1|1|0|", text)
+        self.assertIn("|7612|mean_gradient|BA|576|4|4|4|1|4|", text)
+
+    def test_chart_values(self):
+        from tools.residual.reader_averaging_chart import progress
+
+        cells = compare([fixture(seed, method) for seed in SEEDS for method in METHODS])
+        diagram = ET.fromstring(progress(cells))
+        labels = [e.text for e in diagram.iter() if e.tag.endswith("}title")]
+        self.assertFalse(any(e.text == "Pending" for e in diagram.iter()))
+        self.assertEqual(len(labels), 1+6+2+3*len(cells)*len(READINGS))
+        for (seed, method), record in cells.items():
+            title = "Mean gradient" if method == "mean_gradient" else "Mean update"
+            for row in record["rows"]:
+                prefix = f'{seed} {title} at {row["offset"]:,} updates, '
+                for panel, denom in (("practice/familiar", 2304), ("fresh/familiar", 1728),
+                                     ("fresh/omitted", 576)):
+                    expected = row["metrics"][panel]["count"]["exact"]
+                    self.assertIn(prefix+f"{expected:,}/{denom:,}", labels)
+
     def test_write_once_round_trip(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
@@ -119,6 +159,13 @@ class Evidence(unittest.TestCase):
             render(folder)
             with self.assertRaises(FileExistsError):
                 render(folder, False)
+            plot = folder/"progress.svg"
+            graph = plot.read_text()
+            self.assertIn("Pending", graph)
+            plot.write_text(graph.replace("Pending", "0"))
+            with self.assertRaisesRegex(ValueError, "progress.svg"):
+                render(folder)
+            plot.write_text(graph)
             (folder/"README.md").write_text("broken")
             with self.assertRaisesRegex(ValueError, "disagrees"):
                 render(folder)

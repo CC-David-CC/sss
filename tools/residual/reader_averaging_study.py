@@ -11,6 +11,7 @@ from sss.suites.ascii_school.reader_averaging_study import (
     evaluation_names, learning_rate, treatment,
 )
 from sss.suites.ascii_school.reader_substeps import panels
+from .reader_averaging_chart import progress
 from .reader_context_depth_report import hash_ok
 from .reader_context_report import check, finite
 
@@ -167,12 +168,87 @@ def endpoint(record, key, metric="strict"):
     return record["rows"][-1]["metrics"]["fresh/"+key]["transition"][metric]["kept"]
 
 
+def new_retained(record, name):
+    """Bounds from two marginal counts. No item flags leave the private checkpoints."""
+    start = record["rows"][0]["metrics"]["fresh/"+name]
+    before = start["count"]["strict"]
+    kept = endpoint(record, name)
+    return max(0, kept-before), min(kept, start["n"]-before)
+
+
+def efficiency(cells):
+    lines = ["## How much new learning per training second?", "",
+             "Count strict fresh groups missed before training on this device and "
+             "solved at both final readings. For each panel, B groups passed at "
+             "entry and K passed at both readings out of N. Their overlap is "
+             "unknown from these totals. The new count lies between max(0, K − B) "
+             "and min(K, N − B). A single value means both limits coincide. "
+             "The limits describe possible counts. They do not quantify sampling uncertainty.", "",
+             "Each rate divides the new count by all 2,304 updates’ training "
+             "seconds, including synchronization in training. Evaluation, proof and "
+             "saving are excluded. Timing on a shared desktop can vary. Independent "
+             "timing replications would be needed for "
+             "a speed ranking.", "",
+             "|Seed|Rule|Program|N|Entry|Kept|New|Train s|New/s|",
+             "|---:|---|---|---:|---:|---:|---:|---:|---:|"]
+    for (seed, method), run in sorted(cells.items()):
+        seconds = run["rows"][-1]["train_s"]
+        for name, program in (("familiar", "Familiar"), ("omitted", "BA")):
+            start = run["rows"][0]["metrics"]["fresh/"+name]
+            lo, hi = new_retained(run, name)
+            raw = str(lo) if lo == hi else f"{lo}–{hi}"
+            rate = f"{lo/seconds:.4f}" if lo == hi else f"{lo/seconds:.4f}–{hi/seconds:.4f}"
+            lines.append(f'|{seed}|{method}|{program}|{start["n"]}|{start["count"]["strict"]}|'
+                         f'{endpoint(run, name)}|{raw}|{seconds:.2f}|{rate}|')
+    return lines
+
+
+def transfer(cells):
+    lines = ["## What happens to the skills learned before the fork?", "",
+             "This breakdown was added after the first 576-update reading. It changes "
+             "no training or decisions. A cell shows originals / strict groups out "
+             "of 1,152 on fresh tables. Strict requires all five views. Value asks "
+             "for a payload, ID asks for the destination, and next key asks for the "
+             "payload expressed as a lookup key. Gains and losses track strict value "
+             "groups since the preceding reading on the same device.", "",
+             "|Seed|Rule|Updates|Value|ID|Next key|Value gained|Value lost|",
+             "|---:|---|---:|---:|---:|---:|---:|---:|"]
+    for (seed, method), record in sorted(cells.items()):
+        for row in record["rows"]:
+            fields = [row["metrics"]["fresh/"+k] for k in ("26", "29", "30")]
+            values = [f'{m["count"]["exact"]} / {m["count"]["strict"]}' for m in fields]
+            transition = fields[0].get("transition", {}).get("strict")
+            changes = f'{transition["gained"]}|{transition["lost"]}' if transition else "—|—"
+            lines.append(f'|{seed}|{method}|{row["offset"]}|'+
+                         "|".join(values)+f"|{changes}|")
+    lines += ["", "## Do both answers survive the edit?", "",
+              "Each entry counts original requests answered correctly with a stop "
+              "at the last reading. Order, key and rename require a correct response "
+              "to both original and edited versions. A key change requires a different "
+              "answer. An order change keeps the target fixed. Renaming consistently "
+              "changes the alphabet of the whole table and question. The rename probe "
+              "is additional to the original six-view test. These columns overlap.", "",
+              "|Seed|Rule|Program|N|Original|Order|Key|Rename|All six|",
+              "|---:|---|---|---:|---:|---:|---:|---:|---:|"]
+    for (seed, method), record in sorted(cells.items()):
+        metrics = record["rows"][-1]["metrics"]
+        for name, program in (("familiar", "Familiar"), ("omitted", "BA")):
+            panel = metrics["fresh/"+name]
+            counts = [panel["count"][k] for k in ("exact", "order", "key", "renamed", "strict")]
+            lines.append(f'|{seed}|{method}|{program}|{panel["n"]}|'+
+                         "|".join(map(str, counts))+"|")
+    return lines
+
+
 def report(cells):
     out = ["# Which corrections survive a change of view?", "",
            "[Design and replay](../AVERAGING-STUDY.md) · [Original proposal](../../../UPDATE-AVERAGING.md)", "",
            f"{len(cells)} of six 30,451,712-parameter forks. Each child starts at step "
            "24,576 and processes 55,296 presentations in 2,304 updates. Each seed is "
            "one independent parent. Three synchronized replicas form one update.", "",
+           "![Practice, fresh answers and strict BA retention by update rule](progress.svg)", "",
+           "Mean update in the plot is mean delta in the tables. It averages three separate "
+           "AdamW changes. Mean gradient averages three clipped gradients before one AdamW step.", "",
            "## Primary comparison", "",
            "Count BA groups solved under all six views at **both** 1,728 and 2,304 new "
            "updates on fresh tables, out of 576. BA never enters practice. Difference "
@@ -196,6 +272,7 @@ def report(cells):
         values += [endpoint(cell, "familiar", "exact"), endpoint(cell, "familiar"),
                    endpoint(cell, "omitted", "exact"), endpoint(cell, "omitted", "renamed")]
         out.append(f'|{seed}|[{method}]({seed}-{method}.json)|'+"".join(f"{v}|" for v in values))
+    out += ["", *efficiency(cells)]
     out += ["", "## Development trajectory", "",
             "Familiar originals count 2,304 practice and 1,728 fresh questions. "
             "BA original and BA group count 576 fresh questions. New and lost describe "
@@ -213,6 +290,7 @@ def report(cells):
                        f'{data["fresh/familiar"]["count"]["exact"]}|{task["count"]["exact"]}|'
                        f'{task["count"]["strict"]}|{gain}|{task["symbol_nll"]:.4f}|'
                        f'{row["train_s"]:.2f}|{row["eval_s"]:.2f}|')
+    out += ["", *transfer(cells)]
     out += ["", "## Device transfer and costs", "",
             "Old and new use the same saved weights, before any new updates. Changes count "
             "fresh strict groups gained or lost when replaying on the new runtime. "
@@ -252,13 +330,15 @@ def render(folder, verify=True):
         cfg = data["design"]
         check(path.name == f'{cfg["seed"]}-{cfg["method"]}.json', "Changed run identity")
         rows.append(data)
-    text = report(compare(rows))
-    dest = folder/"README.md"
-    if verify:
-        check(dest.read_text() == text, "Published report disagrees")
-    else:
-        with dest.open("x") as f:
-            f.write(text)
+    cells = compare(rows)
+    files = {"README.md": report(cells), "progress.svg": progress(cells)}
+    for name, body in files.items():
+        dest = folder/name
+        if verify:
+            check(dest.read_text() == body, f"Published report disagrees with {name}")
+        else:
+            with dest.open("x") as f:
+                f.write(body)
 
 
 if __name__ == "__main__":
