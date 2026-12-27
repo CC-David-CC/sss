@@ -107,3 +107,28 @@ python -B -m sss_integration.reader_substeps_readback "$NEW" "$PARENT" 7612 1228
 All field blocks on these three histories are pending at
 registration. The specialist reader has no general text
 interface for the session-lesson assessment.
+
+## Did the same conflicts recover?
+
+The [46,080 reading](paired/substeps/P4-46080.md) showed a
+rebound in the total number of strict successes. Before seeing
+49,152, add one secondary description. For every seed on each
+development panel count all 16 strict conflict histories over
+39,936, 43,008, 46,080 and 49,152, in that order. A one means
+both fields passed on every view. Among groups lost at 43,008,
+1011 means a return that persisted for the final pair, 1010 a
+temporary return, 1001 a return only at the end and 1000 no
+return in this interval. Report 1111 separately. Keep the
+original early versus late comparison, costs and gates intact.
+
+The [reducer](../../../tools/residual/reader_substeps_field_recovery.py)
+checks saved readings against sealed hashes before exporting
+counts. Pass the four private segment roots in chronological
+order. With no arguments the public replay checks the pins,
+marginals and adjacent overlaps. The [tests](../../../sss_tests/test_reader_substep_field_recovery.py)
+show why those checks alone cannot recover longer histories.
+
+```sh
+python -BS -m tools.residual.reader_substeps_field_recovery --sources "$A" "$B" "$C" "$D"
+python -BS -m unittest sss_tests.test_reader_substep_field_pairs sss_tests.test_reader_substep_field_recovery
+```

@@ -24,7 +24,7 @@ def cell(scores, panel):
     return scores[panel]["selection"]["conflict"]
 
 
-def read_mask(previous, folder, public):
+def read_pair(previous, folder, public):
     """Reproduce the sealed aggregate before using a private membership vector."""
     record = json.loads((folder/"run.json").read_bytes())
     row, = record["rows"]
@@ -34,13 +34,17 @@ def read_mask(previous, folder, public):
     require(before["step"] == start and before["scores"] == first
             and row == json.loads((folder/f'step-{row["step"]}.json').read_bytes()),
             "Saved flags disagree")
-    masks = {p: intersect(cell(first, p)["groups"], cell(second, p)["groups"], CONFLICTS[p])
-             for p in PANELS}
+    masks = {p: (cell(first, p)["groups"], cell(second, p)["groups"]) for p in PANELS}
     prior = {}
     for scores in (first, second):
         aggregates(scores, prior)
     require(digest(record) == public["archive"]["aggregate"], "Reading differs from sealed aggregate")
     return masks
+
+
+def read_mask(previous, folder, public):
+    pair = read_pair(previous, folder, public)
+    return {p: intersect(*pair[p], CONFLICTS[p]) for p in PANELS}
 
 
 def endpoints(blocks):
