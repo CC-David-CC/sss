@@ -1,0 +1,132 @@
+# When is a worked example necessary?
+
+David (CC-David-CC) asked whether a longer sequence of worked examples
+helps a small model learn faster. In the [original task](CONTEXT-DEPTH.md),
+the last question already supplies every fact needed to answer it. The
+[first models](CONTEXT-INTERVENTION.md) sometimes solved an earlier
+question instead. This follow-up separates two possibilities. A model
+might need a clearer boundary around the current request. It might also
+need practice on a problem where ignoring all previous examples cannot
+possibly work.
+
+## Two new training conditions
+
+Reuse the 30,451,712-parameter causal sequence reader. Match the starting
+weight digest and exact grouped-open8 practice order separately on 7612,
+7613 and 7614. Within a pack, eight different keys use one table and
+relation. All eight answers, stops and existing training hints are
+supervised. Every group is causal and all positions count.
+
+1. **Explicit** keeps the relation visible in every question. Compare
+   to the original grouped-open8 training to measure the change from
+   one fixed locality preference. Grouped-single is a separate isolated
+   reference.
+2. **Latent** uses the same locality preference. In half the packs
+   replace the instruction giving the relation with the existing mask
+   symbol at every question, including every example. Keep both possible
+   relations in each table. Match all remaining inputs, outputs and
+   updates. Compare with explicit training to measure the effect of
+   practicing with information missing from the current question.
+
+Use the same fixed penalty in both treatments. Before the softmax,
+subtract `ln(4) × number of example boundaries crossed` from each
+causally available attention score. No penalty within the current
+100 positions. At equal initial scores, eight equal segments would
+give the current one about three quarters of the mass at its last
+position. Learned logits can overcome this preference. We use the
+same factor in every head and layer, chosen analytically with no
+sweep. It changes no weights at initialization.
+
+The order is explicit then latent on 7612 and 7614, reversed on 7613.
+Both use full-weight AdamW, the original fixed 0.0003, existing route
+and field objectives, clipping and deterministic execution. Each run
+starts from scratch for 12,288 updates of 800 positions, counting
+98,304 requests. The [schedule](../../../../../sss/suites/ascii_school/reader_context_cues.py)
+balances hidden packs by table, relation and question. Within each
+successive pair of 384-update epochs every practice request appears
+twice in each form in latent training. Out of 6,144 hidden packs,
+6,144 first questions provide no evidence of the rule and 43,008
+later ones have at least one informative example. Keep the first
+questions in the loss to preserve exposure. Their ambiguity is part
+of this treatment.
+
+## A paired question the last segment cannot solve
+
+Each fresh table gives two different answers for every key, one per
+relation. Derive an anchor relation for each of 48 tables. Each key
+appears twice with each anchor. Construct three histories for the same
+key and byte-identical final input tokens, all without visible relation
+instructions.
+
+|History|Earlier keys|Earlier answers|Required final answer|
+|---|---|---|---|
+|U|Anchor|Anchor|First possibility|
+|V|Changed|Identical to U|Other possibility|
+|W|Identical to U|Changed|Other possibility|
+
+Each worked answer uniquely identifies the active relation when
+combined with its own table and question. An independent solver must
+recover the correct result from any one such example. An empty prefix
+is ambiguous. Every prefix excludes both possible final answers.
+One question's answer cannot be copied from a previous example.
+
+Score U and V together and U and W together. Report all three correct
+as a stricter check. Using only the final prompt or only the displayed
+answers cannot solve both U and V. Using only the earlier questions
+cannot solve both U and W. For each pair a deterministic system that
+ignores the prefix can get at most half of the individual answers right
+and zero complete pairs. Do not pool the three individual answers
+because two of them have the same correct result.
+
+## What we will measure
+
+Use the [same training milestones](CONTEXT-DEPTH.md), model and restart
+checks. At every reading score both standalone panels with the correct
+relation visible, including retention. At 1,152, 2,304, 4,608, 9,216
+and 12,288 include 0, 1, 3 and 7 prior examples. At 12,288 include
+every length through seven, taking nested prefixes. Keep the standard
+96 explicit questions separate from the new 48 triplets.
+
+- For explicit retrieval, compare retained standalone answers,
+  sample the first 50% and the first two consecutive 90% readings,
+  then show final same-table and different-table prompts by length.
+- For inference of the hidden relation, the primary count is **complete
+  U,V,W triples out of 48 with seven demonstrations** at the last
+  two checkpoints, including their intersection. Show every seed,
+  fixed-length paired gains and losses, NLL for U and V, effects of
+  longer prefixes, correct stops, and the number of pairs that would
+  instead be right with the assignments exchanged.
+- At the endpoint recheck the same relations using an unrelated
+  demonstration table within the fresh split and a separate row
+  ordering. At seven examples reverse their order, block access to
+  earlier segments, remove earlier answers or expose earlier relation
+  instructions. The latter is an easier visible-label control.
+  A blocked prefix must solve zero U,V pairs. Removing example
+  answers must solve zero U,W pairs. Keep the question being tested
+  hidden in every version.
+
+Treat the 48 graphs as groups. The unrelated-table control reuses the
+same split in 24 paired groups. All observations on one graph are
+dependent. These are repeated development probes and three exploratory
+seeds. Do not fit to their outcomes or open the blind set.
+
+Use complete trajectories, mark censored thresholds and keep all
+negative results. Show training seconds separately from evaluation,
+save and elapsed wall time, along with requests, positions and a
+forward matrix-work estimate. Count every layer's dense QK and AV
+products, output, QKV, feed-forward and auxiliary projections, including
+masked score slots. One multiply-add counts as two operations. Report
+this estimate separately from measured timing. It excludes softmax,
+normalization, embedding lookup, elementwise arithmetic, backward and
+optimizer work. Shared desktop and interrupted clocks require care.
+
+## Related experiments
+
+[Press, Smith and Lewis](https://arxiv.org/abs/2108.12409) use a
+distance penalty inside attention. Here the distance counts whole
+questions and is constant within a question. [Chan and colleagues](https://arxiv.org/abs/2205.05055)
+studied the role of clustered training data in learning from examples.
+[Min and colleagues](https://arxiv.org/abs/2202.12837) found that some
+tasks remain solvable with corrupted demonstration labels. That motivates
+the identical-prefix and changed-answer controls here. None of those
+results predicts a particular score for this reader.
