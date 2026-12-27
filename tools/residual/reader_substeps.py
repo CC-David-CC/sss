@@ -118,7 +118,9 @@ def verify(run):
     for i, row in enumerate(rows):
         require(set(row["scores"]) == set(SIZES) and len(bytes.fromhex(row["model"])) == 32
                 and row["probe_s"] > 0 and 0 <= row["train_s"] < row["elapsed"] <= run["elapsed"]
-                and (row["interval"] is None if not i else all(map(isfinite, row["interval"]))
+                and (row["interval"] is None if not i else
+                     len(row["interval"]) == (7 if cfg["arch"] == "packet" else 11)
+                     and all(map(isfinite, row["interval"]))
                      and row["train_s"] > rows[i-1]["train_s"] and row["elapsed"] > rows[i-1]["elapsed"]),
                 "Probe drift")
         for split, panel in row["scores"].items():

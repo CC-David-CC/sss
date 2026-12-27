@@ -44,7 +44,8 @@ def changes(old, new):
 def verify(run, prior):
     old, cfg = prior["design"], run["design"]
     seed = old["seed"]
-    require(cfg["arch"] == "packet" and cfg["start"] == 12288 and cfg["parent"] == prior["sha256"]
+    require(cfg["arch"] in ("packet", "sequence") and old["schedule"] == "staged" and old["start"] == 0
+            and cfg["start"] == prior["rows"][-1]["step"] == 12288 and cfg["parent"] == prior["sha256"]
             and cfg["boundary"] == prior["rows"][-1]["model"]
             and all(cfg[k] == old[k] for k in ("arch", "seed", "schedule", "parameters", "torch", "device",
                                                "initial", "panels", "practice", "recompute", "mini"))
@@ -65,7 +66,8 @@ def verify(run, prior):
         require(set(row["scores"]) == set(SIZES) and len(bytes.fromhex(row["model"])) == 32
                 and trained < row["train_s"] < row["elapsed"] <= run["elapsed"]
                 and row["elapsed"]-elapsed >= row["train_s"]-trained and row["probe_s"] > 0
-                and len(row["interval"]) == 7 and all(map(isfinite, row["interval"])), "Bad interval")
+                and len(row["interval"]) == (7 if cfg["arch"] == "packet" else 11)
+                and all(map(isfinite, row["interval"])), "Bad interval")
         elapsed, trained = row["elapsed"], row["train_s"]
         final = row["step"] == STEPS[-1]
         for split, panel in row["scores"].items():
@@ -109,18 +111,32 @@ def main():
     p.add_argument("--source", type=Path)
     p.add_argument("--earlier", type=Path)
     p.add_argument("--archive", type=Path)
+    p.add_argument("--value-report", type=Path, help="Verified value aggregate for the sequence reader")
     a = p.parse_args()
+
+    def previous(cfg):
+        if cfg["arch"] == "packet":
+            require(a.value_report is None, "Use the registered packet pins")
+            return parent(cfg["seed"])
+        require(a.value_report is not None, "Need sequence value report")
+        report = verify_parent(json.loads(a.value_report.read_bytes()))
+        baseline = parent(cfg["seed"])["design"]
+        require(all(report["design"][k] == baseline[k] for k in
+                    ("seed", "initial", "order", "practice", "parameters", "panels", "torch", "device")),
+                "Different paired value run")
+        return report
+
     if len({bool(a.source), bool(a.earlier), bool(a.archive)}) > 1:
         p.error("Give the source, earlier history and receipt together")
     if a.source:
         result, old = reduce(a.source, a.archive, a.earlier)
-        public = parent(result["design"]["seed"])
+        public = previous(result["design"])
         require(old == {k: v for k, v in public.items() if k != "archive"}, "Previous scores changed")
         verify(result, public)
         with a.report.open("x") as out:
             print(json.dumps(result, allow_nan=False, separators=(",", ":")), file=out)
     result = json.loads(a.report.read_bytes())
-    verify(result, parent(result["design"]["seed"]))
+    verify(result, previous(result["design"]))
     print(file_sha256(a.report), result["design"]["seed"])
 
 

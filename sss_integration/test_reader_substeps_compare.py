@@ -85,6 +85,9 @@ class Comparison(unittest.TestCase):
     def test_staged_switch_and_second_segment(self):
         self.check_chain("packet", "staged")
 
+    def test_sequence_staged_switch_and_second_segment(self):
+        self.check_chain("sequence", "staged")
+
     def test_direct_no_reset(self):
         self.check_chain("sequence", "direct")
 
