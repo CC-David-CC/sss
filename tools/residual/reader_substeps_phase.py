@@ -88,6 +88,17 @@ def strip_hits(row):
     row["originals_sha256"] = digest(hits)
 
 
+def check_initial(run):
+    # The runner times the empty update loop too. Keep its measured overhead.
+    row = run["rows"][0]
+    require(run["restore_s"] == run["boundary_s"] == 0
+            and row["step"] == 0 and row["interval"] == {}
+            and row["model"] == run["design"]["initial"]
+            and 0 <= row["train_s"]
+            and run["setup_s"] + run["split_s"] + row["train_s"] + row["probe_s"] <= row["elapsed"],
+            "Wrong fresh start")
+
+
 def verify(run, prior, ref):
     cfg, receipt = run["design"], run["archive"]
     plan = check_design(cfg, prior, ref)
@@ -95,15 +106,14 @@ def verify(run, prior, ref):
             and 365000000 < receipt["size"] < 400000000 and receipt["seconds"] > 0
             and all(run[k] > 0 for k in ("setup_s", "split_s", "save_s", "peak")), "Invalid receipt")
     if prior is None:
-        require(run["restore_s"] == run["boundary_s"] == 0
-                and run["rows"][0]["model"] == cfg["initial"], "Wrong fresh start")
+        check_initial(run)
     else:
         require(run["restore_s"] > 0 and run["boundary_s"] > 0, "Missing parent replay")
     previous = boundary = prior["rows"][-1]["scores"] if prior else None
     cursor, trained, elapsed = cfg["start"], 0., 0.
     for step, row in zip(cfg["steps"], run["rows"], strict=True):
         require(step == row["step"] and pin(row["model"]) and row["probe_s"] > 0
-                and (row["train_s"] > trained if step else row["train_s"] == 0)
+                and (step == 0 or row["train_s"] > trained)
                 and 0 <= row["train_s"] < row["elapsed"] <= run["elapsed"]
                 and row["elapsed"]-elapsed >= row["train_s"]-trained, "Bad reading")
         if step == ENDS[-1]:

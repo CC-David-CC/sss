@@ -9,7 +9,7 @@ from sss.suites.ascii_school.reader_substeps import batches
 from sss.suites.ascii_school.reader_substeps_extension import PARENTS
 from sss.suites.ascii_school.reader_substeps_order import block_plan
 from tools.residual.reader_substeps_fields import ROOT
-from tools.residual.reader_substeps_phase import REFERENCE_MODELS, SIZES, check_design, strip_hits, verify
+from tools.residual.reader_substeps_phase import REFERENCE_MODELS, SIZES, check_design, check_initial, strip_hits, verify
 
 
 def reference():
@@ -19,6 +19,18 @@ def reference():
 
 
 class PhaseReceipts(unittest.TestCase):
+    def test_empty_loop_clock_keeps_bounded_overhead(self):
+        row = dict(step=0, model="initial", interval={}, train_s=4.639150574803352e-6,
+                   elapsed=27.04, probe_s=7.46)
+        run = dict(restore_s=0, boundary_s=0, setup_s=15, split_s=4.57,
+                   design=dict(initial="initial"), rows=[row])
+        check_initial(run)
+        check_initial(dict(run, rows=[dict(row, train_s=0)]))
+        for patch in (dict(step=1), dict(model="later"), dict(interval={"V": {"count": 1}}),
+                      dict(train_s=-1e-6), dict(train_s=.02), dict(train_s=float("nan"))):
+            with self.subTest(patch), self.assertRaisesRegex(ValueError, "fresh start"):
+                check_initial(dict(run, rows=[dict(row, **patch)]))
+
     @classmethod
     def setUpClass(cls):
         cls.ref = reference()
