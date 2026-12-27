@@ -172,3 +172,62 @@ python -BS -c 'from sss.records import digest; from sss.suites.ascii_school.read
 Expected panel digest
 `8bf63e4620ab4e5770d10b668e86cea0bc38cbaa62693000005603eda595610e`.
 These are generator checks. The training cells are pending.
+
+## Implementation and the original 7612 failure
+
+The [first-block runner](../../../sss_integration/reader_substeps.py)
+and [scorer](../../../sss_integration/reader_substeps_eval.py)
+use the [split and end-to-end tests](../../../sss_integration/test_reader_substeps.py).
+The first 7612 attempt at `c601762` exceeded its 788 MiB allocator
+cap during diagnostic replay. It made no measured update and saved
+no endpoint. Keep that interruption. Starting with `b5526e1`,
+recompute layers 1, 2, 3 and 5 during backward in every measured
+arm. The first two reference updates use the original implementation.
+Require a full-state match after replaying the second with
+recomputation, then a matching model digest after the first two
+measured updates. The actual clock includes that comparison.
+
+The reuse test joins exhaustive free single-call responses by the
+reader's own emitted address, operation, table and row order.
+This reuses the V census for the second call and checks alignment
+with the original two-step inputs. It is a two-call behavioral
+simulation. Charge a second logical call for each usable first
+response. No separately timed online latency follows from that
+join. Invalid addresses and missing stops fail the path. The
+original-key shortcut runs independently of bridge validity.
+
+On the new execution stack 7612 had already outperformed the
+earlier P4 result at 2,304. The archived P4 and fresh histories
+are different experiments. Preserve the failed trajectory itself
+in a **separate** one-read continuation registered here, before
+resuming any P4 address model. Use all three original packet
+row readers, each on its original P4. Repeat the original native
+2,304 reading exactly before making any update. Restore the
+original model, AdamW buffers and clocks, RNG, order and practice
+identity from the verified archive. Apply the original row update
+without recomputation. Keep the V schedule above from 2,304
+through 12,288. Add an intermediate save at 6,144 for capacity.
+Include fresh-panel measurements at 2,304 and all later probes,
+the full field and composition diagnostics at 12,288 and the same
+30-minute bound per launch. Compare paired retention within each
+trajectory. No inference about an early fresh rise on P4 before
+2,304 is possible. A cross-stack difference cannot establish a
+cause. No P4 reader contributes to the staged versus direct
+comparison on the newer stack.
+
+### First-block reproduction
+
+Use the original deterministic environment and an unused private
+output directory. Descriptor 7 must feed a fresh guarded archive
+sink which returns its independently verified SHA-256, size and
+elapsed seconds in the receipt. Keep the private readings local.
+The [aggregate verifier](../../../tools/residual/reader_substeps.py)
+reconstructs exposure and replaces private flags with their counts
+and paired transitions.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps sss_integration.test_structured_continuation
+python -BS -m unittest sss_tests.test_reader_substeps sss_tests.test_reader_substep_report
+python -Bu -m sss_integration.reader_substeps "$RUN" 7612 packet --checkpoint-fd 7
+python -BS -m tools.residual.reader_substeps "$OUT/7612.json" --source "$RUN" --archive "$RECEIPT"
+```
