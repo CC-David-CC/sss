@@ -13,6 +13,37 @@ two questions.
    table that produces exactly the same answer sequence. Evaluate every
    trained arm at every prefix length, including lengths unseen in training.
 
+## What the first two Blackwell seeds show
+
+[Chart, per-seed matrix and measurements](ctx-pro-1152-pair/README.md) ·
+[Longer training and restart protocol](CONTEXT-DEPTH.md)
+
+**We found no consistent early advantage from longer prefixes.** With
+questions trained individually, the two models got 3 and 7 of 96 alone
+at step 1,152. With eight in a causal sequence, they got 4 and 7. Giving
+the latter models seven solved examples at test time left the scores at
+4 and 7, including when the examples came from an unrelated table.
+For open4 on seed 7613, seven relevant demonstrations raised 7 to 10,
+but the other table also raised it to 9. That leaves one extra correct
+answer in this comparison. No arm reached 48 of 96 at any reading.
+
+The single and masked8 runs had identical final weight hashes within
+each seed. Each arm processed 9,216 practice examples, or 921,600 input
+positions. Training alone took 11.65 to 12.62 seconds per arm. The two
+complete five-arm jobs took about 85 seconds each inside the runner,
+including setup and probes. These are small development screens. Repeated
+questions, overlapping training sets and two seeds limit inference.
+The third seed did not fit the first time window. Keep this two-seed
+snapshot separate from any subsequent full cohort.
+
+Each question already provides its lookup table. An earlier example can
+demonstrate how to read it, but the current question can be answered
+without that demonstration. This differs from discovering a hidden rule
+available only in the examples. [Bertsch and colleagues](https://arxiv.org/abs/2405.00200)
+also found that the benefits of longer test contexts varied with task and
+example ordering in their larger-model experiments. Their results do not
+predict a best length for this reader.
+
 ## Fixed design
 
 Each update contains eight distinct keys in the same table and relation.

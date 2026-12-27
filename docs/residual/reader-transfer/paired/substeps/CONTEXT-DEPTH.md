@@ -76,3 +76,25 @@ restart per condition. Earlier seal files are the history of those bytes,
 not pointers to additional retained checkpoints. It verifies the current
 file digest, seal, model, AdamW step and treatment before resuming. It
 rejects a completed result directory. Only `run.json` denotes a complete arm.
+
+## Rechecking the reports
+
+The [reporter](../../../../../tools/residual/reader_context_depth_report.py)
+checks the input banks, expected stream, complete step sequence, clocks,
+model hashes, table counts and transition totals. It requires identical
+runtime and seed-matched starting weights. For each grouped arm, step
+1,152 must reproduce the earlier same-device screen's final weight digest
+and all paired probes. Its paired comparisons use only shared seeds.
+Inspect the per-seed time rows because the 3070 also serves desktop graphics.
+The clocks include any interruptions within a training or evaluation interval.
+Probe time and checkpoint writes are outside the training times.
+
+For a new report directory beside `ctx-rtx-1152`, copy **only** completed
+aggregate records using names such as `7612-grouped-single.json`. Keep
+the original model files and private flags outside the report. Use the
+following commands to generate or verify a version.
+
+```sh
+python -S -m tools.residual.reader_context_depth_report "$new_directory"
+python -S -m tools.residual.reader_context_depth_report "$new_directory" --check
+```

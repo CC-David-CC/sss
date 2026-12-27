@@ -37,10 +37,12 @@ def count(n):
     return type(n) is int and 0 <= n <= TARGETS
 
 
-def reconcile(row, final):
+def reconcile(row, final, extra=()):
     scores, pairs = row["probes"], row["pairs"]
-    check(set(scores) == (set(PROBES) if final else {"none"}), "Probe gap")
-    check(set(pairs) == (PAIRS if final else set()), "Contrast gap")
+    more = {f"{kind}{n}" for kind in ("related", "unrelated") for n in extra}
+    comparisons = {f"none->{key}" for key in more} | {f"unrelated{n}->related{n}" for n in extra}
+    check(set(scores) == (set(PROBES) | more if final else {"none"}), "Probe gap")
+    check(set(pairs) == (PAIRS | comparisons if final else set()), "Contrast gap")
     for s in scores.values():
         check(set(s) == set("count exact symbol stop symbol_nll truth_mass".split()) and
               s["count"] == TARGETS and all(count(s[k]) for k in ("exact", "symbol", "stop")) and
