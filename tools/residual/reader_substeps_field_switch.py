@@ -86,6 +86,34 @@ def single_reads(panels, seed):
                p["symbol_only"], p["stop_only"], p["neither"], q["strict"])
 
 
+def exposure(early, late):
+    """Describe the last matched wave. These are counts, without a retention requirement."""
+    require(tuple(early) == tuple(late) == SEEDS, "Missing seed")
+    steps = len(early[SEEDS[0]]) * STRIDE
+    require(0 < steps <= 24576, "Outside shared stream")
+    rows = []
+    for seed in SEEDS:
+        panels = []
+        for fork, histories in zip(FORKS, (early, late), strict=True):
+            blocks = histories[seed]
+            require(len(blocks) * STRIDE == steps, "Unequal composition practice")
+            run = blocks[-1]
+            cfg = run["design"]
+            require(cfg["seed"] == seed and cfg["fork"] == fork
+                    and run["rows"][0]["step"] == fork + steps, "Mismatched wave")
+            panels.append(run["rows"][0]["scores"]["fresh"]["native"]["cells"])
+        for family in ("familiar", "omitted"):
+            pair = []
+            for panel in panels:
+                cell = panel[family]
+                loc, final = locations(cell, "native"), cell["stages"][-1]
+                pair.append((loc["second"], loc["exact_both"], final["exact"], final["strict"]))
+            counts = [v for a, b in zip(*pair, strict=True) for v in (a, b, b-a)]
+            rows.append((seed, family, *counts))
+    return table("Seed|Family|Row 2 early|Late|Δ|Exact at both early|Late|Δ|"
+                 "Exact early|Late|Δ|Strict early|Late|Δ", rows)
+
+
 def report(runs):
     """Show a single three-seed wave. Adjacent changes do not define a milestone."""
     require(tuple(runs) == SEEDS, "Incomplete cohort")
@@ -149,5 +177,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("fork", type=int, choices=FORKS)
     parser.add_argument("end", type=int)
+    parser.add_argument("--pair", action="store_true", help="Compare with the earlier field fork")
     args = parser.parse_args()
-    print("\n\n".join(report(load(args.fork, args.end)).values()))
+    if args.pair and args.fork != FORKS[-1]:
+        parser.error("--pair needs the late field endpoint")
+    current = load(args.fork, args.end)
+    print("\n\n".join(report(current).values()))
+    if args.pair:
+        print()
+        print(exposure(load(FORKS[0], FORKS[0] + args.end - args.fork), current))

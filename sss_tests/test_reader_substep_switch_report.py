@@ -1,4 +1,4 @@
-"""Validate the switch audit without using any experimental switch outcomes."""
+"""Check constructed cases and replay the measured switch cohorts separately."""
 
 from copy import deepcopy
 import json
@@ -8,7 +8,7 @@ from sss.records import digest
 from sss.suites.ascii_school.reader_compose import OMIT
 from sss.suites.ascii_school.reader_substeps_field_switch import PINS, STRIDE, plan
 from tools.residual.reader_substeps_compare import composition
-from tools.residual.reader_substeps_field_switch import ROOT, SEEDS, load, report, symbols, verify
+from tools.residual.reader_substeps_field_switch import ROOT, SEEDS, exposure, load, report, symbols, verify
 
 
 def reseal(run):
@@ -106,3 +106,33 @@ class MeasuredSwitch(unittest.TestCase):
             self.assertEqual(panel["selection"]["conflict"]["membership"]["strict"], 0)
             ba = panel["native"]["cells"]["omitted"]
             self.assertLess(ba["membership"]["strict"], ba["controls"]["reversed"]["strict"])
+
+    def test_first_matched_exposure(self):
+        from sss.records import file_sha256
+
+        self.assertEqual(file_sha256(ROOT/"switch-49152-52224.jsonl"),
+                         "1a342a4d186d92e9af9a2e80a7bdb96983b8d6f36079c71decadf77016271c05")
+        early, late = load(24576, 27648), load(49152, 52224)
+        body = (ROOT/"SWITCH-49152-52224.md").read_text()
+        for part in report(late).values():
+            self.assertIn(part, body)
+        paired = exposure(early, late)
+        self.assertIn(paired, body)
+        for seed, gain in zip(SEEDS, (485, 22, -1276), strict=True):
+            panel = late[seed][0]["rows"][0]["scores"]["fresh"]
+            row, = [r for r in paired.splitlines() if r.startswith(f"|{seed}|familiar|")]
+            self.assertEqual(int(row.split("|")[-5]), gain)
+            for cell in panel["fields"].values():
+                self.assertEqual(cell["block4"]["right"], 1152)
+                self.assertEqual(cell["stages"][-1]["stop"], 1152)
+                self.assertEqual(cell["membership"]["strict"], 0)
+            self.assertEqual(panel["fields"]["30"]["stages"][-1]["exact"], 0)
+            ba = panel["native"]["cells"]["omitted"]
+            self.assertEqual(ba["stages"][2]["native"][1], 0)
+            self.assertLess(ba["membership"]["strict"], ba["controls"]["reversed"]["strict"])
+        with self.assertRaises(ValueError):
+            exposure(late, early)
+        with self.assertRaises(ValueError):
+            exposure(early, {**late, 7614: []})
+        with self.assertRaises(ValueError):
+            exposure(early, {7612: late[7612]})
