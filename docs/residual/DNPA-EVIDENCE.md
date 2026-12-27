@@ -16,7 +16,7 @@
 
 [What survives the first composition block?](reader-transfer/paired/substeps/COMPOSITION.md) · [Reading and checkpoint audit](../../tools/residual/reader_substeps_compare.py) · [Rebuild the composition tables](../../tools/residual/reader_substeps_composition.py) · [Three staged packet readers at 49,152 updates](reader-transfer/paired/substeps/STAGED.md) · [Full trajectory checks](../../tools/residual/reader_substeps_trajectories.py) · [Persistent stalls and next diagnostic](reader-transfer/SUBSTEPS-STALLS.md) · [Stall checks](../../tools/residual/reader_substeps_stalls.py) · [Both readers at 36,864](reader-transfer/paired/substeps/SWITCH.md) · [Matched retention and loss at 49,152](reader-transfer/paired/substeps/STAGED-PAIR.md) · [Staged continuation at 61,440](reader-transfer/paired/substeps/EXT-61440.md) · [Native overlap audit](../../tools/residual/reader_substeps_native_pairs.py) · [Paired composition checks](../../tools/residual/reader_substeps_switch.py) · [Supplying the intermediate key](reader-transfer/paired/substeps/KEYS.md) · [Diagnostic audit](../../tools/residual/reader_substeps_keys.py)
 
-[One stream versus two on direct packet practice](reader-transfer/paired/substeps/DIRECT-TIMING.md) · [Timing audit](../../tools/residual/reader_substeps_throughput.py)
+[One stream versus two on direct packet practice](reader-transfer/paired/substeps/DIRECT-TIMING.md) · [Matching total and composition practice separately](reader-transfer/paired/substeps/DIRECT-FIRST.md) · [Timing audit](../../tools/residual/reader_substeps_throughput.py)
 
 [Proposed experiment on per-step update averaging and invariant structure](reader-transfer/UPDATE-AVERAGING.md)
 
