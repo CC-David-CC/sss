@@ -102,3 +102,34 @@ class FirstRetention(unittest.TestCase):
                     c = cell["controls"]
                     self.assertEqual(c["solver"]["strict"], 1152)
                     self.assertTrue(all(c[k]["strict"] == 0 for k in ("identity", "blind", "constant", "shifted")))
+
+
+class SixthInterval(unittest.TestCase):
+    def test_recovery_and_lost_groups(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_long import ROOT, load
+        from tools.residual.reader_substeps_field_edits import details
+
+        self.assertEqual(file_sha256(ROOT/"p4-30720.jsonl"),
+                         "a02968ceae1c6ff77e9d697422f6c757140984f729f93117c5a3f5009ac52ff2")
+        runs = load(30720)
+        text = (ROOT/"P4-30720.md").read_text()
+        tables = details(runs)
+        for key in ("gates", "costs"):
+            self.assertIn(tables[key], text)
+        for key in ("readings", "failures", "transitions", "edits", "rates", "timing"):
+            prefix = "|30720|29|" if key in ("failures", "edits") else "|30720|"
+            rows = [s for s in tables[key].splitlines() if prefix in s]
+            self.assertEqual(len(rows), 9 if key == "transitions" else 3)
+            for row in rows:
+                self.assertIn(row, text)
+        for seed, chain in runs.items():
+            fresh = chain[-1]["rows"][0]["scores"]["fresh"]
+            for cell in fresh["fields"].values():
+                c = cell["controls"]
+                self.assertEqual(c["solver"]["strict"], 1152)
+                for k in ("identity", "constant", "blind", "shifted"):
+                    self.assertEqual(c[k]["strict"], 0)
+            self.assertEqual(fresh["fields"]["29"]["block4"]["right"], 1152)
+            kept = [rate(chain, split)[0] for split in ("validation", "fresh")]
+            self.assertEqual(kept[0] >= 949 and kept[1] >= 965, seed in (7613, 7614))
