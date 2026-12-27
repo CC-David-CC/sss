@@ -45,7 +45,7 @@ The [live learned calls](E2-ONLINE/FINDINGS.md) reproduced the recorded decision
 
 In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge.
 
-With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The paired training comparison is pending.
+With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The paired training comparison is pending. The [order guide](E3-ORDERS.md) sets out where following a practiced reverse, sorting the letters and repeating the first operation predict different calls.
 
 [The A–Z proposal](ALPHABET-PROPOSAL.md) would separate familiar pairs from withheld pairs that were seen in reverse and pairs never practiced in either order. It is outside this six-experiment comparison.
 
