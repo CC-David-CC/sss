@@ -60,3 +60,20 @@ class MiddleRetention(unittest.TestCase):
         text = (ROOT/"DIRECT-PACKET-36864.md").read_text()
         for table in report("packet", "direct").values():
             self.assertIn(table, text)
+
+    def test_sequence_direct_third_reading(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_middle import SEEDS, report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "3470f05a57aecfd5b269a6da2faa982dd43f17fbad1c1c51e6343d337c0d0a15",
+            "7e98a5fce2e6caf32a58a5a45137e5952c51f81b888cc1ffd03ef40f9871e905",
+            "4a77ddc7f7fc7c89536dc05c16ad6f68a1494d9dd1f297079d3b2e6a5ff3a28b",
+        )
+        for seed, pin in zip(SEEDS, pins, strict=True):
+            name = f"compare-{seed}-sequence-direct-36864.json"
+            self.assertEqual(file_sha256(ROOT/name), pin)
+        text = (ROOT/"DIRECT-SEQUENCE-36864.md").read_text()
+        for table in report("sequence", "direct").values():
+            self.assertIn(table, text)
