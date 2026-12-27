@@ -106,3 +106,41 @@ in a new directory. Generate and independently verify the offline report.
 python -S -m tools.residual.reader_context_choice "$new_report"
 python -S -m tools.residual.reader_context_choice "$new_report" --check
 ```
+
+## Results on three frozen readers
+
+[Chart and counts](choice-rtx-12288/README.md) ·
+[All measurements](choice-rtx-12288/DETAIL.md)
+
+With a single example from the target table, the two-rule procedure
+chose the right instruction in every history on all 144 table trials.
+The readers answered all three histories correctly on **137 of 144**.
+At seven examples the same 137 passed. No trial was gained or lost.
+The remaining seven failures occurred even with the right instruction.
+
+With demonstrations from a different table, the readers passed
+**136 of 144** at one example. The second example corrected one
+choice and recovered one complete trial on seed 7613. No subsequent
+length through seven improved on the 137. Giving the correct
+instruction directly also yielded 137. We reuse the same 48 target
+tables across the three seeds and both conditions.
+
+Reversing the seven examples preserved the scores. Moving each answer
+to a different example key reduced the totals to **4** and **1** for
+same and other tables respectively. Removing the worked answers
+reduced both totals to zero. Here the pairing between key and answer
+matters, and reversing the display order preserves those pairings.
+
+The batch clock for scoring and answering the 432 histories from
+the same table across seeds was 1.490 seconds with one example and
+5.954 with seven. The other-table times were 1.501 and 5.969.
+These are single runs per seed and condition on a shared RTX 3070.
+This procedure ran 30,816 forward sequences per seed including controls,
+and took 30.73, 30.51 and 31.10 seconds in seed order inside the evaluator.
+
+The procedure knew the two candidate rules. Each valid demonstration
+disambiguated them for an exact table solver. This sets a low evidence
+requirement. A reader that must discover the possible rules, combine
+several incomplete clues or handle incorrect examples faces a different
+problem. Compare the [direct attempts](cue-rtx-12288/README.md) with
+care. Both training and inference differed.
