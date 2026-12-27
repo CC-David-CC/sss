@@ -1,0 +1,108 @@
+# Did the order of two-read practice matter?
+
+**Registered diagnostic, no new training results.** The [staged
+comparison](paired/substeps/STAGED-PAIR.md) showed persistent
+acquisition stalls for two packet readers. The first continuation
+of 7612 also lost its strict BA successes. These observations
+motivated this test. The reference readers and development panels
+are known. All off-diagonal comparisons below are prospective.
+
+Run only after the [registered continuations](SUBSTEPS-STALLS.md)
+and the original matched controls. Keep the original 49,152
+benchmark intact. This separate study changes neither the resource
+plan nor the stopping rule.
+
+## A within-parent change
+
+Start each 30,451,712-parameter packet reader from its own verified
+[24,576 field endpoint](paired/substeps/SELECTION.md). Keep the
+model, AdamW moments and clock, RNG state, example identities,
+minibatch partners and order within each minibatch unchanged.
+Use the same AA, AB and BB composition practice with the Both
+objective, FP32, batch eight and no BA practice. The only intervention
+is **when** an intact minibatch is used.
+
+A complete epoch has 288 batches. A reading occurs every 3,072
+updates, sometimes partway through an epoch. Changing the random
+seed alone could change which examples have appeared by that
+reading. Instead split the stream at every epoch end and every
+reading. Within each resulting window rotate the minibatches
+left by zero, one third or two thirds of its length. All windows
+have 96, 192 or 288 batches. The three phases have identical
+exposure at every probe, including incomplete epochs. This tests
+sensitivity to those two shifts. It cannot rule out other order
+effects or isolate a single influential minibatch.
+
+Use all three phases on each original parent. Phase zero uses
+the already verified original histories. Compare each shifted
+phase with zero on the **same parent**. These three parents
+differ in their entire training history. Comparisons between them
+do not isolate initialization.
+
+## Separate initialization from earlier practice
+
+Use the first listed seed, 7612, as the common order throughout
+all stages. Its outcomes are already known. From scratch train
+two additional prefixes with the original 7613 and 7614 initial
+weights and the identical 7612 order for single reads and fields.
+Verify each initial model hash against the original for its seed.
+Require matching non-weight random state at the start of updates,
+or mark initialization-only inference unavailable. Do not swap
+learned weights into another model's optimizer. Continue each new
+parent in all three phases of the same 7612 composition stream.
+
+|Initial weights|Practice stream|Phases|Purpose|
+|---|---|---|---|
+|7612|7612|0, 1, 2|Shared reference|
+|7613|7613|0, 1, 2|Original parent|
+|7614|7614|0, 1, 2|Original parent|
+|7613|7612|0, 1, 2|Common order|
+|7614|7612|0, 1, 2|Common order|
+
+The common-order grid crosses three initializations with three
+timings. Holding phase fixed isolates initialization under that
+schedule. The 7612 row is shared by both analyses and counts
+once. The [schedule generator](../../../sss/suites/ascii_school/reader_substeps_order.py)
+enumerates 15 histories, including three historical references.
+Its [tests](../../../sss_tests/test_reader_substep_order.py)
+check original order hashes, every partial epoch, prefix equality
+and the absence of an initialization effect on the common stream.
+
+## Measurements and limits
+
+Follow [SUBSTEPS](SUBSTEPS.md) for the generator, oracle, stack,
+restart and checkpoint checks, replay and fresh panels, losses,
+teaching, probes, timing and all controls. Finish each 12,288-update
+block for the cohort before the next, in generator order. Restore
+the same prefix independently for each phase. Verify first steps
+and boundary scores, register both seeds and phase in each receipt
+and record complete order digests. Use 30 minutes and 400 MB
+per block, with at most 28 new blocks across all prefixes and
+continuations. Keep failed attempts and pending cells visible.
+Finish every scheduled reader regardless of fit. No validation
+or blind material enters the stream.
+
+At 36,864 and 49,152 use the existing [stall and acquisition
+criteria](SUBSTEPS-STALLS.md#when-to-investigate). The primary
+within-parent estimates are each phase minus zero on fresh
+familiar original stopped answers at 49,152, out of 1,728.
+Show both-correct, gained, lost and neither by pairing the same
+requests. Also report original practice fit out of 2,304, replay,
+strict retention at both readings on each panel, omitted BA
+separately, location and output, key and operation contrasts,
+nuisance invariance, margins, earlier skill losses and supplied
+loop performance. Keep positive solver, learned single reads,
+shifted, blind, identity and constant controls and the original
+gates. A stall clearing alone does not establish acquisition.
+
+Show all nine common-order cell counts, row means, column means
+and cell minus row mean minus column mean plus grand mean.
+Use descriptive contrasts and ranges over all three initializations.
+Do not count the phases as independent seeds. Charge training,
+replay, probes, verification, saving and archive time, distinguishing
+shared prefixes from marginal work. A change in optimizer state,
+teaching or replay frequency belongs in a separate contrast.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order
+```

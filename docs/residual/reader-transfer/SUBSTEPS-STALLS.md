@@ -181,7 +181,8 @@ with a matched C-only continuation. Charge the replay examples,
 show C exposure and total budget separately and retain a
 matched-frequency control. Interleaving V, F, C, C **from
 initialization** has a different prefix and answers a different
-question. Register each new contrast before training.
+question. Register each new contrast before training. The [practice-order and
+initialization diagnostic](SUBSTEPS-ORDER.md) fixes the first contrast.
 
 ### Reproduce the retrospective tables
 
