@@ -108,3 +108,84 @@ python -BS -m tools.residual.reader_substeps_recovery "$out/recovery-98304.json"
 python -BS -m tools.residual.reader_substeps_extension_cost --end 98304 --logs "${logs[@]}"
 python -BS -m unittest sss_tests.test_reader_substep_recovery sss_tests.test_reader_substep_extension_cost
 ```
+
+## What the earlier checkpoints tell us
+
+**The clearest loss on omitted BA was in the answer symbol.**
+At 49,152 updates seed 7612 answered 246 of 576 fresh BA requests
+correctly and stopped correctly on 575. At 73,728 it stopped
+correctly on all 576 and got just one symbol right. Seed 7614's
+familiar improvement also survived a check for stop errors.
+Between 61,440 and 73,728 its correct symbol count rose from
+161 to at least 1,670 of 1,728.
+
+These are the previously measured [49,152](paired/substeps/STAGED.md),
+[61,440](paired/substeps/EXT-61440.md) and [73,728](paired/substeps/EXT-73728.md)
+readings. The [audit](../../../tools/residual/reader_substeps_persistence.py)
+uses the existing [diagnostic rules](SUBSTEPS-STALLS.md#when-to-investigate).
+Each interval ends at the listed update and starts 12,288 earlier.
+Practice and Fresh count familiar originals with a correct stop,
+out of 2,304 and 1,728. Acquired requires high scores at both ends.
+The two rightmost columns require 90% six-view retention on each
+development panel. Success on familiar originals can coexist with
+failure on [edits that change the program](paired/BA-VIEWS.md).
+
+V counts strict single-value reads out of 1,152 fresh groups.
+All three readers passed the original V retention gate. Each then
+fell below half strict at both ends of every interval shown.
+The change from one to zero in 7612's last interval concerns
+strict groups. It does not count correct unedited reads.
+
+|Seed|End|Prior practice|Prior fresh|Practice|Fresh|Stall|Acquired|Prior V|V|V loss|Familiar gate|BA gate|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|7612|49152|2302|1727|2288|1693|False|True|0|0|True|False|False|
+|7612|61440|2288|1693|2142|1588|False|False|0|1|True|False|False|
+|7612|73728|2142|1588|2303|1725|False|False|1|0|True|False|False|
+|7613|49152|285|164|410|170|True|False|0|0|True|False|False|
+|7613|61440|410|170|697|190|True|False|0|0|True|False|False|
+|7613|73728|697|190|1857|158|False|False|0|0|True|False|False|
+|7614|49152|222|144|310|170|True|False|0|0|True|False|False|
+|7614|61440|310|170|396|161|True|False|0|0|True|False|False|
+|7614|73728|396|161|2265|1670|False|False|0|0|True|False|False|
+
+### What can we tell about failures to stop?
+
+These are fresh original requests. Both requires the correct symbol
+and stop. Stop only counts wrong symbols followed by a correct stop.
+Among missing stops, the original aggregates do not say which
+symbols were right. The Symbol range credits none or all of these
+unresolved cases. These are logical bounds.
+
+|Seed|End|Family|N|Symbol|Stop|Both|Stop only|Missing stop|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|7612|49152|familiar|1728|1693–1708|1713|1693|20|15|
+|7612|49152|omitted|576|246–247|575|246|329|1|
+|7612|61440|familiar|1728|1588|1728|1588|140|0|
+|7612|61440|omitted|576|6|576|6|570|0|
+|7612|73728|familiar|1728|1725|1728|1725|3|0|
+|7612|73728|omitted|576|1|576|1|575|0|
+|7613|49152|familiar|1728|170|1728|170|1558|0|
+|7613|49152|omitted|576|47|576|47|529|0|
+|7613|61440|familiar|1728|190|1728|190|1538|0|
+|7613|61440|omitted|576|42|576|42|534|0|
+|7613|73728|familiar|1728|158|1728|158|1570|0|
+|7613|73728|omitted|576|48|576|48|528|0|
+|7614|49152|familiar|1728|170|1728|170|1558|0|
+|7614|49152|omitted|576|52|576|52|524|0|
+|7614|61440|familiar|1728|161|1728|161|1567|0|
+|7614|61440|omitted|576|44|576|44|532|0|
+|7614|73728|familiar|1728|1670–1671|1727|1670|57|1|
+|7614|73728|omitted|576|52|576|52|524|0|
+
+For the new readings, run the same audit with 86016 or 98304.
+Only the latter produces a three-reading decision. Sustained means
+both intervals passed acquisition, later means only the second
+passed, and earlier only means the first passed alone. Neither
+passing leaves acquisition unresolved for this window. These
+labels describe familiar originals. Assess BA and strict retention
+separately.
+
+```sh
+python -BS -m tools.residual.reader_substeps_persistence 73728
+python -BS -m unittest sss_tests.test_reader_substep_persistence_audit
+```
