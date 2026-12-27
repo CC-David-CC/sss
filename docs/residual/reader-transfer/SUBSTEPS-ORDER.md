@@ -2,7 +2,8 @@
 
 **Registered diagnostic.** See the [three frozen replays](paired/substeps/ORDER-REFERENCES.md)
 for the original readers and the [single-read results](paired/substeps/ORDER-12288.md)
-for the two new histories. The [staged
+and [field results](paired/substeps/ORDER-24576.md) for the two new histories.
+The [staged
 comparison](paired/substeps/STAGED-PAIR.md) showed persistent
 acquisition stalls for two packet readers. The first continuation
 of 7612 also lost its strict BA successes. These observations
