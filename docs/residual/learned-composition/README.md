@@ -41,6 +41,8 @@ The [24,648-parameter controller](../../../sss_integration/learned/controller.py
 
 The [live learned calls](E2-ONLINE/FINDINGS.md) reproduced the recorded decisions. The callers retained **zero** six-view BA paths on both development panels. They sometimes reached the right answer by following the wrong path. On fresh tables, shifting the returned key removed all 68 correct BA endings and produced 44 different hits out of 576, for each seed at each reading. On validation the hit count stayed at 51, with no overlap. The [paired counts](E2-ONLINE/scores.json) track that turnover and include the supplied controls already counted above.
 
+The [wrong-order calculation](E2-SHIFT/README.md) explains which fresh requests passed by coincidence. In the [instruction-position test](E2-POSITION/README.md), guiding both choices raised the conditional BA score from zero to twelve of twelve keys in every final controller. Guiding only the first choice gave BB. Guiding only the second gave AA. The diagnostic assumed a usable first result and measured decisions without calling the reader.
+
 ## E3 Successor diversity
 
 In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge.

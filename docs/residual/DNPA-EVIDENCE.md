@@ -46,6 +46,13 @@ separate a correct ending from a correct path. The
 [turnover test](../../sss_tests/test_composition_turnover.py)
 checks that a tie can conceal complete replacement of the correct answers.
 
+The [wrong-order check](learned-composition/E2-SHIFT/README.md) predicted
+which 68 fresh BA originals would pass and which 44 would pass after
+shifting the intermediate key. The [instruction-position test](learned-composition/E2-POSITION/README.md)
+found correct conditional choices for all twelve keys in each final
+controller when both instruction slots were supplied in order. This
+second check ran without reader calls or new training.
+
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
 cover the first episode of each split for each frozen reader.
 The [per-pair results](learned-composition/E3-CONTROLS/census.json)
