@@ -160,3 +160,32 @@ replay or measure the effect of order.
 python -BS -m unittest sss_tests.test_reader_substep_order
 python -B -m unittest sss_integration.test_reader_substeps_order sss_integration.test_reader_substeps_order_replay
 ```
+
+## Reproduce a training block
+
+The [order runner](../../../sss_integration/reader_substeps_order_train.py)
+uses the original [update and assessment code](../../../sss_integration/reader_substeps_compare.py).
+Supply a new private output directory, the two seed labels, the
+phase and the total update count. The checkpoint sink on descriptor
+7 must verify the saved stream. As in the original comparison, supply
+two consecutive copies of the parent checkpoint on descriptor 8 for
+the initial restore and rollback. Use the original report directory
+and a verified archive receipt with the SHA-256 digest, byte length
+and transfer time. Check each new receipt before continuing.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_order_train
+python -Bu -m sss_integration.reader_substeps_order_train "$NEW" 7613 7612 0 12288 --checkpoint-fd 7
+python -Bu -m sss_integration.reader_substeps_order_train "$NEXT" 7613 7612 0 24576 --checkpoint-fd 7 --source-fd 8 --parent "$NEW" --receipt "$SEAL" --pin "$SHA"
+```
+
+For later blocks use the [registered predecessor](../../../sss/suites/ascii_school/reader_substeps_order.py)
+and the same continuation arguments. Only the two new 12,288
+prefixes start without a parent. At 49,152 the extra inference
+pass checks both generated tokens and saves original hits for the
+within-parent comparison. Its duration is recorded separately
+from training and ordinary assessment. These flags and all group
+masks stay private. The [small restart tests](../../../sss_integration/test_reader_substeps_order_train.py)
+compare model parameters, optimizer state and RNG against native
+uninterrupted updates for a new prefix and a restored field parent.
+They provide no full-size learning evidence.
