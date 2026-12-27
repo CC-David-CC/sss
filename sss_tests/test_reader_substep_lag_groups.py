@@ -6,7 +6,7 @@ import unittest
 
 from tools.residual.reader_substeps import SIZES, turnover
 from tools.residual.reader_substeps_lag import FIRST, MILESTONES, STEP
-from tools.residual.reader_substeps_lag_groups import bounds, measure, survival
+from tools.residual.reader_substeps_lag_groups import bounds, from_private, measure, native_pin, survival
 
 
 def cells(masks):
@@ -46,6 +46,20 @@ def histories(anchor):
 
 
 class Groups(unittest.TestCase):
+    def test_reconstructed_boundaries(self):
+        raw, reports = histories(FIRST+STEP)
+        pins = [native_pin(b) for b in reports]
+        original = deepcopy(raw)
+        self.assertEqual(from_private(raw, pins), measure(reports, private=raw))
+        self.assertEqual(raw, original)
+        for bad in (pins[:-1], pins[::-1], pins+[pins[-1]]):
+            with self.assertRaises(ValueError):
+                from_private(raw, bad)
+        # Preserve the count but change which requests survived the boundary.
+        raw[1]["rows"][0]["scores"]["validation"]["native"]["cells"]["omitted"]["groups"][:3] = [0, 1, 1]
+        with self.assertRaisesRegex(ValueError, "native boundary"):
+            from_private(raw, pins)
+
     def test_indistinguishable_adjacent_counts(self):
         a = [[1, 0], [0, 0], [1, 0], [1, 0]]
         b = [[1, 0], [0, 0], [0, 1], [0, 1]]

@@ -1,14 +1,16 @@
 """Check strict group continuity from the first practice fit to the final pair."""
 
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 
+from sss.records import digest
 from sss.suites.ascii_school.reader_substeps_lag import BASE, BLOCKS
-from .reader_substeps import SIZES, require, turnover
+from .reader_substeps import SIZES, aggregates, require, turnover
+from .reader_substeps_fields import ROOT
 from .reader_substeps_lag import FIRST, MILESTONES, STEP, classify
 from .reader_substeps_lag_check import verify
-from .reader_substeps_trajectories import ROOT, extended_cohort
 
 
 def survival(masks):
@@ -112,7 +114,30 @@ def measure(blocks, private=None, saved=None):
     return report
 
 
+def native_pin(block):
+    """Commit to all native scores at a composition boundary, including adjacent turnover."""
+    row = block["rows"][-1]
+    return digest([block["sha256"], block["design"], row["step"], row["model"],
+                   {p: row["scores"][p]["native"] for p in SIZES}])
+
+
+def from_private(sources, pins):
+    """Check compact bindings on the machine holding the per-request flags."""
+    previous, public = {}, []
+    for block, pin in zip(sources, pins, strict=True):
+        row = block["rows"][-1]
+        scores = {p: dict(native=deepcopy(row["scores"][p]["native"])) for p in SIZES}
+        aggregates(scores, previous)
+        replay = dict(sha256=block["sha256"], design=block["design"],
+                      rows=[dict(step=row["step"], model=row["model"], scores=scores)])
+        require(native_pin(replay) == pin, "Different native boundary")
+        public.append(replay)
+    return measure(public, private=sources)
+
+
 def histories(end):
+    from .reader_substeps_trajectories import extended_cohort
+
     require(end in MILESTONES, "Unregistered milestone")
     runs, _ = extended_cohort(BASE)
     for seed, blocks in runs.items():
@@ -137,7 +162,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     history = histories(args.end)[args.seed]
     if args.sources:
-        summary = measure(history, private=[read(d) for d in args.sources])
+        summary = from_private([read(d) for d in args.sources], [native_pin(b) for b in history])
         with args.summary.open("x") as handle:
             print(json.dumps(summary, separators=(",", ":"), allow_nan=False), file=handle)
     else:
