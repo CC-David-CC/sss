@@ -1,4 +1,4 @@
-"""Read the actions actually issued by E2, independently of answer correctness."""
+"""Read the actions actually issued by the two-call policies, independently of answer correctness."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -15,11 +15,14 @@ from sss.suites.ascii_school.structured_teaching import PAYLOAD, STOP
 from .instructions import SAME, validated_bank
 
 PAIRS = ("AA", "AB", "BA", "BB")
+FOUR = tuple(a+b for a in "ABCD" for b in "ABCD")
+COHORTS = {"binary": "E2", "balanced": "E3", "concentrated": "E3", "curriculum": "E5"}
 
 
-def action_pair(events, start):
+def action_pair(events, start, tables=1):
     """Count both operations only if both were called, even if the second stop failed."""
     need(1 <= len(events) <= 2, "Missing or over-budget trace")
+    need(tables in (1, 2) and 0 <= start < 12, "Wrong table or key domain")
     choices, calls = [], []
     returned = -1
     for i, row in enumerate(events):
@@ -28,7 +31,7 @@ def action_pair(events, start):
         need(live == 1 and all(x in (0, 1) for x in (table, relation, source, final, called, valid)),
              "Malformed control field")
         need(key == (returned if source else start), "Key did not match the chosen register")
-        need(called == (table == 0 and 0 <= key < 12), "Unexpected call")
+        need(called == (table < tables and 0 <= key < 12), "Unexpected call")
         need(called or (value, stop) == (-1, -1), "Unissued response")
         need(valid == (called and stop == STOP and 0 <= value-final*PAYLOAD < 12),
              "Contradictory stop or vocabulary")
@@ -43,6 +46,9 @@ def action_pair(events, start):
 
 
 def describe(episodes, raw):
+    tables = len(episodes[0])
+    need(tables in (1, 2) and all(len(item) == tables for item in episodes), "Mixed episode widths")
+    pairs = PAIRS if tables == 1 else FOUR
     saved = ScoreRow(raw)
     need(not raw["assisted"] and not raw["shifted"] and raw["cost"]["method"] == "offline_join",
          "Expected ordinary controller decisions")
@@ -50,14 +56,14 @@ def describe(episodes, raw):
     consistency = defaultdict(Counter)
     for i, ((gid, views), (ident, flags)) in enumerate(zip(groups(episodes), saved.members.items(), strict=True)):
         seq = gid[2]
-        need(gid == ident and seq == gid[3] and seq in PAIRS, "Different episode order")
+        need(gid == ident and seq == gid[3] and seq in pairs, "Different episode order")
         issued = []
         for j, (name, (table, start, ops, _)) in enumerate(zip(NAMES, views, strict=True)):
             need((program(ops) == seq) == (name in SAME), "Different instruction edit")
             if name not in SAME:
                 continue
             events = raw["events"][6*i+j]
-            requested, executed = action_pair(events, start)
+            requested, executed = action_pair(events, start, tables)
             answer = judge(episodes[table], start, ops, events)
             if name == "original":
                 need(flags["original"] == answer["path"] and flags["endpoint"] == answer["final"],
@@ -73,10 +79,10 @@ def describe(episodes, raw):
                 first, second = events
                 fields = maps_for(episodes[table])
                 out["second_source"]["returned" if second[3] else "initial"] += 1
-                out["correct_first_given_choice"][executed] += int(first[6] == fields[first[2]][start])
+                out["correct_first_given_choice"][executed] += int(first[6] == fields[2*first[1]+first[2]][start])
                 out["second_received_emission"][executed] += int(second[3] == 1 and second[5] == first[6])
                 out["second_received_gold_key"][executed] += int(second[5] == fields[ops[0]][start])
-                wanted = fields[second[2]][second[5]] + PAYLOAD
+                wanted = fields[2*second[1]+second[2]][second[5]] + PAYLOAD
                 out["correct_final_given_input"][executed] += int(second[4] and second[6:8] == [wanted, STOP])
             out["correct_path"][executed] += int(answer["path"])
             out["correct_endpoint"][executed] += int(answer["final"])
@@ -84,7 +90,7 @@ def describe(episodes, raw):
                                "%d_%s" % answer["first"]] += 1
         same = issued[0] if len(set(issued)) == 1 else "varied"
         consistency[seq][same] += 1
-    need(set(counts) == set(PAIRS), "Incomplete binary panel")
+    need(set(counts) == set(pairs), "Incomplete instruction panel")
     for seq, cases in counts.items():
         need(set(cases) == set(SAME), "Missing same-order views")
         source = raw["scores"][seq]
@@ -101,15 +107,19 @@ def describe(episodes, raw):
 
 def audit(folder, results):
     """Bind to verified aggregate fingerprints and the unchanged child digests."""
-    summary = {}
+    summary, identity = {}, None
     for step in READINGS[-2:]:
         marker = folder/f"step-{step}.json"
         need(marker.is_file() and not marker.is_symlink(), "Missing final save")
         meta = json.loads(marker.read_bytes())
         rec = meta["identity"]
-        name = f'{rec["seed"]}-binary'
+        arm = rec["arm"]
+        name = f'{rec["seed"]}-{arm}'
+        need(name in results["runs"] and arm in COHORTS and rec["experiment"] == COHORTS[arm]
+             and (identity is None or identity == rec), "Wrong controller family")
+        identity = rec
         run = results["runs"][name]
-        need(meta["status"] == "COMPLETE" and rec["arm"] == "binary" and rec["experiment"] == "E2"
+        need(meta["status"] == "COMPLETE"
              and run["seed"] == rec["seed"] and run["parent"] == rec["parent"]
              and run["bank"] == rec["bank"] and run["matched_order"] == rec["order"]
              and meta["run_id"] == folder.name == digest(rec) and meta["step"] == step
@@ -124,7 +134,7 @@ def audit(folder, results):
             refs = run["fingerprints"][str(step)][panel]
             need(refs == {k: raw[k] for k in ("ids", "decisions")}
                  and run["panels"][panel]["counts"][str(step)] == raw["scores"], "Different responses")
-            summary[f"{step}/{panel}"] = describe(validated_bank(panel, True), raw)
+            summary[f"{step}/{panel}"] = describe(validated_bank(panel, arm == "binary"), raw)
     return name, summary
 
 
@@ -135,7 +145,10 @@ def build(scores, folders):
         need(key not in rows, "Duplicate seed")
         rows[key] = value
     need(rows and rows.keys() == scores["runs"].keys(), "Missing controller")
-    return dict(version="binary-action-pairs-v1", runs=rows)
+    widths = {name.endswith("-binary") for name in rows}
+    need(len(widths) == 1, "Separate the binary and four-instruction studies")
+    version = "binary-action-pairs-v1" if widths.pop() else "four-action-pairs-v1"
+    return dict(version=version, runs=rows)
 
 
 if __name__ == "__main__":

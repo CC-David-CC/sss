@@ -17,7 +17,8 @@ from tools.residual.learned.action_pairs import action_pair, build, describe
 
 
 def saved(episodes, desc, events):
-    scores, flags, _ = grade(episodes, desc, events, "binary")
+    mode = "binary" if len(episodes[0]) == 1 else "balanced"
+    scores, flags, _ = grade(episodes, desc, events, mode)
     return dict(groups=[[*gid, flags[gid]] for gid in flags], scores=scores, events=events,
                 ids=digest(list(flags)), decisions=digest(events), assisted=False, shifted=False,
                 cost=dict(method="offline_join", calls=scores["all"]["calls"]))
@@ -45,6 +46,35 @@ class Actions(unittest.TestCase):
             self.assertEqual(row["correct_first_given_choice"]["AA"], 12)
             self.assertEqual(row["correct_final_given_input"]["AA"], 12)
             self.assertEqual(row["first_error"], {"1_operation": 12})
+
+    def test_every_table_relation_covers_two_genuine_reads(self):
+        episodes, desc, events = fixture(False)
+        observed = describe(episodes, saved(episodes, desc, events))
+        self.assertEqual(len(observed["views"]), 16)
+        for pair, readings in observed["views"].items():
+            self.assertEqual(observed["same_issued_pair"][pair], {pair: 12})
+            for row in readings.values():
+                self.assertEqual(row["executed"], {pair: 12})
+                for field in ("correct_first_given_choice", "correct_final_given_input",
+                              "second_received_emission", "second_received_gold_key", "correct_path"):
+                    self.assertEqual(row[field], {pair: 12})
+        for seq in ("CA", "AC", "DD"):
+            ix = 6*next(i for i, (g, _) in enumerate(desc) if g[2] == seq)
+            with self.assertRaises(ValueError):
+                action_pair(events[ix], events[ix][0][5], tables=1)
+
+    def test_mistaken_table_is_distinct_from_wrong_reader_output(self):
+        episodes, desc, events = fixture(False)
+        idx = 6*next(i for i, (g, _) in enumerate(desc) if g[2] == "BA")
+        first, second = events[idx]
+        key, answer = solve_path(episodes[0], first[5], (3, 2))
+        first[1], first[6] = 1, key
+        second[1], second[5], second[6] = 1, key, answer+PAYLOAD
+        out = describe(episodes, saved(episodes, desc, events))["views"]["BA"]["original"]
+        self.assertEqual(out["executed"], {"BA": 11, "DC": 1})
+        self.assertEqual(out["correct_first_given_choice"]["DC"], 1)
+        self.assertEqual(out["correct_final_given_input"]["DC"], 1)
+        self.assertEqual(out["correct_path"]["DC"], 0)
 
     def test_second_source_and_changed_views(self):
         episodes, desc, events = fixture()
