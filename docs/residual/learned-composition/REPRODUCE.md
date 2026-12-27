@@ -89,3 +89,28 @@ python -B -m tools.residual.learned.online "$ONLINE_ROOT" "$NEW_TRAINING_REPORT/
 Omit `--expanded` for binary. The registered development splits are `validation` and `fresh`. A control label does not mean that the supplied reference was trained as a policy. Run zero-shot depth before fitting the curriculum fork. The two-step depth subset has one program per feasible stratum and starting key. Do not pool it with the complete matrix. The registered lengths 2, 3, 4 and 8 have 2, 4, 5 and 5 feasible strata respectively. None of the four lengths supplies a hidden next instruction to the learner. Oracle-key results quantify propagation in a separate assisted reference.
 
 For final confirmation, lock the joint comparison set after development, before inspecting any confirmation outcome. The separate grant field `confirmation` carries `sealed`, `no_tuning`, `candidates_frozen`, the three `seeds`, and all `locked_comparisons` configuration digests. Never use confirmation to choose a policy. The separate `--confirmation` report mode rejects incomplete panels. Keep blind material closed. Share only aggregate reports after reviewing them for private data.
+
+## Planning online work
+
+Use the inventory in an isolated analysis copy. It generates identities and upper bounds. It cannot allocate compute or issue a request. Without any saved policy input the command lists only supplied and assisted controls. Each verified controller adds only its own eligible comparisons.
+
+```sh
+python -B -m tools.residual.learned.inventory "$PRIVATE/pending.json" \
+  --policies "$NEW_TRAINING_REPORT/scores.json"
+python -B -m unittest sss_tests.test_composition_inventory
+```
+
+Each full seed and split has 38 comparisons. A call means one freely generated symbol and an independently generated stop. Maximum calls assume that every request reaches its allowed depth. A wrong first action or an early stop can reduce measured work.
+
+| Comparison | Maximum calls, one seed and panel |
+|---|---:|
+| Binary, including the supplied loop, sham and shift | 221,184 |
+| Two four-operation schedules with supplied loop | 276,480 |
+| Explicit and latent including one-hot, zero, shift and donor checks | 497,664 |
+| Depth references with generated and oracle keys | 131,328 |
+| Zero-shot depth at both readings | 262,656 |
+| Two-call retest of trained-depth controller | 110,592 |
+| Trained-depth paths | 262,656 |
+| Total | 1,762,560 |
+
+Validation and fresh each have 114 comparisons across seeds. The unobserved confirmation panel has its own 114. Once all twelve policies and all candidate choices are fixed, the same inventory command with `--lock-confirmation` writes the complete comparison digest list to a new private file. Preserve that exact list and the input report digest for the entire assessment. No run in this step gains a grant. Use the locked list in every subsequent confirmation allocation. It is an error to generate a partial release or to tune after seeing any results.
