@@ -50,7 +50,7 @@ def host_copy(value):
     return value
 
 
-def check_split(net, opt, schedule, device):
+def check_split(net, opt, schedule, device, *, advance=train):
     """Destructive split probe. The caller must reload the sealed parent afterward."""
     def state(cursor):
         return dict(cursor=cursor, net=net.state_dict(), opt=opt.state_dict(),
@@ -62,7 +62,7 @@ def check_split(net, opt, schedule, device):
             buffer.seek(0)
             return torch.load(buffer, weights_only=True, map_location="cpu")
 
-    train(net, opt, schedule[0])
+    advance(net, opt, schedule[0])
     # Decode the larger component first so its serialized bytes can be
     # released before allocating the saved model. No update between parts.
     split = state(1)
@@ -87,7 +87,7 @@ def check_split(net, opt, schedule, device):
     gc.collect()
     if not full_match(saved, state(1)):
         raise ValueError("Bad split snapshot")
-    train(net, opt, schedule[1])
+    advance(net, opt, schedule[1])
     expected = identity(net)
     # Capture the uninterrupted model and RNGs before loading the split.
     # Its AdamW buffers are independent of the in-place parameter copy.
@@ -115,7 +115,7 @@ def check_split(net, opt, schedule, device):
     reference["opt"] = host_copy(moments)
     del moments
     gc.collect()
-    train(net, opt, schedule[cursor])
+    advance(net, opt, schedule[cursor])
     if not full_match(state(cursor+1), reference):
         raise ValueError("Restart mismatch")
     opt.zero_grad(set_to_none=True)
