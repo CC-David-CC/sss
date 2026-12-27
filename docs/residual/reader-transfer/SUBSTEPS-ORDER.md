@@ -301,3 +301,19 @@ python -BS -m unittest sss_tests.test_reader_substep_order_grid
 python -BS -m tools.residual.reader_substeps_order_grid 36864
 python -BS -m tools.residual.reader_substeps_order_grid 49152
 ```
+
+The [rotation chart](../../../tools/residual/reader_substeps_rotation_chart.py)
+uses those same checked histories. Read the three rows in each block
+against one field checkpoint. A positive fresh difference gives the net
+change in correct responses including the stop. The row-location count
+uses native attention ranks. Ranking both rows first does not establish
+that the model used either payload. The [chart tests](../../../sss_tests/test_reader_substep_rotation_chart.py)
+check denominators and both endpoints. To create a new figure and check
+it byte for byte, use an unused output path and substitute `49152` for
+`36864` at the second endpoint.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_rotation_chart
+python -BS -m tools.residual.reader_substeps_rotation_chart 36864 "$FIGURE" --write
+python -BS -m tools.residual.reader_substeps_rotation_chart 36864 "$FIGURE"
+```

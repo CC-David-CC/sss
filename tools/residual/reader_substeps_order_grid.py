@@ -115,7 +115,7 @@ def measure(runs):
     return result
 
 
-def report(end):
+def histories(end):
     require(end in ENDS, "Wrong endpoint")
     clocks = json.loads((ROOT/f"order-cost-{end}.json").read_bytes())
     previous = json.loads((ROOT/f"order-cost-{end-12288}.json").read_bytes())
@@ -124,7 +124,11 @@ def report(end):
     original = cohort("packet", "staged", end)
     prefixes = [v[0] for v in original.values()] + [extra[b] for b in blocks()[:2]]
     require(all(milestones(r["rows"])["retained"] is not None for r in prefixes), "Check single-read baseline")
-    runs = join(original, extra, end)
+    return join(original, extra, end), costs
+
+
+def report(end):
+    runs, costs = histories(end)
     tables = measure(runs)
     tables["times"] = costs
     return tables
