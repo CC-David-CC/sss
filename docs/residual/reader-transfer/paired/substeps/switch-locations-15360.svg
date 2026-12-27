@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="765" viewBox="0 0 1280 765" role="img" aria-labelledby="title desc">
+<title id="title">Where do the two-read answers fail?</title>
+<desc id="desc">Pairs of stacked bars show the earlier and later switches on the same fresh requests. The bottom two segments together give exact stopped accuracy.</desc>
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#183246">
+<text x="36.00" y="42.00" font-size="28" text-anchor="start" font-weight="700">Where do the two-read answers fail?</text>
+<text x="36.00" y="76.00" font-size="17" text-anchor="start" font-weight="400">Each pair shows the earlier switch (left) and later switch (right) after the same composition batches.</text>
+<rect x="36" y="104" width="18" height="18" fill="#006b61"/>
+<text x="62.00" y="119.00" font-size="15" text-anchor="start" font-weight="700">Both rows, correct</text>
+<rect x="281" y="104" width="18" height="18" fill="#62bdad"/>
+<text x="307.00" y="119.00" font-size="15" text-anchor="start" font-weight="700">Row miss, correct</text>
+<rect x="526" y="104" width="18" height="18" fill="#efb955"/>
+<text x="552.00" y="119.00" font-size="15" text-anchor="start" font-weight="700">Both rows, wrong</text>
+<rect x="771" y="104" width="18" height="18" fill="#d36233"/>
+<text x="797.00" y="119.00" font-size="15" text-anchor="start" font-weight="700">Second miss, wrong</text>
+<rect x="1016" y="104" width="18" height="18" fill="#72345f"/>
+<text x="1042.00" y="119.00" font-size="15" text-anchor="start" font-weight="700">First miss, wrong</text>
+<text x="81.00" y="165.00" font-size="17" text-anchor="start" font-weight="700">7612   /   Familiar   /   1,728</text>
+<text x="72.00" y="380.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M81 375h340" stroke="#c7d4da"/>
+<text x="72.00" y="332.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M81 327h340" stroke="#c7d4da"/>
+<text x="72.00" y="284.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M81 279h340" stroke="#c7d4da"/>
+<text x="72.00" y="236.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M81 231h340" stroke="#c7d4da"/>
+<text x="72.00" y="188.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M81 183h340" stroke="#c7d4da"/>
+<text x="115.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="87.60" y="356.78" width="26.40" height="18.22" fill="#006b61"><title>7612, familiar, switch 24576, 3072 composition updates, Both rows, correct, 164/1728</title></rect>
+<rect x="87.60" y="351.11" width="26.40" height="5.67" fill="#62bdad"><title>7612, familiar, switch 24576, 3072 composition updates, Row miss, correct, 51/1728</title></rect>
+<rect x="87.60" y="232.44" width="26.40" height="118.67" fill="#efb955"><title>7612, familiar, switch 24576, 3072 composition updates, Both rows, wrong, 1068/1728</title></rect>
+<rect x="87.60" y="183.00" width="26.40" height="49.44" fill="#d36233"><title>7612, familiar, switch 24576, 3072 composition updates, Second miss, wrong, 445/1728</title></rect>
+<rect x="87.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 24576, 3072 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="183.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="155.60" y="275.78" width="26.40" height="99.22" fill="#006b61"><title>7612, familiar, switch 24576, 6144 composition updates, Both rows, correct, 893/1728</title></rect>
+<rect x="155.60" y="272.44" width="26.40" height="3.33" fill="#62bdad"><title>7612, familiar, switch 24576, 6144 composition updates, Row miss, correct, 30/1728</title></rect>
+<rect x="155.60" y="234.44" width="26.40" height="38.00" fill="#efb955"><title>7612, familiar, switch 24576, 6144 composition updates, Both rows, wrong, 342/1728</title></rect>
+<rect x="155.60" y="192.33" width="26.40" height="42.11" fill="#d36233"><title>7612, familiar, switch 24576, 6144 composition updates, Second miss, wrong, 379/1728</title></rect>
+<rect x="155.60" y="183.00" width="26.40" height="9.33" fill="#72345f"><title>7612, familiar, switch 24576, 6144 composition updates, First miss, wrong, 84/1728</title></rect>
+<text x="251.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="223.60" y="239.78" width="26.40" height="135.22" fill="#006b61"><title>7612, familiar, switch 24576, 9216 composition updates, Both rows, correct, 1217/1728</title></rect>
+<rect x="223.60" y="237.00" width="26.40" height="2.78" fill="#62bdad"><title>7612, familiar, switch 24576, 9216 composition updates, Row miss, correct, 25/1728</title></rect>
+<rect x="223.60" y="229.78" width="26.40" height="7.22" fill="#efb955"><title>7612, familiar, switch 24576, 9216 composition updates, Both rows, wrong, 65/1728</title></rect>
+<rect x="223.60" y="195.67" width="26.40" height="34.11" fill="#d36233"><title>7612, familiar, switch 24576, 9216 composition updates, Second miss, wrong, 307/1728</title></rect>
+<rect x="223.60" y="183.00" width="26.40" height="12.67" fill="#72345f"><title>7612, familiar, switch 24576, 9216 composition updates, First miss, wrong, 114/1728</title></rect>
+<text x="319.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="291.60" y="222.11" width="26.40" height="152.89" fill="#006b61"><title>7612, familiar, switch 24576, 12288 composition updates, Both rows, correct, 1376/1728</title></rect>
+<rect x="291.60" y="218.00" width="26.40" height="4.11" fill="#62bdad"><title>7612, familiar, switch 24576, 12288 composition updates, Row miss, correct, 37/1728</title></rect>
+<rect x="291.60" y="203.89" width="26.40" height="14.11" fill="#efb955"><title>7612, familiar, switch 24576, 12288 composition updates, Both rows, wrong, 127/1728</title></rect>
+<rect x="291.60" y="183.00" width="26.40" height="20.89" fill="#d36233"><title>7612, familiar, switch 24576, 12288 composition updates, Second miss, wrong, 188/1728</title></rect>
+<rect x="291.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 24576, 12288 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="387.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="359.60" y="193.22" width="26.40" height="181.78" fill="#006b61"><title>7612, familiar, switch 24576, 15360 composition updates, Both rows, correct, 1636/1728</title></rect>
+<rect x="359.60" y="190.33" width="26.40" height="2.89" fill="#62bdad"><title>7612, familiar, switch 24576, 15360 composition updates, Row miss, correct, 26/1728</title></rect>
+<rect x="359.60" y="187.67" width="26.40" height="2.67" fill="#efb955"><title>7612, familiar, switch 24576, 15360 composition updates, Both rows, wrong, 24/1728</title></rect>
+<rect x="359.60" y="183.00" width="26.40" height="4.67" fill="#d36233"><title>7612, familiar, switch 24576, 15360 composition updates, Second miss, wrong, 42/1728</title></rect>
+<rect x="359.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 24576, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="116.00" y="305.44" width="26.40" height="69.56" fill="#006b61"><title>7612, familiar, switch 49152, 3072 composition updates, Both rows, correct, 626/1728</title></rect>
+<rect x="116.00" y="297.22" width="26.40" height="8.22" fill="#62bdad"><title>7612, familiar, switch 49152, 3072 composition updates, Row miss, correct, 74/1728</title></rect>
+<rect x="116.00" y="234.22" width="26.40" height="63.00" fill="#efb955"><title>7612, familiar, switch 49152, 3072 composition updates, Both rows, wrong, 567/1728</title></rect>
+<rect x="116.00" y="183.00" width="26.40" height="51.22" fill="#d36233"><title>7612, familiar, switch 49152, 3072 composition updates, Second miss, wrong, 461/1728</title></rect>
+<rect x="116.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 49152, 3072 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="184.00" y="299.11" width="26.40" height="75.89" fill="#006b61"><title>7612, familiar, switch 49152, 6144 composition updates, Both rows, correct, 683/1728</title></rect>
+<rect x="184.00" y="289.11" width="26.40" height="10.00" fill="#62bdad"><title>7612, familiar, switch 49152, 6144 composition updates, Row miss, correct, 90/1728</title></rect>
+<rect x="184.00" y="248.78" width="26.40" height="40.33" fill="#efb955"><title>7612, familiar, switch 49152, 6144 composition updates, Both rows, wrong, 363/1728</title></rect>
+<rect x="184.00" y="185.56" width="26.40" height="63.22" fill="#d36233"><title>7612, familiar, switch 49152, 6144 composition updates, Second miss, wrong, 569/1728</title></rect>
+<rect x="184.00" y="183.00" width="26.40" height="2.56" fill="#72345f"><title>7612, familiar, switch 49152, 6144 composition updates, First miss, wrong, 23/1728</title></rect>
+<rect x="252.00" y="284.67" width="26.40" height="90.33" fill="#006b61"><title>7612, familiar, switch 49152, 9216 composition updates, Both rows, correct, 813/1728</title></rect>
+<rect x="252.00" y="268.44" width="26.40" height="16.22" fill="#62bdad"><title>7612, familiar, switch 49152, 9216 composition updates, Row miss, correct, 146/1728</title></rect>
+<rect x="252.00" y="227.78" width="26.40" height="40.67" fill="#efb955"><title>7612, familiar, switch 49152, 9216 composition updates, Both rows, wrong, 366/1728</title></rect>
+<rect x="252.00" y="183.00" width="26.40" height="44.78" fill="#d36233"><title>7612, familiar, switch 49152, 9216 composition updates, Second miss, wrong, 403/1728</title></rect>
+<rect x="252.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 49152, 9216 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="320.00" y="274.56" width="26.40" height="100.44" fill="#006b61"><title>7612, familiar, switch 49152, 12288 composition updates, Both rows, correct, 904/1728</title></rect>
+<rect x="320.00" y="257.22" width="26.40" height="17.33" fill="#62bdad"><title>7612, familiar, switch 49152, 12288 composition updates, Row miss, correct, 156/1728</title></rect>
+<rect x="320.00" y="212.78" width="26.40" height="44.44" fill="#efb955"><title>7612, familiar, switch 49152, 12288 composition updates, Both rows, wrong, 400/1728</title></rect>
+<rect x="320.00" y="183.00" width="26.40" height="29.78" fill="#d36233"><title>7612, familiar, switch 49152, 12288 composition updates, Second miss, wrong, 268/1728</title></rect>
+<rect x="320.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 49152, 12288 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="388.00" y="183.78" width="26.40" height="191.22" fill="#006b61"><title>7612, familiar, switch 49152, 15360 composition updates, Both rows, correct, 1721/1728</title></rect>
+<rect x="388.00" y="183.67" width="26.40" height="0.11" fill="#62bdad"><title>7612, familiar, switch 49152, 15360 composition updates, Row miss, correct, 1/1728</title></rect>
+<rect x="388.00" y="183.11" width="26.40" height="0.56" fill="#efb955"><title>7612, familiar, switch 49152, 15360 composition updates, Both rows, wrong, 5/1728</title></rect>
+<rect x="388.00" y="183.00" width="26.40" height="0.11" fill="#d36233"><title>7612, familiar, switch 49152, 15360 composition updates, Second miss, wrong, 1/1728</title></rect>
+<rect x="388.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7612, familiar, switch 49152, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="81.00" y="429.00" font-size="17" text-anchor="start" font-weight="700">7612   /   Omitted BA   /   576</text>
+<text x="72.00" y="644.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M81 639h340" stroke="#c7d4da"/>
+<text x="72.00" y="596.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M81 591h340" stroke="#c7d4da"/>
+<text x="72.00" y="548.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M81 543h340" stroke="#c7d4da"/>
+<text x="72.00" y="500.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M81 495h340" stroke="#c7d4da"/>
+<text x="72.00" y="452.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M81 447h340" stroke="#c7d4da"/>
+<text x="115.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="87.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 24576, 3072 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="87.60" y="621.00" width="26.40" height="18.00" fill="#62bdad"><title>7612, omitted, switch 24576, 3072 composition updates, Row miss, correct, 54/576</title></rect>
+<rect x="87.60" y="621.00" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 24576, 3072 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="87.60" y="447.00" width="26.40" height="174.00" fill="#d36233"><title>7612, omitted, switch 24576, 3072 composition updates, Second miss, wrong, 522/576</title></rect>
+<rect x="87.60" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 24576, 3072 composition updates, First miss, wrong, 0/576</title></rect>
+<text x="183.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="155.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 24576, 6144 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="155.60" y="630.67" width="26.40" height="8.33" fill="#62bdad"><title>7612, omitted, switch 24576, 6144 composition updates, Row miss, correct, 25/576</title></rect>
+<rect x="155.60" y="630.67" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 24576, 6144 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="155.60" y="457.67" width="26.40" height="173.00" fill="#d36233"><title>7612, omitted, switch 24576, 6144 composition updates, Second miss, wrong, 519/576</title></rect>
+<rect x="155.60" y="447.00" width="26.40" height="10.67" fill="#72345f"><title>7612, omitted, switch 24576, 6144 composition updates, First miss, wrong, 32/576</title></rect>
+<text x="251.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="223.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 24576, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="223.60" y="634.33" width="26.40" height="4.67" fill="#62bdad"><title>7612, omitted, switch 24576, 9216 composition updates, Row miss, correct, 14/576</title></rect>
+<rect x="223.60" y="634.33" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 24576, 9216 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="223.60" y="452.33" width="26.40" height="182.00" fill="#d36233"><title>7612, omitted, switch 24576, 9216 composition updates, Second miss, wrong, 546/576</title></rect>
+<rect x="223.60" y="447.00" width="26.40" height="5.33" fill="#72345f"><title>7612, omitted, switch 24576, 9216 composition updates, First miss, wrong, 16/576</title></rect>
+<text x="319.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="291.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 24576, 12288 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="291.60" y="635.67" width="26.40" height="3.33" fill="#62bdad"><title>7612, omitted, switch 24576, 12288 composition updates, Row miss, correct, 10/576</title></rect>
+<rect x="291.60" y="635.67" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 24576, 12288 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="291.60" y="447.00" width="26.40" height="188.67" fill="#d36233"><title>7612, omitted, switch 24576, 12288 composition updates, Second miss, wrong, 566/576</title></rect>
+<rect x="291.60" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 24576, 12288 composition updates, First miss, wrong, 0/576</title></rect>
+<text x="387.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="359.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 24576, 15360 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="359.60" y="639.00" width="26.40" height="0.00" fill="#62bdad"><title>7612, omitted, switch 24576, 15360 composition updates, Row miss, correct, 0/576</title></rect>
+<rect x="359.60" y="639.00" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 24576, 15360 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="359.60" y="447.00" width="26.40" height="192.00" fill="#d36233"><title>7612, omitted, switch 24576, 15360 composition updates, Second miss, wrong, 576/576</title></rect>
+<rect x="359.60" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 24576, 15360 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="116.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 49152, 3072 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="116.00" y="624.00" width="26.40" height="15.00" fill="#62bdad"><title>7612, omitted, switch 49152, 3072 composition updates, Row miss, correct, 45/576</title></rect>
+<rect x="116.00" y="624.00" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 49152, 3072 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="116.00" y="447.00" width="26.40" height="177.00" fill="#d36233"><title>7612, omitted, switch 49152, 3072 composition updates, Second miss, wrong, 531/576</title></rect>
+<rect x="116.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 49152, 3072 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="184.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 49152, 6144 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="184.00" y="628.67" width="26.40" height="10.33" fill="#62bdad"><title>7612, omitted, switch 49152, 6144 composition updates, Row miss, correct, 31/576</title></rect>
+<rect x="184.00" y="628.67" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 49152, 6144 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="184.00" y="515.67" width="26.40" height="113.00" fill="#d36233"><title>7612, omitted, switch 49152, 6144 composition updates, Second miss, wrong, 339/576</title></rect>
+<rect x="184.00" y="447.00" width="26.40" height="68.67" fill="#72345f"><title>7612, omitted, switch 49152, 6144 composition updates, First miss, wrong, 206/576</title></rect>
+<rect x="252.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 49152, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="252.00" y="631.67" width="26.40" height="7.33" fill="#62bdad"><title>7612, omitted, switch 49152, 9216 composition updates, Row miss, correct, 22/576</title></rect>
+<rect x="252.00" y="631.67" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 49152, 9216 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="252.00" y="447.00" width="26.40" height="184.67" fill="#d36233"><title>7612, omitted, switch 49152, 9216 composition updates, Second miss, wrong, 554/576</title></rect>
+<rect x="252.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 49152, 9216 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="320.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 49152, 12288 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="320.00" y="624.33" width="26.40" height="14.67" fill="#62bdad"><title>7612, omitted, switch 49152, 12288 composition updates, Row miss, correct, 44/576</title></rect>
+<rect x="320.00" y="624.33" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 49152, 12288 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="320.00" y="447.33" width="26.40" height="177.00" fill="#d36233"><title>7612, omitted, switch 49152, 12288 composition updates, Second miss, wrong, 531/576</title></rect>
+<rect x="320.00" y="447.00" width="26.40" height="0.33" fill="#72345f"><title>7612, omitted, switch 49152, 12288 composition updates, First miss, wrong, 1/576</title></rect>
+<rect x="388.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7612, omitted, switch 49152, 15360 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="388.00" y="622.67" width="26.40" height="16.33" fill="#62bdad"><title>7612, omitted, switch 49152, 15360 composition updates, Row miss, correct, 49/576</title></rect>
+<rect x="388.00" y="622.67" width="26.40" height="0.00" fill="#efb955"><title>7612, omitted, switch 49152, 15360 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="388.00" y="447.00" width="26.40" height="175.67" fill="#d36233"><title>7612, omitted, switch 49152, 15360 composition updates, Second miss, wrong, 527/576</title></rect>
+<rect x="388.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7612, omitted, switch 49152, 15360 composition updates, First miss, wrong, 0/576</title></rect>
+<text x="491.00" y="165.00" font-size="17" text-anchor="start" font-weight="700">7613   /   Familiar   /   1,728</text>
+<text x="482.00" y="380.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M491 375h340" stroke="#c7d4da"/>
+<text x="482.00" y="332.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M491 327h340" stroke="#c7d4da"/>
+<text x="482.00" y="284.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M491 279h340" stroke="#c7d4da"/>
+<text x="482.00" y="236.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M491 231h340" stroke="#c7d4da"/>
+<text x="482.00" y="188.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M491 183h340" stroke="#c7d4da"/>
+<text x="525.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="497.60" y="264.67" width="26.40" height="110.33" fill="#006b61"><title>7613, familiar, switch 24576, 3072 composition updates, Both rows, correct, 993/1728</title></rect>
+<rect x="497.60" y="261.00" width="26.40" height="3.67" fill="#62bdad"><title>7613, familiar, switch 24576, 3072 composition updates, Row miss, correct, 33/1728</title></rect>
+<rect x="497.60" y="211.56" width="26.40" height="49.44" fill="#efb955"><title>7613, familiar, switch 24576, 3072 composition updates, Both rows, wrong, 445/1728</title></rect>
+<rect x="497.60" y="183.00" width="26.40" height="28.56" fill="#d36233"><title>7613, familiar, switch 24576, 3072 composition updates, Second miss, wrong, 257/1728</title></rect>
+<rect x="497.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 24576, 3072 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="593.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="565.60" y="265.78" width="26.40" height="109.22" fill="#006b61"><title>7613, familiar, switch 24576, 6144 composition updates, Both rows, correct, 983/1728</title></rect>
+<rect x="565.60" y="263.22" width="26.40" height="2.56" fill="#62bdad"><title>7613, familiar, switch 24576, 6144 composition updates, Row miss, correct, 23/1728</title></rect>
+<rect x="565.60" y="231.22" width="26.40" height="32.00" fill="#efb955"><title>7613, familiar, switch 24576, 6144 composition updates, Both rows, wrong, 288/1728</title></rect>
+<rect x="565.60" y="183.00" width="26.40" height="48.22" fill="#d36233"><title>7613, familiar, switch 24576, 6144 composition updates, Second miss, wrong, 434/1728</title></rect>
+<rect x="565.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 24576, 6144 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="661.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="633.60" y="247.11" width="26.40" height="127.89" fill="#006b61"><title>7613, familiar, switch 24576, 9216 composition updates, Both rows, correct, 1151/1728</title></rect>
+<rect x="633.60" y="242.78" width="26.40" height="4.33" fill="#62bdad"><title>7613, familiar, switch 24576, 9216 composition updates, Row miss, correct, 39/1728</title></rect>
+<rect x="633.60" y="209.67" width="26.40" height="33.11" fill="#efb955"><title>7613, familiar, switch 24576, 9216 composition updates, Both rows, wrong, 298/1728</title></rect>
+<rect x="633.60" y="183.67" width="26.40" height="26.00" fill="#d36233"><title>7613, familiar, switch 24576, 9216 composition updates, Second miss, wrong, 234/1728</title></rect>
+<rect x="633.60" y="183.00" width="26.40" height="0.67" fill="#72345f"><title>7613, familiar, switch 24576, 9216 composition updates, First miss, wrong, 6/1728</title></rect>
+<text x="729.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="701.60" y="214.78" width="26.40" height="160.22" fill="#006b61"><title>7613, familiar, switch 24576, 12288 composition updates, Both rows, correct, 1442/1728</title></rect>
+<rect x="701.60" y="213.22" width="26.40" height="1.56" fill="#62bdad"><title>7613, familiar, switch 24576, 12288 composition updates, Row miss, correct, 14/1728</title></rect>
+<rect x="701.60" y="189.67" width="26.40" height="23.56" fill="#efb955"><title>7613, familiar, switch 24576, 12288 composition updates, Both rows, wrong, 212/1728</title></rect>
+<rect x="701.60" y="183.00" width="26.40" height="6.67" fill="#d36233"><title>7613, familiar, switch 24576, 12288 composition updates, Second miss, wrong, 60/1728</title></rect>
+<rect x="701.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 24576, 12288 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="797.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="769.60" y="191.11" width="26.40" height="183.89" fill="#006b61"><title>7613, familiar, switch 24576, 15360 composition updates, Both rows, correct, 1655/1728</title></rect>
+<rect x="769.60" y="190.89" width="26.40" height="0.22" fill="#62bdad"><title>7613, familiar, switch 24576, 15360 composition updates, Row miss, correct, 2/1728</title></rect>
+<rect x="769.60" y="183.33" width="26.40" height="7.56" fill="#efb955"><title>7613, familiar, switch 24576, 15360 composition updates, Both rows, wrong, 68/1728</title></rect>
+<rect x="769.60" y="183.00" width="26.40" height="0.33" fill="#d36233"><title>7613, familiar, switch 24576, 15360 composition updates, Second miss, wrong, 3/1728</title></rect>
+<rect x="769.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 24576, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="526.00" y="260.22" width="26.40" height="114.78" fill="#006b61"><title>7613, familiar, switch 49152, 3072 composition updates, Both rows, correct, 1033/1728</title></rect>
+<rect x="526.00" y="258.56" width="26.40" height="1.67" fill="#62bdad"><title>7613, familiar, switch 49152, 3072 composition updates, Row miss, correct, 15/1728</title></rect>
+<rect x="526.00" y="211.33" width="26.40" height="47.22" fill="#efb955"><title>7613, familiar, switch 49152, 3072 composition updates, Both rows, wrong, 425/1728</title></rect>
+<rect x="526.00" y="183.00" width="26.40" height="28.33" fill="#d36233"><title>7613, familiar, switch 49152, 3072 composition updates, Second miss, wrong, 255/1728</title></rect>
+<rect x="526.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 49152, 3072 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="594.00" y="243.33" width="26.40" height="131.67" fill="#006b61"><title>7613, familiar, switch 49152, 6144 composition updates, Both rows, correct, 1185/1728</title></rect>
+<rect x="594.00" y="241.33" width="26.40" height="2.00" fill="#62bdad"><title>7613, familiar, switch 49152, 6144 composition updates, Row miss, correct, 18/1728</title></rect>
+<rect x="594.00" y="218.89" width="26.40" height="22.44" fill="#efb955"><title>7613, familiar, switch 49152, 6144 composition updates, Both rows, wrong, 202/1728</title></rect>
+<rect x="594.00" y="190.78" width="26.40" height="28.11" fill="#d36233"><title>7613, familiar, switch 49152, 6144 composition updates, Second miss, wrong, 253/1728</title></rect>
+<rect x="594.00" y="183.00" width="26.40" height="7.78" fill="#72345f"><title>7613, familiar, switch 49152, 6144 composition updates, First miss, wrong, 70/1728</title></rect>
+<rect x="662.00" y="216.56" width="26.40" height="158.44" fill="#006b61"><title>7613, familiar, switch 49152, 9216 composition updates, Both rows, correct, 1426/1728</title></rect>
+<rect x="662.00" y="213.89" width="26.40" height="2.67" fill="#62bdad"><title>7613, familiar, switch 49152, 9216 composition updates, Row miss, correct, 24/1728</title></rect>
+<rect x="662.00" y="206.89" width="26.40" height="7.00" fill="#efb955"><title>7613, familiar, switch 49152, 9216 composition updates, Both rows, wrong, 63/1728</title></rect>
+<rect x="662.00" y="183.00" width="26.40" height="23.89" fill="#d36233"><title>7613, familiar, switch 49152, 9216 composition updates, Second miss, wrong, 215/1728</title></rect>
+<rect x="662.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 49152, 9216 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="730.00" y="196.89" width="26.40" height="178.11" fill="#006b61"><title>7613, familiar, switch 49152, 12288 composition updates, Both rows, correct, 1603/1728</title></rect>
+<rect x="730.00" y="195.89" width="26.40" height="1.00" fill="#62bdad"><title>7613, familiar, switch 49152, 12288 composition updates, Row miss, correct, 9/1728</title></rect>
+<rect x="730.00" y="187.11" width="26.40" height="8.78" fill="#efb955"><title>7613, familiar, switch 49152, 12288 composition updates, Both rows, wrong, 79/1728</title></rect>
+<rect x="730.00" y="183.00" width="26.40" height="4.11" fill="#d36233"><title>7613, familiar, switch 49152, 12288 composition updates, Second miss, wrong, 37/1728</title></rect>
+<rect x="730.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 49152, 12288 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="798.00" y="185.44" width="26.40" height="189.56" fill="#006b61"><title>7613, familiar, switch 49152, 15360 composition updates, Both rows, correct, 1706/1728</title></rect>
+<rect x="798.00" y="185.33" width="26.40" height="0.11" fill="#62bdad"><title>7613, familiar, switch 49152, 15360 composition updates, Row miss, correct, 1/1728</title></rect>
+<rect x="798.00" y="183.67" width="26.40" height="1.67" fill="#efb955"><title>7613, familiar, switch 49152, 15360 composition updates, Both rows, wrong, 15/1728</title></rect>
+<rect x="798.00" y="183.00" width="26.40" height="0.67" fill="#d36233"><title>7613, familiar, switch 49152, 15360 composition updates, Second miss, wrong, 6/1728</title></rect>
+<rect x="798.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7613, familiar, switch 49152, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="491.00" y="429.00" font-size="17" text-anchor="start" font-weight="700">7613   /   Omitted BA   /   576</text>
+<text x="482.00" y="644.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M491 639h340" stroke="#c7d4da"/>
+<text x="482.00" y="596.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M491 591h340" stroke="#c7d4da"/>
+<text x="482.00" y="548.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M491 543h340" stroke="#c7d4da"/>
+<text x="482.00" y="500.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M491 495h340" stroke="#c7d4da"/>
+<text x="482.00" y="452.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M491 447h340" stroke="#c7d4da"/>
+<text x="525.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="497.60" y="632.67" width="26.40" height="6.33" fill="#006b61"><title>7613, omitted, switch 24576, 3072 composition updates, Both rows, correct, 19/576</title></rect>
+<rect x="497.60" y="619.33" width="26.40" height="13.33" fill="#62bdad"><title>7613, omitted, switch 24576, 3072 composition updates, Row miss, correct, 40/576</title></rect>
+<rect x="497.60" y="604.33" width="26.40" height="15.00" fill="#efb955"><title>7613, omitted, switch 24576, 3072 composition updates, Both rows, wrong, 45/576</title></rect>
+<rect x="497.60" y="492.33" width="26.40" height="112.00" fill="#d36233"><title>7613, omitted, switch 24576, 3072 composition updates, Second miss, wrong, 336/576</title></rect>
+<rect x="497.60" y="447.00" width="26.40" height="45.33" fill="#72345f"><title>7613, omitted, switch 24576, 3072 composition updates, First miss, wrong, 136/576</title></rect>
+<text x="593.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="565.60" y="634.33" width="26.40" height="4.67" fill="#006b61"><title>7613, omitted, switch 24576, 6144 composition updates, Both rows, correct, 14/576</title></rect>
+<rect x="565.60" y="616.00" width="26.40" height="18.33" fill="#62bdad"><title>7613, omitted, switch 24576, 6144 composition updates, Row miss, correct, 55/576</title></rect>
+<rect x="565.60" y="611.67" width="26.40" height="4.33" fill="#efb955"><title>7613, omitted, switch 24576, 6144 composition updates, Both rows, wrong, 13/576</title></rect>
+<rect x="565.60" y="542.67" width="26.40" height="69.00" fill="#d36233"><title>7613, omitted, switch 24576, 6144 composition updates, Second miss, wrong, 207/576</title></rect>
+<rect x="565.60" y="447.00" width="26.40" height="95.67" fill="#72345f"><title>7613, omitted, switch 24576, 6144 composition updates, First miss, wrong, 287/576</title></rect>
+<text x="661.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="633.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 24576, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="633.60" y="630.00" width="26.40" height="9.00" fill="#62bdad"><title>7613, omitted, switch 24576, 9216 composition updates, Row miss, correct, 27/576</title></rect>
+<rect x="633.60" y="629.67" width="26.40" height="0.33" fill="#efb955"><title>7613, omitted, switch 24576, 9216 composition updates, Both rows, wrong, 1/576</title></rect>
+<rect x="633.60" y="447.00" width="26.40" height="182.67" fill="#d36233"><title>7613, omitted, switch 24576, 9216 composition updates, Second miss, wrong, 548/576</title></rect>
+<rect x="633.60" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 24576, 9216 composition updates, First miss, wrong, 0/576</title></rect>
+<text x="729.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="701.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 24576, 12288 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="701.60" y="627.00" width="26.40" height="12.00" fill="#62bdad"><title>7613, omitted, switch 24576, 12288 composition updates, Row miss, correct, 36/576</title></rect>
+<rect x="701.60" y="627.00" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 24576, 12288 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="701.60" y="491.00" width="26.40" height="136.00" fill="#d36233"><title>7613, omitted, switch 24576, 12288 composition updates, Second miss, wrong, 408/576</title></rect>
+<rect x="701.60" y="447.00" width="26.40" height="44.00" fill="#72345f"><title>7613, omitted, switch 24576, 12288 composition updates, First miss, wrong, 132/576</title></rect>
+<text x="797.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="769.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 24576, 15360 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="769.60" y="629.33" width="26.40" height="9.67" fill="#62bdad"><title>7613, omitted, switch 24576, 15360 composition updates, Row miss, correct, 29/576</title></rect>
+<rect x="769.60" y="629.33" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 24576, 15360 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="769.60" y="447.00" width="26.40" height="182.33" fill="#d36233"><title>7613, omitted, switch 24576, 15360 composition updates, Second miss, wrong, 547/576</title></rect>
+<rect x="769.60" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 24576, 15360 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="526.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 49152, 3072 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="526.00" y="630.00" width="26.40" height="9.00" fill="#62bdad"><title>7613, omitted, switch 49152, 3072 composition updates, Row miss, correct, 27/576</title></rect>
+<rect x="526.00" y="630.00" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 49152, 3072 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="526.00" y="447.00" width="26.40" height="183.00" fill="#d36233"><title>7613, omitted, switch 49152, 3072 composition updates, Second miss, wrong, 549/576</title></rect>
+<rect x="526.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 49152, 3072 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="594.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 49152, 6144 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="594.00" y="633.67" width="26.40" height="5.33" fill="#62bdad"><title>7613, omitted, switch 49152, 6144 composition updates, Row miss, correct, 16/576</title></rect>
+<rect x="594.00" y="633.67" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 49152, 6144 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="594.00" y="455.33" width="26.40" height="178.33" fill="#d36233"><title>7613, omitted, switch 49152, 6144 composition updates, Second miss, wrong, 535/576</title></rect>
+<rect x="594.00" y="447.00" width="26.40" height="8.33" fill="#72345f"><title>7613, omitted, switch 49152, 6144 composition updates, First miss, wrong, 25/576</title></rect>
+<rect x="662.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 49152, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="662.00" y="635.33" width="26.40" height="3.67" fill="#62bdad"><title>7613, omitted, switch 49152, 9216 composition updates, Row miss, correct, 11/576</title></rect>
+<rect x="662.00" y="635.33" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 49152, 9216 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="662.00" y="447.00" width="26.40" height="188.33" fill="#d36233"><title>7613, omitted, switch 49152, 9216 composition updates, Second miss, wrong, 565/576</title></rect>
+<rect x="662.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 49152, 9216 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="730.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 49152, 12288 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="730.00" y="637.00" width="26.40" height="2.00" fill="#62bdad"><title>7613, omitted, switch 49152, 12288 composition updates, Row miss, correct, 6/576</title></rect>
+<rect x="730.00" y="637.00" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 49152, 12288 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="730.00" y="447.00" width="26.40" height="190.00" fill="#d36233"><title>7613, omitted, switch 49152, 12288 composition updates, Second miss, wrong, 570/576</title></rect>
+<rect x="730.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 49152, 12288 composition updates, First miss, wrong, 0/576</title></rect>
+<rect x="798.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7613, omitted, switch 49152, 15360 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="798.00" y="637.00" width="26.40" height="2.00" fill="#62bdad"><title>7613, omitted, switch 49152, 15360 composition updates, Row miss, correct, 6/576</title></rect>
+<rect x="798.00" y="637.00" width="26.40" height="0.00" fill="#efb955"><title>7613, omitted, switch 49152, 15360 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="798.00" y="447.00" width="26.40" height="190.00" fill="#d36233"><title>7613, omitted, switch 49152, 15360 composition updates, Second miss, wrong, 570/576</title></rect>
+<rect x="798.00" y="447.00" width="26.40" height="0.00" fill="#72345f"><title>7613, omitted, switch 49152, 15360 composition updates, First miss, wrong, 0/576</title></rect>
+<text x="901.00" y="165.00" font-size="17" text-anchor="start" font-weight="700">7614   /   Familiar   /   1,728</text>
+<text x="892.00" y="380.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M901 375h340" stroke="#c7d4da"/>
+<text x="892.00" y="332.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M901 327h340" stroke="#c7d4da"/>
+<text x="892.00" y="284.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M901 279h340" stroke="#c7d4da"/>
+<text x="892.00" y="236.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M901 231h340" stroke="#c7d4da"/>
+<text x="892.00" y="188.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M901 183h340" stroke="#c7d4da"/>
+<text x="935.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="907.60" y="188.67" width="26.40" height="186.33" fill="#006b61"><title>7614, familiar, switch 24576, 3072 composition updates, Both rows, correct, 1677/1728</title></rect>
+<rect x="907.60" y="188.33" width="26.40" height="0.33" fill="#62bdad"><title>7614, familiar, switch 24576, 3072 composition updates, Row miss, correct, 3/1728</title></rect>
+<rect x="907.60" y="184.22" width="26.40" height="4.11" fill="#efb955"><title>7614, familiar, switch 24576, 3072 composition updates, Both rows, wrong, 37/1728</title></rect>
+<rect x="907.60" y="183.00" width="26.40" height="1.22" fill="#d36233"><title>7614, familiar, switch 24576, 3072 composition updates, Second miss, wrong, 11/1728</title></rect>
+<rect x="907.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 24576, 3072 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="1003.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="975.60" y="183.67" width="26.40" height="191.33" fill="#006b61"><title>7614, familiar, switch 24576, 6144 composition updates, Both rows, correct, 1722/1728</title></rect>
+<rect x="975.60" y="183.67" width="26.40" height="0.00" fill="#62bdad"><title>7614, familiar, switch 24576, 6144 composition updates, Row miss, correct, 0/1728</title></rect>
+<rect x="975.60" y="183.00" width="26.40" height="0.67" fill="#efb955"><title>7614, familiar, switch 24576, 6144 composition updates, Both rows, wrong, 6/1728</title></rect>
+<rect x="975.60" y="183.00" width="26.40" height="0.00" fill="#d36233"><title>7614, familiar, switch 24576, 6144 composition updates, Second miss, wrong, 0/1728</title></rect>
+<rect x="975.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 24576, 6144 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="1071.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="1043.60" y="183.00" width="26.40" height="192.00" fill="#006b61"><title>7614, familiar, switch 24576, 9216 composition updates, Both rows, correct, 1728/1728</title></rect>
+<rect x="1043.60" y="183.00" width="26.40" height="0.00" fill="#62bdad"><title>7614, familiar, switch 24576, 9216 composition updates, Row miss, correct, 0/1728</title></rect>
+<rect x="1043.60" y="183.00" width="26.40" height="0.00" fill="#efb955"><title>7614, familiar, switch 24576, 9216 composition updates, Both rows, wrong, 0/1728</title></rect>
+<rect x="1043.60" y="183.00" width="26.40" height="0.00" fill="#d36233"><title>7614, familiar, switch 24576, 9216 composition updates, Second miss, wrong, 0/1728</title></rect>
+<rect x="1043.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 24576, 9216 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="1139.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="1111.60" y="185.00" width="26.40" height="190.00" fill="#006b61"><title>7614, familiar, switch 24576, 12288 composition updates, Both rows, correct, 1710/1728</title></rect>
+<rect x="1111.60" y="184.89" width="26.40" height="0.11" fill="#62bdad"><title>7614, familiar, switch 24576, 12288 composition updates, Row miss, correct, 1/1728</title></rect>
+<rect x="1111.60" y="184.67" width="26.40" height="0.22" fill="#efb955"><title>7614, familiar, switch 24576, 12288 composition updates, Both rows, wrong, 2/1728</title></rect>
+<rect x="1111.60" y="184.56" width="26.40" height="0.11" fill="#d36233"><title>7614, familiar, switch 24576, 12288 composition updates, Second miss, wrong, 1/1728</title></rect>
+<rect x="1111.60" y="183.00" width="26.40" height="1.56" fill="#72345f"><title>7614, familiar, switch 24576, 12288 composition updates, First miss, wrong, 14/1728</title></rect>
+<text x="1207.00" y="397.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="1179.60" y="183.33" width="26.40" height="191.67" fill="#006b61"><title>7614, familiar, switch 24576, 15360 composition updates, Both rows, correct, 1725/1728</title></rect>
+<rect x="1179.60" y="183.33" width="26.40" height="0.00" fill="#62bdad"><title>7614, familiar, switch 24576, 15360 composition updates, Row miss, correct, 0/1728</title></rect>
+<rect x="1179.60" y="183.00" width="26.40" height="0.33" fill="#efb955"><title>7614, familiar, switch 24576, 15360 composition updates, Both rows, wrong, 3/1728</title></rect>
+<rect x="1179.60" y="183.00" width="26.40" height="0.00" fill="#d36233"><title>7614, familiar, switch 24576, 15360 composition updates, Second miss, wrong, 0/1728</title></rect>
+<rect x="1179.60" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 24576, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="936.00" y="336.33" width="26.40" height="38.67" fill="#006b61"><title>7614, familiar, switch 49152, 3072 composition updates, Both rows, correct, 348/1728</title></rect>
+<rect x="936.00" y="330.11" width="26.40" height="6.22" fill="#62bdad"><title>7614, familiar, switch 49152, 3072 composition updates, Row miss, correct, 56/1728</title></rect>
+<rect x="936.00" y="234.89" width="26.40" height="95.22" fill="#efb955"><title>7614, familiar, switch 49152, 3072 composition updates, Both rows, wrong, 857/1728</title></rect>
+<rect x="936.00" y="184.78" width="26.40" height="50.11" fill="#d36233"><title>7614, familiar, switch 49152, 3072 composition updates, Second miss, wrong, 451/1728</title></rect>
+<rect x="936.00" y="183.00" width="26.40" height="1.78" fill="#72345f"><title>7614, familiar, switch 49152, 3072 composition updates, First miss, wrong, 16/1728</title></rect>
+<rect x="1004.00" y="271.00" width="26.40" height="104.00" fill="#006b61"><title>7614, familiar, switch 49152, 6144 composition updates, Both rows, correct, 936/1728</title></rect>
+<rect x="1004.00" y="267.67" width="26.40" height="3.33" fill="#62bdad"><title>7614, familiar, switch 49152, 6144 composition updates, Row miss, correct, 30/1728</title></rect>
+<rect x="1004.00" y="216.00" width="26.40" height="51.67" fill="#efb955"><title>7614, familiar, switch 49152, 6144 composition updates, Both rows, wrong, 465/1728</title></rect>
+<rect x="1004.00" y="183.56" width="26.40" height="32.44" fill="#d36233"><title>7614, familiar, switch 49152, 6144 composition updates, Second miss, wrong, 292/1728</title></rect>
+<rect x="1004.00" y="183.00" width="26.40" height="0.56" fill="#72345f"><title>7614, familiar, switch 49152, 6144 composition updates, First miss, wrong, 5/1728</title></rect>
+<rect x="1072.00" y="200.56" width="26.40" height="174.44" fill="#006b61"><title>7614, familiar, switch 49152, 9216 composition updates, Both rows, correct, 1570/1728</title></rect>
+<rect x="1072.00" y="199.33" width="26.40" height="1.22" fill="#62bdad"><title>7614, familiar, switch 49152, 9216 composition updates, Row miss, correct, 11/1728</title></rect>
+<rect x="1072.00" y="197.78" width="26.40" height="1.56" fill="#efb955"><title>7614, familiar, switch 49152, 9216 composition updates, Both rows, wrong, 14/1728</title></rect>
+<rect x="1072.00" y="183.00" width="26.40" height="14.78" fill="#d36233"><title>7614, familiar, switch 49152, 9216 composition updates, Second miss, wrong, 133/1728</title></rect>
+<rect x="1072.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 49152, 9216 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="1140.00" y="200.11" width="26.40" height="174.89" fill="#006b61"><title>7614, familiar, switch 49152, 12288 composition updates, Both rows, correct, 1574/1728</title></rect>
+<rect x="1140.00" y="193.78" width="26.40" height="6.33" fill="#62bdad"><title>7614, familiar, switch 49152, 12288 composition updates, Row miss, correct, 57/1728</title></rect>
+<rect x="1140.00" y="193.56" width="26.40" height="0.22" fill="#efb955"><title>7614, familiar, switch 49152, 12288 composition updates, Both rows, wrong, 2/1728</title></rect>
+<rect x="1140.00" y="183.00" width="26.40" height="10.56" fill="#d36233"><title>7614, familiar, switch 49152, 12288 composition updates, Second miss, wrong, 95/1728</title></rect>
+<rect x="1140.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 49152, 12288 composition updates, First miss, wrong, 0/1728</title></rect>
+<rect x="1208.00" y="224.78" width="26.40" height="150.22" fill="#006b61"><title>7614, familiar, switch 49152, 15360 composition updates, Both rows, correct, 1352/1728</title></rect>
+<rect x="1208.00" y="215.44" width="26.40" height="9.33" fill="#62bdad"><title>7614, familiar, switch 49152, 15360 composition updates, Row miss, correct, 84/1728</title></rect>
+<rect x="1208.00" y="205.56" width="26.40" height="9.89" fill="#efb955"><title>7614, familiar, switch 49152, 15360 composition updates, Both rows, wrong, 89/1728</title></rect>
+<rect x="1208.00" y="183.00" width="26.40" height="22.56" fill="#d36233"><title>7614, familiar, switch 49152, 15360 composition updates, Second miss, wrong, 203/1728</title></rect>
+<rect x="1208.00" y="183.00" width="26.40" height="0.00" fill="#72345f"><title>7614, familiar, switch 49152, 15360 composition updates, First miss, wrong, 0/1728</title></rect>
+<text x="901.00" y="429.00" font-size="17" text-anchor="start" font-weight="700">7614   /   Omitted BA   /   576</text>
+<text x="892.00" y="644.00" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<path d="M901 639h340" stroke="#c7d4da"/>
+<text x="892.00" y="596.00" font-size="13" text-anchor="end" font-weight="400">25%</text>
+<path d="M901 591h340" stroke="#c7d4da"/>
+<text x="892.00" y="548.00" font-size="13" text-anchor="end" font-weight="400">50%</text>
+<path d="M901 543h340" stroke="#c7d4da"/>
+<text x="892.00" y="500.00" font-size="13" text-anchor="end" font-weight="400">75%</text>
+<path d="M901 495h340" stroke="#c7d4da"/>
+<text x="892.00" y="452.00" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<path d="M901 447h340" stroke="#c7d4da"/>
+<text x="935.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<rect x="907.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 24576, 3072 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="907.60" y="629.00" width="26.40" height="10.00" fill="#62bdad"><title>7614, omitted, switch 24576, 3072 composition updates, Row miss, correct, 30/576</title></rect>
+<rect x="907.60" y="629.00" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 24576, 3072 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="907.60" y="457.00" width="26.40" height="172.00" fill="#d36233"><title>7614, omitted, switch 24576, 3072 composition updates, Second miss, wrong, 516/576</title></rect>
+<rect x="907.60" y="447.00" width="26.40" height="10.00" fill="#72345f"><title>7614, omitted, switch 24576, 3072 composition updates, First miss, wrong, 30/576</title></rect>
+<text x="1003.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<rect x="975.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 24576, 6144 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="975.60" y="623.33" width="26.40" height="15.67" fill="#62bdad"><title>7614, omitted, switch 24576, 6144 composition updates, Row miss, correct, 47/576</title></rect>
+<rect x="975.60" y="623.33" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 24576, 6144 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="975.60" y="546.67" width="26.40" height="76.67" fill="#d36233"><title>7614, omitted, switch 24576, 6144 composition updates, Second miss, wrong, 230/576</title></rect>
+<rect x="975.60" y="447.00" width="26.40" height="99.67" fill="#72345f"><title>7614, omitted, switch 24576, 6144 composition updates, First miss, wrong, 299/576</title></rect>
+<text x="1071.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">3</text>
+<rect x="1043.60" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 24576, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="1043.60" y="624.00" width="26.40" height="15.00" fill="#62bdad"><title>7614, omitted, switch 24576, 9216 composition updates, Row miss, correct, 45/576</title></rect>
+<rect x="1043.60" y="624.00" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 24576, 9216 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="1043.60" y="588.67" width="26.40" height="35.33" fill="#d36233"><title>7614, omitted, switch 24576, 9216 composition updates, Second miss, wrong, 106/576</title></rect>
+<rect x="1043.60" y="447.00" width="26.40" height="141.67" fill="#72345f"><title>7614, omitted, switch 24576, 9216 composition updates, First miss, wrong, 425/576</title></rect>
+<text x="1139.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<rect x="1111.60" y="638.33" width="26.40" height="0.67" fill="#006b61"><title>7614, omitted, switch 24576, 12288 composition updates, Both rows, correct, 2/576</title></rect>
+<rect x="1111.60" y="623.67" width="26.40" height="14.67" fill="#62bdad"><title>7614, omitted, switch 24576, 12288 composition updates, Row miss, correct, 44/576</title></rect>
+<rect x="1111.60" y="615.67" width="26.40" height="8.00" fill="#efb955"><title>7614, omitted, switch 24576, 12288 composition updates, Both rows, wrong, 24/576</title></rect>
+<rect x="1111.60" y="515.33" width="26.40" height="100.33" fill="#d36233"><title>7614, omitted, switch 24576, 12288 composition updates, Second miss, wrong, 301/576</title></rect>
+<rect x="1111.60" y="447.00" width="26.40" height="68.33" fill="#72345f"><title>7614, omitted, switch 24576, 12288 composition updates, First miss, wrong, 205/576</title></rect>
+<text x="1207.00" y="661.00" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<rect x="1179.60" y="637.67" width="26.40" height="1.33" fill="#006b61"><title>7614, omitted, switch 24576, 15360 composition updates, Both rows, correct, 4/576</title></rect>
+<rect x="1179.60" y="623.33" width="26.40" height="14.33" fill="#62bdad"><title>7614, omitted, switch 24576, 15360 composition updates, Row miss, correct, 43/576</title></rect>
+<rect x="1179.60" y="614.67" width="26.40" height="8.67" fill="#efb955"><title>7614, omitted, switch 24576, 15360 composition updates, Both rows, wrong, 26/576</title></rect>
+<rect x="1179.60" y="568.00" width="26.40" height="46.67" fill="#d36233"><title>7614, omitted, switch 24576, 15360 composition updates, Second miss, wrong, 140/576</title></rect>
+<rect x="1179.60" y="447.00" width="26.40" height="121.00" fill="#72345f"><title>7614, omitted, switch 24576, 15360 composition updates, First miss, wrong, 363/576</title></rect>
+<rect x="936.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 49152, 3072 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="936.00" y="622.00" width="26.40" height="17.00" fill="#62bdad"><title>7614, omitted, switch 49152, 3072 composition updates, Row miss, correct, 51/576</title></rect>
+<rect x="936.00" y="622.00" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 49152, 3072 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="936.00" y="613.67" width="26.40" height="8.33" fill="#d36233"><title>7614, omitted, switch 49152, 3072 composition updates, Second miss, wrong, 25/576</title></rect>
+<rect x="936.00" y="447.00" width="26.40" height="166.67" fill="#72345f"><title>7614, omitted, switch 49152, 3072 composition updates, First miss, wrong, 500/576</title></rect>
+<rect x="1004.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 49152, 6144 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="1004.00" y="619.33" width="26.40" height="19.67" fill="#62bdad"><title>7614, omitted, switch 49152, 6144 composition updates, Row miss, correct, 59/576</title></rect>
+<rect x="1004.00" y="619.33" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 49152, 6144 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="1004.00" y="619.33" width="26.40" height="0.00" fill="#d36233"><title>7614, omitted, switch 49152, 6144 composition updates, Second miss, wrong, 0/576</title></rect>
+<rect x="1004.00" y="447.00" width="26.40" height="172.33" fill="#72345f"><title>7614, omitted, switch 49152, 6144 composition updates, First miss, wrong, 517/576</title></rect>
+<rect x="1072.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 49152, 9216 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="1072.00" y="631.33" width="26.40" height="7.67" fill="#62bdad"><title>7614, omitted, switch 49152, 9216 composition updates, Row miss, correct, 23/576</title></rect>
+<rect x="1072.00" y="631.33" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 49152, 9216 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="1072.00" y="486.33" width="26.40" height="145.00" fill="#d36233"><title>7614, omitted, switch 49152, 9216 composition updates, Second miss, wrong, 435/576</title></rect>
+<rect x="1072.00" y="447.00" width="26.40" height="39.33" fill="#72345f"><title>7614, omitted, switch 49152, 9216 composition updates, First miss, wrong, 118/576</title></rect>
+<rect x="1140.00" y="639.00" width="26.40" height="0.00" fill="#006b61"><title>7614, omitted, switch 49152, 12288 composition updates, Both rows, correct, 0/576</title></rect>
+<rect x="1140.00" y="636.67" width="26.40" height="2.33" fill="#62bdad"><title>7614, omitted, switch 49152, 12288 composition updates, Row miss, correct, 7/576</title></rect>
+<rect x="1140.00" y="636.67" width="26.40" height="0.00" fill="#efb955"><title>7614, omitted, switch 49152, 12288 composition updates, Both rows, wrong, 0/576</title></rect>
+<rect x="1140.00" y="454.00" width="26.40" height="182.67" fill="#d36233"><title>7614, omitted, switch 49152, 12288 composition updates, Second miss, wrong, 548/576</title></rect>
+<rect x="1140.00" y="447.00" width="26.40" height="7.00" fill="#72345f"><title>7614, omitted, switch 49152, 12288 composition updates, First miss, wrong, 21/576</title></rect>
+<rect x="1208.00" y="628.00" width="26.40" height="11.00" fill="#006b61"><title>7614, omitted, switch 49152, 15360 composition updates, Both rows, correct, 33/576</title></rect>
+<rect x="1208.00" y="623.33" width="26.40" height="4.67" fill="#62bdad"><title>7614, omitted, switch 49152, 15360 composition updates, Row miss, correct, 14/576</title></rect>
+<rect x="1208.00" y="617.67" width="26.40" height="5.67" fill="#efb955"><title>7614, omitted, switch 49152, 15360 composition updates, Both rows, wrong, 17/576</title></rect>
+<rect x="1208.00" y="449.33" width="26.40" height="168.33" fill="#d36233"><title>7614, omitted, switch 49152, 15360 composition updates, Second miss, wrong, 505/576</title></rect>
+<rect x="1208.00" y="447.00" width="26.40" height="2.33" fill="#72345f"><title>7614, omitted, switch 49152, 15360 composition updates, First miss, wrong, 7/576</title></rect>
+<text x="36.00" y="707.00" font-size="16" text-anchor="start" font-weight="400">Composition blocks of 3,072 updates   /   Last reading at 15,360   /   Each bar covers all fresh originals</text>
+<text x="36.00" y="737.00" font-size="16" text-anchor="start" font-weight="400">Both green segments count correct answers. For wrong answers the first missed location takes precedence.</text>
+</g>
+</svg>
