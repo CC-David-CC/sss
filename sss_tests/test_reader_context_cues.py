@@ -2,6 +2,7 @@ from collections import Counter
 from dataclasses import replace
 import unittest
 
+from sss.suites.ascii_school.reader_address import topology
 from sss.suites.ascii_school.reader_context_cues import (
     DEPTHS, END, FAMILY, MASK, SEEDS, STOP, bank, budget, design, exposure, oracle, prompt,
 )
@@ -42,12 +43,27 @@ class ContextCues(unittest.TestCase):
                         self.assertTrue(all(a[1] != b[1] for a, b in zip(seen[0], seen[2])))
                         self.assertNotEqual(oracle(seen[1], questions[d])[0], examples[d].answer())
 
+    def test_both_rows_at_each_demo_key_exclude_both_targets(self):
+        for name, group in self.cases.items():
+            for t in group:
+                answers = {g.answer() for g in t.goals}
+                for row in t.demos:
+                    for q in row:
+                        values = {v for s, _, _, v in q.table if s == q.key}
+                        self.assertEqual(len(values), 2)
+                        self.assertTrue(values.isdisjoint(answers), (name, q.key))
+                if name == "other":
+                    support = t.demos[0][0].table
+                    values = {v for k, _, _, v in support if k == t.goals[0].key}
+                    self.assertEqual(len(values), 2)
+                    self.assertTrue(values.isdisjoint(answers))
+
     def test_no_target_key_cue_and_reciprocal_support(self):
         other = self.cases["other"]
         pairs = {}
         for t in other:
-            support, = {frozenset(q.table) for row in t.demos for q in row}
-            source = frozenset(t.goals[0].table)
+            support, = {topology(q.table) for row in t.demos for q in row}
+            source = topology(t.goals[0].table)
             self.assertNotEqual(source, support)
             pairs[source] = support
         self.assertEqual(len(pairs), 48)

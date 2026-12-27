@@ -11,7 +11,7 @@ from .reader_context_depth import END, schedule
 from .reader_substeps import panels
 from .structured_teaching import ASK, MASK, PAYLOAD, STOP
 
-SCHEMA = "sss.reader-context-cues.v2"
+SCHEMA = "sss.reader-context-cues.v3"
 ARMS = ("explicit", "latent")
 GAP_ODDS = 4
 WIDTH = 8
@@ -108,12 +108,14 @@ class Triplet:
             if any(q.ops != goal.ops or q.answer() in labels for q in demo):
                 raise ValueError("Example revealed an answer or changed the rule")
             for q in demo:
+                if any(v in labels for k, _, _, v in q.table if k == q.key):
+                    raise ValueError("Unused row at an example key revealed a target")
                 if oracle([(prompt(q, True), q.answer())], prompt(goal, True)) != (goal.answer(), STOP):
                     raise ValueError("Example did not identify the rule")
 
 
-def eligible(maps, key, labels, anchor):
-    """Keep the target key out of both the sampled and the answer-matched histories."""
+def pairing_keys(maps, key, labels, anchor):
+    """The original v2 screen determines only the fixed reciprocal table pairs."""
     return [k for k in KEYS if k != key and all(m[k]+PAYLOAD not in labels for m in maps)
             and maps[anchor][k] != maps[1-anchor][key]]
 
@@ -125,7 +127,7 @@ def partners(fresh):
     def compatible(i, j):
         key = i % 12
         labels = {m[key]+PAYLOAD for m in graphs[i]}
-        return all(len(eligible(graphs[j], key, labels, a)) >= 7 for a in (0, 1))
+        return all(len(pairing_keys(graphs[j], key, labels, a)) >= 7 for a in (0, 1))
 
     # Augment a bipartite matching. Each table is support for its own partner.
     edges = {i: [j for j in range(1, TABLES, 2) if compatible(i, j) and compatible(j, i)]
@@ -145,6 +147,31 @@ def partners(fresh):
         if not assign(i, set()):
             raise ValueError("No complete pairing without target keys")
     return {**paired, **{i: j for j, i in paired.items()}}
+
+
+def eligible(maps, key, labels, anchor):
+    """A demonstration must be safe under either relation, even after mirroring."""
+    safe = [k for k in KEYS if k != key and all(m[k]+PAYLOAD not in labels for m in maps)]
+    allowed = {maps[1-anchor][k] for k in safe}
+    return [k for k in safe if maps[anchor][k] in allowed]
+
+
+def rename_partner(rows, support, i):
+    """Keep the partner topology while excluding both possible answers symmetrically."""
+    key = i % 12
+    labels = {m[key]+PAYLOAD for m in functions(rows)}
+    rng = Random(f"sss-cue-rename-v3/{i}")
+    for _ in range(2048):
+        names = rng.sample(KEYS, len(KEYS))
+        alternate = tuple((names[s], op, names[d], PAYLOAD+names[v-PAYLOAD])
+                          for s, op, d, v in support)
+        maps = functions(alternate)
+        if (all(m[key]+PAYLOAD not in labels for m in maps)
+                and all(len(eligible(maps, key, labels, a)) >= 7 for a in (0, 1))):
+            if topology(alternate) != topology(support):
+                raise ValueError("Rename changed the partner graph")
+            return alternate
+    raise ValueError("No safe partner alphabet")
 
 
 def triplet(rows, support, i):
@@ -170,7 +197,7 @@ def bank():
     plans = {name: [] for name in ("same", "other")}
     paired = partners(fresh)
     for i, rows in enumerate(fresh):
-        alternate = fresh[paired[i]]
+        alternate = rename_partner(rows, fresh[paired[i]], i)
         # Other tables share the fresh split. Use a separate row rotation.
         for name, source in (("same", rows), ("other", alternate[1:]+alternate[:1])):
             case = triplet(rows, source, i)

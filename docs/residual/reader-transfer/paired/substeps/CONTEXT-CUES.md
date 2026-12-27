@@ -78,14 +78,14 @@ ignores the prefix can get at most half of the individual answers right
 and zero complete pairs. Do not pool the three individual answers
 because two of them have the same correct result.
 
-### A control added before training
+## Controls added before training
 
-An independent check of the first generator found the final query key
+An independent check of the first generator (`86adbfc`) found the final query key
 in 37 of 48 seven-example V histories on unrelated tables, and in
 none of the U or W histories. That difference could identify the
 condition. Neither candidate answer appeared in the examples.
 
-Version 2 excludes the target key in all three histories, including
+Version 2 (`4d063e2`) excludes the target key in all three histories, including
 after choosing keys to preserve the answer sequence. Keeping the old
 table pairs would leave 27 of 48 targets with only six eligible keys.
 Instead, match even and odd table indices in ascending order, allowing
@@ -93,6 +93,30 @@ a pair only if either table supports the other with at least seven
 eligible keys for **both** anchor relations. Each table still has
 one reciprocal partner. This changes the unrelated-table probe only.
 The same-table questions and training schedule are unchanged.
+
+Version 3 eliminates a second cue. In version 2, looking up the
+unused relation at any displayed example key could return a possible
+target value for **34 of 48** same-table and **39 of 48** unrelated
+V histories at seven examples. This never happened in U or W. We
+require both relations at every example key to exclude both possible
+target answers in all three histories.
+
+All original target questions, the reciprocal graph partners from
+version 2, training examples and schedules are unchanged. The selected
+examples change for both panels. For the unrelated control only, use
+the first eligible permutation of the partner graph's alphabet from
+a fixed per-table random stream. Rename input keys, destination IDs
+and payloads together. Verify the graph identity. Require at least
+seven admissible demonstrations under either anchor, and neither
+partner output at the target key can equal either possible target
+answer. This choice treats the two answers as an unordered set.
+It never uses a model response or the active relation. These partner
+graphs are deliberately screened and may differ from an unrestricted
+sample of unrelated tables.
+
+Only version 3 is eligible for the new training comparison.
+The earlier [original trajectories](CONTEXT-DEPTH.md) use a separate
+generator with the relation supplied and are unchanged.
 
 ## What we will measure
 
@@ -144,5 +168,5 @@ questions and is constant within a question. [Chan and colleagues](https://arxiv
 studied the role of clustered training data in learning from examples.
 [Min and colleagues](https://arxiv.org/abs/2202.12837) found that some
 tasks remain solvable with corrupted demonstration labels. That motivates
-the identical-prefix and changed-answer controls here. None of those
+the matched-answer and matched-key controls here. None of those
 results predicts a particular score for this reader.
