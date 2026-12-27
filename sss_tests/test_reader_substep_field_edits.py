@@ -208,3 +208,8 @@ class LateFieldReports(unittest.TestCase):
         self.check_interval(
             39936, "4e0835a923cfb6e92b28c608b4702ac1d45a3a5c2080a995d224bcb0deef57f6",
             ((968, 944), (1005, 1028), (1054, 1067)), (574, 576, 576))
+
+    def test_interval_43008(self):
+        self.check_interval(
+            43008, "3a79f5fa0599463b1cc649dea75e03874974c41327a44a1f55299ef93440316d",
+            ((642, 624), (712, 675), (1054, 1062)), (576, 504, 571))
