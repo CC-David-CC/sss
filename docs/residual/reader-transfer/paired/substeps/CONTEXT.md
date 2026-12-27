@@ -13,6 +13,10 @@ two questions.
    table that produces exactly the same answer sequence. Evaluate every
    trained arm at every prefix length, including lengths unseen in training.
 
+[Longer training curves](depth-rtx-12288/README.md) ·
+[What the first long pair showed](CONTEXT-DEPTH.md#what-the-first-paired-runs-show) ·
+[Earlier question versus displayed answer](CONTEXT-INTERVENTION.md)
+
 ## Three seeds on the RTX PRO 6000 Blackwell
 
 [Chart and scores](ctx-pro-1152/README.md) · [Paired device checks](CONTEXT-DEVICES.md) ·

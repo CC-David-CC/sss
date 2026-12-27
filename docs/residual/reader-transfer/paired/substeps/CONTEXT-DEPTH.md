@@ -7,6 +7,44 @@ conditions. The correct answer changed every time. The long comparison
 asks whether earlier evidence identifies a useful training signal before
 the final answer follows it.
 
+## What the first paired runs show
+
+[Curves and raw aggregates](depth-rtx-12288/README.md) ·
+[Time budgets and retention](depth-rtx-12288/AUDIT.md) ·
+[Which question did it answer?](interventions-rtx-12288/README.md)
+
+On seed 7612, we trained the same eight questions per update, with the
+same starting weights, question order and target positions. The isolated
+reader processed eight separate sequences. The other reader processed
+one packed sequence where a question could access earlier solved examples.
+The groups used one table and one operation.
+
+|Updates|Isolated exact /1,152|Visible groups of eight /1,152|
+|---:|---:|---:|
+|1,152|96|96|
+|1,728|96|96|
+|2,304|102|96|
+|3,072|99|96|
+|4,608|95|96|
+|6,144|539|96|
+|9,216|1,152|96|
+|12,288|1,147|96|
+
+At 4,608 updates, the isolated reader's fourth block put its highest
+attention on the correct row in 1,140 questions, while only 95 answers
+were correct. The answer improvement came later. It retained 1,147
+answers from 9,216 to 12,288 and lost five. The grouped reader gave one
+constant symbol at each of the last two readings. The constant changed,
+leaving zero correct questions in common despite equal scores. It also
+scored just 128 of 1,536 on the final practice census.
+
+In this pair, training took 567.5 and 679.0 seconds respectively, including
+delays inside timed intervals. The first run resumed from its verified
+1,152 checkpoint and had an I/O pause during training. Both had variable
+desktop activity. Independent of those timings, the scores above are
+at equal update counts. This is one seed. The contrast between visible
+and isolated questions may depend on the batch order and representation.
+
 ## Design recorded before long training
 
 Train the same 30,451,712-weight causal sequence model through the first
