@@ -1,5 +1,10 @@
 # Does a longer prefix teach the reader faster?
 
+[**How many examples should come before a question?**](context-budget-12288/README.md)
+compares zero through seven examples after 12,288 updates, including a
+separate test where the reader needs evidence from an earlier example.
+The original short screen follows below.
+
 David proposed varying the number of solved examples before a question.
 This is a short **development** screen on the one-read prerequisite, from
 scratch. No blind tasks, saved candidates, or promotion decisions. Separate

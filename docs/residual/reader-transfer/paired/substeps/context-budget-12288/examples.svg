@@ -1,0 +1,530 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="860" viewBox="0 0 1140 860" role="img" aria-labelledby="title desc">
+<title id="title">Useful worked examples by reader and task</title>
+<desc id="desc">Same question with zero through seven examples. The instruction is given in the first panel and hidden in the others. The last column compares seven against one.</desc>
+<rect width="1140" height="860" fill="#f4f7fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152f48">
+<text x="30" y="42" font-size="29" font-weight="700" text-anchor="start" fill="#152f48">When does another example help?</text>
+<text x="30" y="72" font-size="17" font-weight="400" text-anchor="start" fill="#152f48">30.45M parameters   /   12,288 training updates   /   Three seeds per row</text>
+<text x="30" y="115" font-size="16" font-weight="700" text-anchor="start" fill="#152f48">Training or procedure</text>
+<text x="293" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">0 shown</text>
+<text x="387" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">1 shown</text>
+<text x="481" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">2 shown</text>
+<text x="575" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">3 shown</text>
+<text x="669" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">4 shown</text>
+<text x="763" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">5 shown</text>
+<text x="857" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">6 shown</text>
+<text x="951" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">7 shown</text>
+<text x="1060" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#152f48">7 vs 1</text>
+<rect x="18" y="134" width="1104" height="283" rx="10" fill="white"/>
+<text x="32" y="162" font-size="18" font-weight="700" text-anchor="start" fill="#196793">Instruction given   ·   Correct answers   /   288</text>
+<text x="32" y="193" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Isolated</text>
+<g><title>Instruction given   ·   Correct answers, Isolated, 0 examples, 283/288</title>
+<rect x="253" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="199" width="78.611" height="6" fill="#196793"/>
+<text x="293" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">283</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 1 examples, 2/288</title>
+<rect x="347" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="199" width="0.556" height="6" fill="#196793"/>
+<text x="387" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">2</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 2 examples, 3/288</title>
+<rect x="441" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="199" width="0.833" height="6" fill="#196793"/>
+<text x="481" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">3</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 3 examples, 5/288</title>
+<rect x="535" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="199" width="1.389" height="6" fill="#196793"/>
+<text x="575" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">5</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 4 examples, 5/288</title>
+<rect x="629" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="199" width="1.389" height="6" fill="#196793"/>
+<text x="669" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">5</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 5 examples, 5/288</title>
+<rect x="723" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="199" width="1.389" height="6" fill="#196793"/>
+<text x="763" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">5</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 6 examples, 5/288</title>
+<rect x="817" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="199" width="1.389" height="6" fill="#196793"/>
+<text x="857" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">5</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Isolated, 7 examples, 5/288</title>
+<rect x="911" y="199" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="199" width="1.389" height="6" fill="#196793"/>
+<text x="951" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">5</text>
+</g>
+<text x="1060" y="193" font-size="18" font-weight="700" text-anchor="middle" fill="#046656">+3</text>
+<text x="32" y="232" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Pairs</text>
+<g><title>Instruction given   ·   Correct answers, Pairs, 0 examples, 27/288</title>
+<rect x="253" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="238" width="7.500" height="6" fill="#196793"/>
+<text x="293" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">27</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 1 examples, 25/288</title>
+<rect x="347" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="238" width="6.944" height="6" fill="#196793"/>
+<text x="387" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">25</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 2 examples, 28/288</title>
+<rect x="441" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="238" width="7.778" height="6" fill="#196793"/>
+<text x="481" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">28</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 3 examples, 30/288</title>
+<rect x="535" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="238" width="8.333" height="6" fill="#196793"/>
+<text x="575" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">30</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 4 examples, 29/288</title>
+<rect x="629" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="238" width="8.056" height="6" fill="#196793"/>
+<text x="669" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">29</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 5 examples, 24/288</title>
+<rect x="723" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="238" width="6.667" height="6" fill="#196793"/>
+<text x="763" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">24</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 6 examples, 23/288</title>
+<rect x="817" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="238" width="6.389" height="6" fill="#196793"/>
+<text x="857" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">23</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Pairs, 7 examples, 24/288</title>
+<rect x="911" y="238" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="238" width="6.667" height="6" fill="#196793"/>
+<text x="951" y="232" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">24</text>
+</g>
+<text x="1060" y="232" font-size="18" font-weight="700" text-anchor="middle" fill="#a13b2a">-1</text>
+<text x="32" y="271" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Groups of four</text>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 0 examples, 27/288</title>
+<rect x="253" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="277" width="7.500" height="6" fill="#196793"/>
+<text x="293" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">27</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 1 examples, 24/288</title>
+<rect x="347" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="277" width="6.667" height="6" fill="#196793"/>
+<text x="387" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">24</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 2 examples, 21/288</title>
+<rect x="441" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="277" width="5.833" height="6" fill="#196793"/>
+<text x="481" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">21</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 3 examples, 18/288</title>
+<rect x="535" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="277" width="5.000" height="6" fill="#196793"/>
+<text x="575" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">18</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 4 examples, 22/288</title>
+<rect x="629" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="277" width="6.111" height="6" fill="#196793"/>
+<text x="669" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 5 examples, 21/288</title>
+<rect x="723" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="277" width="5.833" height="6" fill="#196793"/>
+<text x="763" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">21</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 6 examples, 20/288</title>
+<rect x="817" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="277" width="5.556" height="6" fill="#196793"/>
+<text x="857" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">20</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Groups of four, 7 examples, 20/288</title>
+<rect x="911" y="277" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="277" width="5.556" height="6" fill="#196793"/>
+<text x="951" y="271" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">20</text>
+</g>
+<text x="1060" y="271" font-size="18" font-weight="700" text-anchor="middle" fill="#a13b2a">-4</text>
+<text x="32" y="310" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Full access</text>
+<g><title>Instruction given   ·   Correct answers, Full access, 0 examples, 22/288</title>
+<rect x="253" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="316" width="6.111" height="6" fill="#196793"/>
+<text x="293" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 1 examples, 22/288</title>
+<rect x="347" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="316" width="6.111" height="6" fill="#196793"/>
+<text x="387" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 2 examples, 22/288</title>
+<rect x="441" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="316" width="6.111" height="6" fill="#196793"/>
+<text x="481" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 3 examples, 22/288</title>
+<rect x="535" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="316" width="6.111" height="6" fill="#196793"/>
+<text x="575" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 4 examples, 21/288</title>
+<rect x="629" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="316" width="5.833" height="6" fill="#196793"/>
+<text x="669" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">21</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 5 examples, 24/288</title>
+<rect x="723" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="316" width="6.667" height="6" fill="#196793"/>
+<text x="763" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">24</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 6 examples, 25/288</title>
+<rect x="817" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="316" width="6.944" height="6" fill="#196793"/>
+<text x="857" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">25</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Full access, 7 examples, 25/288</title>
+<rect x="911" y="316" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="316" width="6.944" height="6" fill="#196793"/>
+<text x="951" y="310" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">25</text>
+</g>
+<text x="1060" y="310" font-size="18" font-weight="700" text-anchor="middle" fill="#046656">+3</text>
+<text x="32" y="349" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local preference</text>
+<g><title>Instruction given   ·   Correct answers, Local preference, 0 examples, 22/288</title>
+<rect x="253" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="355" width="6.111" height="6" fill="#196793"/>
+<text x="293" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 1 examples, 24/288</title>
+<rect x="347" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="355" width="6.667" height="6" fill="#196793"/>
+<text x="387" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">24</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 2 examples, 26/288</title>
+<rect x="441" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="355" width="7.222" height="6" fill="#196793"/>
+<text x="481" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">26</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 3 examples, 28/288</title>
+<rect x="535" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="355" width="7.778" height="6" fill="#196793"/>
+<text x="575" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">28</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 4 examples, 29/288</title>
+<rect x="629" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="355" width="8.056" height="6" fill="#196793"/>
+<text x="669" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">29</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 5 examples, 30/288</title>
+<rect x="723" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="355" width="8.333" height="6" fill="#196793"/>
+<text x="763" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">30</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 6 examples, 29/288</title>
+<rect x="817" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="355" width="8.056" height="6" fill="#196793"/>
+<text x="857" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">29</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local preference, 7 examples, 29/288</title>
+<rect x="911" y="355" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="355" width="8.056" height="6" fill="#196793"/>
+<text x="951" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">29</text>
+</g>
+<text x="1060" y="349" font-size="18" font-weight="700" text-anchor="middle" fill="#046656">+5</text>
+<text x="32" y="388" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local + hidden</text>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 0 examples, 14/288</title>
+<rect x="253" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="394" width="3.889" height="6" fill="#196793"/>
+<text x="293" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">14</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 1 examples, 17/288</title>
+<rect x="347" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="394" width="4.722" height="6" fill="#196793"/>
+<text x="387" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">17</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 2 examples, 17/288</title>
+<rect x="441" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="394" width="4.722" height="6" fill="#196793"/>
+<text x="481" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">17</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 3 examples, 20/288</title>
+<rect x="535" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="394" width="5.556" height="6" fill="#196793"/>
+<text x="575" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">20</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 4 examples, 20/288</title>
+<rect x="629" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="394" width="5.556" height="6" fill="#196793"/>
+<text x="669" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">20</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 5 examples, 18/288</title>
+<rect x="723" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="394" width="5.000" height="6" fill="#196793"/>
+<text x="763" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">18</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 6 examples, 22/288</title>
+<rect x="817" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="394" width="6.111" height="6" fill="#196793"/>
+<text x="857" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">22</text>
+</g>
+<g><title>Instruction given   ·   Correct answers, Local + hidden, 7 examples, 18/288</title>
+<rect x="911" y="394" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="394" width="5.000" height="6" fill="#196793"/>
+<text x="951" y="388" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">18</text>
+</g>
+<text x="1060" y="388" font-size="18" font-weight="700" text-anchor="middle" fill="#046656">+1</text>
+<rect x="18" y="429" width="1104" height="166" rx="10" fill="white"/>
+<text x="32" y="457" font-size="18" font-weight="700" text-anchor="start" fill="#047163">Hidden instruction   ·   Same table   ·   Correct triples   /   144</text>
+<text x="32" y="488" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local preference</text>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 0 examples, 0/144</title>
+<rect x="253" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 1 examples, 0/144</title>
+<rect x="347" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="387" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 2 examples, 0/144</title>
+<rect x="441" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="481" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 3 examples, 0/144</title>
+<rect x="535" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="575" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 4 examples, 0/144</title>
+<rect x="629" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="669" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 5 examples, 0/144</title>
+<rect x="723" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="763" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 6 examples, 0/144</title>
+<rect x="817" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="857" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local preference, 7 examples, 0/144</title>
+<rect x="911" y="494" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="494" width="0.000" height="6" fill="#047163"/>
+<text x="951" y="488" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<text x="1060" y="488" font-size="18" font-weight="700" text-anchor="middle" fill="#425c72">0</text>
+<text x="32" y="527" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local + hidden</text>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 0 examples, 0/144</title>
+<rect x="253" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 1 examples, 0/144</title>
+<rect x="347" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="387" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 2 examples, 0/144</title>
+<rect x="441" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="481" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 3 examples, 0/144</title>
+<rect x="535" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="575" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 4 examples, 0/144</title>
+<rect x="629" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="669" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 5 examples, 0/144</title>
+<rect x="723" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="763" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 6 examples, 0/144</title>
+<rect x="817" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="857" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Local + hidden, 7 examples, 0/144</title>
+<rect x="911" y="533" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="533" width="0.000" height="6" fill="#047163"/>
+<text x="951" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<text x="1060" y="527" font-size="18" font-weight="700" text-anchor="middle" fill="#425c72">0</text>
+<text x="32" y="566" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Score two rules</text>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 0 examples, 0/144</title>
+<rect x="253" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="572" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 1 examples, 137/144</title>
+<rect x="347" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="387" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 2 examples, 137/144</title>
+<rect x="441" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="481" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 3 examples, 137/144</title>
+<rect x="535" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="575" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 4 examples, 137/144</title>
+<rect x="629" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="669" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 5 examples, 137/144</title>
+<rect x="723" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="763" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 6 examples, 137/144</title>
+<rect x="817" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="857" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Same table   ·   Correct triples, Score two rules, 7 examples, 137/144</title>
+<rect x="911" y="572" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="572" width="76.111" height="6" fill="#047163"/>
+<text x="951" y="566" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<text x="1060" y="566" font-size="18" font-weight="700" text-anchor="middle" fill="#425c72">0</text>
+<rect x="18" y="607" width="1104" height="166" rx="10" fill="white"/>
+<text x="32" y="635" font-size="18" font-weight="700" text-anchor="start" fill="#047163">Hidden instruction   ·   Other table   ·   Correct triples   /   144</text>
+<text x="32" y="666" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local preference</text>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 0 examples, 0/144</title>
+<rect x="253" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 1 examples, 0/144</title>
+<rect x="347" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="387" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 2 examples, 0/144</title>
+<rect x="441" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="481" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 3 examples, 0/144</title>
+<rect x="535" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="575" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 4 examples, 0/144</title>
+<rect x="629" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="669" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 5 examples, 0/144</title>
+<rect x="723" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="763" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 6 examples, 0/144</title>
+<rect x="817" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="857" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local preference, 7 examples, 0/144</title>
+<rect x="911" y="672" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="672" width="0.000" height="6" fill="#047163"/>
+<text x="951" y="666" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<text x="1060" y="666" font-size="18" font-weight="700" text-anchor="middle" fill="#425c72">0</text>
+<text x="32" y="705" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Local + hidden</text>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 0 examples, 0/144</title>
+<rect x="253" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 1 examples, 0/144</title>
+<rect x="347" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="387" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 2 examples, 0/144</title>
+<rect x="441" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="481" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 3 examples, 0/144</title>
+<rect x="535" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="575" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 4 examples, 0/144</title>
+<rect x="629" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="669" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 5 examples, 0/144</title>
+<rect x="723" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="763" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 6 examples, 0/144</title>
+<rect x="817" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="857" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Local + hidden, 7 examples, 0/144</title>
+<rect x="911" y="711" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="711" width="0.000" height="6" fill="#047163"/>
+<text x="951" y="705" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<text x="1060" y="705" font-size="18" font-weight="700" text-anchor="middle" fill="#425c72">0</text>
+<text x="32" y="744" font-size="16" font-weight="600" text-anchor="start" fill="#152f48">Score two rules</text>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 0 examples, 0/144</title>
+<rect x="253" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="253" y="750" width="0.000" height="6" fill="#047163"/>
+<text x="293" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">0</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 1 examples, 136/144</title>
+<rect x="347" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="347" y="750" width="75.556" height="6" fill="#047163"/>
+<text x="387" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">136</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 2 examples, 137/144</title>
+<rect x="441" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="441" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="481" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 3 examples, 137/144</title>
+<rect x="535" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="535" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="575" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 4 examples, 137/144</title>
+<rect x="629" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="629" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="669" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 5 examples, 137/144</title>
+<rect x="723" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="723" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="763" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 6 examples, 137/144</title>
+<rect x="817" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="817" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="857" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<g><title>Hidden instruction   ·   Other table   ·   Correct triples, Score two rules, 7 examples, 137/144</title>
+<rect x="911" y="750" width="80" height="6" fill="#e7ecf1"/>
+<rect x="911" y="750" width="76.111" height="6" fill="#047163"/>
+<text x="951" y="744" font-size="17" font-weight="600" text-anchor="middle" fill="#152f48">137</text>
+</g>
+<text x="1060" y="744" font-size="18" font-weight="700" text-anchor="middle" fill="#046656">+1</text>
+<text x="30" y="806" font-size="16" font-weight="400" text-anchor="start" fill="#152f48">Each triple requires three correct answers and stops for one identical final question.</text>
+<text x="30" y="833" font-size="16" font-weight="400" text-anchor="start" fill="#152f48">Score two rules uses an external procedure. Seven examples process four times the positions of one.</text>
+</g></svg>
