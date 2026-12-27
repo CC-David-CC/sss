@@ -5,7 +5,9 @@ import json
 
 from sss.suites.ascii_school.reader_substeps_order import COMMON, ENDS, FIELD_PINS, SEEDS, blocks, grid
 from .reader_ba_diagnostic import locations
+from .reader_compose import check_score
 from .reader_substeps import require
+from .reader_substeps_field_switch import symbols
 from .reader_substeps_field_summary import table
 from .reader_substeps_order_cost import ROOT, audit
 from .reader_substeps_order_pairs import common_grid
@@ -52,7 +54,7 @@ def join(original, extra, end):
 def measure(runs):
     require(tuple(runs) == grid(), "Incomplete rotation")
     counts, curves, paths, edits, losses, gates = {}, [], [], [], [], []
-    controls, contrasts = [], []
+    controls, contrasts, flips = [], [], []
     changes = ("key", "first", "second", "order", "alternative")
     for cell, runs_for_cell in runs.items():
         marks = [b["rows"][-1]["step"] for b in runs_for_cell]
@@ -71,6 +73,11 @@ def measure(runs):
             for name in ("familiar", "omitted"):
                 obj = fresh["native"]["cells"][name]
                 last = obj["stages"][-1]
+                n = obj["membership"]["n"]
+                check_score(last, n, False)
+                symbol, stop, exact = symbols(last, n), last["stop"], last["exact"]
+                flips.append((*cell, step, name, n, symbol, stop-exact, exact,
+                              n-stop, *(last["edits"][e]["flips"] for e in changes)))
                 loc = locations(obj, "native")
                 traces = locations(obj, "helper")
                 paths.append((*cell, step, name, loc["first"], loc["second"], loc["both"], loc["exact_both"],
@@ -107,6 +114,8 @@ def measure(runs):
         "curves": table("Init|Stream|Phase|Step|Orders|Panel|Exact|Strict|Kept|Lost|New", curves),
         "paths": table("Init|Stream|Phase|Step|Orders|Row 1|Row 2|Both|Correct there|Trace 1|Trace 2|Stop|Exact", paths),
         "edits": table("Init|Stream|Phase|Step|Orders|Key|Op 1|Op 2|Order|Alternative|Distinct|Mode|Margin", edits),
+        "flips": table("Init|Stream|Phase|Step|Orders|N|Symbol bounds|Stop only|Both|Missing stop|"
+                       "Key|Op 1|Op 2|Order|Alternative", flips),
         "skills": table("Init|Stream|Phase|Step|Value|Selection|Value loop|BA|Key loop|BA", losses),
     }
     if gates:

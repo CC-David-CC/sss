@@ -35,6 +35,18 @@ class RotationGrid(unittest.TestCase):
             self.assertEqual(tuple(runs), grid())
             tables = measure(runs)
             self.assertEqual(len(tables["common"].splitlines()), 11)
+            flips = tables["flips"].splitlines()[2:]
+            self.assertEqual(len(flips), 30*(end//12288-2))
+            for line in flips:
+                i, stream, phase, step, name, *counts = line.strip("|").split("|")
+                block = runs[int(i), int(stream), int(phase)][int(step)//12288-3]
+                stage = block["rows"][-1]["scores"]["fresh"]["native"]["cells"][name]["stages"][-1]
+                n = 1728 if name == "familiar" else 576
+                self.assertEqual(sum(map(int, counts[2:5])), n)
+                self.assertEqual(int(counts[3]), stage["exact"])
+                self.assertEqual(int(counts[1].split("–")[-1]), stage["exact"]+n-stage["stop"])
+                self.assertEqual(list(map(int, counts[5:])), [stage["edits"][e]["flips"] for e in
+                                                              ("key", "first", "second", "order", "alternative")])
             contrasts = tables["contrasts"].splitlines()[2:]
             self.assertEqual(len(contrasts), 20*(end//12288-2))
             self.assertTrue(all(row.endswith("|0|") for row in contrasts))

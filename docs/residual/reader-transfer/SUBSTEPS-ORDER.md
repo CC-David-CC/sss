@@ -291,6 +291,21 @@ panels. A change in [auxiliary trace location](TRACE-VISIBILITY.md)
 has a different interpretation from a change in native attention
 or an answer.
 
+Read the fresh `edits` and `flips` tables together. The first
+counts requests correct on both the original and the edit.
+The second counts any change in the two emitted positions,
+including a change in the stop. A changed response can be
+wrong twice. For a row shuffle or an equivalent path, an
+unchanged wrong answer also fails the paired test.
+
+In the two-read summaries each correct stopped response fixes
+the first symbol as correct, and each stop-only success fixes
+it as wrong. The remaining symbols are unresolved. The lower
+bound counts exact answers and the upper bound adds every
+missing stop. When all stops were correct, the two bounds
+coincide. Neither a symbol-only flip count nor the intersection
+of correct symbols across edits can be inferred in general.
+
 The [tests](../../../sss_tests/test_reader_substep_order_grid.py)
 copy historical scores to synthetic rotations to check that every
 within-parent difference vanishes. Those fixtures supply no evidence
