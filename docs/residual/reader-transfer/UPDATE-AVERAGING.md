@@ -1,6 +1,9 @@
 # Can per-step averaging across seeds teach invariant structure?
 
-**Proposed by David (CC-David-CC) · Unscheduled · Untested**
+**Proposed by David (CC-David-CC) · Learning comparison pending**
+
+[RTX 3070 capacity check](paired/substeps/AVERAGING-CAPACITY.md) — all six
+scratch runs fit. The trained-parent comparison remains untested.
 
 Would averaging proposed updates at every step help a 30M reader
 learn which facts matter across changes of names and row order?
