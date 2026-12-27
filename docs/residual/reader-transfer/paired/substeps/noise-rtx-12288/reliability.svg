@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 622" role="img" aria-labelledby="noise-title noise-desc">
+<title id="noise-title">Independent mistakes and repeated mistakes</title>
+<desc id="noise-desc">Expected percent of solved triples at one to seven examples. Two fixed ways to choose a rule, for the same and a different table. The table below the chart gives the values.</desc>
+<rect width="1080" height="622" fill="#f7f7f0" rx="15"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152d36">
+<text x="35" y="37" font-size="15" font-weight="700" text-anchor="start" fill="#27645e">S³    /    READING FROM EXAMPLES                                      30.45 M     ·     3 SEEDS</text>
+<text x="35" y="82" font-size="31" font-weight="700" text-anchor="start" fill="#152d36">What if one example in five gives the wrong answer?</text>
+<text x="35" y="115" font-size="18" font-weight="400" text-anchor="start" fill="#445965">Expected share of complete three-part tests solved under the specified error process.</text>
+<path d="M45 153h40" fill="none" stroke="#13548e" stroke-width="4" stroke-dasharray="none"/>
+<text x="94" y="159" font-size="16" font-weight="700" text-anchor="start" fill="#13548e">Add log scores</text>
+<path d="M303 153h40" fill="none" stroke="#b6471a" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="352" y="159" font-size="16" font-weight="700" text-anchor="start" fill="#b6471a">One vote each</text>
+<path d="M561 153h40" fill="none" stroke="#385047" stroke-width="4" stroke-dasharray="2 4"/>
+<text x="610" y="159" font-size="16" font-weight="700" text-anchor="start" fill="#385047">Shared mistake</text>
+<path d="M819 153h40" fill="none" stroke="#65788e" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="868" y="159" font-size="16" font-weight="700" text-anchor="start" fill="#65788e">Clean reference</text>
+<text x="77" y="210" font-size="19" font-weight="700" text-anchor="start" fill="#152d36">Examples from the same table</text>
+<rect x="77" y="232" width="423" height="259" rx="7" fill="white"/>
+<path d="M80 482.0h417" stroke="#d7e0de"/>
+<text x="71" y="487.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">0%</text>
+<path d="M80 434.0h417" stroke="#d7e0de"/>
+<text x="71" y="439.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">20%</text>
+<path d="M80 386.0h417" stroke="#d7e0de"/>
+<text x="71" y="391.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">40%</text>
+<path d="M80 338.0h417" stroke="#d7e0de"/>
+<text x="71" y="343.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">60%</text>
+<path d="M80 290.0h417" stroke="#d7e0de"/>
+<text x="71" y="295.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">80%</text>
+<path d="M80 242.0h417" stroke="#d7e0de"/>
+<text x="71" y="247.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">100%</text>
+<text x="89" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">1</text>
+<text x="155" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">2</text>
+<text x="221" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">3</text>
+<text x="287" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">4</text>
+<text x="353" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">5</text>
+<text x="419" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">6</text>
+<text x="485" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">7</text>
+<polyline points="89,253.667 155,253.667 221,253.667 287,253.667 353,253.667 419,253.667 485,253.667" stroke="#65788e" stroke-width="3.1" stroke-dasharray="6 4" fill="none"/>
+<polyline points="89,299.333 155,299.333 221,299.333 287,299.333 353,299.333 419,299.333 485,299.333" stroke="#385047" stroke-width="3.1" stroke-dasharray="2 4" fill="none"/>
+<polyline points="89,299.333 155,335.867 221,277.840 287,294.907 353,267.199 419,276.490 485,261.663" stroke="#b6471a" stroke-width="3.1" stroke-dasharray="7 4" fill="none"/>
+<rect x="83.5" y="293.833" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=1, 109.6000 of 144</title></rect>
+<rect x="149.5" y="330.367" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=2, 87.6800 of 144</title></rect>
+<rect x="215.5" y="272.340" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=3, 122.4960 of 144</title></rect>
+<rect x="281.5" y="289.407" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=4, 112.2560 of 144</title></rect>
+<rect x="347.5" y="261.699" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=5, 128.8806 of 144</title></rect>
+<rect x="413.5" y="270.990" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=6, 123.3060 of 144</title></rect>
+<rect x="479.5" y="256.163" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>same table, One vote each, n=7, 132.2025 of 144</title></rect>
+<polyline points="89,299.333 155,321.200 221,280.187 287,288.933 353,268.701 419,272.967 485,263.059" stroke="#13548e" stroke-width="3.1" stroke-dasharray="none" fill="none"/>
+<circle cx="89" cy="299.333" r="4.5" fill="#13548e"><title>same table, Add log scores, n=1, 109.6000 of 144</title></circle>
+<circle cx="155" cy="321.200" r="4.5" fill="#13548e"><title>same table, Add log scores, n=2, 96.4800 of 144</title></circle>
+<circle cx="221" cy="280.187" r="4.5" fill="#13548e"><title>same table, Add log scores, n=3, 121.0880 of 144</title></circle>
+<circle cx="287" cy="288.933" r="4.5" fill="#13548e"><title>same table, Add log scores, n=4, 115.8400 of 144</title></circle>
+<circle cx="353" cy="268.701" r="4.5" fill="#13548e"><title>same table, Add log scores, n=5, 127.9795 of 144</title></circle>
+<circle cx="419" cy="272.967" r="4.5" fill="#13548e"><title>same table, Add log scores, n=6, 125.4195 of 144</title></circle>
+<circle cx="485" cy="263.059" r="4.5" fill="#13548e"><title>same table, Add log scores, n=7, 131.3645 of 144</title></circle>
+<text x="602" y="210" font-size="19" font-weight="700" text-anchor="start" fill="#152d36">Examples from another table</text>
+<rect x="602" y="232" width="423" height="259" rx="7" fill="white"/>
+<path d="M605 482.0h417" stroke="#d7e0de"/>
+<text x="596" y="487.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">0%</text>
+<path d="M605 434.0h417" stroke="#d7e0de"/>
+<text x="596" y="439.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">20%</text>
+<path d="M605 386.0h417" stroke="#d7e0de"/>
+<text x="596" y="391.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">40%</text>
+<path d="M605 338.0h417" stroke="#d7e0de"/>
+<text x="596" y="343.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">60%</text>
+<path d="M605 290.0h417" stroke="#d7e0de"/>
+<text x="596" y="295.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">80%</text>
+<path d="M605 242.0h417" stroke="#d7e0de"/>
+<text x="596" y="247.0" font-size="14" font-weight="400" text-anchor="end" fill="#465c66">100%</text>
+<text x="614" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">1</text>
+<text x="680" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">2</text>
+<text x="746" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">3</text>
+<text x="812" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">4</text>
+<text x="878" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">5</text>
+<text x="944" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">6</text>
+<text x="1010" y="515" font-size="15" font-weight="600" text-anchor="middle" fill="#152d36">7</text>
+<polyline points="614,255.333 680,253.667 746,253.667 812,253.667 878,253.667 944,253.667 1010,253.667" stroke="#65788e" stroke-width="3.1" stroke-dasharray="6 4" fill="none"/>
+<polyline points="614,300.667 680,299.333 746,299.333 812,299.333 878,299.333 944,299.333 1010,299.333" stroke="#385047" stroke-width="3.1" stroke-dasharray="2 4" fill="none"/>
+<polyline points="614,300.667 680,335.867 746,278.693 812,295.845 878,267.711 944,277.009 1010,261.963" stroke="#b6471a" stroke-width="3.1" stroke-dasharray="7 4" fill="none"/>
+<rect x="608.5" y="295.167" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=1, 108.8000 of 144</title></rect>
+<rect x="674.5" y="330.367" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=2, 87.6800 of 144</title></rect>
+<rect x="740.5" y="273.193" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=3, 121.9840 of 144</title></rect>
+<rect x="806.5" y="290.345" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=4, 111.6928 of 144</title></rect>
+<rect x="872.5" y="262.211" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=5, 128.5734 of 144</title></rect>
+<rect x="938.5" y="271.509" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=6, 122.9947 of 144</title></rect>
+<rect x="1004.5" y="256.463" width="11" height="11" fill="white" stroke="#b6471a" stroke-width="2.5"><title>other table, One vote each, n=7, 132.0223 of 144</title></rect>
+<polyline points="614,300.667 680,325.467 746,279.333 812,289.360 878,268.667 944,272.940 1010,262.796" stroke="#13548e" stroke-width="3.1" stroke-dasharray="none" fill="none"/>
+<circle cx="614" cy="300.667" r="4.5" fill="#13548e"><title>other table, Add log scores, n=1, 108.8000 of 144</title></circle>
+<circle cx="680" cy="325.467" r="4.5" fill="#13548e"><title>other table, Add log scores, n=2, 93.9200 of 144</title></circle>
+<circle cx="746" cy="279.333" r="4.5" fill="#13548e"><title>other table, Add log scores, n=3, 121.6000 of 144</title></circle>
+<circle cx="812" cy="289.360" r="4.5" fill="#13548e"><title>other table, Add log scores, n=4, 115.5840 of 144</title></circle>
+<circle cx="878" cy="268.667" r="4.5" fill="#13548e"><title>other table, Add log scores, n=5, 128.0000 of 144</title></circle>
+<circle cx="944" cy="272.940" r="4.5" fill="#13548e"><title>other table, Add log scores, n=6, 125.4359 of 144</title></circle>
+<circle cx="1010" cy="262.796" r="4.5" fill="#13548e"><title>other table, Add log scores, n=7, 131.5226 of 144</title></circle>
+<text x="540" y="550" font-size="17" font-weight="600" text-anchor="middle" fill="#152d36">Worked examples shown before the final request</text>
+<text x="35" y="586" font-size="16" font-weight="400" text-anchor="start" fill="#445965">Blue and orange use independent errors. Shared means all examples are correct or all are wrong.</text>
+<text x="35" y="609" font-size="16" font-weight="400" text-anchor="start" fill="#445965">The procedure knows the two possible instructions. All three histories share the error positions.</text>
+</g></svg>
