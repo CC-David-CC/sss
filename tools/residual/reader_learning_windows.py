@@ -133,6 +133,11 @@ def records(end):
                                    lost=cell["change"]["lost"] if last else None, retained_gate=retained_now,
                                    first_row=path["first"], second_row=path["second"],
                                    both_rows=path["both"], exact_both=path["exact_both"]))
+                if end >= 98304:
+                    practice_path = locations(panel(current, "practice", kind), "native")
+                    detail[-1].update(practice_both_rows=practice_path["both"],
+                                      practice_exact_both=practice_path["exact_both"],
+                                      fresh_exact_first_only=path["exact_first_only"])
             last = current
         clocks.append(dict(seed=seed, **timing(points)))
     return detail, clocks, training
@@ -228,6 +233,31 @@ def report(data):
             "A correct answer can occur without both locations ranking first. These counts alone",
             "cannot show that the model used a record. Six-view groups include edits that can",
             "change the instruction order. They ask more than the original practiced question.",
+            "",
+        ]
+    if end >= 98304:
+        table += [
+            "## Is the second lookup improving on new tables?",
+            "",
+            "Each pair shows the previous and current reading. Both counts requests where the",
+            "top-ranked location matched the target at each of the two steps. Joint also requires",
+            "the correct answer and stop. Practice uses 2,304 originals, fresh uses 1,728.",
+            "",
+            "| Seed | Practice both | Practice joint | Fresh both | Fresh joint |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for seed in SEEDS:
+            prior, now = [r for r in detail if r["seed"] == seed and r["family"] == "familiar"][-2:]
+            columns = ("practice_both_rows", "practice_exact_both", "both_rows", "exact_both")
+            changes = [f"{prior[k]:,} → {now[k]:,}" for k in columns]
+            table.append(f"| {seed} | " + " | ".join(changes) + " |")
+        table += [
+            "",
+            "Between 86,016 and 98,304, seed 7613 gained 531 joint successes on practice",
+            "and three on fresh tables. Its fresh answer count rose by 23. Of the 174 correct",
+            "answers at 98,304, 153 came on requests where only the first location ranked first.",
+            "Location ranks describe what coincided with success. A causal test would need",
+            "an intervention on the information passed between steps.",
             "",
         ]
     table += [

@@ -140,3 +140,26 @@ class Published(unittest.TestCase):
         self.assertIn("| 7613 | 1,728 | 173 | 173 | 18 | 0 | 0 | 0 |", items["README.md"])
         self.assertIn("0.777 → 0.165 | 7.141 → 11.564", items["README.md"])
         save(Path("docs/residual/reader-transfer/paired/substeps/learning-86016"), items, check=True)
+
+    def test_two_high_practice_readings_and_low_transfer(self):
+        data = records(98304)
+        rows, clocks, windows = data
+        self.assertEqual((len(rows), len(clocks), len(windows)), (42, 3, 72))
+        self.assertEqual([c["final_pair"] for c in clocks], [True, False, True])
+        self.assertIsNone(clocks[1]["fresh_first"])
+        cells = [r for r in rows if r["seed"] == 7613 and r["family"] == "familiar"]
+        previous, latest = cells[-2:]
+        self.assertEqual([c["practice_familiar"] for c in cells[-2:]], [2223, 2268])
+        self.assertEqual([c["exact"] for c in cells[-2:]], [151, 174])
+        self.assertEqual(latest["practice_exact_both"] - previous["practice_exact_both"], 531)
+        self.assertEqual(latest["exact_both"] - previous["exact_both"], 3)
+        self.assertEqual(latest["fresh_exact_first_only"], 153)
+        for r in rows:
+            self.assertLessEqual(r["exact_both"] + r["fresh_exact_first_only"], r["exact"])
+            self.assertLessEqual(r["practice_exact_both"], r["practice_both_rows"])
+        omitted = [r for r in rows if r["total"] == 98304 and r["family"] == "omitted"]
+        self.assertEqual([r["strict"] for r in omitted], [0, 0, 2])
+        self.assertEqual([r["retained"] for r in omitted], [0, 0, 0])
+        items = outputs(data)
+        self.assertIn("| 7613 | 982 → 1,496 | 951 → 1,482 | 173 → 184 | 18 → 21 |", items["README.md"])
+        save(Path("docs/residual/reader-transfer/paired/substeps/learning-98304"), items, check=True)
