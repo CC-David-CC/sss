@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sss.records import digest
 from sss.suites.ascii_school.learned.comparisons import (ScoreRow, bridge_contrast, compare, depth_contrast,
-                                                         four_arms)
+                                                         four_arms, pair, select)
 from sss.suites.ascii_school.learned.curriculum import READINGS, SEEDS
 from sss.suites.ascii_school.learned.diagnose import need
 from sss.suites.ascii_school.learned.ledger import key, put, stable
@@ -159,6 +159,32 @@ def stopped_control(entries, reference=None):
     return controls
 
 
+def endpoint_turnover(plain, shifted):
+    """Measure the same original requests before and after shifting a returned key.
+
+    Endpoint means the stopped symbol against the original requested answer.
+    A counterfactual target and a correct stopped path are separate measurements.
+    """
+    need(plain["ids"] == shifted["ids"] and list(plain.members) == list(shifted.members)
+         and plain["intervention"] == "unchanged" and shifted["intervention"] == "shift"
+         and not plain["assisted"] and not shifted["assisted"], "Unmatched key intervention")
+    answers = {}
+    for i, gid in enumerate(plain.members):
+        # The first of the six views is the original. Count changed endings even on two misses.
+        answers[gid] = plain.endings[i*6] != shifted.endings[i*6]
+    result = {}
+    for name in ("all", "familiar", "BA"):
+        a, b = [select(item.members, name, "binary") for item in (plain, shifted)]
+        counts = pair(a, b, "endpoint")
+        plain_hits, shifted_hits = [item["scores"][name]["endpoint"] for item in (plain, shifted)]
+        changed = sum(answers[k] for k in a)
+        need(plain_hits == counts["retained"]+counts["lost"] and
+             shifted_hits == counts["retained"]+counts["gained"], "Changed endpoint counts")
+        result[name] = dict(n=len(a), plain=plain_hits, shifted=shifted_hits, changed_ending=changed,
+                            correctness=counts)
+    return result
+
+
 def consolidate(data):
     """Keep missing readings explicit. No standalone or online claim by interpolation."""
     out = dict(supplied={}, controller={}, pairs=None, transfers={}, depth={}, pending=[])
@@ -183,6 +209,10 @@ def consolidate(data):
         value = compare(*rows, names, arm=arm)
         out["controller"][arm] = dict(retention=value, panels={s: stopped_control(data[arm, s, "learned", 2])
                                                               for s in READ})
+        if arm == "binary":
+            out["controller"][arm]["key_shift"] = {
+                s: endpoint_turnover(data[arm, s, "learned", 2]["plain"],
+                                     data[arm, s, "learned", 2]["shifted"]) for s in READ}
     if {"concentrated", "balanced"}.issubset(callers):
         out["pairs"] = four_arms(callers["concentrated"], callers["balanced"])
     for edit in ("ordinary", "zero", "shift", "donor"):
