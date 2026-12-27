@@ -13,6 +13,32 @@ two questions.
    table that produces exactly the same answer sequence. Evaluate every
    trained arm at every prefix length, including lengths unseen in training.
 
+## Three seeds on the RTX 3070
+
+[Chart, per-seed matrix and measurements](ctx-rtx-1152/README.md) ·
+[Longer training and restart protocol](CONTEXT-DEPTH.md)
+
+**More examples did not consistently help by 1,152 updates.** Alone,
+the three single runs scored 4, 7 and 9 out of 96. Open2 and open4
+matched those counts. Open8 scored 4, 5 and 4. The last open8 model
+improved from 4 to 9 when shown seven solved examples. Seven examples
+from an unrelated table with the same visible answers produced the very
+same gains. Showing the relevant table added no correct answers there.
+
+On every unassisted test pair, changing the requested key changed the
+correct answer. Across the 15 runs, only open2 on seed 7612 changed its
+prediction at all (4 of 96 pairs). No model got both sides of a pair
+right. This is too early to tell how context affects a reader that has
+learned to look up the requested key.
+
+Single and masked8 produced identical final weights within each seed.
+The average training times were 55.72 s for single and 61.04 s for open8,
+a difference of about 10%. Desktop activity and cooling pauses varied.
+We counted only complete runs. Three interrupted attempts (one on 7613,
+two on 7614) contributed no rows. These development results use the same
+practice and question sets as the other device, with a different runtime.
+Keep timing and quality comparisons within a device.
+
 ## What the first two Blackwell seeds show
 
 [Chart, per-seed matrix and measurements](ctx-pro-1152-pair/README.md) ·
