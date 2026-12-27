@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1110" role="img" aria-labelledby="title desc">
+<title id="title">When do the readers learn to retrieve an answer?</title>
+<desc id="desc">Each plot shows the share of 1,152 development requests solved alone by synchronized training seconds. Counts and crossing times are in the accompanying tables. Dots mark observations and lines connect them.</desc>
+<rect width="1260" height="1110" fill="#f3f6fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152638">
+<text x="36" y="47" fill="#152638" font-size="33" font-weight="700" text-anchor="start">When does a longer context help?</text>
+<text x="36" y="81" fill="#152638" font-size="18" font-weight="400" text-anchor="start">NVIDIA GeForce RTX 3070   /   30.45M weights   /   1,152 unassisted questions on 48 fresh tables</text>
+<line x1="866" y1="41" x2="893" y2="41" stroke="#066a63" stroke-width="4" />
+<text x="901" y="47" fill="#066a63" font-size="17" font-weight="700" text-anchor="start">7612</text>
+<line x1="985" y1="41" x2="1012" y2="41" stroke="#8b4e08" stroke-width="4" />
+<text x="1020" y="47" fill="#8b4e08" font-size="17" font-weight="700" text-anchor="start">7613</text>
+<line x1="1104" y1="41" x2="1131" y2="41" stroke="#6044a9" stroke-width="4" />
+<text x="1139" y="47" fill="#6044a9" font-size="17" font-weight="700" text-anchor="start">7614</text>
+<text x="36" y="118" fill="#536278" font-size="16" font-weight="400" text-anchor="start">Answer and stop both correct, by synchronized training seconds. Every update uses eight questions.</text>
+<rect x="31" y="144" width="589" height="282" rx="12" fill="#fff"/>
+<text x="53" y="177" fill="#152638" font-size="19" font-weight="700" text-anchor="start">One table, questions isolated</text>
+<line x1="102" y1="379.0" x2="585" y2="379.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="384.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="102" y1="336.5" x2="585" y2="336.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="341.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="102" y1="294.0" x2="585" y2="294.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="299.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="102" y1="251.5" x2="585" y2="251.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="256.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="102" y1="209.0" x2="585" y2="209.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="214.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="102" y1="226" x2="585" y2="226" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="102.0" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="222.75" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="343.5" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="464.25" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="585.0" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="590" y="177" fill="#536278" font-size="14" font-weight="400" text-anchor="end">1/3 seeds</text>
+<polyline points="102.0,379.0 105.14,364.83 111.35,364.83 120.33,364.83 142.68,364.83 160.93,364.83 179.01,363.95 203.03,364.39 250.73,364.98 327.22,299.46 417.9,209.0 505.7,209.74" fill="none" stroke-width="2.7" stroke="#066a63"/>
+<circle cx="102.0" cy="379.0" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="105.14" cy="364.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="111.35" cy="364.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="120.33" cy="364.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="142.68" cy="364.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="160.93" cy="364.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="179.01" cy="363.95" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="203.03" cy="364.39" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="250.73" cy="364.98" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="327.22" cy="299.46" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="417.9" cy="209.0" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="505.7" cy="209.74" r="3.5" fill="#066a63" stroke="white"/>
+<rect x="637" y="144" width="589" height="282" rx="12" fill="#fff"/>
+<text x="659" y="177" fill="#152638" font-size="19" font-weight="700" text-anchor="start">One table, pairs</text>
+<line x1="708" y1="379.0" x2="1191" y2="379.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="384.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="708" y1="336.5" x2="1191" y2="336.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="341.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="708" y1="294.0" x2="1191" y2="294.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="299.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="708" y1="251.5" x2="1191" y2="251.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="256.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="708" y1="209.0" x2="1191" y2="209.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="214.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="708" y1="226" x2="1191" y2="226" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="708.0" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="828.75" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="949.5" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="1070.25" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="1191.0" y="403" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="1196" y="177" fill="#536278" font-size="14" font-weight="400" text-anchor="end">0/3 seeds</text>
+<rect x="31" y="443" width="589" height="282" rx="12" fill="#fff"/>
+<text x="53" y="476" fill="#152638" font-size="19" font-weight="700" text-anchor="start">One table, groups of four</text>
+<line x1="102" y1="678.0" x2="585" y2="678.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="683.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="102" y1="635.5" x2="585" y2="635.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="640.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="102" y1="593.0" x2="585" y2="593.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="598.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="102" y1="550.5" x2="585" y2="550.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="555.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="102" y1="508.0" x2="585" y2="508.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="513.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="102" y1="525" x2="585" y2="525" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="102.0" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="222.75" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="343.5" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="464.25" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="585.0" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="590" y="476" fill="#536278" font-size="14" font-weight="400" text-anchor="end">0/3 seeds</text>
+<rect x="637" y="443" width="589" height="282" rx="12" fill="#fff"/>
+<text x="659" y="476" fill="#152638" font-size="19" font-weight="700" text-anchor="start">One table, groups of eight</text>
+<line x1="708" y1="678.0" x2="1191" y2="678.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="683.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="708" y1="635.5" x2="1191" y2="635.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="640.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="708" y1="593.0" x2="1191" y2="593.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="598.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="708" y1="550.5" x2="1191" y2="550.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="555.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="708" y1="508.0" x2="1191" y2="508.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="513.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="708" y1="525" x2="1191" y2="525" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="708.0" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="828.75" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="949.5" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="1070.25" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="1191.0" y="702" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="1196" y="476" fill="#536278" font-size="14" font-weight="400" text-anchor="end">1/3 seeds</text>
+<polyline points="708.0,678.0 711.58,663.83 719.03,663.98 729.74,663.83 752.58,663.83 776.37,663.83 799.13,663.83 830.51,663.83 891.21,663.83 945.09,663.83 1059.9,663.83 1191.0,663.83" fill="none" stroke-width="2.7" stroke="#066a63"/>
+<circle cx="708.0" cy="678.0" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="711.58" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="719.03" cy="663.98" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="729.74" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="752.58" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="776.37" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="799.13" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="830.51" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="891.21" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="945.09" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="1059.9" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<circle cx="1191.0" cy="663.83" r="3.5" fill="#066a63" stroke="white"/>
+<rect x="31" y="742" width="589" height="282" rx="12" fill="#fff"/>
+<text x="53" y="775" fill="#152638" font-size="19" font-weight="700" text-anchor="start">Shuffled tables, questions isolated</text>
+<line x1="102" y1="977.0" x2="585" y2="977.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="982.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="102" y1="934.5" x2="585" y2="934.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="939.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="102" y1="892.0" x2="585" y2="892.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="897.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="102" y1="849.5" x2="585" y2="849.5" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="854.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="102" y1="807.0" x2="585" y2="807.0" stroke="#dce3ea" stroke-width="1" />
+<text x="91" y="812.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="102" y1="824" x2="585" y2="824" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="102.0" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="222.75" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="343.5" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="464.25" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="585.0" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="590" y="775" fill="#536278" font-size="14" font-weight="400" text-anchor="end">0/3 seeds</text>
+<rect x="637" y="742" width="589" height="282" rx="12" fill="#fff"/>
+<text x="659" y="775" fill="#152638" font-size="19" font-weight="700" text-anchor="start">Shuffled tables, groups of eight</text>
+<line x1="708" y1="977.0" x2="1191" y2="977.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="982.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">0%</text>
+<line x1="708" y1="934.5" x2="1191" y2="934.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="939.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">25%</text>
+<line x1="708" y1="892.0" x2="1191" y2="892.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="897.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">50%</text>
+<line x1="708" y1="849.5" x2="1191" y2="849.5" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="854.5" fill="#536278" font-size="13" font-weight="400" text-anchor="end">75%</text>
+<line x1="708" y1="807.0" x2="1191" y2="807.0" stroke="#dce3ea" stroke-width="1" />
+<text x="697" y="812.0" fill="#536278" font-size="13" font-weight="400" text-anchor="end">100%</text>
+<line x1="708" y1="824" x2="1191" y2="824" stroke="#687690" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="708.0" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">0 s</text>
+<text x="828.75" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">170 s</text>
+<text x="949.5" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">339 s</text>
+<text x="1070.25" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">509 s</text>
+<text x="1191.0" y="1001" fill="#536278" font-size="13" font-weight="400" text-anchor="middle">679 s</text>
+<text x="1196" y="775" fill="#536278" font-size="14" font-weight="400" text-anchor="end">0/3 seeds</text>
+<text x="37" y="1061" fill="#475a70" font-size="16" font-weight="400" text-anchor="start">Dashed line marks 90%. Connected observations may hide changes between readings.</text>
+<text x="37" y="1088" fill="#475a70" font-size="16" font-weight="400" text-anchor="start">A group can read previous solved examples during training. Each test prompt above contains one question.</text>
+</g></svg>

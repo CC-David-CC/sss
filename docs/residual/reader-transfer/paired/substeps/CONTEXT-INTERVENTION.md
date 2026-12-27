@@ -48,3 +48,26 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1 python -Bu \
     -m sss_integration.reader_context_intervention "$private_endpoint" "$new_file" \
     --sha256 "$verified_endpoint_digest"
 ```
+
+## First paired check
+
+[All conditions and the underlying counts](interventions-rtx-12288/README.md)
+
+With one same-table demonstration, the isolated seed 7612 reader answered
+the final question correctly 2 of 96 times and gave the example's own
+answer 89 times. Holding the display fixed while changing the example's
+key changed its guess 94 times. In 85 cases the guess followed the change
+from A's correct answer to B's. Changing the displayed answer while
+holding the original key fixed changed **one** guess. That change did
+not follow the displayed symbol. Reversing seven solved examples moved
+the prediction with the first example in 84 pairs and with the last in
+zero.
+
+Removing access to just the answer still gave 2 correct. Keeping the
+preceding example in the same packed layout but masking all links to it
+recovered 96 of 96, including the same stopped outputs as the standalone
+reader. With full visibility the model often appeared to answer the
+first question again. This does not locate a particular internal circuit.
+The open8 reader did not learn the standalone task on this seed and did
+not respond to either edit. Its apparent immunity to distracting examples
+cannot demonstrate useful context selection.

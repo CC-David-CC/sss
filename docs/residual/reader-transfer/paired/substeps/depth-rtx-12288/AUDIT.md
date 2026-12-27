@@ -1,0 +1,32 @@
+# Time budgets and retention
+
+[Overview](README.md) · [Protocol](../CONTEXT-DEPTH.md)
+
+## What was available at the same training cost?
+
+Each time column gives **correct out of 1,152 at update** using the last reading at or before that many synchronized training seconds. No interpolation or best-so-far selection. A finished run keeps its endpoint. Large gaps between readings can obscure the actual crossing time. The desktop was shared, and training intervals include thermal pauses. Evaluation and checkpointing are outside this clock. This compares the observed learning curves, without assuming an intermediate checkpoint was retained.
+
+Positions/s counts 800 input positions per update. Peak MiB reports the largest allocated and reserved PyTorch readings across all segments, separately. These include training and evaluation. Restart gives the step of the last verified resume. A dash means that run finished in a single invocation.
+
+|Seed|Training|120 s|300 s|480 s|Positions/s|Peak MiB alloc / reserve|Restart|
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|[grouped-open8](7612-grouped-open8.json)|96 at 1,728|96 at 4,608|96 at 6,144|14,479|951.8 / 1326.0|—|
+|7612|[grouped-single](7612-grouped-single.json)|102 at 2,304|95 at 4,608|1152 at 9,216|17,322|788.5 / 1216.0|1152|
+
+## Which answers survived?
+
+Original questions on 48 fresh tables from 9,216 to 12,288 updates, without examples at test time. Each row counts 1,152 questions. Δ is gained minus lost. Row only counts a correct attention location with an incorrect answer at the endpoint. Answer only counts the converse. These are diagnostic associations. They do not identify a causal pathway.
+
+|Seed|Training|Kept|Gained|Lost|Neither|Δ|Both row and answer|Row only|Answer only|
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|7612|grouped-open8|0|96|96|960|+0|14|116|82|
+|7612|grouped-single|1147|0|5|0|-5|1147|4|0|
+
+## Does the prediction follow the question?
+
+The 96 repeated subset targets and paired controls. K changes the requested key and must change the correct symbol. R reorders rows and must leave the correct symbol unchanged. Change counts first-symbol flips. Both counts whole-answer success on both sides. P is the mean probability of the correct first symbol without demonstrations.
+
+|Seed|Training|Alone|K change|K both|R change|R both|P|
+|---:|---|---:|---:|---:|---:|---:|---:|
+|7612|grouped-open8|15|0|0|0|15|0.0833|
+|7612|grouped-single|96|96|95|0|96|0.9970|

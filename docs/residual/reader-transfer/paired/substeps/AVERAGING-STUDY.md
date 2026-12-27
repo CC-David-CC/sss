@@ -1,0 +1,78 @@
+# Can averaging a correction across views help a trained reader?
+
+David (CC-David-CC) proposed averaging updates across seeds to emphasize
+what is invariant. This is the **matched-coordinate** version of that
+[question](../../UPDATE-AVERAGING.md). Start with three independently
+trained models, one per seed. From each parent run a pair of comparisons.
+Within a run, all replicas start every update at identical weights.
+They see three different renderings of the same problem. We never average
+unrelated initializations, arbitrary hidden units or final checkpoints.
+Decoding is greedy. The experimental seed selects training history and
+ordering. It does not simulate a user's sampling setting.
+
+## Fixed before training
+
+Use the [staged packet parents](FIELDS.md) at AdamW step 24,576. The
+original runtime used the RTX PRO 6000 Blackwell, PyTorch 2.14.0 and
+CUDA 13.2. Use the RTX 3070 with PyTorch 2.7.1 and CUDA 11.8 for both
+children of each verified parent. This explicit cross-runtime fork is a
+separate study. Record the new pre-update predictions and any disagreement
+with the original stored parent outputs. Impose exact state checks for
+weights, optimizer, cursor, random states and source identity. The two
+rules must have identical starting measurements on the destination. The
+original same-runtime continuation and its gates stay unchanged.
+
+|Seed|Parent SHA-256|Order of new runs|
+|---:|---|---|
+|7612|`40dcfcca0467eea7f54ee8a435382f6d84ceb92eede5a513809e761031627267`|Gradient then delta|
+|7613|`e63bf9e80ea464fef65f34544a562667db8e02cf43064195aed9534fb00b279e`|Delta then gradient|
+|7614|`06d74692a7c5f6dd2e286f583101b2e87fde97b71decb01aee03ef4b79047ac7`|Gradient then delta|
+
+- **Mean gradient** clips the three gradients separately to norm one, takes
+  their mean, then uses a single inherited AdamW state.
+- **Mean delta** clips each gradient the same way. Each replica proposes a
+  full AdamW step from the current common weights and its own inherited
+  moment buffers. Average the three signed changes, apply once, then
+  synchronize weights. The moments remain separate. Each proposal already
+  includes decay. Applying additional decay would double count it.
+
+Both methods train every weight. Both use AdamW with betas 0.9 and 0.95,
+epsilon 1e-8, weight decay 0.01, FP32 and no TF32. Run exactly 2,304 new
+updates with the same linear decline from 0.0003 to 0.000075, including
+both endpoints. Record at 0, 576, 1,152, 1,728 and 2,304. The final AdamW
+clock must be 26,880. Record a negative or missing result as such.
+No stopping, extension, model promotion or rate choice based on loss
+or scores. The fixed rates and shuffled-assignment variants in the earlier
+proposal remain outside this screen.
+
+## Exposure
+
+Each of eight passes shuffles all 2,304 familiar two-read requests once.
+The three views in one step use eight identical request IDs. The first
+uses the original table. The second permutes the row order. The third
+renames the keys, destination identifiers and payload symbols consistently,
+including the question and expected answer. Verify answers and row paths
+against the generator. There are 18,432 underlying question presentations
+and 55,296 presentations counting the three views, or 5,529,600 input
+positions per run. Matching order, views, seed and parent are mandatory.
+All AA, AB and BB practice uses the original training tables. No BA, held-out
+table family, evaluation example or score enters optimization. Only the
+existing supervised two-read loss and two native route targets are used.
+
+## What would count as evidence?
+
+The primary descriptive contrast is the per-seed delta-minus-gradient
+difference in retained **strict fresh BA** groups at the final two
+readings. Each must answer all six views correctly with a generated stop
+at both readings. Report the two raw counts, denominator 576 and difference
+for all three independent parents. Report both zero where appropriate.
+No equivalence or superiority claim from this small exploratory comparison.
+
+Also report one-read retention, fresh and familiar originals, retained
+familiar groups, acquired and lost cases, and paired row, key and renamed
+views. Familiar six-view groups can include a BA counterfactual. Keep the
+original familiar requests visible separately. Report training seconds,
+evaluation seconds, restart costs, clipping, throughput and memory
+separately. Shared desktop timings include any delay inside a measured
+interval. No blind test, promotion, or generalization claim based
+on training scores.
