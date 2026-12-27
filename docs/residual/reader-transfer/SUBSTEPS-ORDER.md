@@ -1,6 +1,7 @@
 # Did the order of two-read practice matter?
 
-**Registered diagnostic, no new training results.** The [staged
+**Registered diagnostic.** See the [three frozen replays](paired/substeps/ORDER-REFERENCES.md)
+for the original readers. The [staged
 comparison](paired/substeps/STAGED-PAIR.md) showed persistent
 acquisition stalls for two packet readers. The first continuation
 of 7612 also lost its strict BA successes. These observations
