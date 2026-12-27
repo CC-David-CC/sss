@@ -193,3 +193,35 @@ No new model execution or blind data were used for these tables.
 python -BS -m tools.residual.reader_substeps_stalls
 python -BS -m unittest sss_tests.test_reader_substep_stalls
 ```
+
+### Reproduce the separate extensions
+
+Use a new result directory and archive for each reader at
+each registered horizon. Start with its original 49,152
+receipt. The [continuation generator](../../../sss/suites/ascii_school/reader_substeps_extension.py)
+pins every accepted parent and compares the first 24,576
+composition batches with the staged prefix. Its full 49,152
+composition batches also match the direct control in order.
+Only their first 24,576 are part of the original staged
+benchmark. At 61,440 the reader has seen 36,864 composition
+batches, and at 73,728 it has seen 49,152. The extra 24,576
+earlier single-read and field batches count in total compute.
+
+Follow the [source and sink procedure](SUBSTEPS.md#internal-composition-and-order-controls).
+The [runner](../../../sss_integration/reader_substeps_compare.py)
+and [audit](../../../tools/residual/reader_substeps_compare.py)
+require an explicit extension flag. Feed the parent twice on
+descriptor 8 and send the new checkpoint to a distinct sink on
+descriptor 7. Verify its archive and produce the receipt before
+reducing the run. Set the seed to each of 7612, 7613 and 7614.
+Use the 61,440 archive as parent for 73,728. In the following
+commands, PARENT is the previous private directory and PRIOR
+is its verified aggregate file.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_extension
+python -B -m unittest sss_integration.test_reader_substeps_compare
+python -Bu -m sss_integration.reader_substeps_compare "$NEXT" "$SEED" packet staged "$END" --extension --checkpoint-fd 7 --source-fd 8 --parent "$PARENT" --receipt "$RECEIPT" --pin "$PIN"
+python -BS -m tools.residual.reader_substeps_compare "$REPORT" --extension --parent "$PRIOR" --source "$NEXT" --archive "$NEW_RECEIPT" --earlier "$PARENT"
+python -BS -m tools.residual.reader_substeps_compare "$REPORT" --extension --parent "$PRIOR"
+```

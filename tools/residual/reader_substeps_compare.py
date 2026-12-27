@@ -40,7 +40,7 @@ def read(folder):
     return manifest
 
 
-def reduce(folder, receipt, earlier=None):
+def reduce(folder, receipt, earlier=None, *, extension=False):
     run = read(folder)
     pin, size, seconds = receipt.read_text().split()
     run["archive"] = dict(sha256=pin, size=int(size), seconds=float(seconds))
@@ -52,7 +52,7 @@ def reduce(folder, receipt, earlier=None):
         aggregates(prior["rows"][-1]["scores"], masks)
     for row in run["rows"]:
         aggregates(row["scores"], masks)
-    return verify(run, prior)
+    return verify(run, prior, extension=extension)
 
 
 def interval(row, plan, cursor, arch):
@@ -100,15 +100,24 @@ def check_panels(scores, previous, boundary, final):
                     require("change" not in current, "No previous paths")
 
 
-def verify(run, prior=None):
+def verify(run, prior=None, *, extension=False):
     cfg, rows, receipt = run["design"], run["rows"], run["archive"]
     seed, schedule, start = cfg["seed"], cfg["schedule"], cfg["start"]
     end = start+12288
-    require(seed in SEEDS and cfg["arch"] in ("packet", "sequence") and schedule in SCHEDULES
-            and end in ENDPOINTS and (schedule != "staged" or start >= 24576)
-            and (prior is None) == (start == 0), "Unregistered block")
-    steps = tuple(s for s in READINGS if start < s <= end or start == s == 0)
-    plan = batches(seed, schedule, end)
+    if extension:
+        from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS, PARENTS, continued
+        require(seed in SEEDS and end in EXTENSIONS and prior is not None and cfg["arch"] == "packet"
+                and schedule == "staged", "Unregistered continuation")
+        require((prior["sha256"] if end == EXTENSIONS[0] else prior["design"]["parent"]) == PARENTS[seed],
+                "Changed anchor")
+        steps = tuple(range(start+3072, end+1, 3072))
+        plan = continued(seed, end)
+    else:
+        require(seed in SEEDS and cfg["arch"] in ("packet", "sequence") and schedule in SCHEDULES
+                and end in ENDPOINTS and (schedule != "staged" or start >= 24576)
+                and (prior is None) == (start == 0), "Unregistered block")
+        steps = tuple(s for s in READINGS if start < s <= end or start == s == 0)
+        plan = batches(seed, schedule, end)
     require(cfg["tokens"] == 9830400 and cfg["parameters"] == 30451712 and not cfg["mini"]
             and cfg["device"] == "cuda" and cfg["recompute"] == [1, 2, 3, 5]
             and tuple(cfg["steps"]) == tuple(r["step"] for r in rows) == steps
@@ -157,17 +166,19 @@ def main():
     p.add_argument("--source", type=Path)
     p.add_argument("--archive", type=Path)
     p.add_argument("--earlier", type=Path)
+    p.add_argument("--extension", action="store_true")
     a = p.parse_args()
     if bool(a.source) != bool(a.archive) or (a.earlier and not a.source):
         p.error("Use a receipt with a private history")
     if a.source:
-        run = reduce(a.source, a.archive, a.earlier)
+        run = reduce(a.source, a.archive, a.earlier, extension=a.extension)
         if a.parent:
-            verify(run, json.loads(a.parent.read_bytes()))
+            verify(run, json.loads(a.parent.read_bytes()), extension=a.extension)
         with a.report.open("x") as out:
             print(json.dumps(run, separators=(",", ":"), allow_nan=False), file=out)
     else:
-        run = verify(json.loads(a.report.read_bytes()), json.loads(a.parent.read_bytes()) if a.parent else None)
+        run = verify(json.loads(a.report.read_bytes()), json.loads(a.parent.read_bytes()) if a.parent else None,
+                     extension=a.extension)
     print(file_sha256(a.report), run["design"]["seed"], run["rows"][-1]["step"])
 
 

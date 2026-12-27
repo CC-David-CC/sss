@@ -32,6 +32,18 @@ class Comparison(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Invalid comparison"):
                     run(Path(root)/"bad", 7612, "packet", schedule, end, sink, "cpu", mini=True)
 
+    def test_extension_guards(self):
+        for arch, schedule, end in (("sequence", "staged", 61440), ("packet", "direct", 61440),
+                                    ("packet", "staged", 49152)):
+            with self.assertRaisesRegex(ValueError, "Unregistered extension"):
+                run(None, 7612, arch, schedule, end, None, "cpu", incoming=(), extension=True)
+        for end in (61440, 73728):
+            with self.assertRaisesRegex(ValueError, "49152 anchor"):
+                run(None, 7612, "packet", "staged", end, None, "cpu", extension=True,
+                    incoming=({"design": {"parent": "wrong"}}, "wrong", 1, None))
+            with self.assertRaisesRegex(ValueError, "Invalid comparison"):
+                run(None, 7612, "packet", "staged", end, None, "cpu")
+
     def check_chain(self, arch, schedule):
         seed = 7612
         with TemporaryDirectory() as root:
@@ -45,16 +57,21 @@ class Comparison(unittest.TestCase):
                                BytesIO(data*2), second, "cpu", mini=True)
                     data = second.getvalue()
                     incoming = f, f["sha256"], len(data), BytesIO(data*2)
-                ends = (36864, 49152)
+                ends = (36864, 49152, 61440, 73728) if arch == "packet" else (36864, 49152)
             else:
                 ends = (12288, 24576)
             for end in ends:
                 with BytesIO() as sink:
-                    result = run(path/str(end), seed, arch, schedule, end, sink, "cpu", incoming=incoming, mini=True)
+                    result = run(path/str(end), seed, arch, schedule, end, sink, "cpu", incoming=incoming,
+                                 mini=True, extension=end > 49152)
                     data = sink.getvalue()
                 self.assertEqual(read_report(path/str(end)), result)
                 current = unpack(data, result["sha256"], result)
-                plan = stream_plan(seed, schedule, end, True)
+                if end <= 49152:
+                    plan = stream_plan(seed, schedule, end, True)
+                else:
+                    direct = stream_plan(seed, "direct", 49152, True)
+                    plan = stream_plan(seed, schedule, 24576, True)+direct[:4*(end//12288-2)]
                 self.assertEqual(current["cursor"], len(plan))
                 self.assertEqual({k: v["count"] for k, v in result["rows"][-1]["interval"].items()},
                                  Counter(t for t, _ in plan[-4:]))

@@ -94,14 +94,27 @@ def validate(parent, design, start, plan):
                 and cfg["start"] == start-(4 if design["mini"] else 12288), "Changed composition")
 
 
-def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=False):
+def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=False, extension=False):
     begin = clock(device)
-    require(seed in SEEDS and schedule in SCHEDULES and arch in ("packet", "sequence") and end in ENDPOINTS
-            and (schedule != "staged" or end >= 36864)
-            and (incoming is None) == (end == 12288), "Invalid comparison")
-    plan = stream_plan(seed, schedule, end, mini)
+    if extension:
+        from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS, PARENTS, continued
+        require((arch, schedule) == ("packet", "staged") and seed in SEEDS and end in EXTENSIONS
+                and incoming is not None, "Unregistered extension")
+        parent, pin, _, _ = incoming
+        if not mini:
+            require((pin if end == EXTENSIONS[0] else parent["design"]["parent"]) == PARENTS[seed],
+                    "Different 49152 anchor")
+        plan = continued(seed, end)
+        if mini:
+            plan = plan[:2]+plan[12288:12290]+plan[24576:24576+4*(end//12288-2)]
+    else:
+        require(seed in SEEDS and schedule in SCHEDULES and arch in ("packet", "sequence") and end in ENDPOINTS
+                and (schedule != "staged" or end >= 36864)
+                and (incoming is None) == (end == 12288), "Invalid comparison")
+        plan = stream_plan(seed, schedule, end, mini)
     start = len(plan)-(4 if mini else 12288)
-    steps = ([len(plan)] if mini else [s for s in READINGS if start < s <= end])
+    readings = range(start+3072, end+1, 3072) if extension else READINGS
+    steps = ([len(plan)] if mini else [s for s in readings if start < s <= end])
     if not start:
         steps.insert(0, 0)
     data = panels()
@@ -202,18 +215,21 @@ def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=
 
 
 def main():
+    from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("seed", type=int, choices=SEEDS)
     p.add_argument("arch", choices=("packet", "sequence"))
     p.add_argument("schedule", choices=SCHEDULES)
-    p.add_argument("end", type=int, choices=ENDPOINTS)
+    p.add_argument("end", type=int, choices=ENDPOINTS+EXTENSIONS)
+    p.add_argument("--extension", action="store_true")
     p.add_argument("--checkpoint-fd", type=int, required=True)
     p.add_argument("--source-fd", type=int)
     p.add_argument("--parent", type=Path)
     p.add_argument("--receipt", type=Path)
     p.add_argument("--pin")
     a = p.parse_args()
+    require(a.extension == (a.end in EXTENSIONS), "Use --extension only for the registered continuation")
     resume = a.end > 12288
     require(all((v is not None) == resume for v in (a.parent, a.source_fd, a.receipt, a.pin)),
             "Need all parent arguments only when resuming")
@@ -230,7 +246,7 @@ def main():
         require(a.pin == pin and 365000000 < int(size) < 400000000, "Wrong receipt")
         parent = read_report(a.parent)
         with os.fdopen(a.source_fd, "rb") as source:
-            run(*args, incoming=(parent, pin, int(size), source))
+            run(*args, incoming=(parent, pin, int(size), source), extension=a.extension)
 
 
 if __name__ == "__main__":
