@@ -19,6 +19,13 @@ def order(seed, end):
     """Every 384 updates, expose all 1,536 training queries exactly twice."""
     if seed not in SEEDS or end not in READINGS[1:]:
         raise ValueError("Invalid seed or horizon")
+    return grouped(seed, end)
+
+
+def grouped(seed, end):
+    """Same balanced stream for both the screen and the 12,288-update study."""
+    if seed not in SEEDS or not 0 < end <= 12288:
+        raise ValueError("Unsupported context stream")
     rng = Random(f"prefix-stream-v1/{seed}")
     batches = []
     while len(batches) < end:
