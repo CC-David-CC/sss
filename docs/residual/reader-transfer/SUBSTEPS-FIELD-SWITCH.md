@@ -188,3 +188,43 @@ accounts for field practice, interrupted attempts, verification
 and overlaps before the two forks. It begins at the original
 2,304-update models and keeps calendar time separate from the
 sum of the three runner clocks.
+
+## Measuring time through verified archival
+
+The [switch clock](../../../tools/residual/reader_substeps_switch_clock.py)
+uses whole seconds relative to the final acknowledgement of the
+49,152 field block. It checks timing for all three seeds against the
+[shared prefix](paired/substeps/P4-PREFIX-CLOCK.md), then follows
+the registered wave order. Keep the field directory first, then one
+directory per composition wave in execution order. The source checks
+use the original run digest, checked aggregate, ready record and
+acknowledgement of verified archival. Only relative times and
+identities leave the source directories.
+
+Wave time runs from the first launch through the last acknowledgement.
+Charge concurrent seeds once. Report the gaps between waves and
+include them in the overall elapsed time. For a fork-specific rate,
+charge only that fork's parent cost and its completed wave spans.
+This excludes between-wave gaps and the other fork. Summing the two
+fork costs would count the common parent twice.
+
+Kept is the number of fresh strict groups that passed at the previous
+and current wave endpoints. The first reference is the field endpoint.
+New and Lost compare the same two readings. Count each seed separately
+before summing over seeds for throughput. The same group can recur
+across waves. Never sum the kept column as unique learning. These
+adjacent rates leave the two primary retention comparisons unchanged.
+
+Use COUNT for the number of completed three-seed waves. In a fresh
+output location, generate an aggregate file once, then check the
+report from the aggregate alone. Later snapshots use a new COUNT.
+The [clock tests](../../../sss_tests/test_reader_substep_switch_clock.py)
+include swapped forks, missing time and overlapping waves.
+
+```sh
+out=docs/residual/reader-transfer/paired/substeps
+(set -C
+python -BS -m tools.residual.reader_substeps_switch_clock "$COUNT" --sources "$FIELD_49152" "${directories[@]}" > "$out/switch-clock-$COUNT.jsonl")
+python -BS -m tools.residual.reader_substeps_switch_clock "$COUNT"
+python -BS -m unittest sss_tests.test_reader_substep_switch_clock
+```
