@@ -260,3 +260,28 @@ original reading and rejection of a truncated checkpoint or
 altered shuffle. The [continuation](../../../sss_integration/reader_substeps_p4.py)
 and [CPU readback](../../../sss_integration/reader_substeps_readback.py)
 check the full-size histories separately.
+
+### Field practice after 12,288
+
+The [field runner](../../../sss_integration/reader_substeps_fields.py)
+restores a verified V checkpoint and repeats its full endpoint
+assessment. Field practice uses the same loss as V with only the
+registered change of prompt and target. A fresh order stream for
+F starts at the first batch of its own permutation. AdamW and
+the model continue from update 12,288. Check the first two field
+updates against an uninterrupted reference and load a second
+identical parent frame for rollback. Keep both frame reads and
+the endpoint assessment on the clock. The boundary uses the
+original validation families and the same 48 additional tables.
+
+Supply two copies of the verified input on descriptor 8 followed
+by EOF, and the same type of fresh sink on descriptor 7. The
+[tests](../../../sss_integration/test_reader_substeps_fields.py)
+check the complete 4,608-request census, reject extra, truncated
+and altered frames, and compare a miniature switch with four
+uninterrupted updates.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_fields
+python -Bu -m sss_integration.reader_substeps_fields "$NEW" "$RUN" "$RECEIPT" 7612 packet "$PIN" --source-fd 8 --checkpoint-fd 7
+```
