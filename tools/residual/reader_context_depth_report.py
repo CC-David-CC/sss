@@ -149,6 +149,119 @@ def clock_cell(item):
     return f'{item["step"]:,} ({item["train_s"]:.1f} s)' if item else "—"
 
 
+BUDGETS = (120, 300, 480)
+
+
+def at_budget(rows, seconds):
+    """Never bring a future reading forward to fill a gap."""
+    check(finite(seconds), "Invalid training budget")
+    return next(r for r in reversed(rows) if r["train_s"] <= seconds)
+
+
+def audit(grid):
+    out = ["# Time budgets and retention", "",
+           "[Overview](README.md) · [Protocol](../CONTEXT-DEPTH.md)", "",
+           "## What was available at the same training cost?", "",
+           "Each time column gives **correct out of 1,152 at update** using the last "
+           "reading at or before that many synchronized training seconds. No interpolation "
+           "or best-so-far selection. A finished run keeps its endpoint. Large gaps between "
+           "readings can obscure the actual crossing time. The desktop was shared, and "
+           "training intervals include thermal pauses. Evaluation and checkpointing are "
+           "outside this clock. This compares the observed learning curves, without "
+           "assuming an intermediate checkpoint was retained.", "",
+           "Positions/s counts 800 input positions per update. Peak MiB reports the largest "
+           "allocated and reserved PyTorch readings across all segments, separately. "
+           "These include training and evaluation. Restart gives the step of the last "
+           "verified resume. A dash means that run finished in a single invocation.", "",
+           "|Seed|Training|"+"".join(f"{t} s|" for t in BUDGETS)+
+           "Positions/s|Peak MiB alloc / reserve|Restart|", "|---:|---|"+"---:|"*(3+len(BUDGETS))]
+    for (seed, arm), run in sorted(grid.items()):
+        rows = run["rows"]
+        at = [at_budget(rows, t) for t in BUDGETS]
+        elapsed = rows[-1]["train_s"]
+        peak = [max(r[k] for r in rows)/2**20 for k in ("peak_allocated_B", "peak_reserved_B")]
+        out.append(f"|{seed}|[{arm}]({seed}-{arm}.json)|"+
+                   "".join(f'{r["fresh"]["exact"]} at {r["step"]:,}|' for r in at)+
+                   f'{END*800/elapsed:,.0f}|{peak[0]:.1f} / {peak[1]:.1f}|{run["resumed_at"] or "—"}|')
+    out.extend(["", "## Which answers survived?", "",
+                "Original questions on 48 fresh tables from 9,216 to 12,288 updates, "
+                "without examples at test time. Each row counts 1,152 questions. "
+                "Δ is gained minus lost. Row only counts a correct attention location "
+                "with an incorrect answer at the endpoint. Answer only counts the converse. "
+                "These are diagnostic associations. They do not identify a causal pathway.", "",
+                "|Seed|Training|Kept|Gained|Lost|Neither|Δ|Both row and answer|Row only|Answer only|",
+                "|---:|---|"+"---:|"*8])
+    for (seed, arm), run in sorted(grid.items()):
+        last = run["rows"][-1]["fresh"]
+        p, both = last["answers"], last["row_and_exact"]
+        out.append(f'|{seed}|{arm}|{p["kept"]}|{p["gained"]}|{p["lost"]}|{p["neither"]}|'
+                   f'{p["gained"]-p["lost"]:+d}|{both}|{last["row"]-both}|{last["exact"]-both}|')
+    out.extend(["", "## Does the prediction follow the question?", "",
+                "The 96 repeated subset targets and paired controls. K changes the "
+                "requested key and must change the correct symbol. R reorders rows "
+                "and must leave the correct symbol unchanged. Change counts first-symbol "
+                "flips. Both counts whole-answer success on both sides. P is the mean "
+                "probability of the correct first symbol without demonstrations.", "",
+                "|Seed|Training|Alone|K change|K both|R change|R both|P|",
+                "|---:|---|"+"---:|"*6])
+    for (seed, arm), run in sorted(grid.items()):
+        last = run["rows"][-1]
+        q, k, r = last["probes"]["none"], last["pairs"]["none->key"], last["pairs"]["none->order"]
+        out.append(f'|{seed}|{arm}|{q["exact"]}|{k["changed"]}|{k["kept"]}|'
+                   f'{r["changed"]}|{r["kept"]}|{q["truth_mass"]:.4f}|')
+    return "\n".join(out)+"\n"
+
+
+def prefix_plot(grid):
+    """The same exact targets, with two different reference conditions."""
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 920" role="img" '
+           'aria-labelledby="title desc">',
+           '<title id="title">Do more solved examples improve an answer?</title>',
+           '<desc id="desc">Two sets of differences in correct answers for 96 questions. '
+           'Compare same-table demonstrations to none and to other-table demonstrations. '
+           'The table in the report gives the absolute scores.</desc>',
+           '<rect width="1240" height="920" fill="#f3f6fa"/>',
+           '<g font-family="DejaVu Sans, sans-serif" fill="#172941">']
+
+    def text(x, y, label, size=15, color="#172941", weight=400, anchor="start"):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" '
+                   f'font-weight="{weight}" fill="{color}">{escape(str(label))}</text>')
+
+    text(30, 48, "Do more solved examples improve an answer?", 32, weight=700)
+    text(30, 80, "Change in correct answers on the same 96 questions after 12,288 updates. Each column adds a demonstration.", 17)
+    text(30, 133, "Training", weight=700)
+    text(177, 133, "Seed", weight=700)
+    for left, name in ((240, "Compared with no examples"), (749, "Compared with a different table")):
+        text(left, 133, name, 19, weight=700)
+        for n in range(7):
+            text(left+32+66*n, 164, str(n+1), 16, weight=700, anchor="middle")
+    for i, cell in enumerate(CELLS):
+        y = 176+114*i
+        svg.append(f'<rect x="20" y="{y}" width="1200" height="106" rx="9" fill="#ffffff"/>')
+        layout, group = cell.split("-")
+        text(30, y+46, layout.title(), 16, weight=700)
+        text(30, y+68, "Isolated" if group == "single" else f"Groups of {group[-1]}", 15)
+        for j, seed in enumerate(SEEDS):
+            cy = y+8+31*j
+            text(177, cy+19, str(seed), 14)
+            if (seed, cell) not in grid:
+                text(240, cy+19, "Pending", 14, "#54657c")
+                continue
+            tests = grid[seed, cell]["rows"][-1]["probes"]
+            for n in range(1, 8):
+                for left, baseline in ((240, "none"), (749, f"unrelated{n}")):
+                    x = left+66*(n-1)
+                    value = tests[f"related{n}"]["exact"]-tests[baseline]["exact"]
+                    color = "#036859" if value > 0 else "#9c3328"
+                    opacity = .0 if not value else min(.85, .14+.06*abs(value))
+                    svg.append(f'<rect x="{x}" y="{cy}" width="62" height="28" rx="4" '
+                               f'fill="{color}" fill-opacity="{opacity:.2f}"/>')
+                    ink = "#ffffff" if opacity >= .74 else "#172941"
+                    text(x+31, cy+19, f"{value:+d}" if value else "0", 15, ink, 700, "middle")
+    text(30, 894, "Green gains · Red losses · Darkest at 12+ answers. Both tables show identical solved answer sequences at each length.", 16)
+    return "\n".join([*svg, "</g></svg>", ""])
+
+
 def results(grid):
     spec = next(iter(grid.values()))["design"]
     out = ["# Can a longer prefix speed up learning?", "",
@@ -158,25 +271,27 @@ def results(grid):
            "", "[Design and replay](../CONTEXT-DEPTH.md) · [Short comparison](../CONTEXT.md)",
            "", "## Learning without examples at test time", "",
            "The first two milestones are the first observed 50% correct on 1,152 "
-           "questions from 48 fresh tables. Sustained requires at least 90% exact on "
+           "questions from 48 fresh tables. Sustained requires at least 90% on the indicated metric on "
            "each of two consecutive readings and reports the later step. Times in "
            "parentheses count synchronized training only. A dash means unreached "
            "within the observed range. Row uses block four's top attention row. "
            "Exact requires the correct symbol and its generated stop.", "",
-           "|Seed|Training|First 50% row|First 50% exact|Sustained exact|Final row|Final exact|Practice /1,536|Train s|Eval s|",
-           "|---:|---|"+"---:|"*8]
+           "|Seed|Training|First 50% row|First 50% exact|Sustained row|Sustained exact|Final row|Final exact|Practice /1,536|Train s|Eval s|",
+           "|---:|---|"+"---:|"*9]
     for s in SEEDS:
         for a in CELLS:
             if (s, a) not in grid:
-                out.append(f'|{s}|{a}|Pending|'+" |"*7)
+                out.append(f'|{s}|{a}|Pending|'+" |"*8)
                 continue
             rows = grid[s, a]["rows"]
             last = rows[-1]
             out.append(f'|{s}|[{a}]({s}-{a}.json)|{clock_cell(crossing(rows, "row"))}|'
-                       f'{clock_cell(crossing(rows, "exact"))}|{clock_cell(crossing(rows, "exact", True))}|'
+                       f'{clock_cell(crossing(rows, "exact"))}|'
+                       f'{clock_cell(crossing(rows, "row", True))}|{clock_cell(crossing(rows, "exact", True))}|'
                        f'{last["fresh"]["row"]}|{last["fresh"]["exact"]}|{last["practice"]["exact"]}|'
                        f'{last["train_s"]:.1f}|{last["eval_s"]:.1f}|')
-    out.extend(["", "## Same-seed contrasts", "",
+    out.extend(["", "[See scores at equal training budgets, retention and key changes](AUDIT.md)",
+                "", "## Same-seed contrasts", "",
                 "Each difference is the second condition minus the first at the endpoint. "
                 "The last column divides the two training times. Missing pairs are excluded. "
                 "Different question orders change the gradient batches.", "",
@@ -194,6 +309,7 @@ def results(grid):
         signs = ", ".join(f"{x:+d}" for x in diffs)
         out.append(f'|{a}|{b}|{ids}|{signs}|{mean(diffs):+.1f}|{ratio:.2f}×|')
     out.extend(["", "## How many solved examples help?", "",
+                "![Change in correct answers by prefix length](prefix.svg)", "",
                 "One fixed subset of 96 queries. Each cell shows exact answers with the "
                 "requested table followed by the signed difference against the same answers "
                 "shown on another table. A negative value means the different table did better. "
@@ -279,7 +395,8 @@ def render(folder, verify=True):
             verify_prefix(item, json.loads(base.read_text()))
     md = results(grid).replace("## Learning without", "![Learning curves](training.svg)\n\n## Learning without")
     md = md.replace("## Same-seed contrasts", "![Synchronized training times](training-time.svg)\n\n## Same-seed contrasts")
-    outputs = {"README.md": md, "training.svg": chart(grid), "training-time.svg": chart(grid, True)}
+    outputs = {"README.md": md, "training.svg": chart(grid), "training-time.svg": chart(grid, True),
+               "AUDIT.md": audit(grid), "prefix.svg": prefix_plot(grid)}
     if verify:
         for name, content in outputs.items():
             check((folder/name).read_text() == content, "Published output differs")
