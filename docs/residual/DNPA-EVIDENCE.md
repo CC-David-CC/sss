@@ -6,7 +6,7 @@
 
 [How many solved examples help a self-contained lookup?](reader-transfer/paired/substeps/amount-rtx-12288/README.md) · [Context protocol](reader-transfer/paired/substeps/CONTEXT-DEPTH.md) · [Six readers with visible or hidden instructions](reader-transfer/paired/substeps/CONTEXT-CUES.md) · [Frozen read interventions](reader-transfer/paired/substeps/CONTEXT-VALUES.md) · [Choosing between two known rules](reader-transfer/paired/substeps/choice-rtx-12288/README.md) · [Accuracy and cost with zero to seven worked examples](reader-transfer/paired/substeps/context-budget-12288/README.md) · [Matched questions and interventions](reader-transfer/paired/substeps/interventions-rtx-12288/README.md) · [Aggregate checks](../../tools/residual/reader_context_amount.py)
 
-[Six readers at one million memory examples](episodic-memory/MILLION.md) · [Practice coverage](episodic-memory/ROLES.md) · [Second-call diagnostic](episodic-memory/SECOND-CALL.md) · [Two-field schedules](episodic-memory/FIELD-PRACTICE.md) · [First two field results](episodic-memory/FIELD-RESULTS.md) · [Comparison checks](../../tools/residual/memory_six.py)
+[Six readers at one million memory examples](episodic-memory/MILLION.md) · [Practice coverage](episodic-memory/ROLES.md) · [Second-call diagnostic](episodic-memory/SECOND-CALL.md) · [Two-field schedules](episodic-memory/FIELD-PRACTICE.md) · [First two field results](episodic-memory/FIELD-RESULTS.md) · [Frozen wording and ID controls](episodic-memory/FIELD-WORDING.md) · [Comparison checks](../../tools/residual/memory_six.py)
 
 [Frozen 30M models with Qwen4 n-gram memory](engram-reuse/README.md) · [Matched practice budgets](engram-reuse/loss.svg) · [Scores and controls](engram-reuse/scores.json)
 
