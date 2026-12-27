@@ -76,3 +76,55 @@ evaluation seconds, restart costs, clipping, throughput and memory
 separately. Shared desktop timings include any delay inside a measured
 interval. No blind test, promotion, or generalization claim based
 on training scores.
+
+## Reproduction and checks
+
+The [runner](../../../../../sss_integration/reader_averaging_study.py)
+requires the verified parent itself, including private optimizer and
+random states. The aggregate JSON on GitHub is sufficient for
+rechecking reports. It cannot substitute for an optimizer restart.
+Use one allocated, otherwise compute-free GPU, private scratch and a new
+directory per parent and rule. Reserve space for two copies of the
+largest restart during readback. Keep every checkpoint private.
+
+```sh
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1
+python -S -m unittest sss_tests.test_reader_averaging_study sss_tests.test_reader_averaging_evidence
+python -m unittest sss_integration.test_reader_averaging_study
+python -Bu -m sss_integration.reader_averaging_study "$parent" "$out" \
+    --method mean_gradient --seed 7612 --until 576
+# Use the digest printed after restart readback at step 25,152.
+python -Bu -m sss_integration.reader_averaging_study "$parent" "$out" \
+    --method mean_gradient --seed 7612 --resume-sha "$verified_sha"
+```
+
+Omit `--until` to run through step 26,880. Substitute `mean_delta`
+and a new directory for the other rule. Substitute each seed and its
+matching parent as a pair. Both children inherit the complete AdamW
+state, including step 24,576. Any change in optimizer settings or
+generator identity must fail the fork check.
+
+Two checks run outside the learning clock. With identical views, the
+methods must produce first-step weights within absolute error 2e−7.
+With the three different views, save and reload after one step.
+The second update must exactly reproduce the uninterrupted result,
+including the three replicas, each private optimizer history, random
+states and loss measurements. The measured run starts again from
+the same parent and verifies its own second update. Its optimizer
+clock and schedule exclude all check steps.
+
+The runner retains one rolling `restart.pt` per child and a seal for
+each measured save. A completed child also contains `run.json`.
+Copy **only** completed aggregate records to a fresh directory with
+names like `7612-mean_gradient.json`. From the repository root run
+
+```sh
+python -S -m tools.residual.reader_averaging_study "$report_dir"
+python -S -m tools.residual.reader_averaging_study "$report_dir" --check
+```
+
+The report checks the original archive receipt, source scores, evaluation
+bank, renaming maps, exposure, step counts, learning rates, timing and
+retention identities. It rejects partial learning curves. A missing
+method leaves a visible pending pair. Reproducing one such report
+does not establish a benefit from averaging over single-view training.
