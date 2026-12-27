@@ -100,6 +100,20 @@ python -B -m tools.residual.learned.policies "$NEW_TRAINING_REPORT" "$VERIFIED_A
 
 Pass only completed ledgers to the training reducer. Include each verified arm once. The full 4×4 scores and first-error counts are in the aggregate record for each reading. Retention means passing the same six-view group at both primary readings. Only compare concentrated and balanced within seed, with common initial weights, paired tables, key order, readings and budget.
 
+### Separating instruction sets in saved results
+
+Use this optional analysis on the same completed policy folders. No reader runs and no policy is updated.
+
+```sh
+python -BS -m unittest sss_tests.test_composition_instructions
+python -BS -m tools.residual.learned.policies --by-instruction \
+  "$NEW_ORDER_REPORT" "$VERIFIED_ARM_1" "$VERIFIED_ARM_2"
+```
+
+For each order, we regrade the saved actions on the original request, the changed starting key and the reordered rows. All three require every correct action, emitted symbol and stop. We report the intersection of passing groups at 9,216 and 12,288 updates along with gains and losses. This comparison keeps the program fixed. The six-view result also requires three requests that change the program. The required retained six-view score stays unchanged.
+
+For example, the six-view AA test includes BA. Failure there can conceal success under the AA instruction. In the report, `panels.fresh.unchanged_instruction.AA` isolates the three AA requests. `panels.fresh.retention.AA` keeps the original six. Neither analysis reads the confirmation panel.
+
 ## E2–E5 online measurements
 
 Restore one dedicated device and use the same verified copy and reader census. Use the same command with `--inspect` and without the grant, source and root options first. The private controller digests form part of the locked identity.

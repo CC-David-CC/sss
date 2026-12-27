@@ -11,8 +11,10 @@ from sss.suites.ascii_school.learned.curriculum import MODES, READINGS, SEEDS
 from sss.suites.ascii_school.learned.diagnose import need
 from sss.suites.ascii_school.learned.ledger import put, stable
 
+from .instructions import instruction_flags, outcomes, validated_bank
 
-def verified_steps(folder):
+
+def verified_steps(folder, *, by_instruction=False):
     record, rows, models = None, {}, {}
     for step in READINGS:
         meta = json.loads((folder/f"step-{step}.json").read_bytes())
@@ -39,7 +41,12 @@ def verified_steps(folder):
         for result in row["panels"].values():
             need(result["cost"]["method"] == "offline_join" and not result["assisted"]
                  and not result["shifted"], "Invalid offline result")
-        row["panels"] = {name: ScoreRow(raw) for name, raw in row["panels"].items()}
+        for name, raw in row["panels"].items():
+            joined = ScoreRow(raw)
+            if by_instruction and step in READINGS[-2:]:
+                bank = validated_bank(name, record["arm"] == "binary")
+                joined.same = instruction_flags(bank, joined.members, raw["events"], raw["scores"])
+            row["panels"][name] = joined
         rows[step] = row
         models[step] = dict(model=meta["model"], pin=meta["sha256"], code=meta["code"])
     return record, rows, models
@@ -67,6 +74,14 @@ def coverage(record, rows, models):
             matched[n]["training_seconds_per_retained"] = train_s/kept if kept else None
         blocks[panel] = dict(retention=matched, counts={str(step): row["scores"] for step, row in
                                                        zip(READINGS, series, strict=True)})
+        if hasattr(series[-1], "same"):
+            same = outcomes(series[-2].same, series[-1].same, arm)
+            for name, item in same.items():
+                baseline = matched[name]
+                need(item["n"] == baseline["n"] and
+                     baseline["strict"]["retained"] <= item["change"]["retained"]
+                     <= baseline["original"]["retained"], "Non-nested retained scores")
+            blocks[panel]["unchanged_instruction"] = same
     return dict(arm=arm, seed=seed, reader_parameters=record["size"], controller_parameters=24648,
                 parent=record["parent"], matched_order=record["order"], bank=record["bank"], models=models,
                 cost=dict(train_s=train_s, training_lookups=learned_calls, scored_lookups=scored_calls,
@@ -98,13 +113,31 @@ def render(cohort):
     out.extend(["", "Each step needs a matching operation, register source, key and stop. An early or missing "
                 "final answer fails. All six views must pass at both readings. Each seed has one training history.",
                 "", "[Complete aggregate counts](scores.json) · [Protocol](../PLAN.md)", ""])
+    if any("unchanged_instruction" in run["panels"]["fresh"] for run in cohort.values()):
+        out.extend(["## Did the same instruction still work on new tables?", "",
+                    "We keep the program fixed and vary the starting key and row order. Each group "
+                    "must pass its original and both edits at 9,216 and 12,288. The six-view test "
+                    "above also changes operations. This diagnostic leaves its threshold unchanged.",
+                    "", "| Seed | Arm | Split | Practiced pairs | Held pairs | BA | BA gained | BA lost |",
+                    "|---:|---|---|---:|---:|---:|---:|---:|"])
+        for run in cohort.values():
+            for name in ("validation", "fresh"):
+                data = run["panels"][name].get("unchanged_instruction")
+                if data is None:
+                    continue
+                retained = [f'{data[key]["change"]["retained"]}/{data[key]["n"]}'
+                            for key in ("familiar", "held", "BA")]
+                ba = data["BA"]["change"]
+                cells = [run["seed"], run["arm"], name, *retained, ba["gained"], ba["lost"]]
+                out.append("| "+" | ".join(map(str, cells))+" |")
+        out.append("")
     return "\n".join(out)
 
 
-def build(paths):
+def build(paths, *, by_instruction=False):
     summary, pairs = {}, {}
     for directory in paths:
-        record, rows, models = verified_steps(directory)
+        record, rows, models = verified_steps(directory, by_instruction=by_instruction)
         arm, seed = record["arm"], record["seed"]
         key = f"{seed}-{arm}"
         need(key not in summary, "Duplicate treatment")
@@ -132,8 +165,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
     p.add_argument("ledgers", type=Path, nargs="+")
+    p.add_argument("--by-instruction", action="store_true", help="Also regrade unchanged-order views")
     args = p.parse_args()
-    data = build(args.ledgers)
+    data = build(args.ledgers, by_instruction=args.by_instruction)
     args.output.mkdir()
     put(args.output/"scores.json", data)
     with (args.output/"README.md").open("x") as stream:
