@@ -418,3 +418,12 @@ development aggregates and requires no extra model calls.
 python -BS -m unittest sss_tests.test_reader_substep_schedule_edits
 python -BS -m tools.residual.reader_substeps_schedule_edits "$ARCH" "$CONTROL"
 ```
+
+### Do both calls stay correct?
+
+The [two-call audit](paired/substeps/CALLS-49152.md) compares
+strict retained BA groups with correct final answers after a
+wrong intermediate response. It checks both the translated
+value and explicit next-key prompts, with shifted and original
+keys as controls. Keep external sequencing separate from native
+operation selection.
