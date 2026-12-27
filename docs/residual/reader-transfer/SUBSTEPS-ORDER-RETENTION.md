@@ -1,0 +1,145 @@
+# Which gains survive two more blocks of composition practice?
+
+**Registered follow-up on development tables.** In the
+[practice-order study](SUBSTEPS-ORDER.md), initialization 7612
+on its own stream with a two-thirds rotation went from 6 to 428
+correct BA originals on 576 fresh requests between 36,864 and
+49,152 updates. Strict successes rose from 0 to 283. On validation
+they rose from 0 to 274. The first reading is in the
+[36,864 tables](paired/substeps/ORDER-36864-TABLES.md). The
+49,152 checkpoint with SHA-256
+`805a186fdce31933b44829d1b16d65cf8155c4547e56c04d85c490736ed694a2`
+motivated this follow-up. Do not interpret a single rise as
+sustained generalization.
+
+We know the [three original histories through 73,728](paired/substeps/EXT-73728.md)
+and some rotated scores through 49,152. The two later readings on
+the twelve new histories are prospective. BA stays absent from
+practice. No development case goes into an update. No blind bank
+or additional confirmation panel is used.
+
+## Keep the complete comparison
+
+Finish and verify the original rotation grid and keep all
+[post-fit continuations](SUBSTEPS-LAG.md) ahead of new training
+here. Before launch bind the complete set of 49,152 checkpoints
+to the checked reader identities, stream and phase. Exclude
+no reader for low fit, regression or prior success.
+
+|Initial weights|Practice stream|Historical phase|Phases to continue|
+|---|---|---|---|
+|7612|7612|0|1, 2|
+|7613|7613|0|1, 2|
+|7614|7614|0|1, 2|
+|7613|7612|—|0, 1, 2|
+|7614|7612|—|0, 1, 2|
+
+Use the existing original phase-zero readings, masks and timings
+without retraining them. The 7612 row occurs once. Complete every
+new 61,440 block in the same order as the 49,152 cohort. Then
+do the same at 73,728. Keep failures and attempt receipts. If
+verification fails, leave that reading and any dependent contrast
+pending. No stopping on loss or performance.
+
+Resume each 30,451,712-parameter packet reader from its own full
+state, including the AdamW clock and moments, random generators and
+example cursor. Check the incoming model hash, exact batch-prefix
+digest, predecessor scores, split restart and first two measured
+updates. Compare the unrotated stream to the [original extension](../../../sss/suites/ascii_school/reader_substeps_extension.py).
+Continue the existing shift through the remaining partial epoch.
+Cut every window at each 3,072-update probe and each epoch end,
+then rotate intact batches within it by zero, one or two thirds.
+Verify exact exposure equality within each stream at every probe.
+Keep the original FP32 stack, recomputation, Both objective,
+eight examples per update, 100 positions per example, training
+AA, AB and BB only. Preserve all limits including 30 minutes
+and 400 MB per block and verified archive readback.
+
+## Primary outcome
+
+For each history, count the **same fresh BA groups** passing all
+six views at 49,152, 61,440 and 73,728. Include the complete set
+of 576 requests, including those never answered correctly.
+Compare each rotation to phase zero from the same 24,576 parent.
+Show both passing, rotation only, phase zero only and neither on
+identical groups. Give the signed difference in successes and
+percentage points. For the 48 paired tables report improved,
+tied and worse, and sample standard deviation of the differences
+in successful groups per table. Report validation independently
+on its own 48 tables.
+
+Separately, among groups passing at 49,152, show the number that
+also passed both later readings, only the first, only the second
+or neither. A zero starting count gives no conditional retention
+rate. Preserve the 36,864 flags to distinguish newly gained hits
+from earlier successes. Also show final-pair successes absent
+at 49,152. Count a return after a loss separately from an
+uninterrupted success. No interpolation between readings.
+
+Use the original 90% retention gate on **both** development
+panels at the last two readings for BA and familiar orders
+separately. A reader can retain some of the initial rise while
+failing this gate. Do not call a failure at a finite horizon
+a permanent limitation.
+
+## Distinguish transfer, forgetting and a shortcut
+
+- Rebuild the four-reading strict histories from the original
+  private masks in generator order. Verify every endpoint,
+  membership count and adjacent intersection before releasing
+  aggregate counts. Do this for practice tables, validation and
+  fresh, separating familiar orders and BA. BA on practice
+  tables is evaluation only.
+- Preserve unassisted stopped answers, stop counts and bounds
+  on first-symbol accuracy, first
+  and second native locations, both locations with a correct
+  answer, auxiliary traces and true-answer margins. Report
+  both-correct counts and response flips for changed keys and
+  operations, shuffled rows and equivalent paths. Retain edits
+  crossing between familiar and omitted orders. Report bounds
+  for unavailable intersections. Check single reads every
+  3,072 updates and the full panels every 12,288.
+- Keep positive solver and earlier learned single-read results,
+  external two-call loops, shifted keys, blind, identity,
+  constant, fixed and reversed controls. Report regressions
+  in old skills separately from composition gains.
+- Charge each new block once, including training, assessment,
+  setup, restart and verified saving. Record wall time separately
+  from overlapping save and transfer times. Show fresh strict
+  gains, losses and retention per training and wall second.
+  For the two new blocks combined also give primary surviving
+  groups per elapsed second. This last rate conditions on
+  earlier training. Keep historical costs separate.
+
+Within a parent, only the timing of intact minibatches changes.
+On the common stream, compare the three initializations at each
+phase and show all nine scores with row and column means.
+Summarize ranges across the three initializations. Do not count
+phases or shared prefixes as independent replications.
+
+## Check the schedule
+
+The [continuation generator](../../../sss/suites/ascii_school/reader_substeps_order_retention.py)
+replays all fifteen orders. Its training list contains only the
+twelve new histories per milestone. The [tests](../../../sss_tests/test_reader_substep_order_retention.py)
+check the partial epoch, original order through 49,152, every
+probe and exact batch partners. These are schedule checks only.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_retention sss_tests.test_reader_substep_order
+```
+
+The [retention audit](../../../tools/residual/reader_substeps_order_survival.py)
+uses a 16-bin histogram per history, panel and family. The four
+bits indicate strict success in chronological order, starting with
+36,864. Bins 0111 and 1111 together give the primary count. Pair
+these successes in the original table and request order before
+discarding the individual observations. Public checks can match
+the four marginal totals and three adjacent intersections, but
+cannot reconstruct all sixteen bins from those numbers. The
+[small examples](../../../sss_tests/test_reader_substep_order_survival.py)
+include equal adjacent totals with different persistence.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_survival
+```
