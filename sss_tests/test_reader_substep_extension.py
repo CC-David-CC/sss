@@ -45,7 +45,7 @@ class ExtendedReports(unittest.TestCase):
         from unittest.mock import patch
         from tools.residual import reader_substeps_trajectories as trajectories
 
-        for end in (49152, 61441, 86016):
+        for end in (49152, 61441, 110592):
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 trajectories.extended_report(end)
         with patch.object(trajectories, "cohort", return_value={7612: [dict()]}), \

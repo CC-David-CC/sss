@@ -71,6 +71,8 @@ def chart(end):
                         "Impossible retained score")
                 for curve, count in zip(curves, values):
                     curve.append((x, top+164-164*count/n))
+                if len(ticks) > 5 and step not in (ticks[0], ticks[-1]) and ticks.index(step) % 2:
+                    continue
                 label(x, top+192, f"{step:,}", 12, anchor="middle")
             for i, curve in enumerate(curves):
                 series(curve, i)
@@ -80,5 +82,5 @@ def chart(end):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("end", type=int, choices=(61440, 73728))
+    parser.add_argument("end", type=int, choices=(61440, 73728, 86016, 98304))
     print(chart(parser.parse_args().end), end="")

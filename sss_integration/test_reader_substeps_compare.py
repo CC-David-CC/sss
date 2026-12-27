@@ -37,7 +37,7 @@ class Comparison(unittest.TestCase):
                                     ("packet", "staged", 49152)):
             with self.assertRaisesRegex(ValueError, "Unregistered extension"):
                 run(None, 7612, arch, schedule, end, None, "cpu", incoming=(), extension=True)
-        for end in (61440, 73728):
+        for end in (61440, 73728, 86016, 98304):
             with self.assertRaisesRegex(ValueError, "49152 anchor"):
                 run(None, 7612, "packet", "staged", end, None, "cpu", extension=True,
                     incoming=({"design": {"parent": "wrong"}}, "wrong", 1, None))
@@ -57,7 +57,7 @@ class Comparison(unittest.TestCase):
                                BytesIO(data*2), second, "cpu", mini=True)
                     data = second.getvalue()
                     incoming = f, f["sha256"], len(data), BytesIO(data*2)
-                ends = (36864, 49152, 61440, 73728) if arch == "packet" else (36864, 49152)
+                ends = (36864, 49152, 61440, 73728, 86016, 98304) if arch == "packet" else (36864, 49152)
             else:
                 ends = (12288, 24576)
             for end in ends:
@@ -70,7 +70,7 @@ class Comparison(unittest.TestCase):
                 if end <= 49152:
                     plan = stream_plan(seed, schedule, end, True)
                 else:
-                    direct = stream_plan(seed, "direct", 49152, True)
+                    direct = stream_plan(seed, "direct", 49152, False)
                     plan = stream_plan(seed, schedule, 24576, True)+direct[:4*(end//12288-2)]
                 self.assertEqual(current["cursor"], len(plan))
                 self.assertEqual({k: v["count"] for k, v in result["rows"][-1]["interval"].items()},

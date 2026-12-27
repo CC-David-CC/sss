@@ -1,0 +1,76 @@
+# Does a late gain in two reads persist?
+
+**Registered after [73,728 updates](paired/substeps/EXT-73728.md).
+No follow-up results yet.** The fresh familiar count rose from
+161 to 1,670 of 1,728 for seed 7614. Its prior strict count was
+zero. Seed 7613 improved on practice while fresh accuracy fell.
+Seed 7612 recovered familiar answers but had already lost all
+78 earlier strict BA successes. This follow-up keeps all three
+histories and asks whether the same requests stay correct.
+
+## Two fixed readings
+
+Finish the original [matched controls](SUBSTEPS.md) first. Before
+the [practice-order intervention](SUBSTEPS-ORDER.md), continue
+all three 30,451,712-parameter staged packet readers to **86,016**
+and **98,304** total updates. Complete each cohort before the next.
+Each reader sees 61,440 then 73,728 composition batches in total.
+These readings have no direct or interleaved equal-budget counterpart.
+Keep the original benchmark and both earlier extensions intact.
+
+Use the [same continuation procedure](SUBSTEPS-STALLS.md#reproduce-the-separate-extensions),
+including split restart, parent replay, two verified frame reads,
+a separate sink and archive readback. Set END to 86016 or 98304
+and use the immediately preceding archive for that seed. The
+[generator and pins](../../../sss/suites/ascii_school/reader_substeps_persistence.py)
+bind the first new block to the 73,728 checkpoint and the second
+to its child. Rebuild the seeded shuffled epochs from the beginning
+and verify every earlier composition batch. Finish the 96 remaining
+batches in the partial epoch before drawing another permutation.
+The original BA and staged schedules keep their own limits.
+
+Resume weights, AdamW moments and clock, RNG and order. Preserve
+the Both loss, FP32, recomputation, eight examples per update and
+AA, AB and BB practice only. No edits to panels, tasks or hints.
+Each block costs 9,830,400 input positions. Keep the 30-minute
+and 400 MB limits per launch, report failed attempts separately
+and mark unfinished cells pending. No stopping on scores or loss.
+Report retained groups and gains and losses per second with training
+time and end-to-end wall time through verified archival separately.
+
+## Decide before reading the new checkpoints
+
+* Apply the [acquisition and stall rules](SUBSTEPS-STALLS.md#when-to-investigate)
+  to 73,728 plus 86,016, then 86,016 plus 98,304. Require acquisition
+  in both pairs for sustained familiar accuracy across all three
+  readings. A pass only on the second pair is later acquisition.
+  Track practice and fresh exact answers including stop separately.
+  A jump before known fit cannot establish generalization after fit.
+* At both boundaries use the original 90% retained strict criterion
+  separately by seed, panel and operation family. Report familiar and
+  omitted BA even if neither passes. For each seed count all eight
+  strict histories over the three readings, including losses, returns
+  and first successes. Show how many of the 529 strict fresh familiar
+  groups of 7614 survive each boundary and both together. Use the same
+  denominators and breakdown for 7612 and 7613. A zero starting count
+  has an undefined survival fraction. Keep the absolute counts.
+* Separate first location, second location, both, exact there and
+  elsewhere, symbol and stop. Report correct key contrasts, correct
+  invariance to order, alternative paths, output collapse, and the
+  existing solver, supplied call and negative controls. Measure V every
+  3,072 updates and repeat all panels at the boundaries. Track forgotten
+  single reads independently. Keep missing intermediate keys unknown.
+* These are repeated development tables. Fresh means excluded from
+  practice. The panels have been observed before. No new protected
+  evaluation, selection of favorable seeds or independent-replication
+  claim from repeated views. Keep each seed visible.
+
+Use the [same runner](../../../sss_integration/reader_substeps_compare.py)
+and [audit](../../../tools/residual/reader_substeps_compare.py) with
+the explicit extension flag. Verify the new order and uninterrupted
+optimizer equivalence on the small CPU fixture before launch.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_persistence sss_tests.test_reader_substep_extension
+python -B -m unittest sss_integration.test_reader_substeps_compare
+```

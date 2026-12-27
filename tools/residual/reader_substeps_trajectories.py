@@ -78,10 +78,10 @@ def report(runs):
 
 def extended_cohort(end):
     """Continue all locked packet histories without widening the original benchmark."""
-    from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS
+    from sss.suites.ascii_school.reader_substeps_persistence import HORIZONS
 
-    require(end in EXTENSIONS, "Unregistered continuation")
-    steps = EXTENSIONS[:EXTENSIONS.index(end)+1]
+    require(end in HORIZONS, "Unregistered continuation")
+    steps = HORIZONS[:HORIZONS.index(end)+1]
     runs = cohort("packet", "staged")
     for seed, blocks in runs.items():
         for step in steps:
@@ -124,7 +124,7 @@ def extended_report(end):
         flags.append((seed, *points[0], *points[1], *triggers(points)))
     tables = _tables(runs, endpoints)
     tables["flags"] = table("Seed|Prior practice|Prior fresh|Practice|Fresh|Stall|Acquired", flags)
-    if end == 73728:
+    if end >= 73728:
         tables["fit_gap"] = practice_gap(runs)
     return tables
 

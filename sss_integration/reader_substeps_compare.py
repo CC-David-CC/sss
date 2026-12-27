@@ -97,14 +97,13 @@ def validate(parent, design, start, plan):
 def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=False, extension=False):
     begin = clock(device)
     if extension:
-        from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS, PARENTS, continued
-        require((arch, schedule) == ("packet", "staged") and seed in SEEDS and end in EXTENSIONS
+        from sss.suites.ascii_school.reader_substeps_persistence import HORIZONS, anchored, plan as continuation
+        require((arch, schedule) == ("packet", "staged") and seed in SEEDS and end in HORIZONS
                 and incoming is not None, "Unregistered extension")
         parent, pin, _, _ = incoming
         if not mini:
-            require((pin if end == EXTENSIONS[0] else parent["design"]["parent"]) == PARENTS[seed],
-                    "Different 49152 anchor")
-        plan = continued(seed, end)
+            require(anchored(seed, end, pin, parent), "Different 49152 anchor or 73728 anchor")
+        plan = continuation(seed, end)
         if mini:
             plan = plan[:2]+plan[12288:12290]+plan[24576:24576+4*(end//12288-2)]
     else:
@@ -215,13 +214,13 @@ def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=
 
 
 def main():
-    from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS
+    from sss.suites.ascii_school.reader_substeps_persistence import HORIZONS
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("seed", type=int, choices=SEEDS)
     p.add_argument("arch", choices=("packet", "sequence"))
     p.add_argument("schedule", choices=SCHEDULES)
-    p.add_argument("end", type=int, choices=ENDPOINTS+EXTENSIONS)
+    p.add_argument("end", type=int, choices=ENDPOINTS+HORIZONS)
     p.add_argument("--extension", action="store_true")
     p.add_argument("--checkpoint-fd", type=int, required=True)
     p.add_argument("--source-fd", type=int)
@@ -229,7 +228,7 @@ def main():
     p.add_argument("--receipt", type=Path)
     p.add_argument("--pin")
     a = p.parse_args()
-    require(a.extension == (a.end in EXTENSIONS), "Use --extension only for the registered continuation")
+    require(a.extension == (a.end in HORIZONS), "Use --extension only for the registered continuation")
     resume = a.end > 12288
     require(all((v is not None) == resume for v in (a.parent, a.source_fd, a.receipt, a.pin)),
             "Need all parent arguments only when resuming")

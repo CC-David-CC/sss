@@ -105,13 +105,12 @@ def verify(run, prior=None, *, extension=False):
     seed, schedule, start = cfg["seed"], cfg["schedule"], cfg["start"]
     end = start+12288
     if extension:
-        from sss.suites.ascii_school.reader_substeps_extension import EXTENSIONS, PARENTS, continued
-        require(seed in SEEDS and end in EXTENSIONS and prior is not None and cfg["arch"] == "packet"
+        from sss.suites.ascii_school.reader_substeps_persistence import HORIZONS, anchored, plan as continuation
+        require(seed in SEEDS and end in HORIZONS and prior is not None and cfg["arch"] == "packet"
                 and schedule == "staged", "Unregistered continuation")
-        require((prior["sha256"] if end == EXTENSIONS[0] else prior["design"]["parent"]) == PARENTS[seed],
-                "Changed anchor")
+        require(anchored(seed, end, prior["sha256"], prior), "Changed anchor")
         steps = tuple(range(start+3072, end+1, 3072))
-        plan = continued(seed, end)
+        plan = continuation(seed, end)
     else:
         require(seed in SEEDS and cfg["arch"] in ("packet", "sequence") and schedule in SCHEDULES
                 and end in ENDPOINTS and (schedule != "staged" or start >= 24576)
