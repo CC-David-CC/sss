@@ -174,3 +174,28 @@ python -BS -m unittest sss_tests.test_reader_substep_lag_groups
 python -BS -m tools.residual.reader_substeps_lag_groups "$END" "$SEED" "$SUMMARY" --sources "${BLOCKS[@]}"
 python -BS -m tools.residual.reader_substeps_lag_groups "$END" "$SEED" "$SUMMARY"
 ```
+
+## Charging each continuation
+
+Give the [clock audit](../../../tools/residual/reader_substeps_lag_cost.py)
+six successful logs through 122,880 or twelve through 147,456,
+in step order and then seed order. Each log brackets one launch
+and its verified archive readback with two UTC timestamps at
+nanosecond precision. The verification line records the run name
+(`lag-SEED-STEP` with an optional retry suffix), checkpoint digest,
+bytes, relay seconds, run seconds, training seconds and peak bytes.
+Record any failed attempts and preflight costs separately.
+
+Use each block's total training time and its full wall interval
+as separate denominators. Saving and transfer overlap. The
+[clock tests](../../../sss_tests/test_reader_substep_lag_cost.py)
+check this case. Each fresh rate counts a transition from the
+preceding boundary to this one. A gain can be a recovery. A group
+kept across several intervals contributes once to each interval,
+so adding the rows would overcount distinct groups.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_lag_cost
+python -BS -m tools.residual.reader_substeps_lag_cost "$END" "$CLOCKS" --logs "${LOGS[@]}"
+python -BS -m tools.residual.reader_substeps_lag_cost "$END" "$CLOCKS"
+```
