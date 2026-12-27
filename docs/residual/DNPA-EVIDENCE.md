@@ -83,6 +83,11 @@ It separates [single reads at 12,288](reader-transfer/paired/substeps/ORDER-1228
 from [field choice at 24,576](reader-transfer/paired/substeps/ORDER-24576.md).
 Rebuild the [single-read](../../tools/residual/reader_substeps_order_prefix.py)
 and [field](../../tools/residual/reader_substeps_order_fields.py) tables separately.
+At [36,864 updates](reader-transfer/paired/substeps/ORDER-36864.md),
+rotating intact batches helped two readers and hurt one on familiar
+requests using their original streams. The [full tables](reader-transfer/paired/substeps/ORDER-36864-TABLES.md)
+separate unpracticed BA, earlier skill losses and costs. The
+[grid audit](../../tools/residual/reader_substeps_order_grid.py) checks all 15 histories.
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
 [controlled cases](../../sss/suites/ascii_school/reader_visibility.py)
