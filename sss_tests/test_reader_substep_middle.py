@@ -111,3 +111,20 @@ class PromptChanges(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "prompt flips"):
                 list(prompt_changes(panel, 10))
             cell["changed"] = saved
+
+    def test_packet_interleaved_third_reading(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_middle import SEEDS, report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "e32f4f713560b2fbc50dd26e5368563ac7ed8047d2c81997bd6bc4f84213fb0c",
+            "17a38dbe7360751994392153c477be9e8b4a98b3162b24a389d8d05503b55489",
+            "0c341745e6c86f9d9d395816620bcff6f959d0bfa745c0e0cc65809a67f86a58",
+        )
+        for seed, pin in zip(SEEDS, pins, strict=True):
+            name = f"compare-{seed}-packet-interleaved-36864.json"
+            self.assertEqual(file_sha256(ROOT/name), pin)
+        text = (ROOT/"INTERLEAVED-PACKET-36864.md").read_text()
+        for table in report("packet", "interleaved").values():
+            self.assertIn(table, text)
