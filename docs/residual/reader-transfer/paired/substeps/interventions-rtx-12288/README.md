@@ -1,6 +1,6 @@
 # How much does the earlier example control the answer?
 
-Post-training diagnostic on 2 of 18 readers. Counts are out of 96 paired development questions from 48 tables. Unlisted conditions remain unmeasured. Each diagnostic must reproduce the original model digest and all checked baseline counts. This exploratory study was designed after seeing the first isolated result.
+Post-training diagnostic on 4 of 18 readers. Counts are out of 96 paired development questions from 48 tables. Unlisted conditions remain unmeasured. Each diagnostic must reproduce the original model digest and all checked baseline counts. This exploratory study was designed after seeing the first isolated result.
 
 [Method and replay](../CONTEXT-INTERVENTION.md) · [Parent trajectories](../depth-rtx-12288/README.md)
 
@@ -12,6 +12,8 @@ Alone uses one question. Packed keeps the example but blocks every link between 
 |---:|---|---:|---:|---:|---:|---:|---:|
 |7612|[grouped-single](7612-grouped-single.json)|96|96|0|2|2|31|
 |7612|[grouped-open8](7612-grouped-open8.json)|15|15|0|15|15|15|
+|7612|[mixed-single](7612-mixed-single.json)|96|96|0|1|1|20|
+|7612|[mixed-open8](7612-mixed-open8.json)|4|4|0|4|4|4|
 
 ### Change the earlier key and answer independently
 
@@ -21,6 +23,8 @@ Keep the final question fixed. The demonstration changes from A to B. A, B and t
 |---:|---|---:|---:|---:|---:|---:|
 |7612|grouped-single|85 / 94|0 / 1|0 / 0|85 / 94|86 / 94|
 |7612|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7612|mixed-single|85 / 96|0 / 4|0 / 3|84 / 96|84 / 95|
+|7612|mixed-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
 
 ### Reverse seven demonstrations
 
@@ -30,6 +34,8 @@ Forward and reversed give exact target counts. Changed counts first-symbol flips
 |---:|---|---:|---:|---:|---:|---:|
 |7612|grouped-single|2|0|93|84|0|
 |7612|grouped-open8|15|15|0|0|0|
+|7612|mixed-single|0|0|92|66|0|
+|7612|mixed-open8|4|4|0|0|0|
 
 ## The example uses another table
 
@@ -39,6 +45,8 @@ Alone uses one question. Packed keeps the example but blocks every link between 
 |---:|---|---:|---:|---:|---:|---:|---:|
 |7612|[grouped-single](7612-grouped-single.json)|96|96|0|2|2|30|
 |7612|[grouped-open8](7612-grouped-open8.json)|15|15|0|15|15|15|
+|7612|[mixed-single](7612-mixed-single.json)|96|96|0|3|3|23|
+|7612|[mixed-open8](7612-mixed-open8.json)|4|4|0|4|4|4|
 
 ### Change the earlier key and answer independently
 
@@ -48,6 +56,8 @@ Keep the final question fixed. The demonstration changes from A to B. A, B and t
 |---:|---|---:|---:|---:|---:|---:|
 |7612|grouped-single|86 / 95|0 / 0|0 / 2|86 / 95|86 / 95|
 |7612|grouped-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
+|7612|mixed-single|84 / 95|0 / 4|0 / 4|88 / 96|83 / 94|
+|7612|mixed-open8|0 / 0|0 / 0|0 / 0|0 / 0|0 / 0|
 
 ### Reverse seven demonstrations
 
@@ -57,3 +67,5 @@ Forward and reversed give exact target counts. Changed counts first-symbol flips
 |---:|---|---:|---:|---:|---:|---:|
 |7612|grouped-single|2|1|95|84|0|
 |7612|grouped-open8|15|15|0|0|0|
+|7612|mixed-single|4|0|95|72|0|
+|7612|mixed-open8|4|4|0|0|0|

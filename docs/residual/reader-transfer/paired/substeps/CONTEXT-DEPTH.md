@@ -45,6 +45,44 @@ desktop activity. Independent of those timings, the scores above are
 at equal update counts. This is one seed. The contrast between visible
 and isolated questions may depend on the batch order and representation.
 
+## Does shuffling the tables change the result?
+
+![Per-order trajectories, including unfinished cells](depth-rtx-12288/training.svg)
+
+The first four completed runs share seed 7612. Every arm processed the
+same number of practice requests. Shuffling changes the order **and**
+which questions appear in the same update. The wall clocks come from a
+shared desktop. This comparison cannot isolate either effect by itself.
+
+|Training|At 4,608|At 6,144|At 9,216|At 12,288|First observed 50% in training seconds|
+|---|---:|---:|---:|---:|---:|
+|One table, isolated|95|539|1,152|1,147|444.1|
+|Shuffled, isolated|577|1,036|1,148|1,152|236.7|
+|One table, visible eight|96|96|96|96|Unreached|
+|Shuffled, visible eight|96|96|96|96|Unreached|
+
+The isolated readers both learned this retrieval task. Their first
+observed half-correct readings were 9,216 and 4,608 updates. These are
+coarse sampling times. Both visible-eight readers ended with one
+constant symbol. Each retained zero exact answers between the last two
+observations despite identical totals. A constant response scores 96
+out of 1,152 because all twelve values occur equally often.
+
+The shuffled isolated run yielded to a host memory limit and resumed
+from a verified 6,144 checkpoint. Its 600.2 training seconds include a
+pause for I/O in a measured interval. They exclude discarded work after
+the saved boundary and the wait between invocations. The shuffled
+visible-eight run took 635.0 training seconds.
+
+A second intervention repeated the earlier failure. The shuffled
+isolated model went from 96 correct out of 96 to one with one example
+and zero with two through seven. With one example, 89 predictions were
+the prior question's answer. The [paired controls](interventions-rtx-12288/README.md)
+show what changed when the earlier key and displayed answer varied
+separately. The [follow-up design](CONTEXT-CUES.md) adds a task where
+the examples contain essential information. Keep these first-seed
+observations separate from any later replications.
+
 ## Design recorded before long training
 
 Train the same 30,451,712-weight causal sequence model through the first

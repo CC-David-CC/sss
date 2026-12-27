@@ -1,6 +1,6 @@
 # Can a longer prefix speed up learning?
 
-2 of 18 trajectories on NVIDIA GeForce RTX 3070. PyTorch 2.7.1+cu118, CUDA 11.8. Each completed arm includes 98,304 questions in 12,288 updates.
+4 of 18 trajectories on NVIDIA GeForce RTX 3070. PyTorch 2.7.1+cu118, CUDA 11.8. Each completed arm includes 98,304 questions in 12,288 updates.
 
 [Design and replay](../CONTEXT-DEPTH.md) · [Short comparison](../CONTEXT.md)
 
@@ -16,8 +16,8 @@ The first two milestones are the first observed 50% correct on 1,152 questions f
 |7612|grouped-open2|Pending| | | | | | | | |
 |7612|grouped-open4|Pending| | | | | | | | |
 |7612|[grouped-open8](7612-grouped-open8.json)|—|—|—|—|130|96|128|679.0|112.7|
-|7612|mixed-single|Pending| | | | | | | | |
-|7612|mixed-open8|Pending| | | | | | | | |
+|7612|[mixed-single](7612-mixed-single.json)|1,152 (52.6 s)|4,608 (236.7 s)|2,304 (105.9 s)|12,288 (600.2 s)|1152|1152|1536|600.2|121.6|
+|7612|[mixed-open8](7612-mixed-open8.json)|—|—|—|—|105|96|128|635.0|104.7|
 |7613|grouped-single|Pending| | | | | | | | |
 |7613|grouped-open2|Pending| | | | | | | | |
 |7613|grouped-open4|Pending| | | | | | | | |
@@ -44,9 +44,9 @@ Each difference is the second condition minus the first at the endpoint. The las
 |grouped-single|grouped-open2|Pending| | | |
 |grouped-single|grouped-open4|Pending| | | |
 |grouped-single|grouped-open8|7612|-1051|-1051.0|1.20×|
-|grouped-single|mixed-single|Pending| | | |
-|mixed-single|mixed-open8|Pending| | | |
-|grouped-open8|mixed-open8|Pending| | | |
+|grouped-single|mixed-single|7612|+5|+5.0|1.06×|
+|mixed-single|mixed-open8|7612|-1056|-1056.0|1.06×|
+|grouped-open8|mixed-open8|7612|+0|+0.0|0.94×|
 
 ## How many solved examples help?
 
@@ -58,3 +58,5 @@ One fixed subset of 96 queries. Each cell shows exact answers with the requested
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |7612|grouped-open8|15|15 (+0)|15 (+0)|15 (+0)|15 (+0)|15 (+0)|15 (+0)|15 (+0)|
 |7612|grouped-single|96|2 (+0)|1 (-2)|2 (+0)|2 (+0)|2 (+0)|2 (+0)|2 (+0)|
+|7612|mixed-open8|4|4 (+0)|4 (+0)|4 (+0)|4 (+0)|4 (+0)|4 (+0)|4 (+0)|
+|7612|mixed-single|96|1 (-2)|0 (-3)|0 (-2)|0 (-2)|0 (-3)|0 (-4)|0 (-4)|
