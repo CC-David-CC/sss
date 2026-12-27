@@ -1,0 +1,74 @@
+import unittest
+
+from tools.residual.reader_substeps_field_edits import rate
+
+
+class CumulativeCost(unittest.TestCase):
+    @staticmethod
+    def segment(initial, hits, kept):
+        def panel(strict, retained):
+            conflict = dict(membership=dict(strict=strict, n=1072), change=dict(retained=retained))
+            return dict(fresh=dict(selection=dict(conflict=conflict)))
+        return dict(boundary=panel(initial, 0), elapsed=9, archive=dict(seconds=1),
+                    rows=[dict(train_s=2, scores=panel(hits, kept))])
+
+    def test_every_interval_and_only_the_retained_subset(self):
+        runs = [self.segment(0, 10, 0), self.segment(10, 18, 7), self.segment(18, 40, 15)]
+        self.assertEqual(rate(runs, "fresh"), (15, 6, 27, 3, 0.5))
+        with self.assertRaisesRegex(ValueError, "pair"):
+            rate(runs[:1], "fresh")
+        with self.assertRaisesRegex(ValueError, "Initial successes"):
+            rate(runs[1:], "fresh")
+
+
+class OriginalReaders(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from tools.residual.reader_substeps_long import load
+        cls.data = load(24576)
+
+    def test_verified_intervals_and_tables(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_long import ROOT
+        from tools.residual.reader_substeps_field_edits import details
+
+        pins = {
+            15360: "c3587abebdd44e897a471054e6b3f763d51022451616a3e02c122a4ee6181f81",
+            18432: "4491222c0c2fce34a1cf5877dba721f3510a463c6b4041c25092ef1e9b3f83d3",
+            21504: "a14001329261223023a2b08b822f6c0fce955c966fc2b44fe86eab769b71216f",
+            24576: "4b86a23dd3a869c3f35672253d5108bacea6cbba83a6c524a888534b4aa49324",
+        }
+        for step, sha in pins.items():
+            self.assertEqual(file_sha256(ROOT/f"p4-{step}.jsonl"), sha)
+        written = (ROOT/"P4-24576.md").read_text()
+        for section in details(self.data).values():
+            self.assertEqual(written.count(section), 1)
+
+    def test_strict_selection_and_retention(self):
+        expected = {
+            7612: [7, 24, 462, 1025, 436],
+            7613: [2, 90, 816, 1048, 807],
+            7614: [64, 566, 924, 995, 857],
+        }
+        for seed, runs in self.data.items():
+            def conflict(run):
+                return run["rows"][0]["scores"]["fresh"]["selection"]["conflict"]
+            self.assertEqual([conflict(run)["membership"]["strict"] for run in runs], expected[seed][:4])
+            self.assertEqual(rate(runs, "fresh")[0], expected[seed][4])
+            self.assertEqual(sum(r["design"]["tokens"] for r in runs), 9830400)
+            for r in runs:
+                panel = r["rows"][0]["scores"]["fresh"]
+                for c in panel["fields"].values():
+                    controls = c["controls"]
+                    self.assertEqual(controls["solver"]["strict"], 1152)
+                    for key in ("identity", "constant", "blind"):
+                        self.assertEqual(controls[key]["strict"], 0)
+                    self.assertLess(controls["shifted"]["strict"], c["membership"]["strict"])
+
+    def test_shifted_table_can_pass_a_group(self):
+        run = self.data[7612][2]
+        row, = run["rows"]
+        self.assertEqual(row["step"], 21504)
+        d = row["scores"]["fresh"]["fields"]["29"]
+        self.assertEqual(d["controls"]["shifted"]["strict"], 1)
+        self.assertEqual(d["membership"]["strict"], 547)
