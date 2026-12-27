@@ -4,7 +4,7 @@
 
 [One million examples with compact commands](COMPACT.md)
 
-[Which operations occur on the second read?](ROLES.md)
+[Which operations occur on the second read?](ROLES.md) · [Does the reader carry the ID into the requested operation?](SECOND-CALL.md)
 
 [Transfer at 100,000 lessons](TRANSFER.md) · [Learning curves](through100k.svg)
 
