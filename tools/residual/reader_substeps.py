@@ -143,13 +143,17 @@ def verify(run):
     return run
 
 
-def reduce(folder, archive):
+def reduce(folder, archive, *, value_groups=None):
+    """Check each saved reading once. Optional flags stay in memory for paired audits."""
     run = json.loads((folder/"run.json").read_bytes())
     pin, size, seconds = archive.read_text().split()
     run["archive"] = dict(sha256=pin, size=int(size), seconds=float(seconds))
     masks = {}
     for row in run["rows"]:
         require(row == json.loads((folder/f'step-{row["step"]}.json').read_bytes()), "Changed step")
+        if value_groups is not None and row["step"] in (STEPS[0], *STEPS[-2:]):
+            require(row["step"] not in value_groups, "Repeated membership")
+            value_groups[row["step"]] = {k: tuple(v["fields"]["26"]["groups"]) for k, v in row["scores"].items()}
         aggregates(row["scores"], masks)
     return verify(run)
 
