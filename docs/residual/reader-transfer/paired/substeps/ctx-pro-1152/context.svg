@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" role="img" aria-labelledby="title description">
+<title id="title">One lookup with a longer context. RTX PRO 6000 Blackwell Workstation Edition · 1,152 updates · 3 paired seeds</title>
+<desc id="description">Mean unassisted exact answers by training step. The grid shows mean exact answers with related demonstrations. Smaller numbers give differences from equal-length unrelated demonstrations. All individual results are in the accompanying tables.</desc>
+<rect width="1200" height="668" fill="#f5f7fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152638">
+<text x="40" y="43" font-size="29" font-weight="700" fill="#152638" text-anchor="start">One lookup  /  How much context helps?</text>
+<text x="40" y="76" font-size="17" font-weight="400" fill="#475a70" text-anchor="start">RTX PRO 6000 Blackwell Workstation Edition · 1,152 updates · 3 paired seeds  ·  96 questions on 48 development tables</text>
+<rect x="32" y="107" width="539" height="477" rx="14" fill="white"/>
+<rect x="587" y="107" width="581" height="477" rx="14" fill="white"/>
+<text x="54" y="146" font-size="20" font-weight="700" fill="#152638" text-anchor="start">Learning without hints at test time</text>
+<text x="54" y="174" font-size="15" font-weight="400" fill="#475a70" text-anchor="start">Mean exact answers out of 96</text>
+<text x="609" y="146" font-size="20" font-weight="700" fill="#152638" text-anchor="start">Adding solved examples at test time</text>
+<text x="609" y="174" font-size="15" font-weight="400" fill="#475a70" text-anchor="start">Mean exact answers with the same table</text>
+<text x="78" y="456.0" font-size="13" font-weight="400" fill="#536278" text-anchor="end">0</text>
+<line x1="88" y1="451.0" x2="531" y2="451.0" stroke="#dbe1e8" />
+<text x="78" y="398.5" font-size="13" font-weight="400" fill="#536278" text-anchor="end">3</text>
+<line x1="88" y1="393.5" x2="531" y2="393.5" stroke="#dbe1e8" />
+<text x="78" y="341.0" font-size="13" font-weight="400" fill="#536278" text-anchor="end">6</text>
+<line x1="88" y1="336.0" x2="531" y2="336.0" stroke="#dbe1e8" />
+<text x="78" y="283.5" font-size="13" font-weight="400" fill="#536278" text-anchor="end">9</text>
+<line x1="88" y1="278.5" x2="531" y2="278.5" stroke="#dbe1e8" />
+<text x="78" y="226.0" font-size="13" font-weight="400" fill="#536278" text-anchor="end">12</text>
+<line x1="88" y1="221.0" x2="531" y2="221.0" stroke="#dbe1e8" />
+<line x1="88" y1="297.67" x2="531" y2="297.67" stroke="#66788c" stroke-dasharray="4 4"/>
+<text x="88.0" y="475" font-size="12" font-weight="400" fill="#536278" text-anchor="middle">0</text>
+<text x="198.75" y="475" font-size="12" font-weight="400" fill="#536278" text-anchor="middle">96</text>
+<text x="309.5" y="475" font-size="12" font-weight="400" fill="#536278" text-anchor="middle">288</text>
+<text x="420.25" y="475" font-size="12" font-weight="400" fill="#536278" text-anchor="middle">576</text>
+<text x="531.0" y="475" font-size="12" font-weight="400" fill="#536278" text-anchor="middle">1,152</text>
+<text x="308" y="505" font-size="14" font-weight="400" fill="#475a70" text-anchor="middle">Updates  ·  sampled steps equally spaced</text>
+<text x="54" y="539" font-size="14" font-weight="400" fill="#475a70" text-anchor="start">Dashes mark 8 of 96, the uniform payload baseline</text>
+<text x="54" y="561" font-size="14" font-weight="400" fill="#475a70" text-anchor="start">with a correct stop. Coincident curves may overlap.</text>
+<text x="608" y="209" font-size="13" font-weight="700" fill="#475a70" text-anchor="start">Training</text>
+<text x="775" y="209" font-size="14" font-weight="700" fill="#475a70" text-anchor="middle">Alone</text>
+<text x="881" y="209" font-size="14" font-weight="700" fill="#475a70" text-anchor="middle">+1 solved</text>
+<text x="987" y="209" font-size="14" font-weight="700" fill="#475a70" text-anchor="middle">+3 solved</text>
+<text x="1093" y="209" font-size="14" font-weight="700" fill="#475a70" text-anchor="middle">+7 solved</text>
+<polyline fill="none" stroke="#304259" stroke-width="2.8" points="88.0,451.0 198.75,252.94 309.5,291.28 420.25,329.61 531.0,323.22"/>
+<circle cx="88.0" cy="451.0" r="6.0" stroke="white" fill="#304259"/>
+<circle cx="198.75" cy="252.94" r="6.0" stroke="white" fill="#304259"/>
+<circle cx="309.5" cy="291.28" r="6.0" stroke="white" fill="#304259"/>
+<circle cx="420.25" cy="329.61" r="6.0" stroke="white" fill="#304259"/>
+<circle cx="531.0" cy="323.22" r="6.0" stroke="white" fill="#304259"/>
+<line x1="608" y1="250" x2="626" y2="250" stroke="#304259" stroke-width="4"/>
+<text x="634" y="255" font-size="15" font-weight="700" fill="#304259" text-anchor="start">single</text>
+<rect x="725" y="223" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="775" y="257" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<rect x="831" y="223" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="881" y="246" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="881" y="266" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<rect x="937" y="223" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="987" y="246" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="987" y="266" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<rect x="1043" y="223" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="1093" y="246" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="1093" y="266" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<polyline fill="none" stroke="#94692b" stroke-width="2.8" points="88.0,451.0 198.75,252.94 309.5,291.28 420.25,329.61 531.0,323.22"/>
+<circle cx="88.0" cy="451.0" r="5.4" stroke="white" fill="#94692b"/>
+<circle cx="198.75" cy="252.94" r="5.4" stroke="white" fill="#94692b"/>
+<circle cx="309.5" cy="291.28" r="5.4" stroke="white" fill="#94692b"/>
+<circle cx="420.25" cy="329.61" r="5.4" stroke="white" fill="#94692b"/>
+<circle cx="531.0" cy="323.22" r="5.4" stroke="white" fill="#94692b"/>
+<line x1="608" y1="310" x2="626" y2="310" stroke="#94692b" stroke-width="4"/>
+<text x="634" y="315" font-size="15" font-weight="700" fill="#94692b" text-anchor="start">masked8</text>
+<rect x="725" y="283" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="775" y="317" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<rect x="831" y="283" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="881" y="306" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="881" y="326" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<rect x="937" y="283" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="987" y="306" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="987" y="326" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<rect x="1043" y="283" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.073"/>
+<text x="1093" y="306" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.7</text>
+<text x="1093" y="326" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.7</text>
+<polyline fill="none" stroke="#117363" stroke-width="2.8" points="88.0,451.0 198.75,265.72 309.5,291.28 420.25,316.83 531.0,323.22"/>
+<circle cx="88.0" cy="451.0" r="4.8" stroke="white" fill="#117363"/>
+<circle cx="198.75" cy="265.72" r="4.8" stroke="white" fill="#117363"/>
+<circle cx="309.5" cy="291.28" r="4.8" stroke="white" fill="#117363"/>
+<circle cx="420.25" cy="316.83" r="4.8" stroke="white" fill="#117363"/>
+<circle cx="531.0" cy="323.22" r="4.8" stroke="white" fill="#117363"/>
+<line x1="608" y1="370" x2="626" y2="370" stroke="#117363" stroke-width="4"/>
+<text x="634" y="375" font-size="15" font-weight="700" fill="#117363" text-anchor="start">open2</text>
+<rect x="725" y="343" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="775" y="377" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<rect x="831" y="343" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.074"/>
+<text x="881" y="366" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.0</text>
+<text x="881" y="386" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<rect x="937" y="343" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.071"/>
+<text x="987" y="366" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.0</text>
+<text x="987" y="386" font-size="14" font-weight="400" fill="#87203a" text-anchor="middle">-1.0</text>
+<rect x="1043" y="343" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.071"/>
+<text x="1093" y="366" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">5.0</text>
+<text x="1093" y="386" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<polyline fill="none" stroke="#404ead" stroke-width="2.8" points="88.0,451.0 198.75,246.56 309.5,278.5 420.25,304.06 531.0,329.61"/>
+<circle cx="88.0" cy="451.0" r="4.2" stroke="white" fill="#404ead"/>
+<circle cx="198.75" cy="246.56" r="4.2" stroke="white" fill="#404ead"/>
+<circle cx="309.5" cy="278.5" r="4.2" stroke="white" fill="#404ead"/>
+<circle cx="420.25" cy="304.06" r="4.2" stroke="white" fill="#404ead"/>
+<circle cx="531.0" cy="329.61" r="4.2" stroke="white" fill="#404ead"/>
+<line x1="608" y1="430" x2="626" y2="430" stroke="#404ead" stroke-width="4"/>
+<text x="634" y="435" font-size="15" font-weight="700" fill="#404ead" text-anchor="start">open4</text>
+<rect x="725" y="403" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.075"/>
+<text x="775" y="437" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.3</text>
+<rect x="831" y="403" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="881" y="426" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<text x="881" y="446" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<rect x="937" y="403" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="987" y="426" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<text x="987" y="446" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<rect x="1043" y="403" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.080"/>
+<text x="1093" y="426" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">7.7</text>
+<text x="1093" y="446" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.3</text>
+<polyline fill="none" stroke="#a73359" stroke-width="2.8" points="88.0,451.0 198.75,227.39 309.5,278.5 420.25,284.89 531.0,323.22"/>
+<circle cx="88.0" cy="451.0" r="3.6" stroke="white" fill="#a73359"/>
+<circle cx="198.75" cy="227.39" r="3.6" stroke="white" fill="#a73359"/>
+<circle cx="309.5" cy="278.5" r="3.6" stroke="white" fill="#a73359"/>
+<circle cx="420.25" cy="284.89" r="3.6" stroke="white" fill="#a73359"/>
+<circle cx="531.0" cy="323.22" r="3.6" stroke="white" fill="#a73359"/>
+<line x1="608" y1="490" x2="626" y2="490" stroke="#a73359" stroke-width="4"/>
+<text x="634" y="495" font-size="15" font-weight="700" fill="#a73359" text-anchor="start">open8</text>
+<rect x="725" y="463" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="775" y="497" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<rect x="831" y="463" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="881" y="486" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<text x="881" y="506" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<rect x="937" y="463" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="987" y="486" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<text x="987" y="506" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<rect x="1043" y="463" width="100" height="54" rx="6" fill="#137861" fill-opacity="0.077"/>
+<text x="1093" y="486" font-size="18" font-weight="700" fill="#152638" text-anchor="middle">6.7</text>
+<text x="1093" y="506" font-size="14" font-weight="400" fill="#164841" text-anchor="middle">+0.0</text>
+<text x="610" y="539" font-size="14" font-weight="400" fill="#475a70" text-anchor="start">Small numbers give the change from showing those same</text>
+<text x="610" y="561" font-size="14" font-weight="400" fill="#475a70" text-anchor="start">answers on a different table. Negative means fewer correct.</text>
+<text x="40" y="616" font-size="16" font-weight="400" fill="#152638" text-anchor="start">All arms see the same eight questions per update. Masked8 prevents reading earlier examples.</text>
+<text x="40" y="644" font-size="15" font-weight="400" fill="#475a70" text-anchor="start">A whole answer requires the correct symbol and a stop. This development screen uses no blind tests.</text>
+</g></svg>

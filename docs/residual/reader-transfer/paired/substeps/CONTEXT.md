@@ -13,6 +13,30 @@ two questions.
    table that produces exactly the same answer sequence. Evaluate every
    trained arm at every prefix length, including lengths unseen in training.
 
+## Three seeds on the RTX PRO 6000 Blackwell
+
+[Chart and scores](ctx-pro-1152/README.md) · [Paired device checks](CONTEXT-DEVICES.md) ·
+[Longer comparison protocol](CONTEXT-DEPTH.md)
+
+At 1,152 updates **both single and open8 totaled 20 correct across the
+three sets of 96**. Their individual scores were 3, 7, 10 and 4, 7, 9.
+After open8 training, showing one, three or seven solved examples did
+not change the count on any seed, even with examples from a different
+table. Mean training time was 11.90 seconds for single and 12.06 seconds
+for open8. These timings exclude probes. The third set used the very
+same source and inputs as the earlier pair. The pair remains below as a
+snapshot of the first two seeds.
+
+The two devices used the same initial weights, practice order, data
+and 1,152-step protocol from `5ac165c`. All 15 paired final weight hashes
+differed between execution stacks. Within either stack the masked8 and
+single models matched exactly in every seed. On seed 7614, for instance,
+the Blackwell single model changed 41 of its 96 predictions when we
+changed the requested key, but it never answered both versions correctly.
+The 3070 single model changed zero. A model can react to a key without
+using it reliably. The different software stacks and devices changed
+together, so these results cannot isolate a hardware effect.
+
 ## Three seeds on the RTX 3070
 
 [Chart, per-seed matrix and measurements](ctx-rtx-1152/README.md) ·

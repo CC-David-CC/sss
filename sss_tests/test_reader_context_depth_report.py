@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 from sss.records import digest
 from sss.suites.ascii_school.reader_context_depth import END, PREFIX_STEPS, STEPS, inputs, intermediate
 from tools.residual.reader_context_depth_report import (
-    CENSUS, EXTRA, chart, collect, crossing, order_pin, paired, render, results, validate,
+    CENSUS, EXTRA, at_budget, audit, chart, collect, crossing, order_pin, paired, prefix_plot,
+    render, results, validate,
 )
 
 ROOT = Path(__file__).resolve().parents[1]/"docs/residual/reader-transfer/paired/substeps"
@@ -77,6 +78,31 @@ class LongEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect([self.data, copy])
 
+    def test_equal_cost_and_endpoint_audit(self):
+        grid = collect([self.data])
+        rows = self.data["rows"]
+        for seconds, expected in ((0, 0), (95.9, 0), (96, 96), (120, 96), (480, 288), (1e6, END)):
+            self.assertEqual(at_budget(rows, seconds)["step"], expected)
+        for bad in (-1, float("nan"), float("inf"), True):
+            with self.assertRaises(ValueError):
+                at_budget(rows, bad)
+        self.assertIn("|9 at 96|27 at 288|27 at 288|", audit(grid))
+        self.assertEqual(crossing(rows, "row", True)["step"], 96)
+        self.assertIn("|864|288|0|0|+288|1152|0|0|", audit(grid))
+        for text in (results(grid), audit(grid)):
+            width = None
+            for line in text.splitlines():
+                if not line.startswith("|"):
+                    width = None
+                else:
+                    width = width or line.count("|")
+                    self.assertEqual(line.count("|"), width, line)
+        svg = ET.fromstring(prefix_plot(grid))
+        values = [el.text for el in svg.iter() if el.tag.endswith("}text")]
+        self.assertEqual(values.count("Pending"), 17)
+        self.assertIn("Compared with no examples", values)
+        self.assertIn("Compared with a different table", values)
+
     def test_incomplete_and_inconsistent(self):
         for changes in ({"checkpoint": ""}, {"rows": self.data["rows"][:-1]},
                         {"parameters": 1234}, {"private": 1}):
@@ -100,3 +126,4 @@ class LongEvidence(unittest.TestCase):
                 render(folder)
                 ET.parse(folder/"training.svg")
                 ET.parse(folder/"training-time.svg")
+                ET.parse(folder/"prefix.svg")

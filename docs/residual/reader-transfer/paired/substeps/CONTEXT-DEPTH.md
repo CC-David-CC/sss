@@ -77,6 +77,25 @@ not pointers to additional retained checkpoints. It verifies the current
 file digest, seal, model, AdamW step and treatment before resuming. It
 rejects a completed result directory. Only `run.json` denotes a complete arm.
 
+## Additional descriptive checks
+
+During the first single run, before the paired long results, we added a
+second way to read the training clock. For budgets of 120, 300 and 480
+training seconds, report the most recent score observed by then. These
+points span the early, middle and later parts of the first projected
+training time. They supplement the original milestones. They cannot show
+when an answer changed between observations. The clock includes a pause
+within a timed segment and excludes probes, restart checks and file writes.
+Time comparisons remain descriptive on a shared desktop.
+
+For the final two readings, report both directions of answer change on
+the full development census. For the 96-question subset at the last step,
+show two separate contrasts at every length. Compare the same-table prefix
+with no examples, then with a different table producing the identical
+sequence of example answers. The second comparison helps identify changes
+due to the answer sequence alone. A prompt can improve an answer without
+teaching a skill that transfers to a standalone question.
+
 ## Rechecking the reports
 
 The [reporter](../../../../../tools/residual/reader_context_depth_report.py)
