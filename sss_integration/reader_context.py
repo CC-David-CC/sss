@@ -49,7 +49,11 @@ def packed_attention(q, k, v, n, *, width, mask):
 @contextmanager
 def packing(net, width, visible):
     """Segment-local role and position embeddings, one shared causal mask."""
-    if (net.packet or width not in (1, 2, 4, 8) or (visible and width == 1)
+    if type(width) is not int or not 1 <= width <= 8:
+        raise ValueError("Packing width must be an integer from one through eight")
+    if width not in (1, 2, 4, 8) and (net.training or not torch.is_inference_mode_enabled()):
+        raise ValueError("Intermediate prefix lengths are inference-only")
+    if (net.packet or (visible and width == 1)
             or any("sequence" in vars(layer) for layer in net.layers)):
         raise ValueError("Expected an unpacked causal sequence reader")
     if width == 1:
