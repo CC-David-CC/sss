@@ -1,30 +1,50 @@
-"""Matched observations after the first 12,288 composition updates."""
+"""Match packet and sequence readers after one or two composition blocks."""
 
 from .reader_substeps_field_summary import table
 from .reader_substeps_paired import ARCHES
-from .reader_substeps_trajectories import SEEDS, cohort, linked, locations, require
+from .reader_substeps_stalls import triggers
+from .reader_substeps_trajectories import SEEDS, cohort, linked, locations, require, retained
 
 
-def load():
-    return {a: cohort(a, "staged", 36864) for a in ARCHES}
+def load(end=36864):
+    return {a: cohort(a, "staged", end) for a in ARCHES}
 
 
-def paired(arms):
+def paired(arms, end=36864):
+    require(end in (36864, 49152), "Wrong composition endpoint")
     require(set(arms) == set(ARCHES) and all(tuple(a) == SEEDS for a in arms.values()), "Missing pair")
     for seed in SEEDS:
         pair = [arms[a][seed] for a in ARCHES]
         for blocks in zip(*pair, strict=True):
             linked(*blocks)
         for arch, blocks in zip(ARCHES, pair, strict=True):
-            require([b["rows"][-1]["step"] for b in blocks] == [12288, 24576, 36864]
+            require([b["rows"][-1]["step"] for b in blocks] == list(range(12288, end+1, 12288))
                     and all((b["design"]["seed"], b["design"]["arch"], b["design"]["schedule"])
                             == (seed, arch, "staged") for b in blocks), "Mismatched arm")
             yield seed, arch, blocks
 
 
-def report(arms):
+def diagnosis(arms):
+    """Keep familiar acquisition, native retention and single-read loss separate."""
+    rows = []
+    for seed, arch, blocks in paired(arms, 49152):
+        first = blocks[0]["rows"][-1]["scores"]
+        v_gate = all(10*first[p]["fields"]["26"]["change"]["retained"] >= 9*1152
+                     for p in ("validation", "fresh"))
+        panels = [b["rows"][-1]["scores"] for b in blocks[-2:]]
+        points = [tuple(s[p]["native"]["cells"]["familiar"]["stages"][-1]["exact"]
+                        for p in ("practice", "fresh")) for s in panels]
+        strict = [s["fresh"]["fields"]["26"]["membership"]["strict"] for s in panels]
+        rows.append((seed, arch, *points[0], *points[1], *triggers(points),
+                     retained(panels[-1], "familiar"), retained(panels[-1], "omitted"),
+                     v_gate, *strict, v_gate and max(strict) < 576))
+    return table("Seed|Reader|Practice 1|Fresh 1|Practice 2|Fresh 2|Stall|Acquired|Familiar gate|"
+                 "BA gate|V gate|V 1|V 2|Lost V", rows)
+
+
+def report(arms, end=36864):
     acquisition, retention, edits, paths, clocks, controls, layers = [], [], [], [], [], [], []
-    for seed, arch, blocks in paired(arms):
+    for seed, arch, blocks in paired(arms, end):
         final = blocks[-1]
         key = seed, arch
         for row in final["rows"]:
