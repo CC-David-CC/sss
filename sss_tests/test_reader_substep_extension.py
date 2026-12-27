@@ -121,3 +121,37 @@ class MeasuredExtension61440(unittest.TestCase):
         figure = ROOT/"ext-61440.svg"
         self.assertEqual(file_sha256(figure), "874bc4eb9b26c1b0a6abdc85cbb29b655877df0c0ac6b777db0cc917acc408f5")
         self.assertEqual(figure.read_text(), chart(61440))
+
+
+class MeasuredExtension73728(unittest.TestCase):
+    def test_published_cohort_and_curves(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_trajectories import ROOT, extended_report
+        from tools.residual.reader_substeps_extension_chart import chart
+
+        for seed, sha in zip(SEEDS, (
+            "faed413b2e11464f1246c83bc714e85dd2e6c4b10293d73c6ebcaf79ac7cc1cf",
+            "0a5a19d04505da830b4a48421f72199ba2dcf634aeeca83224702cd8855728d6",
+            "dbf6debfa9b7a55ed39674394d031f6c4c2a31f740de9056c30fb9556537bb7f",
+        ), strict=True):
+            path = ROOT/f"compare-{seed}-packet-staged-73728.json"
+            self.assertEqual(file_sha256(path), sha)
+            for token in (b'"groups"', b'"outputs"', b'/mnt/', b'/home/'):
+                self.assertNotIn(token, path.read_bytes())
+        body = (ROOT/"EXT-73728.md").read_text()
+        for part in extended_report(73728).values():
+            self.assertEqual(body.count(part), 1)
+        figure = ROOT/"ext-73728.svg"
+        self.assertEqual(file_sha256(figure), "1652dd39e41420077eb698c9e6d2be488d4403422e8790dc9d02b45eec09f516")
+        self.assertEqual(figure.read_text(), chart(73728))
+
+    def test_three_way_recovery(self):
+        import json
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_trajectories import ROOT
+        from tools.residual.reader_substeps_recovery import audit
+
+        path = ROOT/"recovery-73728.json"
+        self.assertEqual(file_sha256(path), "5c4b99ae875384e3edbd651b9b8470066149a59642bf2a3a63e9264fbc3cd199")
+        table = audit(json.loads(path.read_bytes()))
+        self.assertEqual((ROOT/"EXT-73728.md").read_text().count(table), 1)

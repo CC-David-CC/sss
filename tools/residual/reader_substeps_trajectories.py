@@ -92,6 +92,24 @@ def extended_cohort(end):
     return runs, ENDPOINTS+steps
 
 
+def practice_gap(runs):
+    """Contrast familiar practice and fresh results without interpreting attention as intervention."""
+    rows = []
+    for seed in SEEDS:
+        for block in runs[seed][-2:]:
+            end = block["rows"][-1]
+            for panel, n in (("practice", 2304), ("fresh", 1728)):
+                cell = end["scores"][panel]["native"]["cells"]["familiar"]
+                exact = cell["stages"][-1]["exact"]
+                h = locations(cell, "native")
+                outside = h["exact_first_only"]+h["exact_first_miss"]
+                require(cell["membership"]["n"] == n and outside == exact-h["exact_both"]
+                        and 0 <= outside <= n-h["both"], "Wrong acquisition split")
+                rows.append((seed, end["step"], panel, n, exact, f"{100*exact/n:.2f}",
+                             h["first"], h["second"], h["both"], h["exact_both"], outside))
+    return table("Seed|Step|Panel|N|Exact|Percent|Row 1|Row 2|Both|Exact there|Exact elsewhere", rows)
+
+
 def extended_report(end):
     from .reader_substeps_stalls import triggers
 
@@ -106,6 +124,8 @@ def extended_report(end):
         flags.append((seed, *points[0], *points[1], *triggers(points)))
     tables = _tables(runs, endpoints)
     tables["flags"] = table("Seed|Prior practice|Prior fresh|Practice|Fresh|Stall|Acquired", flags)
+    if end == 73728:
+        tables["fit_gap"] = practice_gap(runs)
     return tables
 
 
