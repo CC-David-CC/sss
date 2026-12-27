@@ -5,7 +5,7 @@ from random import Random
 from sss.records import digest
 from .reader_address import SEEDS, topology
 from .reader_averaging import WIDTH, draws
-from .reader_compose import OMIT
+from .reader_compose import KEYS, OMIT
 from .reader_substeps import panels
 
 PARENT_STEP = 24576
@@ -55,3 +55,16 @@ def treatment(seed):
     pins = [digest([item.inputs() for item in v]) for v in batch]
     return batch, dict(views=pins, order=digest(order(seed)),
                        schedule=digest([learning_rate(i) for i in range(STEPS)]))
+
+
+def evaluation_names(split, count):
+    """Translate every original name independently of all training draws."""
+    result = []
+    for i in range(count):
+        rng = Random(f"avg-test-only-v1/{split}/{i}")
+        while True:
+            mapping = rng.sample(KEYS, len(KEYS))
+            if all(i != j for i, j in enumerate(mapping)):
+                result.append(mapping)
+                break
+    return result
