@@ -128,3 +128,20 @@ class PromptChanges(unittest.TestCase):
         text = (ROOT/"INTERLEAVED-PACKET-36864.md").read_text()
         for table in report("packet", "interleaved").values():
             self.assertIn(table, text)
+
+    def test_sequence_interleaved_third_reading(self):
+        from sss.records import file_sha256
+        from tools.residual.reader_substeps_middle import SEEDS, report
+        from tools.residual.reader_substeps_trajectories import ROOT
+
+        pins = (
+            "d9f9178019c2e98f60f447a2876986ef677e40d296bc30703ed73ea379dda1d3",
+            "2c3af3f2ca2f17bb1ec8004e346551de77d1d8685e007155bb356cd62b5853b0",
+            "25544ce334c6c3b7bc1f626f2c026ea3abc670a86d04decaa06a75e430baf2de",
+        )
+        for seed, pin in zip(SEEDS, pins, strict=True):
+            name = f"compare-{seed}-sequence-interleaved-36864.json"
+            self.assertEqual(file_sha256(ROOT/name), pin)
+        text = (ROOT/"INTERLEAVED-SEQUENCE-36864.md").read_text()
+        for table in report("sequence", "interleaved").values():
+            self.assertIn(table, text)

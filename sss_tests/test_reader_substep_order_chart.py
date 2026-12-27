@@ -30,3 +30,15 @@ class ReorderChart(unittest.TestCase):
         self.assertEqual(source, draw(runs, "direct"))
         root = ElementTree.fromstring(source)
         self.assertEqual(len(root.findall(".//{http://www.w3.org/2000/svg}rect/{http://www.w3.org/2000/svg}title")), 72)
+
+    def test_interleaved_paired_chart(self):
+        from xml.etree import ElementTree
+
+        from tools.residual.reader_substeps_control_pairs import ARCHES
+        from tools.residual.reader_substeps_trajectories import ROOT, cohort
+
+        runs = {arch: cohort(arch, "interleaved", 36864) for arch in ARCHES}
+        source = (ROOT/"order-interleaved-36864.svg").read_text()
+        self.assertEqual(source, draw(runs, "interleaved"))
+        root = ElementTree.fromstring(source)
+        self.assertEqual(len(root.findall(".//{http://www.w3.org/2000/svg}rect/{http://www.w3.org/2000/svg}title")), 72)
