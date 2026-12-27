@@ -29,7 +29,8 @@ def variants(pair, mapping):
     return shuffled, renamed
 
 
-def draws(seed):
+def draws(seed, *, complete=False):
+    """Use the existing pilot order by default. Complete gives the full indexed bank."""
     if seed not in SEEDS:
         raise ValueError("Unknown seed")
     practice = tables()["practice"]
@@ -45,7 +46,8 @@ def draws(seed):
                 break
         views[pair[0]] = (*variants(pair, mapping), mapping)
     data = []
-    for item in Random(seed).sample(cases, STEPS * WIDTH):
+    selected = cases if complete else Random(seed).sample(cases, STEPS * WIDTH)
+    for item in selected:
         shuffled, renamed, mapping = views[item.table]
         second = Request(shuffled, item.key, item.ops)
         third = Request(renamed, mapping[item.key], item.ops)
