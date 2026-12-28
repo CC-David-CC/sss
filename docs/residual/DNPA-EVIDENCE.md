@@ -84,7 +84,9 @@ The [per-pair results](learned-composition/E3-CONTROLS/census.json)
 record four failures among 1,728 six-view groups. The
 [runner](../../sss_integration/learned/bridge.py) compares the live
 calls with a replay of measured reads. The [reader size proposal](learned-composition/E6-DESIGN.md)
-only checks the design and exposure.
+defines matched exposure. Its [shared prefix and restart checks](learned-composition/E6-PREFIX.md)
+cover parent identity, optimizer state and the source of each field
+reader. Only synthetic checks are available for this comparison.
 
 The [full supplied test](learned-composition/E3-SUPPLIED/FINDINGS.md)
 extends the same control to all twelve table pairs per panel. It
