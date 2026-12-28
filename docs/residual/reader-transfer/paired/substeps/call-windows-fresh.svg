@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="810" viewBox="0 0 1120 810" role="img" aria-labelledby="title description">
+<title id="title">When did both lookup calls work?</title>
+<desc id="description">Each chart follows one reader on 576 fresh questions. The accompanying CSV gives exact counts for every schedule and panel.</desc>
+<rect width="1120" height="810" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#19324d">
+<text x="31" y="41" font-size="30" font-weight="700" fill="#19324d" text-anchor="start">When did both lookup calls work?</text>
+<text x="31" y="74" font-size="17" font-weight="400" fill="#19324d" text-anchor="start">Fresh tables · An external caller translates B’s value into A’s key. Both answers must be correct and stop.</text>
+<polyline fill="none" points="32,104.00 67,104.00" stroke="#007567" stroke-width="3"/>
+<text x="78" y="109" font-size="15" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<polyline fill="none" points="230,104.00 265,104.00" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="276" y="109" font-size="15" font-weight="700" fill="#c65419" text-anchor="start">In stages</text>
+<polyline fill="none" points="395,104.00 430,104.00" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="441" y="109" font-size="15" font-weight="700" fill="#465b78" text-anchor="start">Composition only</text>
+<text x="1088" y="109" font-size="15" font-weight="400" fill="#19324d" text-anchor="end">Correct paths out of 576</text>
+<rect x="31" y="134" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="46" y="161" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Packet reader 7612</text>
+<text x="73" y="316.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="86,312.00 347,312.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="73" y="252.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="86,248.00 347,248.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="73" y="188.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="86,184.00 347,184.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="86" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="173" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="260" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="347" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="86,310.44 173,311.78 260,311.11 347,311.33" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="86" cy="310.44" r="4" fill="#465b78" stroke="white"><title>direct, 7 correct</title></circle>
+<circle cx="173" cy="311.78" r="4" fill="#465b78" stroke="white"><title>direct, 1 correct</title></circle>
+<circle cx="260" cy="311.11" r="4" fill="#465b78" stroke="white"><title>direct, 4 correct</title></circle>
+<circle cx="347" cy="311.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<polyline fill="none" points="86,185.78 173,187.33 260,311.56 347,308.89" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="86" cy="185.78" r="4" fill="#c65419" stroke="white"><title>staged, 568 correct</title></circle>
+<circle cx="173" cy="187.33" r="4" fill="#c65419" stroke="white"><title>staged, 561 correct</title></circle>
+<circle cx="260" cy="311.56" r="4" fill="#c65419" stroke="white"><title>staged, 2 correct</title></circle>
+<circle cx="347" cy="308.89" r="4" fill="#c65419" stroke="white"><title>staged, 14 correct</title></circle>
+<polyline fill="none" points="86,303.78 173,187.56 260,185.11 347,186.67" stroke="#007567" stroke-width="3"/>
+<circle cx="86" cy="303.78" r="4" fill="#007567" stroke="white"><title>interleaved, 37 correct</title></circle>
+<circle cx="173" cy="187.56" r="4" fill="#007567" stroke="white"><title>interleaved, 560 correct</title></circle>
+<circle cx="260" cy="185.11" r="4" fill="#007567" stroke="white"><title>interleaved, 571 correct</title></circle>
+<circle cx="347" cy="186.67" r="4" fill="#007567" stroke="white"><title>interleaved, 564 correct</title></circle>
+<text x="46" y="361" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="353" y="361" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">37 → 560 → 571 → 564</text>
+<text x="46" y="384" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="353" y="384" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">536 / 576</text>
+<rect x="391" y="134" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="406" y="161" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Packet reader 7613</text>
+<text x="433" y="316.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="446,312.00 707,312.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="433" y="252.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="446,248.00 707,248.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="433" y="188.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="446,184.00 707,184.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="446" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="533" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="620" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="707" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="446,311.33 533,310.67 620,311.11 707,311.33" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="446" cy="311.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<circle cx="533" cy="310.67" r="4" fill="#465b78" stroke="white"><title>direct, 6 correct</title></circle>
+<circle cx="620" cy="311.11" r="4" fill="#465b78" stroke="white"><title>direct, 4 correct</title></circle>
+<circle cx="707" cy="311.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<polyline fill="none" points="446,184.00 533,184.44 620,311.33 707,311.11" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="446" cy="184.00" r="4" fill="#c65419" stroke="white"><title>staged, 576 correct</title></circle>
+<circle cx="533" cy="184.44" r="4" fill="#c65419" stroke="white"><title>staged, 574 correct</title></circle>
+<circle cx="620" cy="311.33" r="4" fill="#c65419" stroke="white"><title>staged, 3 correct</title></circle>
+<circle cx="707" cy="311.11" r="4" fill="#c65419" stroke="white"><title>staged, 4 correct</title></circle>
+<polyline fill="none" points="446,310.44 533,311.11 620,311.33 707,194.00" stroke="#007567" stroke-width="3"/>
+<circle cx="446" cy="310.44" r="4" fill="#007567" stroke="white"><title>interleaved, 7 correct</title></circle>
+<circle cx="533" cy="311.11" r="4" fill="#007567" stroke="white"><title>interleaved, 4 correct</title></circle>
+<circle cx="620" cy="311.33" r="4" fill="#007567" stroke="white"><title>interleaved, 3 correct</title></circle>
+<circle cx="707" cy="194.00" r="4" fill="#007567" stroke="white"><title>interleaved, 531 correct</title></circle>
+<text x="406" y="361" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="713" y="361" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">7 → 4 → 3 → 531</text>
+<text x="406" y="384" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="713" y="384" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">0 / 576</text>
+<rect x="751" y="134" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="766" y="161" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Packet reader 7614</text>
+<text x="793" y="316.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="806,312.00 1067,312.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="793" y="252.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="806,248.00 1067,248.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="793" y="188.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="806,184.00 1067,184.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="806" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="893" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="980" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="1067" y="335" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="806,310.89 893,311.78 980,311.11 1067,310.67" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="806" cy="310.89" r="4" fill="#465b78" stroke="white"><title>direct, 5 correct</title></circle>
+<circle cx="893" cy="311.78" r="4" fill="#465b78" stroke="white"><title>direct, 1 correct</title></circle>
+<circle cx="980" cy="311.11" r="4" fill="#465b78" stroke="white"><title>direct, 4 correct</title></circle>
+<circle cx="1067" cy="310.67" r="4" fill="#465b78" stroke="white"><title>direct, 6 correct</title></circle>
+<polyline fill="none" points="806,184.00 893,184.67 980,310.89 1067,311.11" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="806" cy="184.00" r="4" fill="#c65419" stroke="white"><title>staged, 576 correct</title></circle>
+<circle cx="893" cy="184.67" r="4" fill="#c65419" stroke="white"><title>staged, 573 correct</title></circle>
+<circle cx="980" cy="310.89" r="4" fill="#c65419" stroke="white"><title>staged, 5 correct</title></circle>
+<circle cx="1067" cy="311.11" r="4" fill="#c65419" stroke="white"><title>staged, 4 correct</title></circle>
+<polyline fill="none" points="806,311.33 893,222.00 980,189.56 1067,188.67" stroke="#007567" stroke-width="3"/>
+<circle cx="806" cy="311.33" r="4" fill="#007567" stroke="white"><title>interleaved, 3 correct</title></circle>
+<circle cx="893" cy="222.00" r="4" fill="#007567" stroke="white"><title>interleaved, 405 correct</title></circle>
+<circle cx="980" cy="189.56" r="4" fill="#007567" stroke="white"><title>interleaved, 551 correct</title></circle>
+<circle cx="1067" cy="188.67" r="4" fill="#007567" stroke="white"><title>interleaved, 555 correct</title></circle>
+<text x="766" y="361" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="1073" y="361" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">3 → 405 → 551 → 555</text>
+<text x="766" y="384" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="1073" y="384" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">475 / 576</text>
+<rect x="31" y="420" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="46" y="447" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Sequence reader 7612</text>
+<text x="73" y="602.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="86,598.00 347,598.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="73" y="538.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="86,534.00 347,534.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="73" y="474.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="86,470.00 347,470.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="86" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="173" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="260" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="347" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="86,597.56 173,597.33 260,597.11 347,597.11" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="86" cy="597.56" r="4" fill="#465b78" stroke="white"><title>direct, 2 correct</title></circle>
+<circle cx="173" cy="597.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<circle cx="260" cy="597.11" r="4" fill="#465b78" stroke="white"><title>direct, 4 correct</title></circle>
+<circle cx="347" cy="597.11" r="4" fill="#465b78" stroke="white"><title>direct, 4 correct</title></circle>
+<polyline fill="none" points="86,473.56 173,472.44 260,597.56 347,597.78" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="86" cy="473.56" r="4" fill="#c65419" stroke="white"><title>staged, 560 correct</title></circle>
+<circle cx="173" cy="472.44" r="4" fill="#c65419" stroke="white"><title>staged, 565 correct</title></circle>
+<circle cx="260" cy="597.56" r="4" fill="#c65419" stroke="white"><title>staged, 2 correct</title></circle>
+<circle cx="347" cy="597.78" r="4" fill="#c65419" stroke="white"><title>staged, 1 correct</title></circle>
+<polyline fill="none" points="86,597.56 173,578.89 260,497.11 347,474.44" stroke="#007567" stroke-width="3"/>
+<circle cx="86" cy="597.56" r="4" fill="#007567" stroke="white"><title>interleaved, 2 correct</title></circle>
+<circle cx="173" cy="578.89" r="4" fill="#007567" stroke="white"><title>interleaved, 86 correct</title></circle>
+<circle cx="260" cy="497.11" r="4" fill="#007567" stroke="white"><title>interleaved, 454 correct</title></circle>
+<circle cx="347" cy="474.44" r="4" fill="#007567" stroke="white"><title>interleaved, 556 correct</title></circle>
+<text x="46" y="647" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="353" y="647" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">2 → 86 → 454 → 556</text>
+<text x="46" y="670" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="353" y="670" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">206 / 576</text>
+<rect x="391" y="420" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="406" y="447" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Sequence reader 7613</text>
+<text x="433" y="602.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="446,598.00 707,598.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="433" y="538.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="446,534.00 707,534.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="433" y="474.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="446,470.00 707,470.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="446" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="533" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="620" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="707" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="446,597.33 533,597.56 620,597.56 707,597.33" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="446" cy="597.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<circle cx="533" cy="597.56" r="4" fill="#465b78" stroke="white"><title>direct, 2 correct</title></circle>
+<circle cx="620" cy="597.56" r="4" fill="#465b78" stroke="white"><title>direct, 2 correct</title></circle>
+<circle cx="707" cy="597.33" r="4" fill="#465b78" stroke="white"><title>direct, 3 correct</title></circle>
+<polyline fill="none" points="446,597.11 533,597.56 620,597.33 707,597.11" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="446" cy="597.11" r="4" fill="#c65419" stroke="white"><title>staged, 4 correct</title></circle>
+<circle cx="533" cy="597.56" r="4" fill="#c65419" stroke="white"><title>staged, 2 correct</title></circle>
+<circle cx="620" cy="597.33" r="4" fill="#c65419" stroke="white"><title>staged, 3 correct</title></circle>
+<circle cx="707" cy="597.11" r="4" fill="#c65419" stroke="white"><title>staged, 4 correct</title></circle>
+<polyline fill="none" points="446,596.89 533,522.89 620,471.56 707,471.78" stroke="#007567" stroke-width="3"/>
+<circle cx="446" cy="596.89" r="4" fill="#007567" stroke="white"><title>interleaved, 5 correct</title></circle>
+<circle cx="533" cy="522.89" r="4" fill="#007567" stroke="white"><title>interleaved, 338 correct</title></circle>
+<circle cx="620" cy="471.56" r="4" fill="#007567" stroke="white"><title>interleaved, 569 correct</title></circle>
+<circle cx="707" cy="471.78" r="4" fill="#007567" stroke="white"><title>interleaved, 568 correct</title></circle>
+<text x="406" y="647" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="713" y="647" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">5 → 338 → 569 → 568</text>
+<text x="406" y="670" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="713" y="670" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">510 / 576</text>
+<rect x="751" y="420" width="338" height="266" rx="8" stroke="#d1dfe3" fill="#fcfdfd"/>
+<text x="766" y="447" font-size="17" font-weight="700" fill="#19324d" text-anchor="start">Sequence reader 7614</text>
+<text x="793" y="602.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">0</text>
+<polyline fill="none" points="806,598.00 1067,598.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="793" y="538.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">288</text>
+<polyline fill="none" points="806,534.00 1067,534.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="793" y="474.0" font-size="13" font-weight="400" fill="#19324d" text-anchor="end">576</text>
+<polyline fill="none" points="806,470.00 1067,470.00" stroke="#cbd8dc" stroke-width="1"/>
+<text x="806" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">12,288</text>
+<text x="893" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">24,576</text>
+<text x="980" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">36,864</text>
+<text x="1067" y="621" font-size="12" font-weight="400" fill="#19324d" text-anchor="middle">49,152</text>
+<polyline fill="none" points="806,597.78 893,597.56 980,596.67 1067,597.78" stroke="#465b78" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="806" cy="597.78" r="4" fill="#465b78" stroke="white"><title>direct, 1 correct</title></circle>
+<circle cx="893" cy="597.56" r="4" fill="#465b78" stroke="white"><title>direct, 2 correct</title></circle>
+<circle cx="980" cy="596.67" r="4" fill="#465b78" stroke="white"><title>direct, 6 correct</title></circle>
+<circle cx="1067" cy="597.78" r="4" fill="#465b78" stroke="white"><title>direct, 1 correct</title></circle>
+<polyline fill="none" points="806,509.11 893,515.78 980,596.67 1067,597.11" stroke="#c65419" stroke-width="3" stroke-dasharray="10 4"/>
+<circle cx="806" cy="509.11" r="4" fill="#c65419" stroke="white"><title>staged, 400 correct</title></circle>
+<circle cx="893" cy="515.78" r="4" fill="#c65419" stroke="white"><title>staged, 370 correct</title></circle>
+<circle cx="980" cy="596.67" r="4" fill="#c65419" stroke="white"><title>staged, 6 correct</title></circle>
+<circle cx="1067" cy="597.11" r="4" fill="#c65419" stroke="white"><title>staged, 4 correct</title></circle>
+<polyline fill="none" points="806,597.33 893,596.67 980,597.11 1067,597.11" stroke="#007567" stroke-width="3"/>
+<circle cx="806" cy="597.33" r="4" fill="#007567" stroke="white"><title>interleaved, 3 correct</title></circle>
+<circle cx="893" cy="596.67" r="4" fill="#007567" stroke="white"><title>interleaved, 6 correct</title></circle>
+<circle cx="980" cy="597.11" r="4" fill="#007567" stroke="white"><title>interleaved, 4 correct</title></circle>
+<circle cx="1067" cy="597.11" r="4" fill="#007567" stroke="white"><title>interleaved, 4 correct</title></circle>
+<text x="766" y="647" font-size="14" font-weight="700" fill="#007567" text-anchor="start">Interleaved</text>
+<text x="1073" y="647" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">3 → 6 → 4 → 4</text>
+<text x="766" y="670" font-size="14" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept</text>
+<text x="1073" y="670" font-size="14" font-weight="700" fill="#19324d" text-anchor="end">0 / 576</text>
+<text x="31" y="731" font-size="16" font-weight="400" fill="#19324d" text-anchor="start">The horizontal axis counts training updates. Lines join measured checkpoints only.</text>
+<text x="31" y="760" font-size="16" font-weight="400" fill="#19324d" text-anchor="start">Complete groups kept require both calls on all six versions at 36,864 and 49,152 updates with interleaving.</text>
+<text x="31" y="789" font-size="16" font-weight="400" fill="#19324d" text-anchor="start">No reader practiced B followed by A. The external caller chose which instruction to send next.</text>
+</g>
+</svg>
