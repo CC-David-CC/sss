@@ -45,7 +45,7 @@ class Comparison(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid comparison"):
                 run(None, 7612, "packet", "staged", end, None, "cpu")
 
-    def check_chain(self, arch, schedule, *, follow_up=False):
+    def check_chain(self, arch, schedule, *, follow_up=False, longer=False):
         seed = 7612
         with TemporaryDirectory() as root:
             path = Path(root)
@@ -62,13 +62,18 @@ class Comparison(unittest.TestCase):
                 if follow_up:
                     from sss.suites.ascii_school.reader_substeps_lag import BLOCKS
                     ends += BLOCKS
+                    if longer:
+                        from sss.suites.ascii_school.reader_substeps_longer import BLOCKS as MORE
+                        from .reader_substeps_longer import run as continue_lag
+                        ends += MORE
             else:
                 ends = (12288, 24576)
             history = []
             for end in ends:
                 with BytesIO() as sink:
                     if end > 98304:
-                        result = lag(path/str(end), seed, end, sink, "cpu", incoming, mini=True)
+                        runner = continue_lag if longer and end > 147456 else lag
+                        result = runner(path/str(end), seed, end, sink, "cpu", incoming, mini=True)
                         self.assertEqual(result["design"]["lag_parents"], history)
                     else:
                         result = run(path/str(end), seed, arch, schedule, end, sink, "cpu", incoming=incoming,
@@ -109,6 +114,9 @@ class Comparison(unittest.TestCase):
             self.assertTrue(full_match(net.state_dict(), current["net"]))
             self.assertTrue(full_match(opt.state_dict(), current["opt"]))
             self.assertTrue(torch.equal(torch.get_rng_state(), current["cpu"]))
+
+    def test_longer_chain_against_uninterrupted_updates(self):
+        self.check_chain("packet", "staged", follow_up=True, longer=True)
 
     def test_lag_chain_against_uninterrupted_updates(self):
         self.check_chain("packet", "staged", follow_up=True)

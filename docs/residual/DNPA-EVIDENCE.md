@@ -119,6 +119,12 @@ for reader 7613 rose in both forecast panels. On fresh tables the
 reader still missed 236 of 276 requests with both rows located.
 The next interval reversed the gain in joint successes.
 
+**Could transfer arrive later?** The [next fixed comparison](reader-transfer/SUBSTEPS-LONGER.md)
+continues the same three original readers through 196,608 and 245,760
+updates after the practice-order study. The [replay instructions](reader-transfer/SUBSTEPS-LONGER-REPLAY.md)
+identify the parent checks and split-run tests. The longer results
+remain pending.
+
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
 [three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
