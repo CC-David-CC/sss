@@ -212,6 +212,10 @@ The other two readers tied that control. The
 keeps the inherited state. Its [replay checks](reader-transfer/SUBSTEPS-PREVENTION-REPLAY.md)
 and [history definitions](reader-transfer/SUBSTEPS-PREVENTION-TIMELINE.md)
 separate uninterrupted success from recovery after an observed failure.
+On [paired edits after rehearsal](reader-transfer/paired/substeps/PREVENTION-PAIRS.md),
+late target practice passed 390 of 2,880 comparisons at +32. Supplying
+the correct handoff still left 1,930 failures. By +128 none of the
+five schedules passed both paths on a changed key or row shuffle.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
