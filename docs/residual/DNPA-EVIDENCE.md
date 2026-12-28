@@ -129,6 +129,18 @@ and the third paired history are pending.
 
 [Per-step averaging and invariant structure](reader-transfer/UPDATE-AVERAGING.md) · [Six matched continuations comparing mean gradients with mean AdamW updates](reader-transfer/paired/substeps/AVERAGING-STUDY.md)
 
+**Could the next call use the returned symbol?**
+In the [field-switch audit](reader-transfer/paired/substeps/KEY-EMISSION.md),
+3,072 updates after the 49,152 switch, each reader ranked the right row
+first and stopped on all 1,152 fresh single reads. None returned a
+symbol in the key range when asked for a key. Even with the correct
+intermediate key, the unchanged second call would answer just 38, 20
+and 45 of 576 BA originals correctly for seeds 7612–7614 respectively.
+The [reconstruction](../../tools/residual/reader_key_emission.py)
+checks that B visits every A input once per table. This result applies
+to separate calls. The [paired tests](../../sss_tests/test_reader_key_emission.py)
+also check that the controller study kept those same field readers frozen.
+
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
 seed 7614 gained 673 fresh stopped answers and lost 76 between
