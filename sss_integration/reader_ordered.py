@@ -28,7 +28,7 @@ def costs(stages, loc):
         (left, a), (right, b), (left, a.roll(1)), (right, b.roll(1)), (left, b), (right, a)))
 
 
-def update(net, opt, data, signal):
+def update(net, opt, data, signal, *, extra_grads=None):
     x, op, y, loc, match = data
     if op is None or signal not in SIGNALS:
         raise ValueError("Invalid two-operation arm")
@@ -40,6 +40,13 @@ def update(net, opt, data, signal):
     terms = costs(stages, loc)
     objective = normal+sum((.125 if i in TARGETS[signal] else 0.)*v for i, v in enumerate(terms))
     objective.backward()
+    if extra_grads is not None:
+        # Rehearsal shares the composition step and its single global clip.
+        for param, grad in zip(net.parameters(), extra_grads, strict=True):
+            if grad is not None:
+                if param.grad is None or grad.shape != param.shape or grad.requires_grad:
+                    raise ValueError("Unexpected rehearsal gradient")
+                param.grad.add_(grad)
     norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1., error_if_nonfinite=True)
     opt.step()
     opt.zero_grad(set_to_none=True)
