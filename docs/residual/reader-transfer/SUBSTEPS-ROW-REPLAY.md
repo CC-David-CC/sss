@@ -164,3 +164,37 @@ D=docs/residual/reader-transfer/paired/substeps
 python -BS -m tools.residual.reader_substeps_row_chart "$END" "$D/rows-$END/fresh.svg"
 python -BS -m tools.residual.reader_substeps_row_chart "$END" "$D/rows-$END/fresh.svg" --check
 ```
+
+## Did the same requests recover?
+
+This additional [counting check](../../../tools/residual/reader_row_returns.py)
+was proposed after inspecting the first recovery reading. It leaves the
+registered comparison unchanged. For an endpoint at or after 208,896
+count starts with three properties.
+
+1. Both the original and the shuffled table gave a correct stopped
+   answer at 184,320.
+2. The pair failed at 196,608. Separate the
+   [four kinds of failure](paired/substeps/ROW-LOSS.md).
+3. Both views passed at **every** full reading from 208,896 through
+   the endpoint. A new failure breaks this sequence, even after a
+   return to the old total.
+
+A row's lower bound subtracts the total number of misses at all
+required successes from the size of the failed set, clipping at zero.
+The upper bound takes the smallest count among the failed set and
+each required success. A second range also requires both native row
+rankings correct on the original at every successful reading. Both
+events at a successful reading are subsets of correct originals.
+Use that smaller population to bound their overlap before intersecting
+across time. No rankings on the shuffled table are inferred.
+
+These bounds reflect missing item identities. The original-error
+row combines three categories. Do not
+add bounds across categories. Use the same END as for the layout
+report, after all histories for that milestone are present.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_row_returns sss_tests.test_reader_row_first
+python -BS -m tools.residual.reader_row_returns "$END"
+```
