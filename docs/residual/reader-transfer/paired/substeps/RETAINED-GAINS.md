@@ -1,5 +1,7 @@
 # How many improvements lasted for two readings?
 
+[See the final two readings and the effect of leaving out each reader.](RETAINED-GAINS-196608.md)
+
 **Changing the order of the facts each pass produced more lasting gains on familiar instructions in this interim comparison.** The clearest case was reader 7613. At the common starting point it passed zero complete groups on fresh tables. After 12,288 and 24,576 more updates it passed the same 485 groups at both readings with changing order, six with a fixed new order and zero with the original order. All three used the same 1,728 groups.
 
 This is a secondary analysis of the [row-order comparison](ROW-172032.md) after seeing the interim results. The primary test still compares correct original and reordered answers at 184,320 and 196,608. Here a pass requires correct answers and stops on all six versions. The starting checkpoint is 147,456. A **gain** here means the group failed at that checkpoint and passed at both subsequent readings. It may have passed earlier in training.
