@@ -121,9 +121,19 @@ def native_pin(block):
                    {p: row["scores"][p]["native"] for p in SIZES}])
 
 
-def from_private(sources, pins):
+def field_masks(field, first):
+    """The first composition report already compares native groups to its field parent."""
+    row = field["rows"][-1]
+    require(row["step"] == FIRST-STEP and field["sha256"] == first["design"]["parent"]
+            and row["model"] == first["design"]["boundary"], "Wrong field parent")
+    previous = {}
+    aggregates({p: dict(native=deepcopy(row["scores"][p]["native"])) for p in SIZES}, previous)
+    return previous
+
+
+def from_private(sources, pins, field):
     """Check compact bindings on the machine holding the per-request flags."""
-    previous, public = {}, []
+    previous, public = field_masks(field, sources[0]), []
     for block, pin in zip(sources, pins, strict=True):
         row = block["rows"][-1]
         scores = {p: dict(native=deepcopy(row["scores"][p]["native"])) for p in SIZES}
@@ -158,11 +168,15 @@ if __name__ == "__main__":
     parser.add_argument("end", type=int, choices=MILESTONES)
     parser.add_argument("seed", type=int, choices=(7612, 7613, 7614))
     parser.add_argument("summary", type=Path)
+    parser.add_argument("--field", type=Path)
     parser.add_argument("--sources", type=Path, nargs="+")
     args = parser.parse_args()
     history = histories(args.end)[args.seed]
+    if bool(args.sources) != bool(args.field):
+        parser.error("Supply the field parent and composition sources together")
     if args.sources:
-        summary = from_private([read(d) for d in args.sources], [native_pin(b) for b in history])
+        summary = from_private([read(d) for d in args.sources], [native_pin(b) for b in history],
+                               read(args.field))
         with args.summary.open("x") as handle:
             print(json.dumps(summary, separators=(",", ":"), allow_nan=False), file=handle)
     else:

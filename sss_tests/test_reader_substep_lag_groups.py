@@ -48,17 +48,31 @@ def histories(anchor):
 class Groups(unittest.TestCase):
     def test_reconstructed_boundaries(self):
         raw, reports = histories(FIRST+STEP)
+        field = deepcopy(raw[1])
+        field["rows"][0]["step"] = FIRST-STEP
+        field["sha256"] = "field"
+        for first in (raw[0], reports[0]):
+            first["design"].update(parent="field", boundary="1")
+        for panel in reports[0]["rows"][0]["scores"].values():
+            for cell in panel["native"]["cells"].values():
+                cell["change"] = dict(retained=1, lost=1, gained=0)
         pins = [native_pin(b) for b in reports]
         original = deepcopy(raw)
-        self.assertEqual(from_private(raw, pins), measure(reports, private=raw))
+        self.assertEqual(from_private(raw, pins, field), measure(reports, private=raw))
         self.assertEqual(raw, original)
+        with self.assertRaisesRegex(ValueError, "field parent"):
+            from_private(raw, pins, dict(field, sha256="other"))
+        missing = deepcopy(reports)
+        del missing[0]["rows"][0]["scores"]["fresh"]["native"]["cells"]["omitted"]["change"]
+        with self.assertRaisesRegex(ValueError, "native boundary"):
+            from_private(raw, [native_pin(b) for b in missing], field)
         for bad in (pins[:-1], pins[::-1], pins+[pins[-1]]):
             with self.assertRaises(ValueError):
-                from_private(raw, bad)
+                from_private(raw, bad, field)
         # Preserve the count but change which requests survived the boundary.
         raw[1]["rows"][0]["scores"]["validation"]["native"]["cells"]["omitted"]["groups"][:3] = [0, 1, 1]
         with self.assertRaisesRegex(ValueError, "native boundary"):
-            from_private(raw, pins)
+            from_private(raw, pins, field)
 
     def test_indistinguishable_adjacent_counts(self):
         a = [[1, 0], [0, 0], [1, 0], [1, 0]]
