@@ -1,0 +1,42 @@
+{
+  "protocol": {
+    "version": "E2-slot-v1",
+    "schedule": "one-field-linear-withdrawal",
+    "full": 3072,
+    "off": 9216,
+    "scale": 0.25,
+    "target": "zero-based reached instruction position",
+    "objective": "mean position CE over reached decisions plus original action objective",
+    "selection": "always learned",
+    "endpoint": "retained BA paths at both final readings",
+    "panels": [
+      "fresh",
+      "validation"
+    ],
+    "readings": [
+      0,
+      3072,
+      6144,
+      9216,
+      12288
+    ]
+  },
+  "seeds": {
+    "7612": {
+      "control": "edeafbc17a4a3a7e6b7b735f7dc4e816ba16d62b588597815ff3f829575c1525",
+      "treatment": "be36721256917d96629a32e3252a4d66de3578d88e6c9a86190a1b97916744bf"
+    },
+    "7613": {
+      "control": "38d866688f65f0b0c0d6181ee7594bd80a1fbe29db4e45f708952d368114ba1b",
+      "treatment": "3b4cb1d910452e6a95f2d3f6bf740f9b550065e5cf1920c96dee6d9931d2ae54"
+    },
+    "7614": {
+      "control": "fd2bece9255e8f845bb66fcf7e73c7ec6a56776044761ee28ecbbd8f837f5950",
+      "treatment": "b3c65791110d96c32a63323169e8b9e141e3a10313fbad5fcbd6a13e96bb34da"
+    }
+  },
+  "code": {
+    "control": "fed3d47c299833855fd1208f6e6b79e0dca48e3cc94d1933d48011f663ade5b1",
+    "treatment": "669b7f9137492c9e0f90bdfbacf49201ef107e54a8666bc257da727a9e47d3cf"
+  }
+}
