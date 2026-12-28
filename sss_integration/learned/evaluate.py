@@ -60,7 +60,7 @@ def swap_check(episodes, batch, tape, state, edit):
 
 @torch.inference_mode()
 def evaluate(model, reader, episodes, arm, *, depth=False, length=2, assist=False, token_shift=False,
-             chunk=192, check=None):
+             chunk=192, check=None, observer=None):
     """Every execution begins with empty state. A chunk never spans two policy variants."""
     online = isinstance(reader, Live)
     need(not assist or model is None, "A learned policy cannot receive gold keys")
@@ -84,11 +84,14 @@ def evaluate(model, reader, episodes, arm, *, depth=False, length=2, assist=Fals
         if online:
             reader.reset()
         tick = monotonic()
-        result, _ = execute(model, req, reader, trace=True, oracle=labels,
+        attention = [] if observer is not None else None
+        result, _ = execute(model, req, reader, trace=True, oracle=labels, attention=attention,
                             intervention="shift" if token_shift else "unchanged")
         if online and reader.device.type == "cuda":
             torch.cuda.synchronize(reader.device)
         elapsed += monotonic()-tick
+        if observer is not None:
+            observer.record(req, attention, result)
         items = result.tolist()
         descriptors.extend(subset)
         traces.extend(items)

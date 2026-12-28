@@ -19,6 +19,8 @@ from .controller import SETTINGS, fresh_policy, learn, lesson, optimizer
 from .evaluate import evaluate
 from .replay import check_grant, source_digest
 from .saves import restore, save
+from sss.suites.ascii_school.learned.slot_learning import LABEL, identify as slot_identity
+from .slot_learning import AttentionCounts, SlotObjective
 from .tapes import anchor, expanded, historical
 
 SPLITS = ("practice", "validation", "fresh")
@@ -90,22 +92,33 @@ def child(model, opt, record, data, panels, step, folder, guard):
     previous = READINGS[READINGS.index(step)-1] if step else 0
     arm = record["arm"]
     practice = panels["practice"][1]
+    targeting = record.get("experiment") == LABEL
     intervals = []
     for start in range(previous, step, 256):
         guard()
-        intervals.append(learn(model, opt, data, practice, start, start+256))
+        objective = SlotObjective(start) if targeting else None
+        row = learn(model, opt, data, practice, start, start+256, objective=objective)
+        if targeting:
+            objective.finish(row)
+        intervals.append(row)
     need(sum(row["requests"] for row in intervals) == 8*(step-previous), "Training exposure drift")
     model.eval()
     final = identity(model)
-    reports = {}
+    reports, selectors = {}, {}
     for name in SPLITS:
         cases, reader = panels[name]
         guard()
-        reports[name] = evaluate(model, reader, cases, "balanced" if arm == "curriculum" else arm, check=guard)
+        observer = AttentionCounts() if targeting else None
+        reports[name] = evaluate(model, reader, cases, "balanced" if arm == "curriculum" else arm, check=guard,
+                                 observer=observer)
+        if targeting:
+            selectors[name] = observer.summary()
     need(identity(model) == final, "Evaluation modified controller")
     report = dict(arm=arm, step=step, model=final, panels=reports, intervals=intervals,
                   controller_parameters=sum(p.numel() for p in model.parameters()),
                   elapsed_s=time.monotonic()-then)
+    if targeting:
+        report["attention"] = selectors
     need(report["controller_parameters"] == 24648, "Controller size mismatch")
     guard()
     return save_interval(folder, model, opt, record, step, report)
@@ -186,6 +199,7 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--expanded", type=Path)
     p.add_argument("--inspect", action="store_true")
+    p.add_argument("--slot-loss", action="store_true", help="Paired E2 binary position-supervision arm")
     p.add_argument("--grant", type=Path)
     p.add_argument("--through", type=int, choices=READINGS)
     p.add_argument("--closed-previous")
@@ -195,6 +209,8 @@ def main():
     torch.use_deterministic_algorithms(True)
     parent, datasets = load_data(a.anchors, a.seed, a.arm, a.expanded)
     record, data, model, opt = bootstrap(a.seed, a.arm, datasets, a.root, parent["entry"])
+    if a.slot_loss:
+        record = slot_identity(record)
     code = source_digest()
     print("identity", digest(record), code, json.dumps(record), flush=True)
     if a.inspect:

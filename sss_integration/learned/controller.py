@@ -43,12 +43,14 @@ class Policy(nn.Module):
         bank = torch.cat((token, pos), -1)
         return bank, torch.tanh(self.address(bank)), valid
 
-    def forward(self, memory, initial, status, state):
+    def forward(self, memory, initial, status, state, *, expose_scores=False):
         bank, addresses, valid = memory
         score = torch.einsum("bd,bld->bl", self.query(state), addresses)/math.sqrt(32)
-        context = torch.einsum("bl,bld->bd", score.masked_fill(~valid, -torch.inf).softmax(-1), bank)
+        score = score.masked_fill(~valid, -torch.inf)
+        context = torch.einsum("bl,bld->bd", score.softmax(-1), bank)
         state = self.cell(torch.cat((context, self.key(initial), status.float().unsqueeze(1)), -1), state)
-        return self.head(torch.cat((state, context), -1)).view(-1, 4, 2), state
+        logits = self.head(torch.cat((state, context), -1)).view(-1, 4, 2)
+        return (logits, state, score) if expose_scores else (logits, state)
 
 
 def fresh_policy(seed):
@@ -106,7 +108,8 @@ class Census:
         return self.tokens[req.table[ids], table, req.order[ids], final, rel, key], None
 
 
-def execute(policy, req, reader, *, train=False, oracle=None, trace=False, intervention="unchanged"):
+def execute(policy, req, reader, *, train=False, oracle=None, trace=False, intervention="unchanged",
+            attention=None):
     """Execute only selected actions. Terminal decisions never trigger a second attempt.
 
     The supervised labels apply after the decision, for reached steps only. The
@@ -115,6 +118,8 @@ def execute(policy, req, reader, *, train=False, oracle=None, trace=False, inter
     read. Terminated rows may be tensor padding but can never cause a call.
     """
     size, limit = req.ops.shape
+    need(attention is None or (policy is not None and type(attention) is list and not attention),
+         "Expected a fresh observer on a learned controller")
     need(not train or (policy is not None and oracle is None and intervention == "unchanged"), "Invalid lesson")
     need(oracle is None or policy is None, "Oracle input to a policy")
     need(intervention in ("unchanged", "shift"), "Unknown token intervention")
@@ -133,8 +138,14 @@ def execute(policy, req, reader, *, train=False, oracle=None, trace=False, inter
         if not alive.any():
             break
         if policy is not None:
-            field, h = policy(memory, req.key, status, h)
+            if attention is None:
+                field, h = policy(memory, req.key, status, h)
+            else:
+                field, h, score = policy(memory, req.key, status, h, expose_scores=True)
             chosen = field.detach().argmax(-1)
+            if attention is not None:
+                # Observe only reached decisions after choosing. No label or pass index enters the policy.
+                attention.append((alive, score[alive]))
             if train:
                 # Teacher labels are never injected into the dynamics.
                 task = req.ops[:, j]
@@ -181,7 +192,7 @@ def lesson(seed, arm, updates=12288):
     return requests(rows), digest(rows)
 
 
-def learn(model, opt, data, reader, start, end):
+def learn(model, opt, data, reader, start, end, *, objective=None):
     need(0 <= start < end <= len(data)//8, "Bad interval")
     model.train()
     then = time.monotonic()
@@ -189,7 +200,10 @@ def learn(model, opt, data, reader, start, end):
     for step in range(start, end):
         batch = data.slice(8*step, 8*(step+1))
         opt.zero_grad(set_to_none=True)
-        loss, calls = execute(model, batch, reader, train=True)
+        if objective is None:
+            loss, calls = execute(model, batch, reader, train=True)
+        else:
+            loss, calls = objective(model, batch, reader, step)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), SETTINGS["clip"], error_if_nonfinite=True)
         opt.step()
