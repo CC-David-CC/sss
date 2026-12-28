@@ -1,0 +1,1100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1520" viewBox="0 0 1150 1520" role="img" aria-labelledby="title desc">
+<title id="title">The first 3,072 updates after switching to composition</title>
+<desc id="desc">Validation development tables. Three packet readers, eight sampled updates. Longer bars indicate more matches among 96 original starts. The last three rows require the original and all five edits.</desc>
+<rect width="1150" height="1520" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="24" y="42" font-size="31" font-weight="700" fill="#193748" text-anchor="start">When does the key stop working?</text>
+<text x="24" y="74" font-size="19" font-weight="700" fill="#193748" text-anchor="start">Validation development tables   /   96 starts per reader   /   B followed by A</text>
+<text x="24" y="106" font-size="17" font-weight="400" fill="#193748" text-anchor="start">Columns show extra composition updates after 49,152. Time between observations varies.</text>
+<text x="24" y="132" font-size="17" font-weight="400" fill="#193748" text-anchor="start">B chooses the intermediate key. A is checked separately at the true key. A path needs both answers and stops.</text>
+<rect x="24" y="158" width="1104.000" height="2" fill="#8eaab5"/>
+<text x="24" y="187" font-size="18" font-weight="700" fill="#193748" text-anchor="start">Packet reader 7612</text>
+<text x="358" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+0</text>
+<text x="456" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1</text>
+<text x="554" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+8</text>
+<text x="652" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+32</text>
+<text x="750" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+128</text>
+<text x="848" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+512</text>
+<text x="946" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1,536</text>
+<text x="1044" y="187" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+3,072</text>
+<text x="24" y="213" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B ranks the right row first</text>
+<rect x="316" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="594" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="610" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="708" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="806" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="904" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="1002" y="202" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="202" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="213" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<text x="24" y="238" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns a legal key</text>
+<rect x="316" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="227" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="227" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="227" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="594" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="610" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="227" width="15.188" height="11" fill="#2c5b8c"/>
+<text x="692" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">27</text>
+<rect x="708" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="227" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="227" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="227" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="227" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="227" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="238" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="start">B returns the right key and stops</text>
+<rect x="316" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="252" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="252" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="496" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="512" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="252" width="38.812" height="11" fill="#2c5b8c"/>
+<text x="594" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">69</text>
+<rect x="610" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="252" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="692" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="708" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="252" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="252" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="252" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="252" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="252" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="263" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="288" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best of twelve keys is right</text>
+<rect x="316" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="277" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="277" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="496" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="512" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="277" width="38.812" height="11" fill="#2c5b8c"/>
+<text x="594" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">69</text>
+<rect x="610" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="277" width="14.062" height="11" fill="#2c5b8c"/>
+<text x="692" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">25</text>
+<rect x="708" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="277" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="790" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="806" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="277" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="888" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="904" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="277" width="5.625" height="11" fill="#2c5b8c"/>
+<text x="986" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">10</text>
+<rect x="1002" y="277" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="277" width="3.375" height="11" fill="#2c5b8c"/>
+<text x="1084" y="288" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">6</text>
+<text x="24" y="313" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best key is right and stops</text>
+<rect x="316" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="302" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="302" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="496" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="512" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="302" width="38.812" height="11" fill="#2c5b8c"/>
+<text x="594" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">69</text>
+<rect x="610" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="302" width="14.062" height="11" fill="#2c5b8c"/>
+<text x="692" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">25</text>
+<rect x="708" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="302" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="790" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="806" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="302" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="888" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="904" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="302" width="5.625" height="11" fill="#2c5b8c"/>
+<text x="986" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">10</text>
+<rect x="1002" y="302" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="302" width="3.375" height="11" fill="#2c5b8c"/>
+<text x="1084" y="313" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">6</text>
+<text x="24" y="338" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns its value and stops</text>
+<rect x="316" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="327" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="327" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="327" width="32.625" height="11" fill="#2c5b8c"/>
+<text x="594" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">58</text>
+<rect x="610" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="327" width="10.125" height="11" fill="#2c5b8c"/>
+<text x="692" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">18</text>
+<rect x="708" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="327" width="11.250" height="11" fill="#2c5b8c"/>
+<text x="790" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">20</text>
+<rect x="806" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="327" width="9.562" height="11" fill="#2c5b8c"/>
+<text x="888" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">17</text>
+<rect x="904" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="327" width="1.688" height="11" fill="#2c5b8c"/>
+<text x="986" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">3</text>
+<rect x="1002" y="327" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="327" width="2.812" height="11" fill="#2c5b8c"/>
+<text x="1084" y="338" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">5</text>
+<text x="24" y="363" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">A returns its value at the true key</text>
+<rect x="316" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="352" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="352" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="352" width="29.812" height="11" fill="#2c5b8c"/>
+<text x="594" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">53</text>
+<rect x="610" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="352" width="7.875" height="11" fill="#2c5b8c"/>
+<text x="692" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">14</text>
+<rect x="708" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="352" width="9.562" height="11" fill="#2c5b8c"/>
+<text x="790" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">17</text>
+<rect x="806" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="352" width="7.312" height="11" fill="#2c5b8c"/>
+<text x="888" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">13</text>
+<rect x="904" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="352" width="3.938" height="11" fill="#2c5b8c"/>
+<text x="986" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">7</text>
+<rect x="1002" y="352" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="352" width="3.375" height="11" fill="#2c5b8c"/>
+<text x="1084" y="363" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">6</text>
+<rect x="24" y="374" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="start">Both calls via the free key</text>
+<rect x="316" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="384" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="384" width="52.875" height="11" fill="#036757"/>
+<text x="496" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">94</text>
+<rect x="512" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="384" width="20.812" height="11" fill="#036757"/>
+<text x="594" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">37</text>
+<rect x="610" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="384" width="0.562" height="11" fill="#036757"/>
+<text x="692" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="708" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="384" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="384" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="384" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="384" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="384" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="395" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="420" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via a choice of twelve</text>
+<rect x="316" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="409" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="409" width="52.875" height="11" fill="#036757"/>
+<text x="496" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">94</text>
+<rect x="512" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="409" width="20.812" height="11" fill="#036757"/>
+<text x="594" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">37</text>
+<rect x="610" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="409" width="0.562" height="11" fill="#036757"/>
+<text x="692" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="708" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="409" width="1.125" height="11" fill="#036757"/>
+<text x="790" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">2</text>
+<rect x="806" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="409" width="0.562" height="11" fill="#036757"/>
+<text x="888" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="904" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="409" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="409" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="409" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="420" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="445" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via the translated value</text>
+<rect x="316" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="434" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="434" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="434" width="15.750" height="11" fill="#036757"/>
+<text x="594" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">28</text>
+<rect x="610" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="434" width="1.688" height="11" fill="#036757"/>
+<text x="692" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="708" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="434" width="2.812" height="11" fill="#036757"/>
+<text x="790" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">5</text>
+<rect x="806" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="434" width="1.125" height="11" fill="#036757"/>
+<text x="888" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">2</text>
+<rect x="904" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="434" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="434" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="434" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="445" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="470" font-size="15" font-weight="400" fill="#904815" text-anchor="start">Both with the chosen key flipped</text>
+<rect x="316" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="459" width="0.000" height="11" fill="#904815"/>
+<text x="398" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="414" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="459" width="0.000" height="11" fill="#904815"/>
+<text x="496" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="512" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="459" width="0.000" height="11" fill="#904815"/>
+<text x="594" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="610" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="459" width="0.000" height="11" fill="#904815"/>
+<text x="692" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="708" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="459" width="1.125" height="11" fill="#904815"/>
+<text x="790" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">2</text>
+<rect x="806" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="459" width="1.125" height="11" fill="#904815"/>
+<text x="888" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">2</text>
+<rect x="904" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="459" width="0.562" height="11" fill="#904815"/>
+<text x="986" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">1</text>
+<rect x="1002" y="459" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="459" width="0.000" height="11" fill="#904815"/>
+<text x="1084" y="470" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="24" y="481" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="start">All views via the free key</text>
+<rect x="316" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="491" width="51.750" height="11" fill="#036757"/>
+<text x="398" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">92</text>
+<rect x="414" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="491" width="47.812" height="11" fill="#036757"/>
+<text x="496" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">85</text>
+<rect x="512" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="491" width="1.125" height="11" fill="#036757"/>
+<text x="594" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">2</text>
+<rect x="610" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="491" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="491" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="491" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="491" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="491" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="491" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="502" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="527" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via a choice of twelve</text>
+<rect x="316" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="516" width="51.750" height="11" fill="#036757"/>
+<text x="398" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">92</text>
+<rect x="414" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="516" width="48.375" height="11" fill="#036757"/>
+<text x="496" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">86</text>
+<rect x="512" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="516" width="1.688" height="11" fill="#036757"/>
+<text x="594" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="610" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="516" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="516" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="516" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="516" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="516" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="516" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="527" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="552" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via the translated value</text>
+<rect x="316" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="541" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="541" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="541" width="1.125" height="11" fill="#036757"/>
+<text x="594" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">2</text>
+<rect x="610" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="541" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="541" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="541" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="541" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="541" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="541" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="552" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="24" y="578" width="1104.000" height="2" fill="#8eaab5"/>
+<text x="24" y="607" font-size="18" font-weight="700" fill="#193748" text-anchor="start">Packet reader 7613</text>
+<text x="358" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+0</text>
+<text x="456" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1</text>
+<text x="554" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+8</text>
+<text x="652" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+32</text>
+<text x="750" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+128</text>
+<text x="848" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+512</text>
+<text x="946" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1,536</text>
+<text x="1044" y="607" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+3,072</text>
+<text x="24" y="633" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B ranks the right row first</text>
+<rect x="316" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="622" width="53.438" height="11" fill="#2c5b8c"/>
+<text x="594" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">95</text>
+<rect x="610" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="708" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="806" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="904" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="622" width="49.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">88</text>
+<rect x="1002" y="622" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="622" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="633" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<text x="24" y="658" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns a legal key</text>
+<rect x="316" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="647" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="647" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="647" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="594" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="610" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="647" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="708" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="647" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="647" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="647" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="647" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="647" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="658" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="start">B returns the right key and stops</text>
+<rect x="316" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="672" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="672" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="672" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="594" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="610" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="672" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="708" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="672" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="672" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="672" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="672" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="672" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="683" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="708" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best of twelve keys is right</text>
+<rect x="316" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="697" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="697" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="697" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="594" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="610" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="697" width="11.250" height="11" fill="#2c5b8c"/>
+<text x="692" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">20</text>
+<rect x="708" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="697" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="790" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="806" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="697" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="888" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="904" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="697" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="697" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="697" width="5.625" height="11" fill="#2c5b8c"/>
+<text x="1084" y="708" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">10</text>
+<text x="24" y="733" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best key is right and stops</text>
+<rect x="316" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="722" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="722" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="722" width="52.875" height="11" fill="#2c5b8c"/>
+<text x="594" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">94</text>
+<rect x="610" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="722" width="11.250" height="11" fill="#2c5b8c"/>
+<text x="692" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">20</text>
+<rect x="708" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="722" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="790" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="806" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="722" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="888" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="904" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="722" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="722" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="722" width="5.625" height="11" fill="#2c5b8c"/>
+<text x="1084" y="733" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">10</text>
+<text x="24" y="758" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns its value and stops</text>
+<rect x="316" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="747" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="747" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="747" width="46.688" height="11" fill="#2c5b8c"/>
+<text x="594" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">83</text>
+<rect x="610" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="747" width="21.375" height="11" fill="#2c5b8c"/>
+<text x="692" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">38</text>
+<rect x="708" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="747" width="10.688" height="11" fill="#2c5b8c"/>
+<text x="790" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">19</text>
+<rect x="806" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="747" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="888" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="904" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="747" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="747" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="747" width="2.250" height="11" fill="#2c5b8c"/>
+<text x="1084" y="758" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">4</text>
+<text x="24" y="783" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">A returns its value at the true key</text>
+<rect x="316" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="772" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="772" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="772" width="44.438" height="11" fill="#2c5b8c"/>
+<text x="594" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">79</text>
+<rect x="610" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="772" width="23.625" height="11" fill="#2c5b8c"/>
+<text x="692" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">42</text>
+<rect x="708" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="772" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="790" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="806" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="772" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="888" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="904" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="772" width="3.938" height="11" fill="#2c5b8c"/>
+<text x="986" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">7</text>
+<rect x="1002" y="772" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="772" width="2.250" height="11" fill="#2c5b8c"/>
+<text x="1084" y="783" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">4</text>
+<rect x="24" y="794" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="start">Both calls via the free key</text>
+<rect x="316" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="804" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="804" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="804" width="43.312" height="11" fill="#036757"/>
+<text x="594" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">77</text>
+<rect x="610" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="804" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="804" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="804" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="804" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="804" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="804" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="815" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="840" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via a choice of twelve</text>
+<rect x="316" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="829" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="829" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="829" width="43.312" height="11" fill="#036757"/>
+<text x="594" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">77</text>
+<rect x="610" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="829" width="4.500" height="11" fill="#036757"/>
+<text x="692" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">8</text>
+<rect x="708" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="829" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="829" width="0.562" height="11" fill="#036757"/>
+<text x="888" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="904" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="829" width="0.562" height="11" fill="#036757"/>
+<text x="986" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="1002" y="829" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="829" width="0.562" height="11" fill="#036757"/>
+<text x="1084" y="840" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<text x="24" y="865" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via the translated value</text>
+<rect x="316" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="854" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="854" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="854" width="38.250" height="11" fill="#036757"/>
+<text x="594" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">68</text>
+<rect x="610" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="854" width="7.875" height="11" fill="#036757"/>
+<text x="692" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">14</text>
+<rect x="708" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="854" width="1.688" height="11" fill="#036757"/>
+<text x="790" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="806" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="854" width="0.562" height="11" fill="#036757"/>
+<text x="888" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="904" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="854" width="0.562" height="11" fill="#036757"/>
+<text x="986" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="1002" y="854" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="854" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="865" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="890" font-size="15" font-weight="400" fill="#904815" text-anchor="start">Both with the chosen key flipped</text>
+<rect x="316" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="879" width="0.000" height="11" fill="#904815"/>
+<text x="398" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="414" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="879" width="0.000" height="11" fill="#904815"/>
+<text x="496" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="512" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="879" width="0.000" height="11" fill="#904815"/>
+<text x="594" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="610" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="879" width="1.125" height="11" fill="#904815"/>
+<text x="692" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">2</text>
+<rect x="708" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="879" width="0.000" height="11" fill="#904815"/>
+<text x="790" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="806" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="879" width="0.562" height="11" fill="#904815"/>
+<text x="888" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">1</text>
+<rect x="904" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="879" width="0.562" height="11" fill="#904815"/>
+<text x="986" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">1</text>
+<rect x="1002" y="879" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="879" width="0.000" height="11" fill="#904815"/>
+<text x="1084" y="890" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="24" y="901" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="start">All views via the free key</text>
+<rect x="316" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="911" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="911" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="911" width="23.062" height="11" fill="#036757"/>
+<text x="594" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">41</text>
+<rect x="610" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="911" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="911" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="911" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="911" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="911" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="911" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="922" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="947" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via a choice of twelve</text>
+<rect x="316" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="936" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="936" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="936" width="23.062" height="11" fill="#036757"/>
+<text x="594" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">41</text>
+<rect x="610" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="936" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="936" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="936" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="936" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="936" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="936" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="947" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="972" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via the translated value</text>
+<rect x="316" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="961" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="961" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="961" width="12.375" height="11" fill="#036757"/>
+<text x="594" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">22</text>
+<rect x="610" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="961" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="961" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="961" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="961" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="961" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="961" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="972" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="24" y="998" width="1104.000" height="2" fill="#8eaab5"/>
+<text x="24" y="1027" font-size="18" font-weight="700" fill="#193748" text-anchor="start">Packet reader 7614</text>
+<text x="358" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+0</text>
+<text x="456" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1</text>
+<text x="554" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+8</text>
+<text x="652" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+32</text>
+<text x="750" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+128</text>
+<text x="848" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+512</text>
+<text x="946" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+1,536</text>
+<text x="1044" y="1027" font-size="16" font-weight="700" fill="#193748" text-anchor="middle">+3,072</text>
+<text x="24" y="1053" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B ranks the right row first</text>
+<rect x="316" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1042" width="53.438" height="11" fill="#2c5b8c"/>
+<text x="594" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">95</text>
+<rect x="610" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="708" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="806" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="904" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1042" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="1002" y="1042" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1042" width="53.438" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1053" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">95</text>
+<text x="24" y="1078" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns a legal key</text>
+<rect x="316" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1067" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1067" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1067" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="594" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="610" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1067" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="708" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1067" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1067" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1067" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="1067" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1067" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1078" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="start">B returns the right key and stops</text>
+<rect x="316" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1092" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1092" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1092" width="46.688" height="11" fill="#2c5b8c"/>
+<text x="594" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">83</text>
+<rect x="610" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1092" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="692" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="708" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1092" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="790" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="806" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1092" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="888" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="904" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1092" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="986" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<rect x="1002" y="1092" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1092" width="0.000" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1103" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">0</text>
+<text x="24" y="1128" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best of twelve keys is right</text>
+<rect x="316" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1117" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1117" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1117" width="46.688" height="11" fill="#2c5b8c"/>
+<text x="594" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">83</text>
+<rect x="610" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1117" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="692" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="708" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1117" width="3.375" height="11" fill="#2c5b8c"/>
+<text x="790" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">6</text>
+<rect x="806" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1117" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="888" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="904" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1117" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="1117" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1117" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1128" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<text x="24" y="1153" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">Best key is right and stops</text>
+<rect x="316" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1142" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1142" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1142" width="46.688" height="11" fill="#2c5b8c"/>
+<text x="594" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">83</text>
+<rect x="610" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1142" width="6.188" height="11" fill="#2c5b8c"/>
+<text x="692" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">11</text>
+<rect x="708" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1142" width="3.375" height="11" fill="#2c5b8c"/>
+<text x="790" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">6</text>
+<rect x="806" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1142" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="888" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<rect x="904" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1142" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="1142" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1142" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1153" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<text x="24" y="1178" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">B returns its value and stops</text>
+<rect x="316" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1167" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1167" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1167" width="49.500" height="11" fill="#2c5b8c"/>
+<text x="594" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">88</text>
+<rect x="610" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1167" width="9.000" height="11" fill="#2c5b8c"/>
+<text x="692" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">16</text>
+<rect x="708" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1167" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="790" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="806" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1167" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="888" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="904" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1167" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="1167" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1167" width="5.062" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1178" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">9</text>
+<text x="24" y="1203" font-size="15" font-weight="400" fill="#2c5b8c" text-anchor="start">A returns its value at the true key</text>
+<rect x="316" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1192" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="398" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="414" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1192" width="54.000" height="11" fill="#2c5b8c"/>
+<text x="496" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">96</text>
+<rect x="512" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1192" width="45.562" height="11" fill="#2c5b8c"/>
+<text x="594" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">81</text>
+<rect x="610" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1192" width="10.688" height="11" fill="#2c5b8c"/>
+<text x="692" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">19</text>
+<rect x="708" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1192" width="6.750" height="11" fill="#2c5b8c"/>
+<text x="790" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">12</text>
+<rect x="806" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1192" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="888" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="904" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1192" width="4.500" height="11" fill="#2c5b8c"/>
+<text x="986" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">8</text>
+<rect x="1002" y="1192" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1192" width="6.750" height="11" fill="#2c5b8c"/>
+<text x="1084" y="1203" font-size="15" font-weight="700" fill="#2c5b8c" text-anchor="end">12</text>
+<rect x="24" y="1214" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="start">Both calls via the free key</text>
+<rect x="316" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1224" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1224" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1224" width="38.812" height="11" fill="#036757"/>
+<text x="594" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">69</text>
+<rect x="610" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1224" width="1.688" height="11" fill="#036757"/>
+<text x="692" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="708" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1224" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1224" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1224" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="1224" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1224" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="1235" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="1260" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via a choice of twelve</text>
+<rect x="316" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1249" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1249" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1249" width="38.812" height="11" fill="#036757"/>
+<text x="594" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">69</text>
+<rect x="610" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1249" width="1.688" height="11" fill="#036757"/>
+<text x="692" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="708" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1249" width="0.562" height="11" fill="#036757"/>
+<text x="790" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="806" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1249" width="0.562" height="11" fill="#036757"/>
+<text x="888" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="904" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1249" width="1.688" height="11" fill="#036757"/>
+<text x="986" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">3</text>
+<rect x="1002" y="1249" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1249" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="1260" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="1285" font-size="15" font-weight="400" fill="#036757" text-anchor="start">Both via the translated value</text>
+<rect x="316" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1274" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1274" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1274" width="41.625" height="11" fill="#036757"/>
+<text x="594" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">74</text>
+<rect x="610" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1274" width="0.562" height="11" fill="#036757"/>
+<text x="692" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<rect x="708" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1274" width="1.125" height="11" fill="#036757"/>
+<text x="790" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">2</text>
+<rect x="806" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1274" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1274" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="1274" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1274" width="0.562" height="11" fill="#036757"/>
+<text x="1084" y="1285" font-size="15" font-weight="700" fill="#036757" text-anchor="end">1</text>
+<text x="24" y="1310" font-size="15" font-weight="400" fill="#904815" text-anchor="start">Both with the chosen key flipped</text>
+<rect x="316" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1299" width="0.000" height="11" fill="#904815"/>
+<text x="398" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="414" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1299" width="0.000" height="11" fill="#904815"/>
+<text x="496" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="512" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1299" width="0.562" height="11" fill="#904815"/>
+<text x="594" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">1</text>
+<rect x="610" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1299" width="1.125" height="11" fill="#904815"/>
+<text x="692" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">2</text>
+<rect x="708" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1299" width="0.000" height="11" fill="#904815"/>
+<text x="790" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="806" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1299" width="1.688" height="11" fill="#904815"/>
+<text x="888" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">3</text>
+<rect x="904" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1299" width="0.000" height="11" fill="#904815"/>
+<text x="986" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">0</text>
+<rect x="1002" y="1299" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1299" width="0.562" height="11" fill="#904815"/>
+<text x="1084" y="1310" font-size="15" font-weight="700" fill="#904815" text-anchor="end">1</text>
+<rect x="24" y="1321" width="1104.000" height="1" fill="#cdd9dc"/>
+<text x="24" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="start">All views via the free key</text>
+<rect x="316" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1331" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1331" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1331" width="15.188" height="11" fill="#036757"/>
+<text x="594" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">27</text>
+<rect x="610" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1331" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1331" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1331" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1331" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="1331" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1331" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="1342" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="1367" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via a choice of twelve</text>
+<rect x="316" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1356" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1356" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1356" width="15.188" height="11" fill="#036757"/>
+<text x="594" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">27</text>
+<rect x="610" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1356" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1356" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1356" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1356" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="1356" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1356" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="1367" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<text x="24" y="1392" font-size="15" font-weight="400" fill="#036757" text-anchor="start">All views via the translated value</text>
+<rect x="316" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="316" y="1381" width="54.000" height="11" fill="#036757"/>
+<text x="398" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="414" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="414" y="1381" width="54.000" height="11" fill="#036757"/>
+<text x="496" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">96</text>
+<rect x="512" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="512" y="1381" width="15.750" height="11" fill="#036757"/>
+<text x="594" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">28</text>
+<rect x="610" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="610" y="1381" width="0.000" height="11" fill="#036757"/>
+<text x="692" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="708" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="708" y="1381" width="0.000" height="11" fill="#036757"/>
+<text x="790" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="806" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="806" y="1381" width="0.000" height="11" fill="#036757"/>
+<text x="888" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="904" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="904" y="1381" width="0.000" height="11" fill="#036757"/>
+<text x="986" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="1002" y="1381" width="54.000" height="11" fill="#e5edef"/>
+<rect x="1002" y="1381" width="0.000" height="11" fill="#036757"/>
+<text x="1084" y="1392" font-size="15" font-weight="700" fill="#036757" text-anchor="end">0</text>
+<rect x="24" y="1418" width="1104.000" height="2" fill="#8eaab5"/>
+<text x="24" y="1443" font-size="16" font-weight="400" fill="#193748" text-anchor="start">Each panel uses the same eight tables at all readings. All views means the original and five edits.</text>
+<text x="24" y="1471" font-size="16" font-weight="400" fill="#193748" text-anchor="start">The free decoder chooses among 32 symbols. The restricted decoder chooses among twelve keys and regenerates its stop.</text>
+<text x="24" y="1499" font-size="16" font-weight="400" fill="#193748" text-anchor="start">The orange control flips the low bit of the accepted key. A caller supplies the order of the two questions.</text>
+</g>
+</svg>
