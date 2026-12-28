@@ -125,3 +125,26 @@ class ThirdBlock(unittest.TestCase):
                 if arch == "Sequence":
                     self.assertEqual((w["stop"], w["exact"], w["key_flips"], w["key_both"]), (576, 5, 109, 0))
                     self.assertEqual((w["native_both"], w["native_exact_both"]), (8, 0))
+
+    def test_third_six(self):
+        runs, lines = self.verify(6, "011e890292bfd4c4a5521479569645ed4d2c7fbbd5168a0fb5a90e768130fac4")
+        located = correct = 0
+        for old, run in zip(self.second[12:18], runs[12:], strict=True):
+            arch, signal = run["design"]["cell"].title().split("_")
+            timeline = []
+            for row in old["rows"][-1:]+run["rows"]:
+                f, b, v, w = [describe(row["scores"][panel]["cells"][family])
+                              for panel in ("practice", "validation") for family in ("familiar", "omitted")]
+                self.assertEqual((b["strict"], v["strict"], w["strict"]), (0, 0, 0))
+                timeline.append(f["strict"])
+                if signal == "Shift":
+                    hits = "|".join(str(f[k]) for k in ("exact", "key_both", "order_both", "strict"))
+                    loc = f"{w['trace_first']}/{w['trace_second']}"
+                    self.assertIn(f"|{arch}|{row['step']:,}|{hits}|{loc}|", lines)
+            self.assertEqual(timeline, {("Sequence", "Both"): [0, 0, 0, 1, 0],
+                                        ("Sequence", "Shift"): [0, 0, 0, 1, 0],
+                                        ("Packet", "Shift"): [0, 0, 0, 0, 1]}.get((arch, signal), [0]*5))
+            self.assertEqual(sum(run["retention"]), 0)
+            located += w["native_both"]
+            correct += w["native_exact_both"]
+        self.assertEqual((located, correct), (7, 0))
