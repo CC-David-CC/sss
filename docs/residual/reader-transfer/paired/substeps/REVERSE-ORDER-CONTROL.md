@@ -2,7 +2,7 @@
 
 A reader can give the right answer for the wrong reason. Consider a request that says to apply B and then A. A reader that always swaps the operations executes A and then B. On some tables these answers coincide for the requested key. On others they coincide for both that key and its neighbor.
 
-This is a follow-up to the [row-order study](../../SUBSTEPS-ROW-ORDER.md), proposed after observing the first 159,744 reading of the varying branch for reader 7613. A perfect reversed reader passes eleven fresh groups. Even a learned reader with exactly eleven passes could have solved all, some or none of those same groups. The diagnostic counts how many questions the two readers solved **in common**. Learned overlaps await the complete matched cohort.
+This is a follow-up to the [row-order study](../../SUBSTEPS-ROW-ORDER.md), proposed after observing the first 159,744 reading of the varying branch for reader 7613. A perfect reversed reader passes eleven fresh groups. Even a learned reader with exactly eleven passes could have solved all, some or none of those same groups. The diagnostic counts how many questions the two readers solved **in common**. [Compare all three seeds and schedules](REVERSE-ORDER-RESULTS.md).
 
 ## When does the six-view test distinguish the rules?
 
