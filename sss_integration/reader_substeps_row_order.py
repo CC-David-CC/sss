@@ -1,6 +1,7 @@
 """Optional practice-only adapter for paired row presentation experiments."""
 
-from sss.suites.ascii_school.reader_substeps_row_order import present
+from sss.suites.ascii_school.reader_substeps_row_order import INITIAL_WINDOW
+from sss.suites.ascii_school.reader_substeps_row_recovery import RECOVERY
 from .reader_compose import encode
 
 
@@ -9,6 +10,7 @@ def batch(seed, arm, cursor, item, device):
     task, ids = item
     if task != "C":
         raise ValueError("Expected the registered composition continuation")
-    requests = present(seed, arm, cursor, ids)
+    window = INITIAL_WINDOW if cursor < RECOVERY.begin else RECOVERY
+    requests = window.present(seed, arm, cursor, ids)
     tensors = encode(requests, "cpu")
     return task, tuple(t.to(device) for t in tensors)

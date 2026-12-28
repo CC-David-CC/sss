@@ -5,14 +5,16 @@ import json
 from pathlib import Path
 
 from sss.records import file_sha256
-from sss.suites.ascii_school.reader_substeps_row_order import ARMS, ENDS, STEP, manifest
+from sss.suites.ascii_school.reader_substeps_row_order import ARMS, ENDS, STEP
+from sss.suites.ascii_school.reader_substeps_row_recovery import BLOCKS, RECOVERY, manifest, require_anchor
 from .reader_substeps import require
 from .reader_substeps_longer_check import reduce as reduce_block, verify as verify_block
 
 
-def schedule():
+def schedule(*, recovery=False):
     """Keep both presentations adjacent and alternate which runs first."""
-    for i, end in enumerate(ENDS):
+    ends = RECOVERY.ends if recovery else ENDS
+    for i, end in enumerate(ends, start=BLOCKS.index(ends[0])):
         for seed in (7612, 7613, 7614):
             order = ARMS[1:] if (seed+i) % 2 == 0 else ARMS[:0:-1]
             for arm in order:
@@ -21,7 +23,7 @@ def schedule():
 
 def check_presentation(cfg, prior, arm):
     seed, end = cfg["seed"], cfg["start"] + STEP
-    require(arm in ARMS[1:] and end in ENDS, "Unknown changed presentation")
+    require(arm in ARMS[1:] and end in BLOCKS, "Unknown changed presentation")
     expected = manifest(seed, arm, end)
     require(cfg.get("presentation") == expected and cfg["composition"] == expected["practice"]
             and cfg["tokens"] == expected["positions"], "Wrong practice layout")
@@ -36,6 +38,9 @@ def check_presentation(cfg, prior, arm):
 
 def verify(run, prior, arm):
     check_presentation(run["design"], prior["design"], arm)
+    cfg = run["design"]
+    if cfg["start"] >= RECOVERY.begin:
+        require_anchor(cfg["seed"], arm, cfg["start"]+STEP, prior)
     return verify_block(run, prior)
 
 

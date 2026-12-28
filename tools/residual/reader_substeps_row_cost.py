@@ -10,13 +10,13 @@ from .reader_substeps import require
 from .reader_substeps_lag_cost import durations
 from .reader_substeps_lag_loss import csv_bytes
 from .reader_substeps_row_check import schedule
-from .reader_substeps_row_report import MILESTONES, ROOT, blocks
+from .reader_substeps_row_report import MILESTONES, REPORTS, ROOT, blocks
 from .reader_substeps_throughput import timestamp
 
 
 def jobs(end):
-    require(type(end) is int and end in MILESTONES, "Wrong horizon")
-    return [job for job in schedule() if job[-1] <= end]
+    require(type(end) is int and end in REPORTS, "Wrong horizon")
+    return [job for job in schedule(recovery=end not in MILESTONES) if job[-1] <= end]
 
 
 def collect(texts, end, first_attempt=None):
@@ -83,7 +83,7 @@ def rates(measured, grid):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("end", choices=MILESTONES, type=int)
+    cli.add_argument("end", choices=REPORTS, type=int)
     cli.add_argument("--logs", type=Path)
     cli.add_argument("--first-attempt", help="Original nanosecond UTC start if the first block retried")
     cli.add_argument("--out", type=Path)

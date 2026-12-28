@@ -3,14 +3,14 @@
 import argparse
 from pathlib import Path
 
-from .reader_substeps_row_report import ARMS, ENDS, MILESTONES, SEEDS, analyze, blocks, require
+from .reader_substeps_row_report import ARMS, MILESTONES, REPORTS, SEEDS, analyze, blocks, require
 
 
 def render(grid, end):
     """Plot only complete paired readings, preserving separate denominators."""
     rows = analyze(grid, end)["readings"]
     data = {(r["seed"], r["step"], r["arm"], r["orders"]): r for r in rows if r["panel"] == "fresh"}
-    steps = [t for t in ENDS if t <= end]
+    steps = sorted({r["step"] for r in rows})
     height = 228 + 3 * (44 + 86 * len(steps))
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" '
            f'viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
@@ -66,7 +66,7 @@ def render(grid, end):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("end", type=int, choices=MILESTONES)
+    parser.add_argument("end", type=int, choices=REPORTS)
     parser.add_argument("output", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

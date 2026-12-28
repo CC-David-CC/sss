@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from sss.suites.ascii_school.reader_substeps_row_order import ARMS, ENDS, FORK, PLAN, SEEDS, STEP
+from sss.suites.ascii_school.reader_substeps_row_recovery import BLOCKS, RECOVERY
 from .reader_substeps import SIZES, require
 from .reader_substeps_lag_groups import ROOT
 from .reader_substeps_lag_loss import csv_bytes
@@ -17,23 +18,31 @@ from .reader_substeps_trajectories import retained
 
 
 MILESTONES = ENDS[1::2]
+REPORTS = MILESTONES+RECOVERY.ends[1::2]
 METRICS = ("order_both", "exact", "key_both", "order_flips", "key_flips",
            "first", "second", "both", "joint", "strict", "retained")
 
 
 def blocks(end):
     """Validate the original histories once and bind each new branch to them."""
-    require(end in MILESTONES and type(end) is int, "Unknown milestone")
+    require(end in REPORTS and type(end) is int, "Unknown milestone")
+    extended = end in RECOVERY.ends
+    if extended:
+        doc = ROOT.parents[1]/"SUBSTEPS-ROW-RECOVERY.md"
+        require(sha256(doc.read_bytes()).hexdigest() == RECOVERY.protocol, "Different recovery design")
     require(sha256((ROOT.parents[1]/"SUBSTEPS-ROW-ORDER.md").read_bytes()).hexdigest() == PLAN,
             "Different practice design")
     grid = {}
-    for seed, chain in cohort(ENDS[-1]).items():
+    for seed, chain in cohort(RECOVERY.ends[-1] if extended else ENDS[-1]).items():
         for block in chain:
             step = block["rows"][-1]["step"]
             if FORK <= step <= end:
                 require("presentation" not in block["design"], "Expected original history")
                 grid[seed, "original", step] = block
-    for seed, arm, step in schedule():
+    jobs = list(schedule())
+    if extended:
+        jobs.extend(schedule(recovery=True))
+    for seed, arm, step in jobs:
         if step > end:
             continue
         prior = grid[seed, arm if step > ENDS[0] else "original", step-STEP]
@@ -41,6 +50,10 @@ def blocks(end):
         require(block["design"]["seed"] == seed and block["rows"][-1]["step"] == step,
                 "Changed branch identity")
         grid[seed, arm, step] = verify(block, prior, arm)
+    if extended:
+        prior = [grid[7614, "varying", t]["rows"][-1]["scores"]["fresh"]["native"] for t in ENDS[-2:]]
+        require([p["cells"]["familiar"]["stages"][-1]["edits"]["order"]["both"] for p in prior]
+                == [1722, 1264], "Different preregistered comparison")
     return grid
 
 
@@ -78,13 +91,14 @@ def consistency(deltas):
 
 
 def analyze(grid, end):
-    require(end in MILESTONES and type(end) is int, "Unknown milestone")
+    require(end in REPORTS and type(end) is int, "Unknown milestone")
+    steps = RECOVERY.ends if end in RECOVERY.ends else ENDS
     readings, pairs, controls, gates, final = [], [], [], [], []
-    expected = {(s, a, t) for s in SEEDS for a in ARMS for t in ENDS if t <= end}
+    expected = {(s, a, t) for s in SEEDS for a in ARMS for t in BLOCKS if t <= end}
     require(set(grid) == expected | {(s, "original", FORK) for s in SEEDS}
             and len({v["sha256"] for v in grid.values()}) == len(grid), "Incomplete or repeated blocks")
     for seed in SEEDS:
-        for step in ENDS:
+        for step in steps:
             if step > end:
                 break
             matched([grid[seed, a, step]["design"] for a in ARMS], step)
@@ -108,21 +122,24 @@ def analyze(grid, end):
                         controls.append(dict(**key, arm=arm, **diagnoses(scores[split], family)))
                         values[arm] = data
                     pairs.append(dict(**key, **contrast(values)))
-        if end == ENDS[-1]:
+        if end == steps[-1]:
             for split in ("fresh", "validation"):
                 deltas = [r["varying_minus_fixed_order_both"] for r in pairs
                           if (r["seed"], r["panel"], r["orders"]) == (seed, split, "familiar")
-                          and r["step"] in ENDS[-2:]]
+                          and r["step"] in steps[-2:]]
                 final.append(dict(seed=seed, panel=split, **consistency(deltas)))
     tables = dict(readings=readings, comparisons=pairs, controls=controls, gates=gates)
     if final:
         tables["consistency"] = final
+    if end in RECOVERY.ends:
+        from .reader_substeps_row_recovery import supplement
+        tables.update(supplement(grid, readings, end))
     return tables
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("end", choices=MILESTONES, type=int)
+    p.add_argument("end", choices=REPORTS, type=int)
     p.add_argument("--out", type=Path)
     p.add_argument("--write", action="store_true")
     args = p.parse_args()

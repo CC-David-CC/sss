@@ -8,7 +8,8 @@ import unittest
 import torch
 
 from sss.suites.ascii_school.reader_substeps_longer_pins import CHAINS, MODELS
-from sss.suites.ascii_school.reader_substeps_row_order import ENDS, FORK, STEP, indices, manifest
+from sss.suites.ascii_school.reader_substeps_row_order import ENDS, FORK, STEP
+from sss.suites.ascii_school.reader_substeps_row_recovery import BLOCKS, manifest, window
 from .dnpa_regularization import full_match
 from .reader_ba_long import restore, unpack
 from .reader_substeps import run as value
@@ -66,7 +67,7 @@ class Presentation(unittest.TestCase):
             for arm in ("fixed", "varying"):
                 parent, data = start, payload
                 readings = []
-                for end in ENDS:
+                for end in BLOCKS:
                     folder = root/f"{arm}-{end}"
                     with BytesIO() as sink:
                         parent = run(folder, seed, end, sink, "cpu", incoming(parent, data),
@@ -86,9 +87,9 @@ class Presentation(unittest.TestCase):
                 target = unpack(data, parent["sha256"], parent)
                 net, opt = initialized(seed, True, "cpu", True)
                 restore(net, opt, unpack(payload, start["sha256"], start), "cpu")
-                for end in ENDS:
+                for end in BLOCKS:
                     for cursor in range(end-STEP, end-STEP+4):
-                        raw = ("C", indices(seed, cursor))
+                        raw = ("C", window(end).indices(seed, cursor))
                         advance(net, opt, batch(seed, arm, cursor, raw, "cpu"), recompute=False)
                 self.assertTrue(full_match(net.state_dict(), target["net"]))
                 self.assertTrue(full_match(opt.state_dict(), target["opt"]))

@@ -111,3 +111,56 @@ start of each changed block. It compares resumed updates with an
 uninterrupted reference, including the optimizer and random state.
 The full-stream tests cover the 96 remaining batches before the
 first permutation change. Neither check is an accuracy measurement.
+
+## Follow-up from six distinct checkpoints
+
+For the [recovery study](SUBSTEPS-ROW-RECOVERY.md), keep the earlier
+reports unchanged. Verify all three [original histories](paired/substeps/LONGER-245760.md)
+and both [changed layouts](paired/substeps/ROW-196608.md) for every
+seed. Use the same commands above for individual blocks. The first
+input for each branch now has to match the corresponding 196,608
+[checkpoint and model](../../../sss/suites/ascii_school/reader_substeps_row_recovery.py).
+Keep the original batch cursor even though the presentation manifest
+now names a separate protocol. Do not start a new epoch on resume.
+
+List the 24 new invocations in order with
+
+```sh
+python -BS -c 'from tools.residual.reader_substeps_row_check import schedule
+for seed, arm, end in schedule(recovery=True):
+    print(seed, arm, end)'
+```
+
+Use the original examples, generation and evaluation procedure.
+At each block only the last probe includes a full two-operation
+assessment. The three earlier probes record single-read scores and
+training intervals. Never substitute one of those for a missing
+two-operation score. Recovery time can only be resolved to the
+next complete reading, 12,288 updates apart.
+
+For the aggregate commands above use `END=221184` for an interim
+report and `END=245760` for the final one. Use only the recovery
+logs for the cost calculation. The reports verify earlier blocks
+but tabulate the four new endpoints separately and charge only
+the new training runs. Each seed reuses one original history as
+its control. Each final retained count is the intersection of strict
+successes at 233,472 and 245,760. For each new history divide by
+39,321,600 additional input positions and by the sum of that
+history's four wall times. Keep the inclusive combined clock with
+all gaps separate. The rates table sums consecutive transitions
+and can count one group multiple times.
+
+The [supplement](../../../tools/residual/reader_substeps_row_recovery.py)
+reports returns to each reader's 184,320 level, later losses,
+the four training intervals per block and the partition of failed
+order pairs. The interim report leaves the final decision blank.
+A fixed control getting worse can change the comparison without
+returning the varying reader to its prior score.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_row_recovery \
+  sss_tests.test_reader_substep_row_followup
+D=docs/residual/reader-transfer/paired/substeps
+python -BS -m tools.residual.reader_substeps_row_chart "$END" "$D/rows-$END/fresh.svg"
+python -BS -m tools.residual.reader_substeps_row_chart "$END" "$D/rows-$END/fresh.svg" --check
+```
