@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from .depth_pairs import matched_depth
+
 from sss.records import digest
 from sss.suites.ascii_school.learned.comparisons import (ScoreRow, bridge_contrast, compare, depth_contrast,
                                                          four_arms, pair, select)
@@ -269,6 +271,8 @@ def consolidate(data):
                 out["depth"][f"{arm}-{step}-{length}"] = {
                     channel: depth_contrast(supplied, oracle, data[tag][channel], length)
                     for channel in ("token", "latent")}
+    if any(k[2] == "depth" for k in data):
+        out["depth_pairs"] = matched_depth(data)
     return out
 
 
