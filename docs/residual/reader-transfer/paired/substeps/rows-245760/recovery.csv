@@ -1,0 +1,19 @@
+seed,arm,panel,reference,start,first_at_or_above,later_below,last,change,relative_to_reference,recovered
+7612,original,fresh,1617,1652,208896,,1630,-22,13,True
+7612,original,validation,1607,1631,208896,,1631,0,24,True
+7612,fixed,fresh,1633,1684,208896,,1684,0,51,True
+7612,fixed,validation,1623,1677,208896,,1694,17,71,True
+7612,varying,fresh,1706,1704,208896,,1715,11,9,True
+7612,varying,validation,1708,1697,208896,233472,1720,23,12,False
+7613,original,fresh,39,34,221184,,46,12,7,True
+7613,original,validation,40,36,208896,,55,19,15,True
+7613,fixed,fresh,964,1092,208896,,1330,238,366,True
+7613,fixed,validation,902,1052,208896,,1322,270,420,True
+7613,varying,fresh,1695,1699,208896,,1713,14,18,True
+7613,varying,validation,1689,1689,208896,,1712,23,23,True
+7614,original,fresh,1698,1680,,,1678,-2,-20,False
+7614,original,validation,1690,1700,208896,221184 233472 245760,1685,-15,-5,False
+7614,fixed,fresh,1684,1674,221184,233472,1686,12,2,False
+7614,fixed,validation,1693,1665,221184,233472,1693,28,0,False
+7614,varying,fresh,1722,1264,,,1721,457,-1,False
+7614,varying,validation,1718,1224,,,1711,487,-7,False

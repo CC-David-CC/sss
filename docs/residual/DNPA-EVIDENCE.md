@@ -130,6 +130,14 @@ and the third paired history are pending.
 [Per-step averaging and invariant structure](reader-transfer/UPDATE-AVERAGING.md) · [Six matched continuations comparing mean gradients with mean AdamW updates](reader-transfer/paired/substeps/AVERAGING-STUDY.md)
 
 **Could the next call use the returned symbol?**
+The [matched schedule comparison](reader-transfer/paired/substeps/CALL-WINDOWS.md)
+tracks both standalone reads and their use in a chain. At 49,152
+updates the interleaved packet readers passed 556, 420 and 512
+complete fresh BA paths out of 576 using an external value caller.
+Of these, 536, zero and 475 also passed at 36,864. None of the six
+interleaved readers retained a complete BA group with both
+instructions together.
+
 In the [field-switch audit](reader-transfer/paired/substeps/KEY-EMISSION.md),
 3,072 updates after the 49,152 switch, each reader ranked the right row
 first and stopped on all 1,152 fresh single reads. None returned a
@@ -265,11 +273,21 @@ For fixed 7613, at least [42 of 576 BA originals](reader-transfer/paired/substep
 passed despite both independent value calls missing, even when the
 second call was scored at the correct key. The corresponding lower
 bound on strict successes is zero.
+
+At [233,472 and 245,760](reader-transfer/paired/substeps/ROW-245760.md)
+varying layouts beat fixed layouts on all six fresh familiar reorder
+comparisons. One validation comparison regressed. Varying 7614
+recovered 457 of the 458 lost pairs in aggregate, missing its own
+reference by one. At the last reading the varying readers retained
+1,619 strict familiar groups and zero BA groups. Fixed readers kept
+1,166 and four. On the [same frozen readers](reader-transfer/paired/substeps/ROW-LINK-245760.md)
+one standalone key was correct across the nine histories. No direct
+key led to a correct BA final. At least 77 of 576 fixed 7613 starts
+passed native BA despite both separate value calls failing.
 The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
-will test whether borrowing only BB's first attention weights helps BA
-at the same checkpoint. The correct and wrong location controls are
-diagnostics. The [replay procedure](reader-transfer/SUBSTEPS-ROUTE-REPLAY.md)
-has passed practice fixtures only.
+tests whether borrowing only BB's first attention weights helps BA
+at the same checkpoint. The [replay procedure](reader-transfer/SUBSTEPS-ROUTE-REPLAY.md)
+keeps the correct and wrong location controls separate from free reads.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
