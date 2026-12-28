@@ -79,3 +79,33 @@ python -BS -m tools.residual.reader_key_tables "$OUT"
 * **timing** measures work in each replay. Source staging and external
   verification are separate. The caller reuses an exhaustive census.
   These times do not estimate latency per request.
+
+## Separating first and second failures
+
+This [descriptive breakdown](../../../tools/residual/reader_key_components.py)
+uses the same starts and adds no pass criterion. It compares a stopped
+first answer with an independent second value call given the true key.
+When the first call is correct, that second call is exactly the one
+used by the caller. The count where both succeed is therefore the
+complete original path count. Subtract it from the two marginal counts
+to obtain the two cases with just one success. The remaining starts
+fail both components. A correct final response after an incorrect
+first result cannot establish success at the true key.
+
+The [tests](../../../sss_tests/test_reader_key_components.py) check that
+every complete path also passes with the true key supplied to the
+second call, including on edits. A correct full-vocabulary path must
+survive restricting the key alphabet, and opposite handoffs cannot
+both be correct. The figure shows BA with the reader's own first
+attention and the restricted decoder. The table includes all four
+programs and eight callers that use the first response.
+
+After checking the tables above, run the following from the same tree.
+The first export creates two new files. The last command compares
+both to the checked summary.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_key_components
+python -BS -m tools.residual.reader_key_components "$OUT" --write
+python -BS -m tools.residual.reader_key_components "$OUT"
+```
