@@ -8,6 +8,11 @@ from sss.suites.ascii_school.structured_teaching import STOP
 from .reader_route_exchange import exchange
 
 
+def replay_inputs(x, saved, right, wrong):
+    """Exchange captures on CPU. Restore both passes to the reader device once."""
+    return torch.stack(saved).to(x.device), right.to(x.device), wrong.to(x.device)
+
+
 def generate(net, x, weights, restricted, capture=None):
     """Use two forward passes even when a restricted choice equals the free one."""
     with exchange(net, weights, capture):
@@ -23,11 +28,12 @@ def generate(net, x, weights, restricted, capture=None):
 def decode(net, x, right, wrong):
     """Restrict only the output alphabet. Supply positions in separate conditions."""
     require(x.shape == (len(x), 99) and bool((x[:, -1] == 30).all())
-            and right.shape == wrong.shape == x.shape[:1] and bool((right != wrong).all()),
+            and right.shape == wrong.shape == x.shape[:1],
             "Bad key prompt or row controls")
     saved = []
     original = generate(net, x, None, False, saved)
-    weights = torch.stack(saved)
+    weights, right, wrong = replay_inputs(x, saved, right, wrong)
+    require(bool((right != wrong).all()), "Identical row controls")
     require(weights.shape[:2] == (2, len(x)) and weights.size(-1) == 24, "Wrong capture")
     result = {}
     for pos in POSITIONS:
@@ -56,6 +62,7 @@ def decode(net, x, right, wrong):
 def statistics(item, gold, row):
     """Score original requests of one operation. Shift the label without re-decoding."""
     logits = item["logits"]
+    gold, row = gold.to(logits.device), row.to(logits.device)
     full, keys = item["full"], item["keys"]
     n = len(gold)
     require(n > 0 and gold.shape == row.shape == item["rank"].shape == (n,)

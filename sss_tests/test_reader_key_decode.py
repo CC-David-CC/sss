@@ -14,6 +14,18 @@ class KeyDecode(unittest.TestCase):
         torch.set_num_threads(1)
         torch.manual_seed(103)
 
+    def test_cpu_capture_follows_prompt_device(self):
+        import torch
+        from sss_integration.reader_key_decode import replay_inputs
+        x = torch.empty((2, 99), dtype=torch.long, device="meta")
+        captures = [torch.full((2, 4, 24), float(i)) for i in range(2)]
+        rows = torch.arange(2)
+        inputs = replay_inputs(x, captures, rows, rows.flip(0))
+        self.assertTrue(all(t.device == x.device for t in inputs))
+        self.assertEqual(inputs[0].shape, (2, 2, 4, 24))
+        self.assertEqual([t.dtype for t in inputs], [torch.float32, torch.long, torch.long])
+        self.assertTrue(all(t.device.type == "cpu" for t in captures))
+
     def test_type_identity_and_ties(self):
         import torch
         from sss_integration.reader_key_decode import statistics
