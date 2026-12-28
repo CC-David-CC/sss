@@ -67,11 +67,41 @@ at equal updates and examples. Report the work of encoding and moving
 the rearranged records as part of training time. Preserve gaps and
 failed attempts. Do not charge the historical control as new work.
 
+## Compare both new branches with the original
+
+Use `END=172032` for the interim comparison and `END=196608` for
+the final comparison. Place each aggregate beside the original
+reports as `rows-SEED-ARM-STEP.json`. The [comparison](../../../tools/residual/reader_substeps_row_report.py)
+checks the paired fork, branch membership and request stream. Its
+consistency table appears only at the final reading. A tie at either
+of the last two readings fails the sustained improvement test.
+
+```sh
+python -BS -m tools.residual.reader_substeps_row_report "$END" --write
+python -BS -m tools.residual.reader_substeps_row_cost "$END" --logs "$LOGS"
+python -BS -m tools.residual.reader_substeps_row_report "$END"
+python -BS -m tools.residual.reader_substeps_row_cost "$END"
+```
+
+The [cost check](../../../tools/residual/reader_substeps_row_cost.py)
+reads the accepted dispatch logs in schedule order from
+`rows-SEED-ARM-STEP.log`. Keep the two UTC timestamps at nanosecond
+precision around each verified run, including archive readback.
+Preserve the retry suffix on the verification line. If the first
+block retried, add `--first-attempt` with the original UTC start.
+Only relative times and aggregate receipts enter the report.
+Per-arm rates use successful wall intervals. The combined rate
+also charges every intervening gap, including retries and other
+work between blocks. Familiar and omitted rows share that clock
+and those requests. Retention counts are transitions across adjacent
+readings, so one group can contribute more than once.
+
 ## Local checks
 
 ```sh
 python -BS -m unittest sss_tests.test_reader_substep_row_order \
-  sss_tests.test_reader_substep_row_check
+  sss_tests.test_reader_substep_row_check sss_tests.test_reader_substep_row_report \
+  sss_tests.test_reader_substep_row_cost
 python -B -m unittest sss_integration.test_reader_substeps_row_order \
   sss_integration.test_reader_substeps_row_train
 ```
