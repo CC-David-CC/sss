@@ -288,6 +288,14 @@ The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
 tests whether borrowing only BB's first attention weights helps BA
 at the same checkpoint. The [replay procedure](reader-transfer/SUBSTEPS-ROUTE-REPLAY.md)
 keeps the correct and wrong location controls separate from free reads.
+In the [18 frozen comparisons](reader-transfer/paired/substeps/ROW-EXCHANGE.md),
+only 7613 passed, in five of its six checkpoints. For varying 7613
+at 245,760 this change raised stopped fresh BA originals from 16
+to 402 of 576. With the same intervention and the true intermediate
+key supplied, the three varying readers ranked the correct second
+row on 1, 574 and 0 BA starts. All three ranked it correctly on
+every familiar start. Supplying a key still leaves a choice of
+two operations.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
