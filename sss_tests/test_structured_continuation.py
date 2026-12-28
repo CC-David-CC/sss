@@ -588,3 +588,21 @@ class Resume(unittest.TestCase):
             if item["edit"] in ("key", "order", "relation", "needed"):
                 keys = ("branch", "edit", "flips", "wrong_min", "wrong_max", "retained_min", "retained_max")
                 self.assertIn("|"+"|".join(str(item[k]) for k in keys)+"|", lines)
+
+    def test_archived_pair_1032192(self):
+        from tools.residual.structured_postfit_curve import PRIOR, render, summarize
+
+        digest = "5fd352f03a489cb5786183c0561d0171136045df90f02a9f18df6ade6defebc6"
+        self.check_postfit_report(1032192, digest, 180, (168, 170), (5, 2), (3, 2))
+        self.check_transition_report(1032192)
+        self.check_registered_window(1032192)
+        self.check_edit_window(1032192)
+        pin, stats = summarize(1032192)
+        self.assertEqual(pin, digest)
+        self.assertEqual(render(stats), PRIOR.with_name("curve1032192.svg").read_text())
+        lines = PRIOR.with_name("FIT10752.md").read_text().splitlines()
+        for label, (cost, points) in zip(("Teaching", "Full tuning"), stats, strict=True):
+            self.assertEqual(len(points), 19)
+            self.assertEqual(cost["positions"], 825753600)
+            fields = ("updates", "startup", "other", "prepare", "archive")
+            self.assertIn("|"+label+"|"+"|".join(f"{cost[k]:.3f}" for k in fields)+"|", lines)
