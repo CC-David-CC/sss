@@ -53,6 +53,15 @@ found correct conditional choices for all twelve keys in each final
 controller when both instruction slots were supplied in order. This
 second check ran without reader calls or new training.
 
+The [selection study](learned-composition/E2-SLOT-LEARNING.md) teaches
+instruction positions during practice and then withdraws that signal.
+The [online verification plan](learned-composition/E2-SLOT-ONLINE.md)
+requires unchanged and shifted keys at two checkpoints on each panel.
+The [scorer](../../sss_integration/learned/slot_live.py) checks every
+call against the frozen reader census. Its [synthetic tests](../../sss_integration/learned/test_slot_live.py)
+cover changed actions even when aggregate scores agree. Treatment
+outcomes are pending.
+
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
 cover the first episode of each split for each frozen reader.
 The [per-pair results](learned-composition/E3-CONTROLS/census.json)
