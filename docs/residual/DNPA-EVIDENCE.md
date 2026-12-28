@@ -159,7 +159,11 @@ The [within-key replay plan](reader-transfer/SUBSTEPS-KEY-RANK.md)
 asks whether the right key outranks the other eleven keys and
 whether it still leads to a stopped path. The [six checkpoint identities](../../sss/suites/ascii_school/reader_key_rank.py)
 and [control tests](../../sss_tests/test_reader_key_rank.py) are fixed.
-No restricted-decoding results are available yet.
+The [path verifier](../../tools/residual/reader_key_verify.py)
+checks gains and losses on the same starts against private group
+memberships before releasing counts. Its [tests](../../sss_tests/test_reader_key_verify.py)
+distinguish key identity, stopping and complete paths. The comparison
+across the switch is pending.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
@@ -291,6 +295,11 @@ reference by one. At the last reading the varying readers retained
 one standalone key was correct across the nine histories. No direct
 key led to a correct BA final. At least 77 of 576 fixed 7613 starts
 passed native BA despite both separate value calls failing.
+The [familiar edit analysis](reader-transfer/paired/substeps/FAMILIAR-EDITS.md)
+shows why withholding BA also affects the familiar six-view score.
+Of 530 retained familiar groups for varying 7612, between 526 and
+530 came from AB. AA and BB each require a correct BA edit.
+
 The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
 tests whether borrowing only BB's first attention weights helps BA
 at the same checkpoint. The [replay procedure](reader-transfer/SUBSTEPS-ROUTE-REPLAY.md)
@@ -303,6 +312,12 @@ key supplied, the three varying readers ranked the correct second
 row on 1, 574 and 0 BA starts. All three ranked it correctly on
 every familiar start. Supplying a key still leaves a choice of
 two operations.
+The [paired intervention bounds](reader-transfer/paired/substeps/COMBINED-READS.md)
+identify at least 90 fresh and 62 validation groups on varying
+7613 at 196,608 that passed with both changes and missed under all
+five alternatives. At 245,760 the lower bound was zero on each panel.
+The available overlaps cannot establish whether that effect persisted.
+
 The [operation diagnostic](reader-transfer/SUBSTEPS-OPERATION.md)
 will compare the requested operation with its opposite at the same
 key and with all twelve keys available. The [mask tests](../../sss_tests/test_reader_operation.py)
