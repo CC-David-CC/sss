@@ -213,3 +213,41 @@ python -BS -m tools.residual.reader_substeps_order_replay check "$PAIRS"
 python -BS -m tools.residual.reader_substeps_order_time "$CLOCKS" --logs "${LOGS[@]}"
 python -BS -m tools.residual.reader_substeps_order_time "$CLOCKS" --survival "$PAIRS"
 ```
+
+## Reproduce the development panels
+
+The [outcome audit](../../../tools/residual/reader_substeps_order_outcomes.py)
+includes all 15 histories, with one row per reading, program family
+and panel. Each `readings.csv` row separates the two native top
+locations, their intersection, exact answers in that intersection
+(`joint`) and exact answers elsewhere. The auxiliary trace ranks
+are separate. `symbol_min` and `symbol_max` bound first-symbol
+accuracy where stopping failed. `key_order_min` and
+`key_order_max` bound the count correct on the original, changed
+key and shuffled order together. For each edit, `both` requires
+two exact answers. A response flip alone need not be correct.
+
+The `skills.csv` rows measure field 26 every 3,072 updates. Empty
+field 29 and 30 entries mean no reading at that probe. The
+`controls.csv` rows include conflict selection and strict external
+loops by field. The two gate columns require retained strict
+groups on both development panels. Counts in `common.csv` share
+the practice stream of 7612. The means average three phases
+or three initializations. The low and high values span the
+three initializations at a fixed phase.
+
+At 73,728, `survival.csv` partitions 49,152 successes. The fraction
+is blank for an empty starting set. `pairs.csv` compares the same
+surviving groups between each rotation and phase zero. Dispersion
+is the sample standard deviation across tables. `common_survival.csv`
+uses three-reading successes in place of endpoint counts.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_outcomes
+python -BS -m tools.residual.reader_substeps_order_outcomes 61440
+python -BS -m tools.residual.reader_substeps_order_outcomes 73728 --pairs "$PAIRS"
+```
+
+Results remain pending until each full cohort is checked.
+For the first export supply `--write --out` and a new directory.
+Without `--write` the commands compare existing files byte for byte.
