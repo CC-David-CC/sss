@@ -163,7 +163,11 @@ identify the parent checks and split-run tests. At
 [196,608 updates](reader-transfer/paired/substeps/LONGER-196608.md),
 7613 reached 193 of 1,728 on fresh familiar requests and 2,300 of
 2,304 on practice. None of the readers retained a strict BA group
-across the final two readings. The 245,760 milestone remains pending.
+across the final two readings of that block. At
+[245,760 updates](reader-transfer/paired/substeps/LONGER-245760.md),
+7613 reached 208 fresh and 2,303 practice answers. The delayed rise
+remained unobserved. Across all eight added intervals per reader,
+no fresh BA group passed all six views at consecutive readings.
 
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
