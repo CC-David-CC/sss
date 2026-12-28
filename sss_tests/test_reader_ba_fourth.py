@@ -68,3 +68,50 @@ class FourthBlock(BlockReplay):
                 self.assertEqual(f["strict"]-min(pairs[0][1], pairs[2][1])-pairs[1][1], 40)
                 self.assertEqual((b["stop"], round(b["margin"], 3)), (767, -13.463))
                 self.assertEqual((w["trace_second"], w["native_second"]), (0, 0))
+
+    def test_second_six(self):
+        runs, lines = self.verify(4, "45358afe18fb9b1abd66c1d059d1ee44ad8383a799fa1bc1e1ab6316c399654b")
+        for parent, run in zip(self.third[6:12], runs[-6:], strict=True):
+            seed = run["design"]["seed"]
+            arch, signal = run["design"]["cell"].title().split("_")
+            self.assertEqual(sum(run["retention"]), 0)
+            history = []
+            for row in parent["rows"][-1:]+run["rows"]:
+                cells = [row["scores"][split]["cells"][kind] for split in ("practice", "validation")
+                         for kind in ("familiar", "omitted")]
+                f, b, v, w = map(describe, cells)
+                step = row["step"]
+                self.assertEqual((b["strict"], v["strict"], w["strict"]), (0, 0, 0))
+                history.append((f["exact"], v["order_both"]))
+                if signal == "Both":
+                    fit = [f[k] for k in ("exact", "key_both", "order_both", "strict")]
+                    fit.extend([b["exact"], b["strict"]])
+                    self.assertIn(f"|{arch}|{step:,}|"+"|".join(map(str, fit))+"|", lines)
+                    ranks = [w[k] for k in ("native_first", "native_second", "native_both",
+                                            "native_exact_both", "stop", "exact")]
+                    self.assertIn(f"|{arch}|{step:,}|"+"|".join(map(str, ranks))+f"|{w['margin']:.3f}|", lines)
+                    if arch == "Packet":
+                        self.assertEqual(w["native_second"], 0)
+            changes = [c["change"]["retained"] for c in cells]
+            stops = (v["stop"], w["stop"])
+            self.assertEqual(stops, (1715, 574) if (seed, arch) == (7613, "Packet") else (1728, 576))
+            expected = {(7613, "Packet"): 1, (7613, "Sequence"): 23}
+            self.assertEqual(changes, [expected.get((seed, arch), 0), 0, 0, 0])
+            if signal == "Both":
+                self.assertEqual((cells[0]["change"]["lost"], cells[0]["change"]["gained"]),
+                                 (5, 13) if arch == "Packet" else (28, 28))
+                if arch == "Packet":
+                    self.assertEqual((w["native_first"], w["native_exact_first_only"]), (576, 48))
+                    self.assertEqual((v["native_both"], v["native_exact_both"]), (356, 59))
+                else:
+                    self.assertEqual((w["key_flips"], w["key_both"]), (246, 1))
+            else:
+                endpoints = {(7612, "Packet"): [(385, 119), (493, 54)],
+                             (7612, "Sequence"): [(340, 94), (387, 120)],
+                             (7614, "Packet"): [(399, 127), (850, 40)],
+                             (7614, "Sequence"): [(339, 137), (381, 128)]}
+                self.assertEqual(history[::4], endpoints[seed, arch])
+            instruction = [f"{a['both']}/{b['both']}" for split, layer, _, a, b in
+                           measurements(row, {"practice": 768, "validation": 576})
+                           if split == "practice" and layer == 8]
+            self.assertIn(f"|{seed}|{arch}|"+"|".join(instruction)+"|", lines)
