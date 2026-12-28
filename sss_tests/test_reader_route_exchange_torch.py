@@ -86,3 +86,26 @@ class ExchangeAdapter(unittest.TestCase):
                 with exchange(self.net, weights, None):
                     layer.packets(*batches[1][0], 24)
         self.assertNotIn("packets", vars(layer))
+
+    def test_paired_audit_rejects_impossible_reports(self):
+        from sss_integration.reader_route_exchange import diagnostic
+        from tools.residual.reader_route_exchange import effects, verify_panel
+        rows = diagnostic(self.net, self.panel, self.pairs, "cpu", self.reference)
+        verify_panel(rows, self.reference, 12)
+        self.assertEqual(len(list(effects(rows["cells"]))), 7)
+        bad = deepcopy(rows)
+        bad["cells"]["wrong_free"]["BA"]["first"] = 1
+        with self.assertRaises(ValueError):
+            verify_panel(bad, self.reference, 12)
+        bad = deepcopy(rows)
+        bad["changes"]["self_free_to_repeat_free"]["AB"]["exact"]["kept"] += 1
+        with self.assertRaisesRegex(ValueError, "transition"):
+            verify_panel(bad, self.reference, 12)
+        bad = deepcopy(rows)
+        bad["cells"]["shift_free"]["AA"]["edits"]["second"]["flips"] ^= 1
+        with self.assertRaises(ValueError):
+            verify_panel(bad, self.reference, 12)
+        bad = deepcopy(rows)
+        del bad["cells"]["repeat_correct"]
+        with self.assertRaisesRegex(ValueError, "Missing cell"):
+            verify_panel(bad, self.reference, 12)

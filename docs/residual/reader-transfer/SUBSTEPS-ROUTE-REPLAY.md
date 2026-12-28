@@ -45,3 +45,26 @@ the patched forwards and scoring. Total elapsed time also includes
 loading, replay and collection. Record process startup and transfer
 cost separately. Use the emitted aggregates for matched counts and
 keep all original clocks intact.
+
+## Audit an entire reading
+
+Save one aggregate as `routes-SEED-LAYOUT-STEP.json` per endpoint
+in OUT. The [independent checker](../../../tools/residual/reader_route_exchange.py)
+binds the endpoint to its training report, compares native program
+totals and ranks, and verifies that every instruction edit has the
+same counts in reverse. It checks the 22 paired changes and all 15
+conditions. The shorter command requires nine complete records.
+The longer one requires all eighteen. Record incomplete and failed
+readings separately.
+
+```sh
+python -BS -m tools.residual.reader_route_exchange "$OUT" 196608
+python -BS -m tools.residual.reader_route_exchange "$OUT" 245760
+```
+
+Each line reports one target against its baseline and negative
+control. Signed changes use the baseline. Passing also requires
+beating the negative control. Read the two panels separately before
+using the combined indicator. A loss on familiar AB remains visible
+even when BA improves. The report describes the induced behavior
+under this intervention.
