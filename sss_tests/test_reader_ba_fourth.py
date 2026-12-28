@@ -115,3 +115,45 @@ class FourthBlock(BlockReplay):
                            measurements(row, {"practice": 768, "validation": 576})
                            if split == "practice" and layer == 8]
             self.assertIn(f"|{seed}|{arch}|"+"|".join(instruction)+"|", lines)
+
+    def test_third_six(self):
+        runs, lines = self.verify(6, "7d3d66805c59a65c286b9e8a4aea283d1148e2ed21d381cb8b04456436b1b96f")
+        for parent, run in zip(self.third[12:18], runs[-6:], strict=True):
+            seed = run["design"]["seed"]
+            arch, signal = run["design"]["cell"].title().split("_")
+            self.assertEqual(sum(run["retention"]), 0)
+            first, orders = [], []
+            for row in parent["rows"][-1:]+run["rows"]:
+                cells = [row["scores"][split]["cells"][kind] for split in ("practice", "validation")
+                         for kind in ("familiar", "omitted")]
+                f, b, v, w = map(describe, cells)
+                step = row["step"]
+                self.assertEqual((v["strict"], w["strict"]), (0, 0))
+                self.assertEqual(b["strict"], int((seed, arch, step) == (7613, "Packet", 43008)))
+                first.append(w["native_first"])
+                orders.append((v["exact"], v["order_both"]))
+                if signal == "Both":
+                    counts = [v["native_first"]]
+                    counts += [w[k] for k in ("native_first", "trace_first", "native_second", "native_both",
+                                             "native_exact_both", "stop", "exact")]
+                    self.assertIn(f"|{arch}|{step:,}|"+"|".join(map(str, counts))+"|", lines)
+                if signal == "Shift":
+                    counts = [f[k] for k in ("exact", "key_both", "order_both", "strict")]
+                    counts.extend([b["exact"], b["strict"], v["order_both"]])
+                    self.assertIn(f"|{arch}|{step:,}|"+"|".join(map(str, counts))+"|", lines)
+            shifted_packet = (seed, arch) == (7613, "Packet")
+            self.assertEqual((v["stop"], w["stop"]), (1723, 575) if shifted_packet else (1728, 576))
+            self.assertEqual([c["change"]["retained"] for c in cells], [2*int(shifted_packet), 0, 0, 0])
+            if shifted_packet:
+                self.assertEqual((f["native_exact_both"], f["trace_exact_both"]), (3, 429))
+                self.assertEqual(f["exact"]-f["native_exact_both"]-f["trace_exact_both"], 1142)
+                self.assertEqual((cells[0]["change"]["lost"], cells[0]["change"]["gained"]), (8, 19))
+            if signal == "Both" and arch == "Sequence":
+                self.assertEqual(first[2]-first[3], 532)
+            if signal == "Answer":
+                expected = {"Packet": [(201, 145), (201, 129)], "Sequence": [(200, 171), (200, 178)]}
+                self.assertEqual(orders[::4], expected[arch])
+            pairs = [f"{a['both']}/{b['both']}" for split, layer, _, a, b in
+                     measurements(row, {"practice": 768, "validation": 576})
+                     if split == "practice" and layer == 8]
+            self.assertIn(f"|{seed}|{arch}|"+"|".join(pairs)+"|", lines)
