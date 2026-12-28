@@ -147,6 +147,8 @@ original 49,152 checkpoints. These are planned readings.
 The [replay instructions](reader-transfer/SUBSTEPS-INTERLEAVED-REPLAY.md)
 include the [timing audit](../../tools/residual/reader_interleaved_cost.py)
 and [retry checks](../../sss_tests/test_reader_interleaved_cost.py).
+The [continuation scoring plan](reader-transfer/SUBSTEPS-INTERLEAVED-SCORING.md)
+defines the matched retention comparisons.
 
 In the [field-switch audit](reader-transfer/paired/substeps/KEY-EMISSION.md),
 3,072 updates after the 49,152 switch, each reader ranked the right row
@@ -165,8 +167,14 @@ and [control tests](../../sss_tests/test_reader_key_rank.py) are fixed.
 The [path verifier](../../tools/residual/reader_key_verify.py)
 checks gains and losses on the same starts against private group
 memberships before releasing counts. Its [tests](../../sss_tests/test_reader_key_verify.py)
-distinguish key identity, stopping and complete paths. The comparison
-across the switch is pending.
+distinguish key identity, stopping and complete paths.
+In the [six frozen replays](reader-transfer/paired/substeps/KEY-RANK.md),
+restricting the first response to valid keys recovered only 2 of 576
+complete fresh BA paths for each reader and zero strict groups after
+the switch. Only 7613 beat both key controls on both panels.
+The [early replay plan](reader-transfer/SUBSTEPS-SWITCH-EARLY.md)
+and [timeline checks](reader-transfer/SUBSTEPS-SWITCH-TIMELINE.md)
+separate these endpoint results from the timing of changes between them.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
