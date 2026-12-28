@@ -211,6 +211,8 @@ varying the layout each pass improved fresh familiar reorder pairs by
 48, 916 and 59 over one fixed rearrangement. Fresh BA exact counts
 changed by −22, −27 and +5. The final two readings
 determine whether the familiar gains persist.
+A [separate check across both readings](reader-transfer/paired/substeps/ROW-THREE-VIEWS.md)
+bounds how many of the same groups survived a key change and reordering.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
