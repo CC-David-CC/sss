@@ -157,3 +157,123 @@ class FourthBlock(BlockReplay):
                      measurements(row, {"practice": 768, "validation": 576})
                      if split == "practice" and layer == 8]
             self.assertIn(f"|{seed}|{arch}|"+"|".join(pairs)+"|", lines)
+
+    def test_complete_comparison(self):
+        runs, lines = self.verify(8, "66afd9f687d90622101ec47e945b98508d427c822a1ddf5ce8f160aaf23029d0")
+        self.check_first_row_mass(runs, lines)
+        blocks = [*self.earlier, runs]
+        for line in cost_rows(blocks):
+            self.assertIn(line, lines)
+        for seed in (7612, 7613, 7614):
+            for signal in ("both", "answer", "trace", "shift"):
+                totals = [0, 0]
+                for block in blocks:
+                    pair = {r["design"]["cell"]: r for r in block if r["design"]["seed"] == seed}
+                    packet, sequence = [pair[a+"_"+signal] for a in ("packet", "sequence")]
+                    for k in ("initial", "practice", "tables", "order", "steps", "tokens"):
+                        self.assertEqual(packet["design"][k], sequence["design"][k])
+                    for i, run in enumerate((packet, sequence)):
+                        totals[i] += run["rows"][-1]["train_s"]
+                ratio = totals[0]/totals[1]
+                self.assertIn(f"|{seed}|{signal.title()}|{totals[0]:.1f}|{totals[1]:.1f}|{ratio:.3f}|", lines)
+        panels = [(s, k) for s in ("practice", "validation") for k in ("familiar", "omitted")]
+        for block in blocks:
+            step = block[0]["rows"][-1]["step"]
+            peaks = [max(r["scores"][s]["cells"][g]["stages"][-1]["strict"]
+                         for run in block for r in run["rows"]) for s, g in panels]
+            self.assertIn(f"|{step:,}|"+"|".join(map(str, peaks))+"|", lines)
+            self.assertTrue(all(not any(r["retention"]) for r in block))
+        from tools.residual.reader_ba_location_edits import contrasts
+        from tools.residual.reader_ba_diagnostic import rows
+
+        comparisons = list(contrasts(rows(runs, self.retained), self.end))
+        familiar = [x for x in comparisons if (x["split"], x["program"], x["control"]) ==
+                    ("validation", "familiar", "shift")]
+        self.assertEqual(len(familiar), 6)
+        self.assertTrue(all(x["delta_joint"] > 0 for x in familiar))
+        measures = ["located", "joint", "located_wrong", "exact_elsewhere", "exact"]
+        self.assertEqual([sum(x["delta_"+k] for x in familiar) for k in measures], [1007, 141, 866, -219, -78])
+        omitted = [x for x in comparisons if (x["split"], x["program"], x["control"]) ==
+                   ("validation", "omitted", "shift")]
+        self.assertEqual((sum(x["both_joint"] for x in omitted), sum(x["both_exact"] for x in omitted)), (2, 255))
+        high_fit = 0
+        grouped = {}
+        for parent, run in zip(self.third, runs, strict=True):
+            seed, cell = (run["design"][key] for key in ("seed", "cell"))
+            self.assertEqual((parent["design"]["seed"], parent["design"]["cell"]), (seed, cell))
+            self.assertEqual(run["design"]["parent"], parent["sha256"])
+            self.assertEqual(sum(run["retention"]), 0)
+            scores = run["rows"][-1]["scores"]
+            f, _, v, _ = [describe(scores[s]["cells"][k]) for s, k in panels]
+            if 10*f["exact"] >= 9*f["n"]:
+                high_fit += 1
+                cols = [str(seed), *cell.title().split("_")]
+                cols += [str(f[k]) for k in ("exact", "key_both", "order_both", "strict")]
+                cols += [str(v[k]) for k in ("exact", "order_both")]
+                self.assertIn("|"+"|".join(cols)+"|", lines)
+            grouped.setdefault(cell, {})[seed] = [scores[s]["cells"][g]["stages"][-1]["exact"]
+                                                  for s, g in panels]
+            for row in run["rows"]:
+                for s, g in panels:
+                    stage = row["scores"][s]["cells"][g]["stages"][-1]
+                    self.assertLess(10*stage["strict"], 9*stage["common"]["families"])
+        self.assertEqual(high_fit, 3)
+        for cell, results in grouped.items():
+            totals = zip(*(results[seed] for seed in (7612, 7613, 7614)), strict=True)
+            fields = cell.title().split("_")+["/".join(map(str, counts)) for counts in totals]
+            self.assertIn("|"+"|".join(fields)+"|", lines)
+        for split, group in panels:
+            label = "Familiar" if group == "familiar" else "BA"
+            panel = [run["rows"][-1]["scores"][split]["cells"][group] for run in runs]
+            changes = [sum(c["change"][k] for c in panel) for k in ("retained", "lost", "gained")]
+            self.assertIn(f"|{split.title()}|{label}|"+"|".join(map(str, changes))+"|", lines)
+            for arch in ("packet", "sequence"):
+                cols = [split.title(), label, arch.title()]
+                sets = [[describe(r["rows"][-1]["scores"][split]["cells"][group]) for r in block
+                         if r["design"]["cell"].startswith(arch+"_")] for block in (self.third, runs)]
+                for field in ("exact", "key_both", "order_both"):
+                    before, after = [[x[field] for x in block] for block in sets]
+                    diffs = [b-a for a, b in zip(before, after, strict=True)]
+                    wins, losses = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
+                    cols.append(f"{sum(before)}→{sum(after)} ({wins}/{losses})")
+                self.assertIn("|"+"|".join(cols)+"|", lines)
+
+    def check_first_row_mass(self, runs, lines):
+        seen = set()
+        for run in runs:
+            seed = run["design"]["seed"]
+            arch, signal = run["design"]["cell"].title().split("_")
+            if signal != "Both":
+                continue
+            pair = [r for r in run["rows"] if r["step"] in (43008, 46080)]
+            self.assertEqual([r["step"] for r in pair], [43008, 46080])
+            seen.add((seed, arch))
+            fields = [str(seed), arch]
+            for panel, size in (("familiar", 1728), ("omitted", 576)):
+                parts = [r["scores"]["validation"]["cells"][panel] for r in pair]
+                scores = [describe(p) for p in parts]
+                self.assertEqual([r["n"] for r in scores], [size, size])
+                weights = [p["stages"][1]["mass"][0] for p in parts]
+                self.assertTrue(all(0 <= w <= 1 for w in weights))
+                fields.append(" → ".join(f"{w:.5f}" for w in weights))
+                keys = ["native_first"]
+                if panel == "omitted":
+                    keys += ["native_exact_both", "trace_first", "exact"]
+                fields.extend(" → ".join(str(r[k]) for r in scores) for k in keys)
+            self.assertIn("|"+"|".join(fields)+"|", lines)
+        self.assertEqual(seen, {(s, a) for s in (7612, 7613, 7614) for a in ("Packet", "Sequence")})
+
+
+def cost_rows(blocks):
+    """Rebuild costs of continuing all matched readers from 2,304."""
+    for arch in ("packet", "sequence"):
+        runs = [r for block in blocks for r in block if r["design"]["cell"].startswith(arch+"_")]
+        positions = sum(r["design"]["tokens"] for r in runs)
+        updates = sum(r["rows"][-1]["train_s"] for r in runs)
+        startup = sum(r[k] for r in runs for k in ("setup_s", "restore_s", "boundary_s", "split_s"))
+        probes = sum(q["probe_s"] for r in runs for q in r["rows"])
+        saves = sum(r["save_s"] for r in runs)
+        seconds = sum(r["elapsed"] for r in runs)
+        peak = max(r["peak"] for r in runs)
+        yield (f"|{arch.title()}|{positions:,}|{updates:.1f}|{startup:.1f}|{probes:.1f}|{saves:.1f}|"
+               f"{seconds:.1f}|{positions/updates:,.0f}|{positions/seconds:,.0f}|{peak:,}|")
