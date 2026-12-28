@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import re
 
-from sss.suites.ascii_school.reader_substeps_row_order import ARMS, BATCH, STEP
+from sss.suites.ascii_school.reader_substeps_row_order import ARMS, BATCH, SEEDS, STEP
+from sss.suites.ascii_school.reader_substeps_row_recovery import RECOVERY
 from .reader_substeps import require
 from .reader_substeps_lag_cost import durations
 from .reader_substeps_lag_loss import csv_bytes
@@ -81,6 +82,48 @@ def rates(measured, grid):
     return result
 
 
+def endpoint_rates(measured, grid, end):
+    """Count only the final pair of readings against the full continuation cost.
+
+    Retained groups may already have been correct before the continuation.
+    Gains and losses are transitions across the last interval only. Neither
+    the original control nor the earlier row study incurred new launch cost.
+    """
+    require(end in RECOVERY.ends[1::2], "Expected a recovery report")
+    keys = [(r["seed"], r["arm"], r["step"]) for r in measured]
+    require(keys == jobs(end), "Incomplete recovery clocks")
+    scopes = [(s, a) for s in SEEDS for a in ARMS[1:]] + [("all", a) for a in (*ARMS[1:], "all")]
+    for seed, arm in scopes:
+        subset = [(key, clock) for key, clock in zip(keys, measured, strict=True)
+                  if seed in ("all", key[0]) and arm in ("all", key[1])]
+        positions = sum(grid[key]["design"]["tokens"] for key, _ in subset)
+        wall = sum(r["wall"] for _, r in subset)
+        gap = sum(r["prior_gap"] for _, r in subset) if arm == "all" else 0
+        elapsed = wall + gap
+        for split in ("validation", "fresh"):
+            for family, n in (("familiar", 1728), ("omitted", 576)):
+                totals = dict(retained=0, gained=0, lost=0)
+                groups = 0
+                for (s, a, step), _ in subset:
+                    if step != end:
+                        continue
+                    before, after = [grid[s, a, t]["rows"][-1]["scores"][split]["native"]["cells"][family]
+                                     for t in (end-STEP, end)]
+                    change = after["change"]
+                    require(all(type(change[k]) is int and change[k] >= 0 for k in totals)
+                            and sum(change[k] for k in totals) <= n
+                            and before["membership"] == dict(n=n, strict=change["retained"]+change["lost"])
+                            and after["membership"] == dict(n=n, strict=change["retained"]+change["gained"]),
+                            "Invalid final transition")
+                    for k in totals:
+                        totals[k] += change[k]
+                    groups += n
+                yield dict(seed=seed, arm=arm, panel=split, orders=family, previous=end-STEP, step=end,
+                           groups=groups, **totals, positions=positions, wall=wall, charged_gap=gap,
+                           elapsed=elapsed, retained_per_s=totals["retained"]/elapsed,
+                           retained_per_position=totals["retained"]/positions)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("end", choices=REPORTS, type=int)
@@ -101,6 +144,8 @@ def main():
     measured = audit(records, grid, args.end)
     data = {"clocks.json": (json.dumps(records, sort_keys=True, allow_nan=False)+"\n").encode(),
             "timing.csv": csv_bytes(measured), "rates.csv": csv_bytes(rates(measured, grid))}
+    if args.end in RECOVERY.ends:
+        data["endpoint-rates.csv"] = csv_bytes(list(endpoint_rates(measured, grid, args.end)))
     for name, payload in data.items():
         if args.logs:
             with (dest/name).open("xb") as f:

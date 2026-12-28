@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 from sss.records import digest
 from sss.suites.ascii_school.reader_substeps_row_recovery import RECOVERY
 from tools.residual.reader_substeps_row_chart import render
-from tools.residual.reader_substeps_row_cost import audit, collect, jobs
+from tools.residual.reader_substeps_row_cost import audit, collect, endpoint_rates, jobs
 from tools.residual.reader_substeps_row_recovery import returns
 from tools.residual.reader_substeps_row_report import ARMS, ENDS, ROOT, SEEDS, analyze
 from .test_reader_substep_row_cost import fixtures
@@ -73,3 +73,31 @@ class Followup(unittest.TestCase):
             del partial[7612, "fixed", ENDS[-1]]
             with self.assertRaises(ValueError):
                 analyze(partial, end)
+
+    def test_endpoint_retention_charges_all_blocks_once(self):
+        for end in RECOVERY.ends[1::2]:
+            logs, grid = fixtures(end)
+            clocks = audit(collect(logs, end), grid, end)
+            for (_, _, step), block in grid.items():
+                scores = block["rows"][-1]["scores"]
+                scores["validation"] = scores["fresh"]
+                for family, n in (("familiar", 1728), ("omitted", 576)):
+                    cell = scores["fresh"]["native"]["cells"][family]
+                    cell["membership"] = dict(n=n, strict=3 if step == end else 6)
+            rows = list(endpoint_rates(clocks, grid, end))
+            self.assertEqual(len(rows), 36)
+            for row in rows:
+                histories = 6 if row["arm"] == "all" else 3 if row["seed"] == "all" else 1
+                blocks = histories*len(logs)//6
+                self.assertEqual(row["positions"], blocks*9830400)
+                self.assertEqual(row["retained"], 2*histories)
+                self.assertEqual(row["groups"], (1728 if row["orders"] == "familiar" else 576)*histories)
+                seconds = blocks*60-40 if histories == 6 else blocks*20
+                self.assertEqual(row["elapsed"], seconds)
+                self.assertEqual(row["retained_per_s"], 2*histories/seconds)
+                self.assertEqual(row["retained_per_position"], 2*histories/(blocks*9830400))
+            with self.assertRaises(ValueError):
+                list(endpoint_rates(clocks[1:], grid, end))
+            cell["change"]["lost"] += 1
+            with self.assertRaises(ValueError):
+                list(endpoint_rates(clocks, grid, end))
