@@ -17,67 +17,72 @@ N = 96
 ROOT = Path("docs/residual/reader-transfer/paired/substeps")
 
 
-def response(r, symbol):
+def response(r, symbol, n=N):
     require(r["exact"] <= r[symbol] <= r["in_range"] and r["exact"] <= r["stop"]
-            and r[symbol]-r["exact"] <= N-r["stop"], "Inconsistent symbol and stop")
+            and r[symbol]-r["exact"] <= n-r["stop"], "Inconsistent symbol and stop")
 
 
-def operation(item, split, name):
+def operation(item, split, name, n=N):
+    # The early replay uses eight table pairs. The output swap uses all 48.
+    populations = {96: {"validation": (4, 10, 84), "fresh": (9, 9, 87)},
+                   576: {"validation": (52, 53, 527), "fresh": (53, 38, 536)}}
+    require(n in populations, "Unknown table count")
+    population = populations[n][split]
     fields(item, ("identity", "self", "value"))
-    counts(item, ("identity",), N)
-    require(item["identity"] == {"validation": (4, 10), "fresh": (9, 9)}[split][name == "B"],
+    counts(item, ("identity",), n)
+    require(item["identity"] == population[name == "B"],
             "Wrong shortcut population")
     value, key = item["value"], item["self"]
     fields(value, ("symbol", "exact", "stop", "in_range", "row"))
-    counts(value, value, N)
-    response(value, "symbol")
+    counts(value, value, n)
+    response(value, "symbol", n)
     numbers = ("n", "row", "key_ties", "type_ties", "fixed", "shifted", "shifted_stopped")
     fields(key, (*numbers, "identity_margin", "type_margin", "conflict", "full", "keys",
                  "beats_symbol", "beats_stopped"))
-    counts(key, numbers, N)
-    require(key["n"] == N and key["fixed"] == 8 and all(
+    counts(key, numbers, n)
+    require(key["n"] == n and key["fixed"] == n//12 and all(
         type(key[k]) in (float, int) and isfinite(key[k]) for k in ("identity_margin", "type_margin")),
         "Wrong key census")
     c = key["conflict"]
     fields(c, ("n", "full", "keys"))
-    require(c["n"] == {"validation": 84, "fresh": 87}[split], "Wrong conflicts")
+    require(c["n"] == population[2], "Wrong conflicts")
     for mode in ("full", "keys"):
         r, h = key[mode], c[mode]
         fields(r, ("correct", "stop", "in_range", "exact"))
-        counts(r, r, N)
-        response(r, "correct")
+        counts(r, r, n)
+        response(r, "correct", n)
         fields(h, ("key", "destination"))
         counts(h, h, c["n"])
         require(sum(h.values()) <= min(c["n"], r["stop"], r["in_range"])
-                and 0 <= r["exact"]-h["key"] <= N-c["n"], "Wrong conflict counts")
+                and 0 <= r["exact"]-h["key"] <= n-c["n"], "Wrong conflict counts")
     full, chosen = key["full"], key["keys"]
     # All legal free responses must have exactly the same restricted symbol and stop.
-    require(chosen["in_range"] == N and
-            0 <= chosen["exact"]-full["exact"] <= chosen["correct"]-full["correct"] <= N-full["in_range"]
-            and abs(chosen["stop"]-full["stop"]) <= N-full["in_range"]
+    require(chosen["in_range"] == n and
+            0 <= chosen["exact"]-full["exact"] <= chosen["correct"]-full["correct"] <= n-full["in_range"]
+            and abs(chosen["stop"]-full["stop"]) <= n-full["in_range"]
             and key["shifted_stopped"] <= key["shifted"]
             and key["shifted_stopped"]+chosen["exact"] <= chosen["stop"]
-            and key["beats_symbol"] is beats_controls(N, chosen["correct"], key["shifted"])
-            and key["beats_stopped"] is beats_controls(N, chosen["exact"], key["shifted_stopped"]),
+            and key["beats_symbol"] is beats_controls(n, chosen["correct"], key["shifted"])
+            and key["beats_stopped"] is beats_controls(n, chosen["exact"], key["shifted_stopped"]),
             "Inconsistent key restriction")
 
 
-def arm(r, prior):
+def arm(r, prior, n=N):
     numbers = ("n", "first", "valid", "both", "exact", "stop", "strict", "path_strict", "final_only")
     fields(r, (*numbers, "common", "edits") + (("change",) if prior is not None else ()))
-    counts(r, numbers, N)
+    counts(r, numbers, n)
     fields(r["common"], ("families", "complete", "constant", "total", "exact", "distinct",
                          "most_common", "relevant", "nuisance"))
-    counts(r["common"], ("families", "complete", "constant"), N)
-    counts(r["common"], ("total", "exact", "distinct", "most_common"), 6*N)
+    counts(r["common"], ("families", "complete", "constant"), n)
+    counts(r["common"], ("total", "exact", "distinct", "most_common"), 6*n)
     fields(r["edits"], EDITS)
-    check_score(r, N, False)
-    require(r["n"] == N and r["stop"] <= r["valid"] and r["both"]+r["final_only"] == r["exact"]
+    check_score(r, n, False)
+    require(r["n"] == n and r["stop"] <= r["valid"] and r["both"]+r["final_only"] == r["exact"]
             and r["path_strict"] <= r["strict"] and r["path_strict"] <= r["both"] <= r["first"]
             and r["first"]+r["final_only"] <= r["valid"], "Bad caller counts")
     for e in r["edits"].values():
         fields(e, ("flips", "both", "path_both", "accepted", "accepted_flips"))
-        counts(e, e, N)
+        counts(e, e, n)
         require(r["path_strict"] <= e["path_both"] <= min(r["both"], e["both"])
                 and e["both"] <= e["accepted"] <= r["valid"]
                 and e["accepted_flips"] <= min(e["accepted"], e["flips"]), "Bad edited caller")
@@ -86,40 +91,40 @@ def arm(r, prior):
         for label, field in EVENTS.items():
             t = r["change"][label]
             fields(t, ("kept", "lost", "gained"))
-            counts(t, t, N)
+            counts(t, t, n)
             require(t["kept"]+t["lost"] == prior[field] and t["kept"]+t["gained"] == r[field]
-                    and sum(t.values()) <= N, "Unmatched transition")
+                    and sum(t.values()) <= n, "Unmatched transition")
 
 
-def panel(scores, split, previous):
+def panel(scores, split, previous, n=N):
     fields(scores, ("operations", "programs"))
     ops, paths = scores["operations"], scores["programs"]
     fields(ops, ("A", "B"))
     fields(paths, PROGRAMS)
     for name, item in ops.items():
-        operation(item, split, name)
+        operation(item, split, name, n)
     for name, item in paths.items():
         fields(item, ("arms", "joint"))
         a, h = item["arms"], item["joint"]
         fields(a, ARMS)
         for mode, r in a.items():
             prior = None if previous is None else previous["programs"][name]["arms"][mode]
-            arm(r, prior)
+            arm(r, prior, n)
         first, second = (ops[k] for k in name)
         key = first["self"]
         for mode, single in (("value", first["value"]), ("self_full", key["full"]), ("self_keys", key["keys"])):
             r = a[mode]
             require(r["first"] == single["exact"] and
-                    single["in_range"]+single["stop"]-N <= r["valid"] <= min(single["in_range"], single["stop"]),
+                    single["in_range"]+single["stop"]-n <= r["valid"] <= min(single["in_range"], single["stop"]),
                     "Wrong first response")
-        require(a["true"]["first"] == a["swap"]["valid"] == N and a["swap"]["first"] == 0
+        require(a["true"]["first"] == a["swap"]["valid"] == n and a["swap"]["first"] == 0
                 and a["true"]["both"] == second["value"]["exact"]
                 and a["toggled"]["first"] == key["shifted_stopped"]
                 and a["toggled"]["valid"] == a["self_keys"]["valid"]
-                and all(0 <= r["first"]-r["both"] <= N-a["true"]["both"] and
+                and all(0 <= r["first"]-r["both"] <= n-a["true"]["both"] and
                         r["both"] <= a["true"]["both"] and r["path_strict"] <= a["true"]["path_strict"]
                         for r in a.values()), "Wrong true or shifted path")
-        require(isinstance(h, list) and len(h) == 16 and sum(h) == N
+        require(isinstance(h, list) and len(h) == 16 and sum(h) == n
                 and all(type(v) is int and v >= 0 for v in h), "Invalid joint census")
 
         def hits(mask):
