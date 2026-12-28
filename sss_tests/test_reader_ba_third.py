@@ -8,7 +8,9 @@ from tools.residual.reader_ba_instructions import measurements
 from tools.residual.reader_ba_long import controls_pass
 
 
-class ThirdBlock(unittest.TestCase):
+class BlockReplay(unittest.TestCase):
+    end = 36864
+
     @classmethod
     def setUpClass(cls):
         cls.root, cls.retained = anchors()
@@ -16,14 +18,15 @@ class ThirdBlock(unittest.TestCase):
                              "d0a56ab3aae9fbfc400a4fe686eefd8d6117c4cc01ebd8c183c7bf413744f66d")
         cls.second = original([f"ba24576-rotation{j}.jsonl" for j in (2, 4, 6, 8)],
                               "9a6bdf7b73e530e765920a6f058539ad5bd6d2ce3e19ad6af9d400eb237e494e")
+        cls.earlier = [cls.first, cls.second]
 
     def verify(self, rotation, pin):
-        lines = (ROOT/f"BA36864-{rotation}.md").read_text().splitlines()
+        lines = (ROOT/f"BA{self.end}-{rotation}.md").read_text().splitlines()
         self.assertIn(f"`{pin}`.", lines)
-        runs = original([f"ba36864-rotation{j}.jsonl" for j in range(2, rotation+1, 2)], pin)
+        runs = original([f"ba{self.end}-rotation{j}.jsonl" for j in range(2, rotation+1, 2)], pin)
         self.assertEqual(len(runs), 3*rotation)
-        path = ROOT/f"ba36864-rotation{rotation}"
-        self.assertEqual(chart(self.root, runs, [self.first, self.second]), path.with_suffix(".svg").read_text())
+        path = ROOT/f"ba{self.end}-rotation{rotation}"
+        self.assertEqual(chart(self.root, runs, self.earlier), path.with_suffix(".svg").read_text())
         self.assertEqual(render(runs[-6:], self.retained), path.with_suffix(".csv").read_bytes())
         self.assertTrue(all(map(controls_pass, runs)))
         for run in runs[-6:]:
@@ -46,6 +49,8 @@ class ThirdBlock(unittest.TestCase):
             self.assertIn("|"+"|".join([seed, arch, *pairs])+"|", lines)
         return runs, lines
 
+
+class ThirdBlock(BlockReplay):
     def test_first_six(self):
         runs, lines = self.verify(2, "167de76c1394ac1e32333f1714473cc2df2a9dfac755ef174f6d653d796aa025")
         strict = []
