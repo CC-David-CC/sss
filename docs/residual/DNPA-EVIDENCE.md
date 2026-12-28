@@ -16,6 +16,12 @@
 
 [Which skills lasted through 86,016 updates?](learned-composition/DAY-1.md) · [Learned composition plan](learned-composition/PLAN.md) · [Frozen reader register](learned-composition/parents.json) · [Practice and evaluation digests](learned-composition/banks.json) · [Replay checks](../../sss_integration/learned/replay.py)
 
+**Can the answer identify the order of the two reads?** The
+[E1 table audit](learned-composition/E1-COLLISIONS.md) found that AB
+and BA give the same value on 68 of 576 fresh BA requests. It also
+found 254 valid paired edits for checking which operation a reader uses.
+These counts describe the tables. Native reader replay remains pending.
+
 **Can a caller use a returned key?** Compare the
 [three frozen readers](learned-composition/E2-READERS/README.md)
 with the [live two-call and shifted-key controls](learned-composition/E2-SUPPLIED/FINDINGS.md).
