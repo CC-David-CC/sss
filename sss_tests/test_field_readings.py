@@ -19,8 +19,7 @@ def read_table(name):
 class FieldReadings(unittest.TestCase):
     def test_registered_order_no_missing_or_duplicated_cells(self):
         arms = [(r["reader"], r["schedule"]) for r in read_table("curve") if r["update"] == "0"]
-        self.assertGreaterEqual(len(arms), 2)
-        self.assertEqual(arms, list(ORDER[:len(arms)]))
+        self.assertEqual(arms, list(ORDER[:5]))
         for name, times, subtypes in (
             ("curve", STEPS, ("",)), ("live", LIVE, ("",)), ("second", LIVE, CONDITIONS),
             ("transfer", FULL, DETAIL), ("outside", FULL, FAMILIES),
@@ -126,6 +125,119 @@ class FieldReadings(unittest.TestCase):
 
     def test_sequence_ordinary_second_request(self):
         self.check_ordinary_calls(ORDER[3], [0, 0, 0])
+
+    def table_by_arm(self, table, reader, schedule):
+        return {(int(row["update"]), row.get("condition", row.get("task", ""))): row
+                for row in read_table(table)
+                if (row["reader"], row["schedule"]) == (reader, schedule)}
+
+    def test_all_schedules_share_each_reader_start(self):
+        # Free predictions, partial calls and controls are deterministic at update zero.
+        def at_start(table, reader, schedule):
+            rows = self.table_by_arm(table, reader, schedule)
+            ignore = {"schedule", "probe_s", "train_s"}
+            return {condition: {k: v for k, v in row.items() if k not in ignore}
+                    for (step, condition), row in rows.items() if step == 0}
+
+        for reader in ("packet", "sequence"):
+            for table in ("curve", "live", "second", "transfer", "outside"):
+                base = at_start(table, reader, "ordinary")
+                self.assertTrue(base)
+                for arm in ("apart", "together"):
+                    if (reader, arm) not in ORDER[:5]:
+                        continue
+                    with self.subTest(reader=reader, table=table, arm=arm):
+                        self.assertEqual(at_start(table, reader, arm), base)
+
+    def test_question_spacing_has_equal_training_budgets(self):
+        def budgets(reader, schedule):
+            rows = self.table_by_arm("curve", reader, schedule)
+            self.assertEqual(set(rows), {(t, "") for t in STEPS})
+            return [(step, int(rows[step, ""]["examples"]), int(rows[step, ""]["tokens"]),
+                     int(rows[step, ""]["labels"])) for step in STEPS]
+
+        # Every recorded checkpoint follows a complete eight-update block.
+        self.assertTrue(all(step % 8 == 0 for step in STEPS))
+        reference = budgets("packet", "together")
+        for reader in ("packet", "sequence"):
+            for schedule in ("apart", "together"):
+                if (reader, schedule) in ORDER[:5]:
+                    self.assertEqual(budgets(reader, schedule), reference)
+        self.assertEqual(reference[-1], (12288, 98304, 3505737, 1145024))
+
+    def test_first_call_and_answer_do_not_substitute_for_complete_paths(self):
+        for name in ("live", "transfer"):
+            for r in read_table(name):
+                n = int(r["count_n"])
+                self.assertEqual(n, 128)
+                for column in ("first", "calls", "correct", "exact"):
+                    groups = int(r[column + "_strict"])
+                    individuals = int(r[column + "_items"])
+                    self.assertEqual(individuals, int(r["count_" + column]))
+                    self.assertLessEqual(4 * groups, individuals)
+                    self.assertLessEqual(individuals, 96 + groups)
+                    for a, b in (("text", "actor"), ("original", "swapped")):
+                        x, y = (int(r[column + "_" + k]) for k in (a, b))
+                        self.assertTrue(max(0, x + y - 32) <= groups <= min(x, y))
+                for suffix in ("strict", "items"):
+                    scores = {k: int(r[k + "_" + suffix]) for k in ("first", "calls", "correct", "exact")}
+                    self.assertLessEqual(scores["calls"], scores["first"])
+                    self.assertLessEqual(scores["exact"], min(scores["calls"], scores["correct"]))
+
+    def test_spacing_first_full_score_and_later_regression(self):
+        def scores(table, schedule, column):
+            rows = self.table_by_arm(table, "packet", schedule)
+            return [int(row[column]) for row in rows.values()]
+
+        together = scores("live", "together", "exact_strict")
+        apart = scores("live", "apart", "exact_strict")
+        self.assertEqual([a - b for a, b in zip(together, apart, strict=True)], [0, 0, -2, 1] + [0] * 5)
+        self.assertEqual(apart, [0, 0, 32, 31] + [32] * 5)
+        paths = scores("curve", "apart", "prefix_path")
+        self.assertEqual(paths, [0] * 5 + [32, 29, 32, 31] + [32] * 10)
+        for schedule, at32, at128, at512 in (("together", 67, 126, 128), ("apart", 70, 128, 127)):
+            live = self.table_by_arm("live", "packet", schedule)
+            self.assertEqual([int(live[k, ""]["exact_items"]) for k in (32, 128, 512)], [at32, at128, at512])
+            self.assertEqual(live[12288, ""]["kept_both"], "32")
+            probe = live[512, ""]
+            self.assertEqual([int(probe[k]) for k in ("count_first", "count_calls", "count_correct")],
+                             [128, 128, at512])
+            familiar = scores("curve", schedule, "familiar")
+            self.assertEqual([familiar[STEPS.index(k)] for k in (8, 128, 12288)], [114, 128, 128])
+
+    def test_packet_apart_controls_and_transfer(self):
+        second = self.table_by_arm("second", "packet", "apart")
+        metrics = ("field_items", "id_items", "call_items", "call_strict")
+        actual = {c: [int(second[12288, c][k]) for k in metrics] for c in CONDITIONS}
+        self.assertEqual(actual, {"given": [128, 128, 128, 32], "hidden_field": [64, 128, 64, 0],
+                                  "hidden_id": [60, 2, 2, 0]})
+        change = self.table_by_arm("transfer", "packet", "apart")
+        for t in (6144, 12288):
+            self.assertEqual([int(change[t, c]["exact_strict"]) for c in DETAIL], [32, 0, 0])
+        self.assertEqual([int(change[12288, c]["first_items"]) for c in DETAIL], [128, 0, 0])
+        self.assertEqual([int(change[12288, c]["correct_items"]) for c in DETAIL], [128, 16, 12])
+        outside = self.table_by_arm("outside", "packet", "apart")
+        for task, n in FAMILIES.items():
+            self.assertEqual(int(outside[12288, task]["n"]), n)
+            self.assertEqual(int(outside[12288, task]["exact"]), 8 if task == "follow_actor" else 0)
+
+    def test_published_scores_and_missing_cells(self):
+        rows = [line.split("|")[1:-1] for line in (DATA / "FIELD-RESULTS.md").read_text().splitlines()
+                if line.startswith("|")]
+        rows = [[cell.strip() for cell in cells] for cells in rows]
+        columns = ("field_items", "id_items", "call_items", "call_strict")
+        for reader, arm in ORDER:
+            label = [reader.title(), arm.title()]
+            live = self.table_by_arm("live", reader, arm)
+            if not live:
+                self.assertIn(label + ["—"] * 8, rows)
+                continue
+            cells = [live[k, ""]["exact_strict"] for k in (0, 32, 128, 512, 6144, 9216, 12288)]
+            self.assertIn(label + cells + [live[12288, ""]["kept_both"]], rows)
+            second = self.table_by_arm("second", reader, arm)
+            for key, title in (("given", "None"), ("hidden_field", "Field word"), ("hidden_id", "Returned number")):
+                actual = [second[12288, key][k] for k in columns]
+                self.assertIn([reader.title() + " " + arm, title] + actual, rows)
 
     def test_practice_exposure(self):
         evidence = json.loads((DATA / "field-coverage.json").read_bytes())
