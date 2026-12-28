@@ -213,6 +213,10 @@ changed by −22, −27 and +5. The final two readings
 determine whether the familiar gains persist.
 A [separate check across both readings](reader-transfer/paired/substeps/ROW-THREE-VIEWS.md)
 bounds how many of the same groups survived a key change and reordering.
+The [retained gains analysis](reader-transfer/paired/substeps/RETAINED-GAINS.md)
+counts only six-view groups missed at the shared checkpoint. Across
+the three seeds, 622–682 such fresh familiar gains lasted with varying
+layouts and 64–189 with fixed layouts.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
