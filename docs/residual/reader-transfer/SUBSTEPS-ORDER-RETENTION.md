@@ -186,3 +186,30 @@ python -BS -m tools.residual.reader_substeps_order_extension "$REPORT" "$REFEREN
     --source "$OUT" --archive "$NEW_RECEIPT"
 python -BS -m tools.residual.reader_substeps_order_extension "$REPORT" "$REFERENCE" "$PRIOR_REPORT"
 ```
+
+## Reproduce the paired counts and elapsed costs
+
+After all four readings, the [replay tool](../../../tools/residual/reader_substeps_order_replay.py)
+binds the public native scores to each history. On the machine
+holding the original runs, give `reduce` one `--sources` argument
+per history in [grid order](../../../sss/suites/ascii_school/reader_substeps_order.py).
+Each argument takes five directories in chronological order,
+from the field parent at 24,576 to the endpoint at 73,728.
+The field parent supplies the preceding group flags for checking
+the first transition. Keep private flags and input paths local.
+
+The [timing tool](../../../tools/residual/reader_substeps_order_time.py)
+accepts 12 or 24 complete logs in continuation order. Use the first
+12 for the interim check. The last command below requires all 24.
+It reports how many groups stayed correct across three readings
+per second spent in the two new blocks. Historical readers are
+comparators and contribute no new runtime.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_order_replay sss_tests.test_reader_substep_order_time
+python -BS -m tools.residual.reader_substeps_order_replay bind "$MANIFEST"
+python -BS -m tools.residual.reader_substeps_order_replay reduce "$PAIRS" --manifest "$MANIFEST" "${SOURCE_ARGS[@]}"
+python -BS -m tools.residual.reader_substeps_order_replay check "$PAIRS"
+python -BS -m tools.residual.reader_substeps_order_time "$CLOCKS" --logs "${LOGS[@]}"
+python -BS -m tools.residual.reader_substeps_order_time "$CLOCKS" --survival "$PAIRS"
+```

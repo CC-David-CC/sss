@@ -18,11 +18,19 @@ def name(block):
     return "order-" + "-".join(map(str, block))
 
 
-def capture(text, block):
+def _registered(block, continuation):
+    if continuation:
+        from sss.suites.ascii_school.reader_substeps_order_retention import blocks as extensions
+
+        return block in extensions()
+    return block in blocks()
+
+
+def capture(text, block, *, continuation=False):
     """Discard private paths, absolute timestamps and host information."""
     marks = re.findall(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{9}Z$", text, re.M)
     entries = re.findall(r"^Verified (\S+) ([a-f0-9]{64}) (\d+) (\d+(?:\.\d+)?)(?= |$)", text, re.M)
-    require(block in blocks() and len(marks) == 2 and len(entries) == 1
+    require(_registered(block, continuation) and len(marks) == 2 and len(entries) == 1
             and len(re.findall(r"^Verified ", text, re.M)) == 1
             and entries[0][0] == name(block), "Expected one timed order receipt")
     start, end = map(timestamp, marks)
@@ -31,10 +39,10 @@ def capture(text, block):
     return dict(block=list(block), checkpoint=pin, bytes=int(size), wall_ns=end-start, relay_s=float(seconds))
 
 
-def cost(run, clock):
+def cost(run, clock, *, continuation=False):
     cfg, saved = run["design"], run["archive"]
     require(set(clock) == {"block", "checkpoint", "bytes", "wall_ns", "relay_s"}
-            and clock["block"] == cfg["block"] and tuple(clock["block"]) in blocks()
+            and clock["block"] == cfg["block"] and _registered(tuple(clock["block"]), continuation)
             and clock["checkpoint"] == saved["sha256"] == run["sha256"]
             and clock["relay_s"] == saved["seconds"]
             and clock["bytes"] == saved["size"] and type(clock["wall_ns"]) is int,
