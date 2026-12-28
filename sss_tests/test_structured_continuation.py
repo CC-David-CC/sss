@@ -509,6 +509,35 @@ class Resume(unittest.TestCase):
                                    for k in ("rescued", "lost")), counts)
             self.assertEqual([rows[-1][k] for k in ("unique", "stop", "top_row")], [12, 48, 2])
 
+    def test_archived_pair_933888(self):
+        self.check_postfit_report(
+            933888, "b70f34b9b8f621f1424e9c87dcb8bcef975ecd9c6cb991eac2eeefb8f1cfef18",
+            164, (152, 154), (8, 4), (3, 3),
+        )
+        self.check_transition_report(933888)
+        self.check_registered_window(933888)
+        import json
+        from tools.residual.structured_postfit_curve import PRIOR
+
+        lines = PRIOR.with_name("FIT9728.md").read_text().splitlines()
+        blocks = [json.loads(PRIOR.with_name(f"pair{s}.json").read_bytes())["runs"] for s in (884736, 933888)]
+        for label, runs, expected in zip(("Teaching", "Full tuning"), zip(*blocks, strict=True),
+                                         ((23, 23, 0, 5), (22, 33, 1, 6)), strict=True):
+            latest = runs[-1]["rows"]
+            end = latest[-1]
+            self.assertEqual((*[sum(r["patches"]["support"][k] for r in latest) for k in ("rescued", "lost")],
+                              end["top_row"], end["patches"]["wrong"]["exact"]), expected)
+            self.assertEqual((end["stop"], end["unique"]), (48, 12))
+            counts = [sum(r["fit"] for r in latest), sum(r["exact"] for r in latest)]
+            counts.extend(sum(r["edits"][key]["both"] for r in latest)
+                          for key in ("key", "relation", "needed", "order", "ids", "irrelevant", "alternative"))
+            self.assertIn("|"+label+" latest|"+"|".join(map(str, counts))+"|", lines)
+            rows = [r for run in runs for r in run["rows"]]
+            totals = [sum(r["exact_change"][k] for r in rows) for k in ("retained", "lost", "gained")]
+            totals.extend(sum(r["patches"][k]["exact"] for r in rows) for k in ("support", "wrong"))
+            totals.extend(sum(r["edits"][k]["flips"] for r in rows) for k in ("key", "order"))
+            self.assertIn("|"+label+"|"+"|".join(map(str, totals))+"|", lines)
+
     def check_registered_window(self, end):
         import json
         from tools.residual.structured_postfit_curve import PRIOR
