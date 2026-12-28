@@ -19,7 +19,7 @@ def read_table(name):
 class FieldReadings(unittest.TestCase):
     def test_registered_order_no_missing_or_duplicated_cells(self):
         arms = [(r["reader"], r["schedule"]) for r in read_table("curve") if r["update"] == "0"]
-        self.assertEqual(arms, list(ORDER[:5]))
+        self.assertEqual(arms, list(ORDER))
         for name, times, subtypes in (
             ("curve", STEPS, ("",)), ("live", LIVE, ("",)), ("second", LIVE, CONDITIONS),
             ("transfer", FULL, DETAIL), ("outside", FULL, FAMILIES),
@@ -144,8 +144,6 @@ class FieldReadings(unittest.TestCase):
                 base = at_start(table, reader, "ordinary")
                 self.assertTrue(base)
                 for arm in ("apart", "together"):
-                    if (reader, arm) not in ORDER[:5]:
-                        continue
                     with self.subTest(reader=reader, table=table, arm=arm):
                         self.assertEqual(at_start(table, reader, arm), base)
 
@@ -161,8 +159,7 @@ class FieldReadings(unittest.TestCase):
         reference = budgets("packet", "together")
         for reader in ("packet", "sequence"):
             for schedule in ("apart", "together"):
-                if (reader, schedule) in ORDER[:5]:
-                    self.assertEqual(budgets(reader, schedule), reference)
+                self.assertEqual(budgets(reader, schedule), reference)
         self.assertEqual(reference[-1], (12288, 98304, 3505737, 1145024))
 
     def test_first_call_and_answer_do_not_substitute_for_complete_paths(self):
@@ -221,7 +218,40 @@ class FieldReadings(unittest.TestCase):
             self.assertEqual(int(outside[12288, task]["n"]), n)
             self.assertEqual(int(outside[12288, task]["exact"]), 8 if task == "follow_actor" else 0)
 
-    def test_published_scores_and_missing_cells(self):
+    def test_sequence_spacing_early_and_late_readings(self):
+        together = self.table_by_arm("live", "sequence", "together")
+        apart = self.table_by_arm("live", "sequence", "apart")
+        difference = [int(together[k, ""]["exact_strict"]) - int(apart[k, ""]["exact_strict"])
+                      for k in LIVE]
+        self.assertEqual(difference, [0, -9] + [0] * 7)
+        self.assertEqual([int(together[k, ""]["exact_items"]) for k in LIVE], [64, 96] + [128] * 7)
+        # At +32 actor paths improved while some previously solved text paths failed.
+        for k, expected in ((0, (32, 0)), (32, (16, 32)), (128, (32, 32))):
+            row = together[k, ""]
+            self.assertEqual((int(row["exact_text"]), int(row["exact_actor"])), expected)
+        self.assertEqual(int(together[12288, ""]["kept_both"]), 32)
+        curve = self.table_by_arm("curve", "sequence", "together")
+        self.assertEqual([int(curve[k, ""]["prefix_path"]) for k in STEPS], [0, 0, 8, 16] + [32] * 6 + [31] + [32] * 8)
+        self.assertEqual([int(curve[k, ""]["familiar"]) for k in (8, 128, 12288)], [110, 128, 128])
+
+    def test_sequence_together_controls_and_transfer(self):
+        second = self.table_by_arm("second", "sequence", "together")
+        columns = ("field_items", "id_items", "call_items", "call_strict")
+        for case, expected in (
+            ("given", [128, 128, 128, 32]), ("hidden_field", [64, 128, 64, 0]), ("hidden_id", [128, 8, 8, 0]),
+        ):
+            self.assertEqual([int(second[12288, case][k]) for k in columns], expected)
+        change = self.table_by_arm("transfer", "sequence", "together")
+        for update, expected in ((6144, [32, 0, 0]), (12288, [32, 0, 0])):
+            self.assertEqual([int(change[update, c]["exact_strict"]) for c in DETAIL], expected)
+        self.assertEqual([int(change[12288, c]["first_items"]) for c in DETAIL], [128, 0, 0])
+        self.assertEqual([int(change[12288, c]["correct_items"]) for c in DETAIL], [128, 18, 10])
+        outside = self.table_by_arm("outside", "sequence", "together")
+        for task, n in FAMILIES.items():
+            self.assertEqual(int(outside[12288, task]["n"]), n)
+        self.assertEqual([int(outside[12288, t]["exact"]) for t in FAMILIES], [8, 0, 0, 0, 0])
+
+    def test_tables_cover_all_six_training_runs(self):
         rows = [line.split("|")[1:-1] for line in (DATA / "FIELD-RESULTS.md").read_text().splitlines()
                 if line.startswith("|")]
         rows = [[cell.strip() for cell in cells] for cells in rows]
@@ -229,15 +259,44 @@ class FieldReadings(unittest.TestCase):
         for reader, arm in ORDER:
             label = [reader.title(), arm.title()]
             live = self.table_by_arm("live", reader, arm)
-            if not live:
-                self.assertIn(label + ["—"] * 8, rows)
-                continue
+            self.assertEqual({k for k, _ in live}, set(LIVE))
             cells = [live[k, ""]["exact_strict"] for k in (0, 32, 128, 512, 6144, 9216, 12288)]
             self.assertIn(label + cells + [live[12288, ""]["kept_both"]], rows)
             second = self.table_by_arm("second", reader, arm)
             for key, title in (("given", "None"), ("hidden_field", "Field word"), ("hidden_id", "Returned number")):
                 actual = [second[12288, key][k] for k in columns]
                 self.assertIn([reader.title() + " " + arm, title] + actual, rows)
+
+    def test_primary_and_adjacent_retention_are_jointly_possible(self):
+        # Primary retention compares +6144 with +12288, skipping the +9216 probe.
+        # The three pairwise intersections must admit one common set of histories.
+        for reader, arm in ORDER:
+            with self.subTest(reader=reader, arm=arm):
+                live = self.table_by_arm("live", reader, arm)
+                self.assertEqual(set(live), {(t, "") for t in LIVE})
+                end = [live[t, ""] for t in (6144, 9216, 12288)]
+                a, b, c = (int(r["exact_strict"]) for r in end)
+                ab, bc = (int(r["retained"]) for r in end[1:])
+                ac = int(end[-1]["kept_both"])
+                low = max(0, ab + ac - a, ab + bc - b, ac + bc - c)
+                high = min(ab, ac, bc, 32 - a - b - c + ab + ac + bc)
+                self.assertLessEqual(low, high)
+                for (step, _), row in live.items():
+                    self.assertEqual(row["kept_both"] == "", step != 12288)
+                    self.assertEqual(row["retained"] == "", step == 0)
+
+    def test_hidden_information_and_joint_call_counts(self):
+        # Hiding the discriminating field or number makes at least one request
+        # per history indistinguishable from a request with a different target.
+        for row in read_table("second"):
+            for suffix, total in (("items", 128), ("strict", 32)):
+                field, number, call = (int(row[k + "_" + suffix]) for k in ("field", "id", "call"))
+                self.assertLessEqual(max(0, field + number - total), call)
+                self.assertLessEqual(call, min(field, number))
+            if row["condition"] == "hidden_id":
+                self.assertEqual(row["id_strict"], "0")
+            elif row["condition"] == "hidden_field":
+                self.assertEqual(row["field_strict"], "0")
 
     def test_practice_exposure(self):
         evidence = json.loads((DATA / "field-coverage.json").read_bytes())

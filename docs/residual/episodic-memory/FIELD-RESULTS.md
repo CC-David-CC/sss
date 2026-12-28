@@ -1,8 +1,8 @@
 # Learning which field to read next
 
-**The packet reader solved all 32 histories at both late checks under either lesson schedule. Ordinary practice solved none.** The first perfect score came earlier when the two questions were four updates apart. That schedule then dropped to 31. The schedule that put both questions in one update caught up and held its score. The registered comparison at +6,144 and +12,288 is a tie.
+**Both 30M readers learned to use the first answer to ask the next question.** With targeted practice, each solved all 32 histories at both late checks under either schedule. With ordinary practice, each solved zero. Putting both questions in one update gave no measurable advantage at the two registered checks. All four targeted runs reached the ceiling on this interface.
 
-Five of six [registered runs](FIELD-PRACTICE.md) are complete. Both 30,482,944-parameter readers continued from their own [million-example checkpoints](MILLION.md) at update 125,000 with their original optimizer state. Each continuation ran all 12,288 added updates. Only the sequence reader's together schedule remains. One seed and one starting model per architecture limit what we can conclude about the early differences.
+All six [registered runs](FIELD-PRACTICE.md) are complete. Both 30,482,944-parameter readers continued from their own [million-example checkpoints](MILLION.md) at update 125,000 with their original optimizer state. Each continuation ran all 12,288 added updates. One seed and one starting model per architecture limit what we can conclude about the early differences.
 
 ![Learning curves for the two-field task, with separate tests for a change of values, wording or schema](field.svg)
 
@@ -17,9 +17,9 @@ A question asks for the text or the actor of an event's parent. The reader must 
 | Packet | Ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sequence | Ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Packet | Apart | 0 | 0 | 32 | 31 | 32 | 32 | 32 | 32 |
-| Sequence | Together | — | — | — | — | — | — | — | — |
+| Sequence | Together | 0 | 16 | 32 | 32 | 32 | 32 | 32 | 32 |
 
-Dashes mark pending runs. The final column counts histories solved at both +6,144 and +12,288. The together schedule puts each text and actor pair in one update. The apart schedule separates them by four updates. The two schedules present identical sets of examples over each eight-update block. Each run saw 98,304 additional examples. The ordinary schedule continues the earlier practice without any parent-to-actor examples.
+The final column counts histories solved at both +6,144 and +12,288. The together schedule puts each text and actor pair in one update. The apart schedule separates them by four updates. The two schedules present identical sets of examples over each eight-update block. Each run saw 98,304 additional examples. The ordinary schedule continues the earlier practice without any parent-to-actor examples.
 
 ### What did ordinary practice change?
 
@@ -36,9 +36,11 @@ For the packet reader, **together minus apart was zero histories** on the primar
 - At +32 the together schedule completed 67 of 128 individual requests and the apart schedule completed 70. Neither completed a four-request group. At +128 the totals were 126 and 128, or 30 and 32 complete histories.
 - At +512 both made all 128 first and second calls correctly. Apart returned one wrong answer, giving 31 complete histories. Together passed all 32. Both were perfect again at +1,536 and at every later free reading. The first perfect score alone would have favored apart.
 - A separate test supplies all earlier correct tokens. Apart reached 32 at +128, fell to 29 at +256 and recovered at +384. It lost one at +512 and returned to 32 at +768. Together reached 32 at +256, dipped to 29 at +768 and recovered at +1,024. There was no free reading at +256, +384, +768 or +1,024.
-- At +8, on 128 earlier atomic tasks with correct prefixes, both packet schedules fell to 114 and the sequence apart schedule to 116. All three scored 128 at +128 and at the endpoint.
+- On 128 earlier atomic tasks with correct prefixes, both packet schedules fell to 114 at +8. The sequence reader fell to 116 with the apart schedule and 110 with the together schedule. All four scored 128 at +128 and at the endpoint.
 
-The sequence reader with the apart schedule completed 116 individual requests and 25 histories at +32. It first reached 32 histories at +64 with earlier tokens supplied and +128 under free generation. Each time is the first observed success. The exact update at which the skill appeared is unknown.
+For the sequence reader, **together minus apart was also zero histories** on the primary outcome. At +32, apart completed 116 individual requests and 25 histories. Together completed 96 requests and 16 histories. Its actor paths passed on both versions of all 32 histories, but its text paths passed on both versions of only 16. A combined score can hide a temporary loss on the earlier task.
+
+Both sequence schedules first reached 32 histories at +64 with earlier tokens supplied and +128 under free generation. With earlier tokens supplied, together slipped to 31 at +1,024 and returned to 32 at +1,536. Free generation was perfect from +128 at every recorded check. There was no free check at +1,024. Each time is the first observation of that score. The exact update at which the skill appeared is unknown.
 
 ## Which information did they use?
 
@@ -61,13 +63,16 @@ With the first result supplied, score the second request on its own. Each cell b
 | Sequence ordinary | None | 64 | 128 | 64 | 0 |
 | Sequence ordinary | Field word | 64 | 128 | 64 | 0 |
 | Sequence ordinary | Returned number | 0 | 0 | 0 | 0 |
+| Sequence together | None | 128 | 128 | 128 | 32 |
+| Sequence together | Field word | 64 | 128 | 64 | 0 |
+| Sequence together | Returned number | 128 | 8 | 8 | 0 |
 
-Hiding a distinguishing input makes opposing requests indistinguishable. Zero strict passes are expected. The difference in field scores with a hidden number deserves a separate check. An incomplete command can lose field credit even if it begins with the right field name. The mask can also disrupt generation. These counts alone cannot tell us which happened.
+Hiding a distinguishing input makes opposing requests indistinguishable. Zero strict passes are expected. The sequence reader scored 128 correct fields with the returned number hidden after together practice and zero after apart practice. The difference needs a separate check. An incomplete command can lose field credit even if it begins with the right field name. The mask can also disrupt generation. These counts alone cannot tell us which happened.
 
 ## What transferred?
 
-- **Different data.** At both primary readings, changing the retrieved values while keeping the commands fixed preserved all 32 histories for all three targeted runs. Both ordinary continuations still completed zero histories. The expected answers changed.
-- **Different wording and schema.** All five runs made zero correct first calls out of 128 on each panel at the endpoint. With new wording, packet together, sequence apart, packet ordinary, sequence ordinary and packet apart still returned 9, 2, 4, 4 and 16 correct answers. With the new schema those counts were 14, 22, 0, 0 and 12. A correct answer alone would overstate retrieval.
+- **Different data.** At both primary readings, changing the retrieved values while keeping the commands fixed preserved all 32 histories for all four targeted runs. Both ordinary continuations still completed zero histories. The expected answers changed.
+- **Different wording and schema.** All six runs made zero correct first calls out of 128 on each panel at the endpoint. With new wording the correct answer still appeared 9, 2, 4, 4, 16 and 18 times in registered run order. With the new schema the counts were 14, 22, 0, 0, 12 and 10. A correct answer alone would overstate retrieval.
 - **Other operation pairs.** Each targeted reader passed all eight examples of the newly taught actor combination on the earlier composition panel. Each passed zero of eight next-parent, zero of eight grandparent and zero of the five empty and three nonempty conditional cases. Neither ordinary run passed any of those 32 tasks.
 
 ### A confound in the wording test
@@ -95,10 +100,10 @@ python -BS -m unittest sss_tests.test_field_report sss_tests.test_field_plot sss
 python -BS -m tools.residual.field_plot --check docs/residual/episodic-memory/field.svg
 ```
 
-To regenerate from private outputs, follow the [training instructions](FIELD-PRACTICE.md). Give one complete run directory per schedule, in registered order. OUT points outside the repository. The example uses the five completed runs.
+To regenerate from private outputs, follow the [training instructions](FIELD-PRACTICE.md). Give one complete run directory per schedule, in registered order. OUT points outside the repository.
 
 ```sh
-python -BS -m tools.residual.field_report --out "$OUT/summary" "$OUT/packet-together/run.json" "$OUT/sequence-apart/run.json" "$OUT/packet-ordinary/run.json" "$OUT/sequence-ordinary/run.json" "$OUT/packet-apart/run.json"
+python -BS -m tools.residual.field_report --out "$OUT/summary" "$OUT/packet-together/run.json" "$OUT/sequence-apart/run.json" "$OUT/packet-ordinary/run.json" "$OUT/sequence-ordinary/run.json" "$OUT/packet-apart/run.json" "$OUT/sequence-together/run.json"
 python -BS -m tools.residual.field_plot "$OUT/summary" > "$OUT/summary/field.svg"
 python -BS -m tools.residual.field_coverage "$OUT/practice" --verify-all > "$OUT/summary/field-coverage.json"
 for path in "$OUT"/summary/field*; do cmp "$path" "docs/residual/episodic-memory/$(basename "$path")"; done
