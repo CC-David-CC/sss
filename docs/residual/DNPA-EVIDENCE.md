@@ -203,6 +203,15 @@ inherited moments, decay and new answer gradients. The
 [paired contrasts](reader-transfer/SUBSTEPS-COAST-CONTRASTS.md)
 specify how to check the exposure clocks and measure the effects
 on both the external caller and familiar prompts.
+After eight updates, [resetting both moments and the clock](reader-transfer/paired/substeps/COAST.md)
+cost 10–39 complete paths per 96 starts relative to carrying the
+original AdamW state. With zero current gradients, inherited moments
+alone cost 7612 fourteen fresh paths relative to decay alone.
+The other two readers tied that control. The
+[practice timing experiment](reader-transfer/SUBSTEPS-PREVENTION.md)
+keeps the inherited state. Its [replay checks](reader-transfer/SUBSTEPS-PREVENTION-REPLAY.md)
+and [history definitions](reader-transfer/SUBSTEPS-PREVENTION-TIMELINE.md)
+separate uninterrupted success from recovery after an observed failure.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
