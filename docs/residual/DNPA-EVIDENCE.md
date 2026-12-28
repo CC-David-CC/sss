@@ -215,6 +215,9 @@ varying the layout each pass improved fresh familiar reorder pairs by
 changed by −22, −27 and +5. At [196,608 updates](reader-transfer/paired/substeps/ROW-196608.md)
 the fresh reorder differences were +20, +607 and −410. Two readers
 improved at both decisive readings. The third regressed on both panels.
+Of its [458 fewer correct fresh pairs](reader-transfer/paired/substeps/ROW-LOSS.md)
+between the last two readings, 433 came from more errors on the
+original questions and 25 from failures confined to the reordered view.
 The [same first lookup](reader-transfer/paired/substeps/ROW-FIRST.md)
 failed on all 576 fresh BB to BA changes for varying reader 7613,
 even though the trace head kept the right first row on 466 pairs.
