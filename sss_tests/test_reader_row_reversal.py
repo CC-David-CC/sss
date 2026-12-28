@@ -47,6 +47,42 @@ def write(folder, rows, meta):
 
 
 class ReversedRules(unittest.TestCase):
+    def test_full_history_uses_sealed_logs_only(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original, forks = root/"original", root/"forks"
+            original.mkdir()
+            forks.mkdir()
+            retries = {"rows-7612-fixed-159744", "longer-7612-172032"}
+            previous = {}
+            for seed, end, arm in audit.records(196608):
+                name = audit.stem(seed, arm, end)
+                base = original if arm == "original" else forks
+                folder = base/(name+"-retry1" if name in retries else name)
+                report, rows, meta = sample(folder, seed, arm, end)
+                key = seed, arm
+                if key in previous:
+                    parent, boundary = previous[key]
+                    for obj in (report, meta):
+                        obj["design"].update(parent=parent, boundary=boundary)
+                    write(folder, rows, meta)
+                    for values in report["rows"][-1]["scores"].values():
+                        values["native"]["cells"]["omitted"]["change"] = dict(retained=3, lost=0, gained=0)
+                previous[key] = report["sha256"], rows[-1]["model"]
+                (root/(name+".json")).write_text(json.dumps(report))
+            pins = audit.index(root, 196608)
+            self.assertEqual(len(pins["entries"]), 36)
+            results = audit.analyze(pins, original, forks)
+            self.assertEqual(len(results), 108)
+            self.assertEqual(sum(row["retained_distinct"] == 2 for row in results), 81)
+            # Even identical bytes under an interrupted attempt's name are ineligible.
+            for base, name in ((original, "longer-7612-172032"), (forks, "rows-7612-fixed-159744")):
+                retry = base/(name+"-retry1")
+                rejected = retry.rename(base/name)
+                with self.assertRaises(ValueError):
+                    audit.analyze(pins, original, forks)
+                rejected.rename(retry)
+
     def test_reference_positions(self):
         bank = panels()
         self.assertEqual(digest(bank), audit.PANEL_DIGEST)

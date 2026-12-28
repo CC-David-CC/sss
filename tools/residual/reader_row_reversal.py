@@ -74,6 +74,14 @@ def stem(seed, arm, step):
     return f"longer-{seed}-{step}" if arm == "original" else f"rows-{seed}-{arm}-{step}"
 
 
+def archived_name(seed, arm, step):
+    """Match sealed log directories. Published report names never get retry suffixes."""
+    name = stem(seed, arm, step)
+    if (seed, arm, step) in {(7612, "fixed", 159744), (7612, "original", 172032)}:
+        return name+"-retry1"
+    return name
+
+
 def records(end):
     need(end in ENDS, "Unregistered checkpoint")
     return product(SEEDS, (s for s in ENDS if s <= end), ARMS)
@@ -176,11 +184,7 @@ def analyze(pins, original, forks):
     prior, out = {}, []
     for entry, (seed, step, arm) in zip(pins["entries"], records(pins["end"]), strict=True):
         need((entry["seed"], entry["step"], entry["arm"]) == (seed, step, arm), "Changed cohort")
-        name = stem(seed, arm, step)
-        folder = (original if arm == "original" else forks)/name
-        # The rejected invocation never started training. Only the sealed retry is eligible.
-        if (seed, arm, step) == (7612, "fixed", ENDS[0]):
-            folder = forks/(name+"-retry1")
+        folder = (original if arm == "original" else forks)/archived_name(seed, arm, step)
         flags = flags_at(folder, entry)
         for split, labels in controls.items():
             k = seed, arm, split
