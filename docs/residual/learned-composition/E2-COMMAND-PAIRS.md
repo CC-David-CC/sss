@@ -1,5 +1,7 @@
 # Do the two orders produce different commands?
 
+[Results for all three readers, observed commands and complete paths](E2-COMMAND-PAIRS/README.md)
+
 This is a follow-up to the [instruction selection experiment](E2-SLOT-LEARNING.md).
 It uses existing development observations. The [registered outcome](E2-SLOT-VERIFY.md)
 remains the number of complete groups that pass at both late readings.
