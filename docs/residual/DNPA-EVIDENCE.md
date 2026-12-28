@@ -136,8 +136,11 @@ The next interval reversed the gain in joint successes.
 **Could transfer arrive later?** The [next fixed comparison](reader-transfer/SUBSTEPS-LONGER.md)
 continues the same three original readers through 196,608 and 245,760
 updates after the practice-order study. The [replay instructions](reader-transfer/SUBSTEPS-LONGER-REPLAY.md)
-identify the parent checks and split-run tests. The longer results
-remain pending.
+identify the parent checks and split-run tests. At
+[196,608 updates](reader-transfer/paired/substeps/LONGER-196608.md),
+7613 reached 193 of 1,728 on fresh familiar requests and 2,300 of
+2,304 on practice. None of the readers retained a strict BA group
+across the final two readings. The 245,760 milestone remains pending.
 
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
