@@ -236,6 +236,10 @@ At the [final readings](reader-transfer/paired/substeps/RETAINED-GAINS-196608.md
 the corresponding bounds were 543–805 and 45–409. Without seed 7613
 the sign is unresolved. The [recovery protocol](reader-transfer/SUBSTEPS-ROW-RECOVERY.md)
 separates a return to earlier accuracy from overtaking a fixed control.
+The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
+will test whether borrowing only BB's first attention weights helps BA
+at the same checkpoint. The correct and wrong location controls are
+diagnostics. No intervention scores are available yet.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
