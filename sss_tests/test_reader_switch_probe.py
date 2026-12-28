@@ -104,7 +104,7 @@ class Probe(unittest.TestCase):
         from sss_integration.reader_compose_run import restart
         from sss_integration.reader_ordered import update
         from sss_integration.reader_substeps import initialized
-        from sss_integration.reader_switch_early import check_state, repeat
+        from sss_integration.reader_switch_early import check_state, repeat, restart_from_parent
         from sss_integration.structured_horizon import snapshot
 
         net, opt = initialized(7612, True, "cpu", True)
@@ -116,6 +116,9 @@ class Probe(unittest.TestCase):
         expected = deepcopy(snapshot(net, opt, {}, {"rows": [{"step": 4}]}, "cpu"))
         restore(net, opt, parent, "cpu")
         proof = restart(net, opt, [take(bank, i) for i in batches[1:3]], "both", "cpu", advance=update)
+        check_state(net, opt, "cpu", parent)
+        bounded = restart_from_parent(net, opt, [take(bank, i) for i in batches[1:3]], "cpu", parent)
+        self.assertEqual(bounded, dict(proof, split=2, step=3))
         check_state(net, opt, "cpu", parent)
         rows, mean = repeat(net, opt, bank, batches[1:], self.sample, "cpu", 1, (0, 1, 3), proof)
         check_state(net, opt, "cpu", expected)
@@ -131,3 +134,32 @@ class Probe(unittest.TestCase):
                 bad[key]["state"][0]["exp_avg"].add_(1.)
             with self.assertRaisesRegex(ValueError, "Different model"):
                 check_state(net, opt, "cpu", bad)
+
+    def test_restart_rejects_changed_random_state_with_identical_weights(self):
+        from copy import deepcopy
+        import torch
+        from sss.suites.ascii_school.reader_compose import OMIT, training
+        from sss_integration.reader_compose import encode, take
+        from sss_integration.reader_ordered import update
+        from sss_integration.reader_substeps import initialized
+        from sss_integration.reader_switch_early import restart_from_parent
+        from sss_integration.structured_horizon import snapshot
+
+        net, opt = initialized(7612, True, "cpu", True)
+        bank = encode(training(self.data, False, OMIT), "cpu")
+        batches = [take(bank, i) for i in torch.arange(24).view(3, 8)]
+        update(net, opt, batches[0], "both")
+        parent = deepcopy(snapshot(net, opt, {}, {"rows": [{"step": 1}]}, "cpu"))
+        calls = []
+
+        def perturb(*args):
+            result = update(*args)
+            calls.append(args[-1])
+            if len(calls) == 3:
+                torch.rand(1)
+            return result
+
+        with patch("sss_integration.reader_switch_early.update", perturb):
+            with self.assertRaisesRegex(ValueError, "Restart mismatch"):
+                restart_from_parent(net, opt, batches[1:], "cpu", parent)
+        self.assertEqual(calls, ["both"]*3)

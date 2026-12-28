@@ -1,9 +1,11 @@
 """Replay the original first composition block in memory, with no checkpoint sink."""
 
 import argparse
+import gc
 import json
 import os
 from pathlib import Path
+import sys
 
 import torch
 
@@ -17,13 +19,13 @@ from .dnpa_probe import identity
 from .dnpa_regularization import full_match
 from .reader_ba_long import require, restore
 from .reader_compose import encode, take
-from .reader_compose_run import restart
 from .reader_key_replay import sealed
 from .reader_ordered import update
 from .reader_substeps import PIN, initialized, verify_step
 from .reader_substeps_eval import prepare_tests, probe
 from .reader_substeps_fields import field_bank, read_frame
 from .reader_switch_probe import observe, prepare_sample
+from .structured_continuation import check_split
 from .structured_horizon import snapshot
 from .structured_smoke import clock
 
@@ -38,6 +40,20 @@ def check_state(net, opt, device, state):
     verify_step(net, opt, state["cursor"])
     actual = snapshot(net, opt, state["design"], state["run"], device)
     require(full_match(actual, state), "Different model, optimizer or RNG")
+
+
+def restart_from_parent(net, opt, batches, device, parent):
+    """Check the identical two updates without holding four full serialized snapshots."""
+    def advance(model, optimizer, batch):
+        return update(model, optimizer, batch, "both")
+
+    start = parent["cursor"]
+    proof = check_split(net, opt, batches, device, advance=advance)
+    require((proof["split"], proof["step"]) == (1, 2), "Unexpected restart cursor")
+    gc.collect()
+    restore(net, opt, parent, device)
+    check_state(net, opt, device, parent)
+    return dict(proof, split=start+1, step=start+2)
 
 
 def repeat(net, opt, bank, indices, sample, device, start, offsets, proof):
@@ -95,11 +111,12 @@ def replay(root, seed, parent_folder, child_folder, source, reference):
     boundary = probe(net, tests, device, True)
     require(boundary == parent["rows"][-1]["scores"] == child["boundary"], "Boundary replay changed")
     checked = clock(device)
-    proof = restart(net, opt, [take(bank, i) for i in indices[:2]], "both", device, advance=update)
-    proof.update(split=START+1, step=START+2)
+    print("Verified boundary", seed, START, file=sys.stderr, flush=True)
+    proof = restart_from_parent(net, opt, [take(bank, i) for i in indices[:2]], device, state)
     require(proof == cfg["restart"], "Split reference changed")
-    check_state(net, opt, device, state)
     del state
+    gc.collect()
+    print("Verified split and rollback", seed, START+2, file=sys.stderr, flush=True)
     rolled_back = clock(device)
 
     rows, interval = repeat(net, opt, bank, indices, sample, device, START, OFFSETS, proof)
