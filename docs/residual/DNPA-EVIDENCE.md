@@ -105,6 +105,12 @@ rotating intact batches helped two readers and hurt one on familiar
 requests using their original streams. The [full tables](reader-transfer/paired/substeps/ORDER-36864-TABLES.md)
 separate unpracticed BA, earlier skill losses and costs. The
 [grid audit](../../tools/residual/reader_substeps_order_grid.py) checks all 15 histories.
+At [49,152 updates](reader-transfer/paired/substeps/ORDER-49152.md)
+seven histories met the two-reading familiar acquisition rule.
+None retained a strict fresh BA success across both readings.
+The [paired comparisons](reader-transfer/paired/substeps/ORDER-49152-PAIRS.md)
+and [turnover audit](../../tools/residual/reader_substeps_order_turnover.py)
+separate differences between schedules from losses during training.
 The [continuation plan](reader-transfer/SUBSTEPS-ORDER-RETENTION.md)
 tracks identical groups from 49,152 through two further blocks.
 
