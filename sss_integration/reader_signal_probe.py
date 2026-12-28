@@ -97,9 +97,9 @@ def observe(net, opt, prepared, device, previous):
     return dict(model=pin, scores=scores, native=native, rng=list(states)), masks, flags
 
 
-def transitions(flags):
+def transitions(flags, *, schedule=contrasts):
     out = []
-    for item in contrasts():
+    for item in schedule():
         left, right = (flags[item[k]][item["offset"]][item["panel"]][item["metric"]]
                        for k in ("before", "after"))
         require(left.shape == right.shape and left.ndim == 1 and left.dtype == right.dtype == torch.bool,
