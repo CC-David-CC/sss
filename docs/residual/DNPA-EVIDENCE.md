@@ -145,6 +145,11 @@ and [turnover audit](../../tools/residual/reader_substeps_order_turnover.py)
 separate differences between schedules from losses during training.
 The [continuation plan](reader-transfer/SUBSTEPS-ORDER-RETENTION.md)
 tracks identical groups from 49,152 through two further blocks.
+At [61,440](reader-transfer/paired/substeps/ORDER-61440.md) the strongest
+rotation kept three of its 283 strict fresh BA successes. No other
+history kept one. The [location forecast](reader-transfer/SUBSTEPS-ORDER-LINK.md)
+is registered for 73,728. A separate [proposed comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
+changes record positions within each table while preserving the batch schedule.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
