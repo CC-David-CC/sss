@@ -84,6 +84,46 @@ access by substituting attention weights. It will measure the cost
 on familiar AB separately. It does not pass the returned symbol to
 a second call.
 
+## Did native BA ever work where both separate calls failed?
+
+**Yes, on at least 42 of 576 starts for 7613 fixed.** This further
+retrospective check follows the [earlier field-switch audit](KEY-EMISSION.md).
+It compares originals at 221,184. Ask B for a value and separately
+score A at the *true* intermediate key even when B was wrong. Use
+only the existing independent calls. No key was given to the native
+two-operation reader.
+
+On each table B permutes the 12 keys. The true intermediate keys
+therefore visit every independent A input once. B was correct on
+46 starts and A on 34. Five passed both, since when B is right the
+translated path calls A at exactly that key. Thus 46 + 34 − 5 = 75
+starts passed at least one separate read. The native reader got 117
+originals right with stops, so at least 117 − 75 = 42 passed despite
+both standalone misses. At least 83 passed despite the A miss alone
+or together with a B miss.
+
+On 86 starts the native answer and both row rankings were correct.
+Even within that subset at least 11 passed despite both standalone
+misses. For the ten strict successes the lower bound is zero. The
+saved counts cannot tell whether any of those ten had this property.
+These comparisons concern what the reader returned on different
+prompts. They cannot identify a hidden key, show that the rankings
+caused the answer or establish transfer from the original alone.
+
+The [component scorer](../../../../../tools/residual/reader_row_components.py)
+checks the permutations, program alignment and controls across every
+layout, seed, panel and full reading since the fork. The
+[162 comparisons](row-components-221184.csv) give separate bounds
+for each intersection. The [tests](../../../../../sss_tests/test_reader_row_components.py)
+enumerate all three-start response sets consistent with the required
+subsets. Use the same commands with 245760 once all later inputs exist.
+
+```sh
+python -BS -m unittest sss_tests.test_reader_row_components
+D=docs/residual/reader-transfer/paired/substeps
+python -BS -m tools.residual.reader_row_components 221184 | cmp - "$D/row-components-221184.csv"
+```
+
 ## Reproduce the counts
 
 Use the [layout replay](../../SUBSTEPS-ROW-REPLAY.md) through 221,184.

@@ -256,6 +256,10 @@ readers retained zero fresh BA groups. On the
 [direct key prompt](reader-transfer/paired/substeps/ROW-LINK-221184.md)
 all nine histories had zero correct standalone key symbols. Varying
 7613 ranked all 1,152 requested rows correctly on that prompt.
+For fixed 7613, at least [42 of 576 BA originals](reader-transfer/paired/substeps/ROW-LINK-221184.md#did-native-ba-ever-work-where-both-separate-calls-failed)
+passed despite both independent value calls missing, even when the
+second call was scored at the correct key. The corresponding lower
+bound on strict successes is zero.
 The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
 will test whether borrowing only BB's first attention weights helps BA
 at the same checkpoint. The correct and wrong location controls are
