@@ -19,6 +19,8 @@ The fresh and validation counts below agree. Each panel has 48 tables and 12 sta
 | 9,216 | 576 | 0 | 576 | 576 | 576 |
 | 12,288 | 576 | 0 | 576 | 576 | 576 |
 
+The [starting-key check](../E2-INITIAL-KEY.md) shows that the first 48 successes all used one key across the 48 tables. At 6,144 the controller succeeded on eleven keys per table. Ten of those keys also passed the adjacent-key edit, accounting for the 480 complete groups.
+
 At 6,144 the controller kept the original 48 correct pairs and added 480. It added the remaining 48 by 9,216. We observed no losses between these readings. The first two taught controllers already handled both orders on every start at 3,072. The checks cannot locate the first successful update between saves.
 
 For **both orders**, hold the table and starting key fixed, then ask for AB and BA separately. Each call must execute with the correct table, operation, source and stop decision. For **strict BA**, also require correct returned values and a correct path under all five edits to the original BA request. For example, the 48 original successes at 3,072 did not carry through every edit.
