@@ -221,6 +221,11 @@ original questions and 25 from failures confined to the reordered view.
 The [same first lookup](reader-transfer/paired/substeps/ROW-FIRST.md)
 failed on all 576 fresh BB to BA changes for varying reader 7613,
 even though the trace head kept the right first row on 466 pairs.
+For [at least 493 and 470 of 576 starts](reader-transfer/paired/substeps/ROW-CALLS.md)
+on varying readers 7612 and 7613, both standalone B answers passed at
+24,576 and failed at 196,608. Those same starts still passed BB on the
+original, changed key and reordered table but failed BA. The overlap
+remains unresolved on 7614.
 A [separate check across both readings](reader-transfer/paired/substeps/ROW-THREE-VIEWS.md)
 bounds how many of the same groups survived a key change and reordering.
 The [retained gains analysis](reader-transfer/paired/substeps/RETAINED-GAINS.md)
