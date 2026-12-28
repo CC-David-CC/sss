@@ -137,6 +137,13 @@ complete fresh BA paths out of 576 using an external value caller.
 Of these, 536, zero and 475 also passed at 36,864. None of the six
 interleaved readers retained a complete BA group with both
 instructions together.
+The [registered continuation](reader-transfer/SUBSTEPS-INTERLEAVED-EXTENSION.md)
+asks which paths survive at 61,440 and 73,728 updates. The
+[practice stream](../../sss/suites/ascii_school/reader_interleaved.py),
+[training adapter](../../sss_integration/reader_interleaved.py),
+[report verifier](../../tools/residual/reader_interleaved.py) and
+[tests](../../sss_tests/test_reader_interleaved.py) use the six
+original 49,152 checkpoints. These are planned readings.
 
 In the [field-switch audit](reader-transfer/paired/substeps/KEY-EMISSION.md),
 3,072 updates after the 49,152 switch, each reader ranked the right row
@@ -296,6 +303,11 @@ key supplied, the three varying readers ranked the correct second
 row on 1, 574 and 0 BA starts. All three ranked it correctly on
 every familiar start. Supplying a key still leaves a choice of
 two operations.
+The [operation diagnostic](reader-transfer/SUBSTEPS-OPERATION.md)
+will compare the requested operation with its opposite at the same
+key and with all twelve keys available. The [mask tests](../../sss_tests/test_reader_operation.py)
+and [verification code](../../tools/residual/reader_operation.py)
+cover the design. No operation-filter results are claimed here.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
