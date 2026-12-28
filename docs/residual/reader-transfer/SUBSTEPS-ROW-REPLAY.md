@@ -1,0 +1,83 @@
+# Reproduce the practice row-order branches
+
+Use the [registered design](SUBSTEPS-ROW-ORDER.md). Keep the
+[original runs through 196,608](paired/substeps/LONGER-196608.md)
+as the unchanged controls. The [existing exercise generator](../../../sss/suites/ascii_school/reader_substeps_row_order.py)
+at `67d4265` fixes table permutations, batch identities and when the
+changing branch first diverges. The changed branches have separate
+reports, checkpoints and denominators. Neither branch supplies a
+continuation for the original reader.
+
+## Start from the common checkpoint
+
+Follow the [longer study](SUBSTEPS-LONGER-REPLAY.md) through the
+incoming checks at 147,456 for each of 7612, 7613 and 7614. Keep
+the same source, device class, optimizer settings, restart test
+and evaluation schedule. The only intervention is the order of whole
+records in the practice inputs. Recompute the location and matching
+targets from the presented rows. Preserve the original order of the
+evaluation tables and their existing edits.
+
+Run the four endpoints 159744, 172032, 184320 and 196608 in that
+order. Within an endpoint keep both changed presentations for each
+seed together. Alternate which arm runs first by seed and reverse
+the order at the next endpoint. Use the exact [schedule and
+checks](../../../tools/residual/reader_substeps_row_check.py).
+Report the interim comparison at 172032. Complete all branches
+regardless of that reading.
+
+The [adapter](../../../sss_integration/reader_substeps_row_train.py)
+takes one block per invocation. The command below assumes the
+resource owner has supplied an exclusive guarded allocation with
+two file descriptors. The source supplies the verified parent twice.
+The sink must complete the original archive, checksum and readback
+procedure before the new run is accepted.
+
+```sh
+python -B -m sss_integration.reader_substeps_row_train \
+  "$ARM" "$NEW_DIR" "$SEED" "$END" \
+  --parent "$PRIOR_DIR" --pin "$PRIOR_SHA256" --receipt "$PRIOR_RECEIPT" \
+  --source-fd "$SOURCE_FD" --checkpoint-fd "$SINK_FD"
+```
+
+Use `fixed` or `varying`. At the first endpoint the parent is the
+unmodified lag checkpoint. Thereafter it is the preceding endpoint
+of that same arm. A block records both the original example stream
+and its presentation manifest. Verify the incoming checkpoint and
+its preceding chain, the prior model, optimizer and RNG restore,
+boundary replay and split proof. The first two measured updates
+must reproduce the proof. Require identical initial split model
+hashes between arms within each seed. At later boundaries a
+different arrangement can produce a different update.
+
+## Preserve and verify results
+
+```sh
+python -BS -m tools.residual.reader_substeps_row_check \
+  "$ARM" "$REPORT" "$PRIOR_REPORT" \
+  --source "$NEW_DIR" --earlier "$PRIOR_DIR" --receipt "$NEW_RECEIPT"
+python -BS -m tools.residual.reader_substeps_row_check \
+  "$ARM" "$REPORT" "$PRIOR_REPORT"
+```
+
+The first command uses private memberships to count the same groups
+at adjacent readings. It exports aggregates only. The second command
+checks the resulting report against its predecessor. Compare methods
+at equal updates and examples. Report the work of encoding and moving
+the rearranged records as part of training time. Preserve gaps and
+failed attempts. Do not charge the historical control as new work.
+
+## Local checks
+
+```sh
+python -BS -m unittest sss_tests.test_reader_substep_row_order \
+  sss_tests.test_reader_substep_row_check
+python -B -m unittest sss_integration.test_reader_substeps_row_order \
+  sss_integration.test_reader_substeps_row_train
+```
+
+The miniature CPU fixture takes four actual minibatches at the
+start of each changed block. It compares resumed updates with an
+uninterrupted reference, including the optimizer and random state.
+The full-stream tests cover the 96 remaining batches before the
+first permutation change. Neither check is an accuracy measurement.

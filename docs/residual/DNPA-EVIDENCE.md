@@ -179,6 +179,8 @@ one of 389 fresh successes and none of 366 validation successes from
 49,152 survived both further readings. The [location forecast](reader-transfer/SUBSTEPS-ORDER-LINK.md)
 held for both panels of the specified reader. A separate [proposed comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
 changes record positions within each table while preserving the batch schedule.
+The [branch replay instructions](reader-transfer/SUBSTEPS-ROW-REPLAY.md)
+bind each arrangement to the same minibatches and 147,456-update checkpoint.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its

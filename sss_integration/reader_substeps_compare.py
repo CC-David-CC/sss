@@ -115,7 +115,7 @@ def run(folder, seed, arch, schedule, end, sink, device, *, incoming=None, mini=
 
 
 def _run_plan(folder, seed, arch, schedule, end, sink, device, incoming, mini, extension, begin, plan,
-              *, lag_parents=None):
+              *, lag_parents=None, presentation=None):
     start = len(plan)-(4 if mini else 12288)
     readings = range(start+3072, end+1, 3072) if extension else READINGS
     steps = ([len(plan)] if mini else [s for s in readings if start < s <= end])
@@ -130,6 +130,9 @@ def _run_plan(folder, seed, arch, schedule, end, sink, device, incoming, mini, e
     ids = torch.tensor([v for _, v in plan[start:]])
 
     def batch(i):
+        if presentation is not None:
+            from .reader_substeps_row_order import batch as present
+            return present(seed, presentation["arm"], presentation["start"] + i - start, plan[i], device)
         task = plan[i][0]
         return task, tuple(t.to(device) if t is not None else None for t in take(banks[task], ids[i-start]))
 
@@ -142,11 +145,19 @@ def _run_plan(folder, seed, arch, schedule, end, sink, device, incoming, mini, e
                   tokens=(len(plan)-start)*800, order=digest(plan), practice=digest([r.inputs() for r in one]),
                   fields=digest([banks["F"][i].tolist() for i in (0, 2)]), recompute=[1, 2, 3, 5],
                   composition=digest([r.inputs() for r in two]), omitted=list(OMIT))
+    if presentation is not None:
+        require(incoming and extension and lag_parents is not None
+                and (seed, arch, schedule) == (presentation["seed"], "packet", "staged")
+                and (mini or start == presentation["start"]) and end == presentation["end"]
+                and design["composition"] == presentation["practice"], "Changed practice branch")
+        design["presentation"] = presentation
     if lag_parents is not None:
         design["lag_parents"] = lag_parents
     ready = restored = checked = clock(device)
     if incoming:
         parent, pin, size, source = incoming
+        require(presentation is not None or "presentation" not in parent["design"],
+                "Cannot resume permuted practice as original")
         validate(parent, design, start, plan)
         design.update(parent=pin, boundary=parent["rows"][-1]["model"])
         restore(net, opt, read_frame(source, pin, size, parent, False), device)
