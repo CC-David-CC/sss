@@ -202,10 +202,15 @@ rotation kept three of its 283 strict fresh BA successes. No other
 history kept one. At [73,728](reader-transfer/paired/substeps/ORDER-73728.md)
 one of 389 fresh successes and none of 366 validation successes from
 49,152 survived both further readings. The [location forecast](reader-transfer/SUBSTEPS-ORDER-LINK.md)
-held for both panels of the specified reader. A separate [proposed comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
+held for both panels of the specified reader. A separate [practice layout comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
 changes record positions within each table while preserving the batch schedule.
 The [branch replay instructions](reader-transfer/SUBSTEPS-ROW-REPLAY.md)
 bind each arrangement to the same minibatches and 147,456-update checkpoint.
+At [172,032 updates](reader-transfer/paired/substeps/ROW-172032.md)
+varying the layout each pass improved fresh familiar reorder pairs by
+48, 916 and 59 over one fixed rearrangement. Fresh BA exact counts
+changed by −22, −27 and +5. The final two readings
+determine whether the familiar gains persist.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
