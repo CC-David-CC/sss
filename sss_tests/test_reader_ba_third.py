@@ -1,4 +1,4 @@
-"""Replay aggregate BA results through the first 36,864 pairs."""
+"""Replay the paired aggregate BA results at 36,864 updates."""
 
 import unittest
 
@@ -88,3 +88,40 @@ class ThirdBlock(unittest.TestCase):
                 else:
                     self.assertEqual((pooled[0], pooled[-1]), ((430, 366), (567, 343)))
         self.assertEqual(strict, [[0]*4, [0]*4, [0, 0, 0, 1], [0, 0, 0, 1], [1, 0, 0, 0], [1, 19, 25, 48]])
+
+    def test_second_six(self):
+        runs, lines = self.verify(4, "40e6ac9562d4ca9f39e57b3d1b8057c493270cd605864e3c3f858e8a5fe854ce")
+        for old, run in zip(self.second[6:12], runs[6:], strict=True):
+            arch, signal = run["design"]["cell"].title().split("_")
+            seed = run["design"]["seed"]
+            self.assertEqual(self.retained[seed, arch.lower()+"_route_shift"], 0)
+            self.assertEqual(self.retained[seed, arch.lower()+"_route"],
+                             {(7613, "Packet"): 1088, (7614, "Packet"): 1102}.get((seed, arch), 0))
+            final = run["rows"][-1]
+            self.assertEqual(sum(run["retention"]), 0)
+            expected = {("Both", "Sequence"): 6, ("Both", "Packet"): 1,
+                        ("Trace", "Sequence"): 1}.get((signal, arch), 0)
+            change = final["scores"]["practice"]["cells"]["familiar"]["change"]
+            self.assertEqual(change, dict(retained=0, gained=expected, lost=expected if signal == "Both" else 0))
+            timeline = []
+            for row in old["rows"][-1:]+run["rows"]:
+                f, b, v, w = [describe(row["scores"][panel]["cells"][family])
+                              for panel in ("practice", "validation") for family in ("familiar", "omitted")]
+                self.assertEqual((b["strict"], v["strict"], w["strict"]), (0, 0, 0))
+                timeline.append(f["strict"])
+                if signal != "Both":
+                    continue
+                fields = ("stop", "exact", "key_flips", "order_flips")
+                counts = "|".join(str(w[k]) for k in fields)
+                self.assertIn(f"|{arch}|{row['step']:,}|{counts}|−{-w['margin']:.3f}|", lines)
+                familiar = "|".join(str(f[k]) for k in ("exact", "key_both", "order_both", "strict"))
+                self.assertIn(f"|{arch}|{row['step']:,}|{familiar}|", lines)
+            self.assertEqual(timeline, [0, 0, 0, change["lost"], expected])
+            if signal == "Both":
+                edits = [f"{a['both']}/{z['both']}" for s, layer, _, a, z in
+                         measurements(final, {"practice": 768, "validation": 576})
+                         if s == "practice" and layer == 8]
+                self.assertIn("|"+arch+"|"+"|".join(edits)+"|", lines)
+                if arch == "Sequence":
+                    self.assertEqual((w["stop"], w["exact"], w["key_flips"], w["key_both"]), (576, 5, 109, 0))
+                    self.assertEqual((w["native_both"], w["native_exact_both"]), (8, 0))
