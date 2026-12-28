@@ -226,7 +226,11 @@ bounds how many of the same groups survived a key change and reordering.
 The [retained gains analysis](reader-transfer/paired/substeps/RETAINED-GAINS.md)
 counts only six-view groups missed at the shared checkpoint. Across
 the three seeds, 622–682 such fresh familiar gains lasted with varying
-layouts and 64–189 with fixed layouts.
+layouts and 64–189 with fixed layouts at the interim readings.
+At the [final readings](reader-transfer/paired/substeps/RETAINED-GAINS-196608.md)
+the corresponding bounds were 543–805 and 45–409. Without seed 7613
+the sign is unresolved. The [recovery protocol](reader-transfer/SUBSTEPS-ROW-RECOVERY.md)
+separates a return to earlier accuracy from overtaking a fixed control.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
