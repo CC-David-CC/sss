@@ -20,7 +20,10 @@
 [E1 table audit](learned-composition/E1-COLLISIONS.md) found that AB
 and BA give the same value on 68 of 576 fresh BA requests. It also
 found 254 valid paired edits for checking which operation a reader uses.
-These counts describe the tables. Native reader replay remains pending.
+The [first native replay](learned-composition/E1-ANCHOR.md) found that
+272 of 330 fresh BA errors matched only BB among the other two-step
+programs. On 44 edits moving BA alone, 22 answer pairs followed BA
+and 18 followed BB. This is one staged reader at 49,152 updates.
 
 **Can a caller use a returned key?** Compare the
 [three frozen readers](learned-composition/E2-READERS/README.md)
