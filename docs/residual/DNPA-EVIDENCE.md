@@ -70,8 +70,13 @@ The [scorer](../../sss_integration/learned/slot_live.py) checks every
 call against the frozen reader census. Its [synthetic tests](../../sss_integration/learned/test_slot_live.py)
 cover changed actions even when aggregate scores agree. The
 [receipt audit](learned-composition/E2-SLOT-VERIFY.md) joins the two
-readings for each reader and panel. Treatment
-outcomes are pending.
+readings for each reader and panel. The
+[six live comparisons](learned-composition/E2-SLOT-LIVE/README.md)
+found 571–576 retained strict BA groups out of 576 with position
+teaching in practice, versus zero with action supervision alone.
+Shifting the returned key removed every correct original final
+answer. The [public tables](../../tools/residual/learned/slot_live_tables.py)
+recompute these comparisons from the [aggregate](learned-composition/E2-SLOT-LIVE/scores.json).
 
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
 cover the first episode of each split for each frozen reader.
