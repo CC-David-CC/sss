@@ -148,3 +148,45 @@ class ThirdBlock(unittest.TestCase):
             located += w["native_both"]
             correct += w["native_exact_both"]
         self.assertEqual((located, correct), (7, 0))
+
+    def test_all_24(self):
+        runs, lines = self.verify(8, "306345ca76622ee248581602ce8e51767108282b44ba58951904bfc7136084d1")
+        panels = [(s, k) for s in ("practice", "validation") for k in ("familiar", "omitted")]
+        endpoints = {}
+        final_changes = []
+        for old, run in zip(self.second, runs, strict=True):
+            seed, cell = (run["design"][k] for k in ("seed", "cell"))
+            self.assertEqual((old["design"]["seed"], old["design"]["cell"]), (seed, cell))
+            self.assertEqual(sum(run["retention"]), 0)
+            for row in old["rows"][-1:]+run["rows"]:
+                f, b, v, w = [describe(row["scores"][s]["cells"][k]) for s, k in panels]
+                self.assertEqual((v["strict"], w["strict"]), (0, 0))
+                expected = int((seed, cell, row["step"]) == (7614, "packet_trace", 36864))
+                self.assertEqual(b["strict"], expected)
+                if seed == 7612 and cell.endswith("_shift"):
+                    arch = cell.split("_")[0].title()
+                    hits = "|".join(str(f[k]) for k in ("exact", "key_both", "order_both", "strict"))
+                    self.assertIn(f"|{arch}|{row['step']:,}|{hits}|{w['exact']}|", lines)
+            endpoints[seed, cell] = [x["exact"] for x in (f, b, v, w)]
+            change = row["scores"]["practice"]["cells"]["familiar"]["change"]
+            self.assertEqual(change["retained"], 4 if (seed, cell) == (7614, "sequence_both") else 0)
+            final_changes.append(change)
+        self.assertEqual([sum(c[k] for c in final_changes) for k in ("retained", "lost", "gained")],
+                         [4, 38, 80])
+        for cell in {c for _, c in endpoints}:
+            counts = zip(*(endpoints[seed, cell] for seed in (7612, 7613, 7614)), strict=True)
+            cols = cell.title().split("_")+["/".join(map(str, row)) for row in counts]
+            self.assertIn("|"+"|".join(cols)+"|", lines)
+        for split, group in panels:
+            for arch in ("packet", "sequence"):
+                cols = [split.title(), "Familiar" if group == "familiar" else "BA", arch.title()]
+                sets = [[describe(r["rows"][-1]["scores"][split]["cells"][group]) for r in block
+                         if r["design"]["cell"].startswith(arch+"_")] for block in (self.second, runs)]
+                for field in ("exact", "key_both", "order_both"):
+                    before, after = [[x[field] for x in block] for block in sets]
+                    diffs = [b-a for a, b in zip(before, after, strict=True)]
+                    if (split, group) == ("practice", "familiar") and field != "order_both":
+                        self.assertGreater(min(diffs), 0)
+                    wins, losses = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
+                    cols.append(f"{sum(before)}→{sum(after)} ({wins}/{losses})")
+                self.assertIn("|"+"|".join(cols)+"|", lines)
