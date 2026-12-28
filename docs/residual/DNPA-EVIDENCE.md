@@ -147,8 +147,10 @@ The [continuation plan](reader-transfer/SUBSTEPS-ORDER-RETENTION.md)
 tracks identical groups from 49,152 through two further blocks.
 At [61,440](reader-transfer/paired/substeps/ORDER-61440.md) the strongest
 rotation kept three of its 283 strict fresh BA successes. No other
-history kept one. The [location forecast](reader-transfer/SUBSTEPS-ORDER-LINK.md)
-is registered for 73,728. A separate [proposed comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
+history kept one. At [73,728](reader-transfer/paired/substeps/ORDER-73728.md)
+one of 389 fresh successes and none of 366 validation successes from
+49,152 survived both further readings. The [location forecast](reader-transfer/SUBSTEPS-ORDER-LINK.md)
+held for both panels of the specified reader. A separate [proposed comparison](reader-transfer/SUBSTEPS-ROW-ORDER.md)
 changes record positions within each table while preserving the batch schedule.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
