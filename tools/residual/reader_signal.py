@@ -84,10 +84,10 @@ def totals(row, split):
                 **{p: row["native"][split][p]["exact"] for p in FAMILIAR})
 
 
-def check_pairs(pairs, grid):
+def check_pairs(pairs, grid, *, schedule=contrasts):
     require(isinstance(pairs, list), "Missing pairs")
     kept = {}
-    for r, pair in zip(pairs, contrasts(), strict=True):
+    for r, pair in zip(pairs, schedule(), strict=True):
         fields(r, (*pair, "kept", "gained", "lost"))
         counts(r, ("kept", "gained", "lost"), N)
         require(all(r[k] == v for k, v in pair.items()), "Crossed paired contrast")
