@@ -175,6 +175,13 @@ the switch. Only 7613 beat both key controls on both panels.
 The [early replay plan](reader-transfer/SUBSTEPS-SWITCH-EARLY.md)
 and [timeline checks](reader-transfer/SUBSTEPS-SWITCH-TIMELINE.md)
 separate these endpoint results from the timing of changes between them.
+In the [matched early replay](reader-transfer/paired/substeps/SWITCH-EARLY.md),
+all three readers still returned legal stopped keys on every original
+after eight updates. On [fresh key edits](reader-transfer/paired/substeps/SWITCH-PAIRS.md)
+only 12, 60 and 52 of 96 pairs had both paths correct.
+The [frozen output exchange](reader-transfer/SUBSTEPS-OUTPUT.md)
+and [two directions of substitution](reader-transfer/SUBSTEPS-OUTPUT-CONTRASTS.md)
+test the final normalization and output weights separately from the reader body.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
