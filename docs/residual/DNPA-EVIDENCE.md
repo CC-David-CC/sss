@@ -51,7 +51,10 @@ which 68 fresh BA originals would pass and which 44 would pass after
 shifting the intermediate key. The [instruction-position test](learned-composition/E2-POSITION/README.md)
 found correct conditional choices for all twelve keys in each final
 controller when both instruction slots were supplied in order. This
-second check ran without reader calls or new training.
+second check ran without reader calls or new training. In the
+[paired replay](learned-composition/E2-POSITION-REPLAY/README.md),
+pointing to both slots at 12,288 recovered 571–576 strict BA groups
+per panel. Pointing to just one slot recovered zero.
 
 The [selection study](learned-composition/E2-SLOT-LEARNING.md) teaches
 instruction positions during practice and then withdraws that signal.
@@ -59,7 +62,9 @@ The [online verification plan](learned-composition/E2-SLOT-ONLINE.md)
 requires unchanged and shifted keys at two checkpoints on each panel.
 The [scorer](../../sss_integration/learned/slot_live.py) checks every
 call against the frozen reader census. Its [synthetic tests](../../sss_integration/learned/test_slot_live.py)
-cover changed actions even when aggregate scores agree. Treatment
+cover changed actions even when aggregate scores agree. The
+[receipt audit](learned-composition/E2-SLOT-VERIFY.md) joins the two
+readings for each reader and panel. Treatment
 outcomes are pending.
 
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
