@@ -188,6 +188,10 @@ The [five matched loss forks](reader-transfer/SUBSTEPS-SIGNAL.md)
 test the first 128 updates. The [schedule](../../sss/suites/ascii_school/reader_signal.py),
 [verifier](../../tools/residual/reader_signal.py) and [negative tests](../../sss_tests/test_reader_signal_verify.py)
 bind the comparison to the original practice draws and replay.
+The [reproduction commands](reader-transfer/SUBSTEPS-SIGNAL-REPLAY.md)
+include the observed target coincidences before training. The
+[contrast rules](reader-transfer/SUBSTEPS-SIGNAL-CONTRASTS.md)
+separate losses on the two-call test from gains on familiar native prompts.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
