@@ -236,6 +236,14 @@ At the [final readings](reader-transfer/paired/substeps/RETAINED-GAINS-196608.md
 the corresponding bounds were 543–805 and 45–409. Without seed 7613
 the sign is unresolved. The [recovery protocol](reader-transfer/SUBSTEPS-ROW-RECOVERY.md)
 separates a return to earlier accuracy from overtaking a fixed control.
+At [221,184 updates](reader-transfer/paired/substeps/ROW-221184.md)
+varying reader 7614 had regained 450 of the 458 net losses on familiar
+reorder pairs. At least 426 of the same starts passed before the drop,
+failed at 196,608 and passed at both interim readings. The three varying
+readers retained zero fresh BA groups. On the
+[direct key prompt](reader-transfer/paired/substeps/ROW-LINK-221184.md)
+all nine histories had zero correct standalone key symbols. Varying
+7613 ranked all 1,152 requested rows correctly on that prompt.
 The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
 will test whether borrowing only BB's first attention weights helps BA
 at the same checkpoint. The correct and wrong location controls are
