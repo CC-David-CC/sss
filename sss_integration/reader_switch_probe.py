@@ -105,13 +105,15 @@ def summarize(bank, strata, value, decoded, links, previous):
     return result, masks
 
 
-def panel(net, sample, device, previous):
+def panel(net, sample, device, previous, *, first_hits=None):
     values, keys, gold, dest, right, original, links, composed = sample
     val, decoded = decode(net, values, keys, device)
     value = val["full"]
     ops = {}
     for op, name in enumerate(("A", "B"), 12):
         idx = original[keys[original, 1] == op]
+        if first_hits is not None:
+            first_hits[name] = (decoded["full"][idx] == gold[idx]).all(1)
         item = operation(idx, {"self": decoded}, gold, right, value, dest)
         item["value"].update(row=int((val["rank"][idx] == right[idx]).sum()),
                              in_range=int(((value[idx, 0] >= PAYLOAD) &
