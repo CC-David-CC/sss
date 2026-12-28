@@ -209,8 +209,9 @@ bind each arrangement to the same minibatches and 147,456-update checkpoint.
 At [172,032 updates](reader-transfer/paired/substeps/ROW-172032.md)
 varying the layout each pass improved fresh familiar reorder pairs by
 48, 916 and 59 over one fixed rearrangement. Fresh BA exact counts
-changed by −22, −27 and +5. The final two readings
-determine whether the familiar gains persist.
+changed by −22, −27 and +5. At [196,608 updates](reader-transfer/paired/substeps/ROW-196608.md)
+the fresh reorder differences were +20, +607 and −410. Two readers
+improved at both decisive readings. The third regressed on both panels.
 A [separate check across both readings](reader-transfer/paired/substeps/ROW-THREE-VIEWS.md)
 bounds how many of the same groups survived a key change and reordering.
 The [retained gains analysis](reader-transfer/paired/substeps/RETAINED-GAINS.md)
