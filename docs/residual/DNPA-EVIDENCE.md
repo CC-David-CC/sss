@@ -102,6 +102,17 @@ pairs out of 2,304. The [paired tables](reader-transfer/paired/substeps/LAG-1228
 separate location, edits and retention. The [lag protocol](reader-transfer/SUBSTEPS-LAG.md)
 keeps the first practice fit fixed through 147,456.
 
+**Did the delayed rise arrive by the fixed endpoint?** In the
+[147,456 results](reader-transfer/paired/substeps/LAG-147456.md),
+the one reader with low fresh accuracy at first fit ended at
+179 of 1,728 fresh familiar originals. The other two were already
+high at first fit. No reader retained a complete BA group across
+the final two readings. The [full tables](reader-transfer/paired/substeps/LAG-147456-TABLES.md)
+and [loss comparison](reader-transfer/paired/substeps/lag-loss-147456/changes.csv)
+show losses as well as gains. A [separate analysis of practice
+order](reader-transfer/paired/substeps/order-windows/README.md)
+compares early signals between rotations at fixed budgets.
+
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
 [three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
