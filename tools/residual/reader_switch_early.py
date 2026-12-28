@@ -11,7 +11,7 @@ from sss.suites.ascii_school.reader_switch_early import (
     ARMS, OFFSETS, PLAN, SPLITS, START, SUBSET, endpoints,
 )
 from .reader_compose import check_score
-from .reader_key_verify import EDITS, EVENTS, PROGRAMS, counts, fields
+from .reader_key_verify import EDITS, EVENTS, PROGRAMS, counts, fields, verify as verify_key
 
 N = 96
 ROOT = Path("docs/residual/reader-transfer/paired/substeps")
@@ -159,11 +159,38 @@ def verify(report, parent, child):
     return report
 
 
+def check_prefix(row, source, replay):
+    """Compare endpoint counts only. The short probe does not export memberships."""
+    masks = replay["private_masks"]
+    fields(masks, SPLITS)
+    frozen = verify_key(replay["report"], source, masks)
+    require(row["model"] == frozen["model"] and row["step"] == frozen["step"],
+            "Different frozen endpoint")
+    checked = 0
+    # Each program preserves table order and the twelve starts within each table.
+    for split in SPLITS:
+        for name in PROGRAMS:
+            arms = row["scores"][split]["programs"][name]["arms"]
+            for mode in ARMS:
+                for event, field in EVENTS.items():
+                    hits = masks[split][name][mode][event]
+                    require(sum(hits[:N]) == arms[mode][field],
+                            f"Endpoint prefix mismatch for {split} {name} {mode} {event}")
+                    checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--key-replays", type=Path, nargs=2, metavar=("PARENT", "CHILD"),
+                        help="Verify first-eight table counts against two private frozen replays")
     args = parser.parse_args()
     result = json.loads(args.report.read_bytes())
     before, after, _ = endpoints(ROOT, result["seed"])
     verify(result, before, after)
+    if args.key_replays:
+        checked = sum(check_prefix(result["rows"][i], source, json.loads(path.read_bytes()))
+                      for i, source, path in zip((0, -1), (before, after), args.key_replays, strict=True))
+        print("Frozen endpoint counts", checked)
     print("Verified", result["seed"], len(result["rows"]), result["child"])

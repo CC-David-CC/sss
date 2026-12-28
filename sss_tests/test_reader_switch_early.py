@@ -2,9 +2,10 @@
 
 from copy import deepcopy
 import unittest
+from unittest.mock import patch
 
 from tools.residual.reader_switch_early import (
-    ARMS, EDITS, EVENTS, N, OFFSETS, PLAN, PROGRAMS, SPLITS, START, SUBSET, verify,
+    ARMS, EDITS, EVENTS, N, OFFSETS, PLAN, PROGRAMS, SPLITS, START, SUBSET, check_prefix, verify,
 )
 
 
@@ -53,6 +54,25 @@ def fixture():
 
 
 class VerifySwitch(unittest.TestCase):
+    def test_frozen_endpoint_prefix(self):
+        report, before, after = fixture()
+        row = verify(report, before, after)["rows"][0]
+        frozen = dict(step=row["step"], model=row["model"])
+        masks = {split: {name: {mode: {event: [int(mode not in ("toggled", "swap"))]*N
+                                         + [0]*(576-N) for event in EVENTS}
+                                 for mode in ARMS} for name in PROGRAMS} for split in SPLITS}
+        replay = dict(report=frozen, private_masks=masks)
+        with patch("tools.residual.reader_switch_early.verify_key", return_value=frozen) as check:
+            self.assertEqual(check_prefix(row, before, replay), 96)
+            check.assert_called_once_with(frozen, before, masks)
+            with self.assertRaises(ValueError):
+                check_prefix(dict(row, step=row["step"]+1), before, replay)
+            # Keep the full-panel count, move one success outside the first eight tables.
+            bits = masks["fresh"]["BA"]["self_keys"]["strict"]
+            bits[N-1], bits[N] = 0, 1
+            with self.assertRaisesRegex(ValueError, "fresh BA self_keys strict"):
+                check_prefix(row, before, replay)
+
     def test_complete(self):
         report, before, after = fixture()
         self.assertIs(verify(report, before, after), report)
