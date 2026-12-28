@@ -239,7 +239,8 @@ separates a return to earlier accuracy from overtaking a fixed control.
 The [frozen route exchange](reader-transfer/SUBSTEPS-ROUTE-EXCHANGE.md)
 will test whether borrowing only BB's first attention weights helps BA
 at the same checkpoint. The correct and wrong location controls are
-diagnostics. No intervention scores are available yet.
+diagnostics. The [replay procedure](reader-transfer/SUBSTEPS-ROUTE-REPLAY.md)
+has passed practice fixtures only.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
