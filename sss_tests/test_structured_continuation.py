@@ -552,3 +552,39 @@ class Resume(unittest.TestCase):
             counts.extend(sum(r["edits"][e]["both"] for r in rows)
                           for e in ("key", "relation", "needed", "order", "ids", "irrelevant", "alternative"))
             self.assertIn("|"+label+"|"+"|".join(map(str, counts))+"|", lines)
+
+    def test_archived_pair_983040(self):
+        self.check_postfit_report(
+            983040, "2e4d6ba72e1cdc7400699e5d11dcc4d15e3116ae8fdaba66f9c630cd6c77801f",
+            172, (160, 162), (3, 1), (2, 3),
+        )
+        self.check_transition_report(983040)
+        self.check_registered_window(983040)
+        self.check_edit_window(983040)
+
+    def check_edit_window(self, end):
+        import json
+        from tools.residual.structured_edit_retention import report
+        from tools.residual.structured_postfit_curve import PRIOR
+
+        lines = PRIOR.with_name(f"FIT{end//96}.md").read_text().splitlines()
+        blocks = [json.loads(PRIOR.with_name(f"pair{s}.json").read_bytes())["runs"]
+                  for s in range(884736, end+1, 49152)]
+        for label, runs in zip(("Teaching", "Full tuning"), zip(*blocks, strict=True), strict=True):
+            rows = [r for run in runs for r in run["rows"]]
+            latest = rows[-8:]
+            hits = [sum(r[k] for r in latest) for k in ("fit", "exact")]
+            hits.extend(sum(r["edits"][k]["both"] for r in latest)
+                        for k in ("key", "relation", "needed", "order", "ids", "irrelevant", "alternative"))
+            self.assertIn("|"+label+" latest|"+"|".join(map(str, hits))+"|", lines)
+            totals = [sum(r["exact_change"][k] for r in rows) for k in ("retained", "lost", "gained")]
+            totals.extend(sum(r["patches"][k]["exact"] for r in rows) for k in ("support", "wrong"))
+            totals.extend(sum(r["edits"][k]["flips"] for r in rows) for k in ("key", "order"))
+            self.assertIn("|"+label+"|"+"|".join(map(str, totals))+"|", lines)
+            for sample in (latest, rows):
+                changes = [sum(r["patches"]["support"][k] for r in sample) for k in ("rescued", "lost")]
+                self.assertIn(f"|{label}|{len(sample)}|{changes[0]}|{changes[1]}|", lines)
+        for item in report(end):
+            if item["edit"] in ("key", "order", "relation", "needed"):
+                keys = ("branch", "edit", "flips", "wrong_min", "wrong_max", "retained_min", "retained_max")
+                self.assertIn("|"+"|".join(str(item[k]) for k in keys)+"|", lines)
