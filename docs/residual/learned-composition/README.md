@@ -19,6 +19,8 @@ Each question has a table, a starting key and a program. **BA** means follow B f
 
 ## E1 Alternatives
 
+The [collision audit](E1-COLLISIONS.md) found that AB and BA give the same final value for 68 of 576 fresh requests and 51 of 576 validation requests. A correct final answer on those requests cannot tell us which order the model followed.
+
 For [staged reader 7612](DAY-1.md), BA fell from 246 correct originals at 49,152 to one at 73,728 on the same 576 questions. In contrast, familiar orders reached 1,725/1,728. An endpoint alone cannot identify which program the reader followed. The [analysis](../../../tools/residual/learned/alternatives.py) separates unique matches, collisions and failed stops. An edit that changes BA while keeping BB fixed tests whether following B with B predicts the errors. Per-item replay on the original runtime is pending.
 
 [What the second-row diagnostic can see](../reader-transfer/TRACE-VISIBILITY.md) limits its interpretation. Changing the first read while holding each candidate second row fixed cannot change the ranking among those candidates in the auxiliary scoring head. The answer prompt can see the changed row. Use stopped answers and controlled interventions to assess it separately.
@@ -43,11 +45,15 @@ The [live learned calls](E2-ONLINE/FINDINGS.md) reproduced the recorded decision
 
 The [wrong-order calculation](E2-SHIFT/README.md) explains which fresh requests passed by coincidence. In the [instruction-position test](E2-POSITION/README.md), guiding both choices raised the conditional BA score from zero to twelve of twelve keys in every final controller. Guiding only the first choice gave BB. Guiding only the second gave AA. The diagnostic assumed a usable first result and measured decisions without calling the reader.
 
+David asked us to [train the position choice](E2-SLOT-LEARNING.md). We added feedback on where to look, then faded it out. At evaluation the controller chose both instructions by itself. On fresh tables it retained **571, 576 and 576 of 576** strict BA groups in seed order, up from zero in every control. [When each seed learned](E2-SLOT-PRACTICE/README.md) · [Live reader verification](E2-SLOT-LIVE/README.md). The reader was frozen. This finding concerns a supervised controller executing two operations.
+
 ## E3 Successor diversity
 
 In the two-operation curriculum, every practiced pair starting with B ends with B. [Two four-operation schedules](../../../sss/suites/ascii_school/learned/curriculum.py) change the number of successors while matching exposure to each operation. Both withhold AD, BA, BD, CB and DB. Their matched comparison measures the effect of changing the schedule as a whole. It cannot isolate a single edge.
 
-With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The paired training comparison is pending. The [order guide](E3-ORDERS.md) sets out where following a practiced reverse, sorting the letters and repeating the first operation predict different calls.
+With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The [order guide](E3-ORDERS.md) sets out where following a practiced reverse, sorting the letters and repeating the first operation predict different calls.
+
+The [first paired history](E3-7612/FINDINGS.md) retained 491 of 720 strict groups across the five shared unseen orders with concentrated practice and 718 with balanced practice on fresh tables. [Live calls](E3-LIVE-7612/FINDINGS.md) reproduced the result. In the [second history](E3-7613/FINDINGS.md) both schedules reached **720 of 720** by the first reading. That comparison used recorded reader responses. The third history and remaining live checks are pending.
 
 [The A–Z proposal](ALPHABET-PROPOSAL.md) would separate familiar pairs from withheld pairs that were seen in reverse and pairs never practiced in either order. It is outside this six-experiment comparison.
 
@@ -61,4 +67,4 @@ Measure 2, 3, 4 and 8 operations using the same learned caller. Contrast failure
 
 ## E6 Reader size
 
-The [30M controls](E2-READERS/README.md) establish the reference. The [proposed size comparison](E6-DESIGN.md) would match lessons, seeds, controller and exposure at 3M, 30M and 100M. It would measure single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The current training study stays within the 30M class. No matched three-size ranking is available.
+The [30M controls](E2-READERS/README.md) establish the reference. The [proposed size comparison](E6-DESIGN.md) would match lessons, seeds, controller and exposure at 3M, 30M and 100M. It would measure single-read accuracy, the gap to supplied sequencing, path survival and resource cost separately. The [shared-prefix rules](E6-PREFIX.md) specify when one saved state can support two histories. The [pilot protocol](E6-PILOT.md) measures training and restart costs before a size gets a full allocation. No matched three-size ranking is available.
