@@ -113,6 +113,12 @@ show losses as well as gains. A [separate analysis of practice
 order](reader-transfer/paired/substeps/order-windows/README.md)
 compares early signals between rotations at fixed budgets.
 
+**Did improved location reach the answer?** The
+[paired location and answer counts](reader-transfer/paired/substeps/LAG-LINK.md)
+for reader 7613 rose in both forecast panels. On fresh tables the
+reader still missed 236 of 276 requests with both rows located.
+The next interval reversed the gain in joint successes.
+
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
 [three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
