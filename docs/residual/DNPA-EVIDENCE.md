@@ -93,6 +93,15 @@ anchors each trajectory at four historical model fingerprints.
 These retrospective observations cannot establish that the reader
 used the locations to compute its answers.
 
+**Does more practice close the gap on fresh tables?** At
+[122,880 updates](reader-transfer/paired/substeps/LAG-122880.md)
+all three staged readers exceeded 99% on familiar practice requests.
+Only two exceeded 90% on fresh originals. The third answered 2,292
+practice originals correctly but just 363 original and reordered
+pairs out of 2,304. The [paired tables](reader-transfer/paired/substeps/LAG-122880-TABLES.md)
+separate location, edits and retention. The [lag protocol](reader-transfer/SUBSTEPS-LAG.md)
+keeps the first practice fit fixed through 147,456.
+
 **Which differences survive the same practice order?** The
 [registered comparison](reader-transfer/SUBSTEPS-ORDER.md) uses
 [three frozen references](reader-transfer/paired/substeps/ORDER-REFERENCES.md).
