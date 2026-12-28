@@ -90,9 +90,18 @@ class ExchangeAdapter(unittest.TestCase):
     def test_paired_audit_rejects_impossible_reports(self):
         from sss_integration.reader_route_exchange import diagnostic
         from tools.residual.reader_route_exchange import effects, verify_panel
+        from tools.residual.reader_route_overlap import diagnosis
         rows = diagnostic(self.net, self.panel, self.pairs, "cpu", self.reference)
         verify_panel(rows, self.reference, 12)
-        self.assertEqual(len(list(effects(rows["cells"]))), 7)
+        comparisons = [diagnosis(rows, e) for e in effects(rows["cells"])]
+        self.assertEqual(len(comparisons), 7)
+        for item in comparisons:
+            self.assertEqual(item["n"], 12)
+            self.assertLessEqual(item["only_max"], item["ba_exact"])
+            self.assertEqual(item["wrong_operation"] is None, item["target"].endswith("_free"))
+            if item["target"] == "row_correct":
+                self.assertEqual(item["wrong_operation"]+item["both_ranked_without_answer"]
+                                 +rows["cells"]["row_correct"]["BA"]["exact_joint"], 12)
         bad = deepcopy(rows)
         bad["cells"]["wrong_free"]["BA"]["first"] = 1
         with self.assertRaises(ValueError):
