@@ -192,6 +192,17 @@ The [reproduction commands](reader-transfer/SUBSTEPS-SIGNAL-REPLAY.md)
 include the observed target coincidences before training. The
 [contrast rules](reader-transfer/SUBSTEPS-SIGNAL-CONTRASTS.md)
 separate losses on the two-call test from gains on familiar native prompts.
+In the [measured forks](reader-transfer/paired/substeps/SIGNAL.md)
+the answer-only lesson retained 47, 74 and 90 of 96 complete fresh
+paths at +8. With correct route supervision, the top B row was
+still right on all 96 starts per reader and panel at +128, yet only
+one fresh path succeeded across the two correctly routed forks.
+The [AdamW controls](reader-transfer/SUBSTEPS-COAST.md) separate
+inherited moments, decay and new answer gradients. The
+[replay checks](reader-transfer/SUBSTEPS-COAST-REPLAY.md) and
+[paired contrasts](reader-transfer/SUBSTEPS-COAST-CONTRASTS.md)
+specify how to check the exposure clocks and measure the effects
+on both the external caller and familiar prompts.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
