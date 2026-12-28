@@ -140,6 +140,11 @@ The [reconstruction](../../tools/residual/reader_key_emission.py)
 checks that B visits every A input once per table. This result applies
 to separate calls. The [paired tests](../../sss_tests/test_reader_key_emission.py)
 also check that the controller study kept those same field readers frozen.
+The [within-key replay plan](reader-transfer/SUBSTEPS-KEY-RANK.md)
+asks whether the right key outranks the other eleven keys and
+whether it still leads to a stopped path. The [six checkpoint identities](../../sss/suites/ascii_school/reader_key_rank.py)
+and [control tests](../../sss_tests/test_reader_key_rank.py) are fixed.
+No restricted-decoding results are available yet.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
