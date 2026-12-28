@@ -143,3 +143,46 @@ include equal adjacent totals with different persistence.
 ```sh
 python -BS -m unittest sss_tests.test_reader_substep_order_survival
 ```
+
+## Reproduce a continuation
+
+Use the [registered checkpoint digests](../../../sss/suites/ascii_school/reader_substeps_order_pins.py)
+for the twelve new histories. Each key gives the initialization,
+practice stream and phase, in that order. Run the whole grid to
+61,440 before starting 73,728. The [runner](../../../sss_integration/reader_substeps_order_retention.py)
+reuses the original update and split-restart code. The original
+training command still rejects endpoints beyond 49,152.
+
+Supply the immediate predecessor's run directory, SHA-256 and
+three-column receipt (digest, byte count, archive seconds).
+Descriptor 8 supplies two consecutive copies of that checkpoint.
+Descriptor 7 writes a new checkpoint to a verified sink. Keep
+the incoming model, optimizer, random state and partial epoch.
+The second block also checks its 49,152 ancestor. Use a new
+directory for each attempt. Keep failed attempts separate.
+
+```sh
+python -B -m unittest sss_integration.test_reader_substeps_order_train
+python -BS -m unittest sss_tests.test_reader_substep_order_extension
+python -B -m sss_integration.reader_substeps_order_retention "$OUT" "$INIT" "$STREAM" "$PHASE" "$END" \
+    --parent "$PRIOR" --pin "$DIGEST" --receipt "$RECEIPT" --source-fd 8 --checkpoint-fd 7
+```
+
+The [CPU fixture](../../../sss_integration/test_reader_substeps_order_train.py)
+compares miniature split and uninterrupted runs, including AdamW
+buffers and random state. A successful fixture cannot establish
+full-size restart equivalence. Check the measured split and
+checkpoint readback separately for each run.
+
+For [aggregate verification](../../../tools/residual/reader_substeps_order_extension.py),
+use the original reference for the practice stream. Reduction
+takes the private predecessor directory. Replay takes the
+preceding public aggregate. The [checks](../../../sss_tests/test_reader_substep_order_extension.py)
+cover the binding to the original order and the registered
+checkpoint.
+
+```sh
+python -BS -m tools.residual.reader_substeps_order_extension "$REPORT" "$REFERENCE" "$PRIOR" \
+    --source "$OUT" --archive "$NEW_RECEIPT"
+python -BS -m tools.residual.reader_substeps_order_extension "$REPORT" "$REFERENCE" "$PRIOR_REPORT"
+```

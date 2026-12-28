@@ -38,10 +38,17 @@ def reference_rng(ref, stream):
 def check_design(cfg, prior, ref):
     block = tuple(cfg["block"])
     expected = parent(*block)
-    init, stream, phase, end = block
+    end = block[-1]
     plan = block_plan(*block)
     start = end-12288
     steps = [s for s in READINGS if start < s <= end or s == start == 0]
+    return _check_schedule(cfg, prior, ref, expected, plan, steps)
+
+
+def _check_schedule(cfg, prior, ref, expected, plan, steps):
+    block = tuple(cfg["block"])
+    init, stream, phase, end = block
+    start = end-12288
     require((cfg["schedule"], cfg["arch"], cfg["device"], cfg["torch"], cfg["parameters"]) ==
             ("order", "packet", "cuda", "2.14.0+cu132", 30451712) and not cfg["mini"]
             and cfg["recompute"] == [1, 2, 3, 5] and cfg["tokens"] == 800*12288
@@ -100,8 +107,11 @@ def check_initial(run):
 
 
 def verify(run, prior, ref):
+    return _verify(run, prior, check_design(run["design"], prior, ref))
+
+
+def _verify(run, prior, plan):
     cfg, receipt = run["design"], run["archive"]
-    plan = check_design(cfg, prior, ref)
     require(pin(receipt["run_sha256"]) and pin(run["sha256"]) and run["sha256"] == receipt["sha256"] != cfg.get("parent")
             and 365000000 < receipt["size"] < 400000000 and receipt["seconds"] > 0
             and all(run[k] > 0 for k in ("setup_s", "split_s", "save_s", "peak")), "Invalid receipt")
@@ -131,6 +141,11 @@ def verify(run, prior, ref):
 
 
 def reduce(source, archive, earlier, ref):
+    run, prior = _read_block(source, archive, earlier)
+    return verify(run, prior, ref)
+
+
+def _read_block(source, archive, earlier):
     run = read(source)
     sha, size, seconds = archive.read_text().split()
     run["archive"] = dict(sha256=sha, size=int(size), seconds=float(seconds),
@@ -143,7 +158,7 @@ def reduce(source, archive, earlier, ref):
         if row["step"] == ENDS[-1]:
             strip_hits(row)
         aggregates(row["scores"], masks)
-    return verify(run, prior, ref)
+    return run, prior
 
 
 if __name__ == "__main__":

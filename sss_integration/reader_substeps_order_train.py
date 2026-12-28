@@ -52,7 +52,10 @@ def layout(block, mini):
 
 
 def validate(block, earlier, pin, design, prefix):
-    prev = parent(*block)
+    _validate(parent(*block), earlier, pin, design, prefix)
+
+
+def _validate(prev, earlier, pin, design, prefix):
     cfg = earlier["design"]
     require(prev is not None and earlier["sha256"] == pin and cfg["steps"][-1] == len(prefix)
             and cfg["order"] == digest(prefix) and earlier["rows"][-1]["step"] == len(prefix)
@@ -70,9 +73,13 @@ def validate(block, earlier, pin, design, prefix):
 
 def run(folder, block, sink, device, *, incoming=None, mini=False):
     begin = clock(device)
-    plan, cursor, steps = layout(block, mini)
+    return _run(folder, block, sink, device, incoming, mini, begin, layout(block, mini), parent(*block))
+
+
+def _run(folder, block, sink, device, incoming, mini, begin, schedule, prev):
+    plan, cursor, steps = schedule
     init, stream, phase, end = block
-    require((incoming is None) == (parent(*block) is None), "Wrong parent presence")
+    require((incoming is None) == (prev is None), "Wrong parent presence")
     data = panels()
     one, two = training(data, True), training(data, False, OMIT)
     require(digest(data) == PIN and (len(one), len(two)) == (1536, 2304)
@@ -86,7 +93,9 @@ def run(folder, block, sink, device, *, incoming=None, mini=False):
         batch = take(banks[task], indices[i-cursor])
         return task, tuple(x.to(device) if x is not None else None for x in batch)
 
-    net, opt, origin = start(block, device, mini=mini)
+    # The follow-up uses the same construction and generator state as its 49,152 block.
+    initial_block = (*block[:3], min(end, ENDS[-1]))
+    net, opt, origin = start(initial_block, device, mini=mini)
     design = dict(arch="packet", schedule="order", seed=init, stream=stream, phase=phase, block=list(block),
                   task=task, start=cursor, steps=steps, mini=mini, initial=origin["initial"], rng=list(origin["rng"]),
                   parameters=sum(p.numel() for p in net.parameters()), device=device, torch=str(torch.__version__),
@@ -96,7 +105,7 @@ def run(folder, block, sink, device, *, incoming=None, mini=False):
     ready = restored = checked = clock(device)
     if incoming:
         earlier, pin, size, source = incoming
-        validate(block, earlier, pin, design, plan[:cursor])
+        _validate(prev, earlier, pin, design, plan[:cursor])
         design.update(parent=pin, boundary=earlier["rows"][-1]["model"])
         restore(net, opt, read_frame(source, pin, size, earlier, False), device)
         require_rng(device, design["rng"])
@@ -171,6 +180,10 @@ def run(folder, block, sink, device, *, incoming=None, mini=False):
 
 
 def main():
+    _main(parent, run)
+
+
+def _main(predecessor, execute):
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     for name in ("init", "stream", "phase", "end"):
@@ -182,7 +195,7 @@ def main():
     p.add_argument("--pin")
     a = p.parse_args()
     block = a.init, a.stream, a.phase, a.end
-    resume = parent(*block) is not None
+    resume = predecessor(*block) is not None
     require(all((v is not None) == resume for v in (a.parent, a.source_fd, a.receipt, a.pin)),
             "Parent arguments must match block")
     require(not a.folder.exists() and a.checkpoint_fd >= 3
@@ -192,13 +205,13 @@ def main():
     torch.cuda.set_per_process_memory_fraction(.0081)
     with os.fdopen(a.checkpoint_fd, "wb") as sink:
         if not resume:
-            run(a.folder, block, sink, "cuda")
+            execute(a.folder, block, sink, "cuda")
             return
         pin, size, _ = a.receipt.read_text().split()
         require(a.pin == pin and 365000000 < int(size) < 400000000, "Wrong receipt")
         earlier = read_report(a.parent)
         with os.fdopen(a.source_fd, "rb") as source:
-            run(a.folder, block, sink, "cuda", incoming=(earlier, pin, int(size), source))
+            execute(a.folder, block, sink, "cuda", incoming=(earlier, pin, int(size), source))
 
 
 if __name__ == "__main__":
