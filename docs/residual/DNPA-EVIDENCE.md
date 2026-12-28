@@ -77,6 +77,10 @@ teaching in practice, versus zero with action supervision alone.
 Shifting the returned key removed every correct original final
 answer. The [public tables](../../tools/residual/learned/slot_live_tables.py)
 recompute these comparisons from the [aggregate](learned-composition/E2-SLOT-LIVE/scores.json).
+The [paired practice histories](learned-composition/E2-SLOT-PRACTICE/README.md)
+show when each controller began solving BA as position feedback faded.
+The [replay instructions](learned-composition/E2-SLOT-PRACTICE/REPRODUCE.md)
+separate scores from recorded responses and checks with live reader calls.
 
 **Can a supplied loop cross tables?** The [four-operation checks](learned-composition/E3-CONTROLS/README.md)
 cover the first episode of each split for each frozen reader.
