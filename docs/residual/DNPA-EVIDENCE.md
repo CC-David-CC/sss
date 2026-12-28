@@ -144,6 +144,9 @@ asks which paths survive at 61,440 and 73,728 updates. The
 [report verifier](../../tools/residual/reader_interleaved.py) and
 [tests](../../sss_tests/test_reader_interleaved.py) use the six
 original 49,152 checkpoints. These are planned readings.
+The [replay instructions](reader-transfer/SUBSTEPS-INTERLEAVED-REPLAY.md)
+include the [timing audit](../../tools/residual/reader_interleaved_cost.py)
+and [retry checks](../../sss_tests/test_reader_interleaved_cost.py).
 
 In the [field-switch audit](reader-transfer/paired/substeps/KEY-EMISSION.md),
 3,072 updates after the 49,152 switch, each reader ranked the right row
@@ -322,7 +325,10 @@ The [operation diagnostic](reader-transfer/SUBSTEPS-OPERATION.md)
 will compare the requested operation with its opposite at the same
 key and with all twelve keys available. The [mask tests](../../sss_tests/test_reader_operation.py)
 and [verification code](../../tools/residual/reader_operation.py)
-cover the design. No operation-filter results are claimed here.
+cover the design. The [replay adapter](../../sss_integration/reader_operation.py)
+and [practice fixtures](../../sss_tests/test_reader_operation_torch.py) check
+shared cells against the earlier exchange. No operation-filter results
+are claimed here.
 
 The [trace visibility test](reader-transfer/TRACE-VISIBILITY.md) checks
 which rows can respond to an earlier read. Its
