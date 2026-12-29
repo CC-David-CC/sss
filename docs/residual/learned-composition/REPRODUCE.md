@@ -28,6 +28,11 @@ The replay and policy adapters use different Python files. For each new private 
 
 Run this Bash fragment from a separate analysis clone with `PRIVATE` set to an existing private scratch directory. Set `OVERLAY` from the table. Use the generated tree for the model commands and the analysis checkout for the later reports. The two analysis roles share only the verified receipts.
 
+The adapter hashes Python files under `sss` and `sss_integration`. Its
+reader also imports helpers from `tools/residual`. A clean tree without
+those helpers fails during import, before it can print an identity.
+Take the helpers from the same pinned base for both overlays.
+
 ```bash
 set -euo pipefail
 umask 077
@@ -37,13 +42,21 @@ sub=docs/residual/reader-transfer/paired/substeps
 mapfile -t refs < <(git ls-tree -r --name-only "$base" -- "$sub" |
   grep -E '/(p4-49152[.]jsonl|compare-761[234]-packet-(direct-(36864|49152)|staged-(36864|49152|61440|73728))[.]json)$')
 test "${#refs[@]}" -eq 19
-git archive "$base" sss sss_integration "${refs[@]}" | tar -x -C "$tree"
+helpers=(
+  tools/residual/audit_structured_{calibration,delayed,locator,replication}.py
+  tools/residual/reader_{address,compose,credit,ordered}.py
+  tools/residual/structured_{continuation,extension,postfit,smoke}.py
+)
+git archive "$base" sss sss_integration "${helpers[@]}" "${refs[@]}" | tar -x -C "$tree"
 git archive "${OVERLAY:?}" sss/suites/ascii_school/learned sss_integration/learned \
   docs/residual/learned-composition/{banks,parents}.json | tar -x -C "$tree"
 printf '%s\n' "$tree"
 ```
 
-Check the reported source digest and requested identity with `--inspect` in the assigned environment. Each of the 19 public summaries has a separate entry in the reader register. No private checkpoint is in these archives.
+From inside `"$tree"` in the assigned environment, check the reported
+source digest and requested identity with `--inspect`. The 19 public
+summary files cover 21 entries in the reader register. One field-only
+file contains all three seeds. No private checkpoint is in these archives.
 
 ## Synthetic checks
 
