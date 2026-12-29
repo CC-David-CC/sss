@@ -1,0 +1,261 @@
+{
+  "runs": [
+    {
+      "wave": 0,
+      "seed": 7612,
+      "arm": "sham",
+      "start": 0,
+      "end": 5732209352,
+      "audit": 5977549503,
+      "checked": 5988081262
+    },
+    {
+      "wave": 0,
+      "seed": 7613,
+      "arm": "target",
+      "start": 3996,
+      "end": 5786190986,
+      "audit": 5988223606,
+      "checked": 5999477989
+    },
+    {
+      "wave": 0,
+      "seed": 7614,
+      "arm": "swap",
+      "start": 3051,
+      "end": 5971177282,
+      "audit": 5999604900,
+      "checked": 6009956496
+    },
+    {
+      "wave": 1,
+      "seed": 7612,
+      "arm": "target",
+      "start": 7797226644,
+      "end": 13562777112,
+      "audit": 13722407650,
+      "checked": 13733996597
+    },
+    {
+      "wave": 1,
+      "seed": 7613,
+      "arm": "swap",
+      "start": 7797229512,
+      "end": 13541226368,
+      "audit": 13734139832,
+      "checked": 13744572251
+    },
+    {
+      "wave": 1,
+      "seed": 7614,
+      "arm": "sham",
+      "start": 7797229207,
+      "end": 13716724003,
+      "audit": 13744701674,
+      "checked": 13755093757
+    },
+    {
+      "wave": 2,
+      "seed": 7612,
+      "arm": "swap",
+      "start": 15237549881,
+      "end": 21031138766,
+      "audit": 21229570413,
+      "checked": 21241453611
+    },
+    {
+      "wave": 2,
+      "seed": 7613,
+      "arm": "sham",
+      "start": 15237552394,
+      "end": 20936786688,
+      "audit": 21241592872,
+      "checked": 21253385576
+    },
+    {
+      "wave": 2,
+      "seed": 7614,
+      "arm": "target",
+      "start": 15237552043,
+      "end": 21218490560,
+      "audit": 21253526742,
+      "checked": 21265195140
+    }
+  ],
+  "archives": [
+    {
+      "wave": 0,
+      "seed": 7612,
+      "offset": 24576,
+      "sha256": "b0e15d531f71d4aef36d9acc39792e63a326b8159ee01f8d38fdf3aa775b0b9d",
+      "start": 6158035161,
+      "checked": 6225840230
+    },
+    {
+      "wave": 0,
+      "seed": 7612,
+      "offset": 27648,
+      "sha256": "752ea9b2043d5e0ab1f40d24ea6cdcd46699fa4dd070eb5984f6bbe78a69fdbd",
+      "start": 6519841899,
+      "checked": 6584213818
+    },
+    {
+      "wave": 0,
+      "seed": 7613,
+      "offset": 24576,
+      "sha256": "b5d650f6e36f9a64ac590ed3127cb84dcd066be0729f0fdd9e36f7ed127f684e",
+      "start": 6584627873,
+      "checked": 6650351949
+    },
+    {
+      "wave": 0,
+      "seed": 7613,
+      "offset": 27648,
+      "sha256": "4b3d6054fb1a694a8a6558ba847165872509690b1cceccb175583b201917302b",
+      "start": 6650778670,
+      "checked": 6716113130
+    },
+    {
+      "wave": 0,
+      "seed": 7614,
+      "offset": 24576,
+      "sha256": "10be4903a19021eed49ec5ba9b1b2250708fcfb74512379b2d830b2d522aebef",
+      "start": 7033621960,
+      "checked": 7096866453
+    },
+    {
+      "wave": 0,
+      "seed": 7614,
+      "offset": 27648,
+      "sha256": "bd08af1069f8259a5d9307b8ac5bc9c625ae4a6bae194993c995b889d06696d9",
+      "start": 7166762876,
+      "checked": 7229745323
+    },
+    {
+      "wave": 1,
+      "seed": 7612,
+      "offset": 24576,
+      "sha256": "bc0f6f508bfa5f52ebd04d7da8946e0c96fd7b44cb02c8cd48f8138fc3e05ac9",
+      "start": 13907637816,
+      "checked": 13973256496
+    },
+    {
+      "wave": 1,
+      "seed": 7612,
+      "offset": 27648,
+      "sha256": "766360748720df41dbdf64c629f7546bebde1fe611bef6049cd09d0c9678b77e",
+      "start": 14034638267,
+      "checked": 14104813524
+    },
+    {
+      "wave": 1,
+      "seed": 7613,
+      "offset": 24576,
+      "sha256": "4cebea61112afb4fd79f4fc8b5036a0f85c46af99075ff4520af8cb7681d7d83",
+      "start": 14176433524,
+      "checked": 14245208487
+    },
+    {
+      "wave": 1,
+      "seed": 7613,
+      "offset": 27648,
+      "sha256": "5fa142ccd02ee62f75cd6f39242d5dc27b1f64ad336f92906e9fa3de9eabd76d",
+      "start": 14306602434,
+      "checked": 14367925889
+    },
+    {
+      "wave": 1,
+      "seed": 7614,
+      "offset": 24576,
+      "sha256": "8b0f63b1754bdae03cc472d2d2b90dcdd98113bd95aa7136db897627b4dbc1dc",
+      "start": 14687754808,
+      "checked": 14753881719
+    },
+    {
+      "wave": 1,
+      "seed": 7614,
+      "offset": 27648,
+      "sha256": "2ac1280eaf4f3945eeb4262e0feca552fccc22a5c5abff46848b7d9fee6b56fc",
+      "start": 14830507506,
+      "checked": 14895235781
+    },
+    {
+      "wave": 2,
+      "seed": 7612,
+      "offset": 24576,
+      "sha256": "e368546063232ce00a0c359f1dd5f197ce939f4912b074164fc98f508b8a4ba0",
+      "start": 21480337289,
+      "checked": 21547391471
+    },
+    {
+      "wave": 2,
+      "seed": 7612,
+      "offset": 27648,
+      "sha256": "cbaf93b34748942255f12526badb4c8a692ad4ad041f6fd32d9e3e0fb7e8a3b9",
+      "start": 21623989065,
+      "checked": 21692393581
+    },
+    {
+      "wave": 2,
+      "seed": 7613,
+      "offset": 24576,
+      "sha256": "4309de5beb3f809eec92c743926f39370013cfb49afef506365acd1ba176e3fc",
+      "start": 21947714319,
+      "checked": 22016830800
+    },
+    {
+      "wave": 2,
+      "seed": 7613,
+      "offset": 27648,
+      "sha256": "8d3d64f5b94cb7fa7ad54b048747fcc90c65b15f707fc8fe5bd9d69ab3a10cb8",
+      "start": 22108454371,
+      "checked": 22175808538
+    },
+    {
+      "wave": 2,
+      "seed": 7614,
+      "offset": 24576,
+      "sha256": "3fcbe5d368b7c4489153b4fb23eac8015ef4a2b40a09ffbe2c8aa580ddcf3951",
+      "start": 22267412015,
+      "checked": 22334007409
+    },
+    {
+      "wave": 2,
+      "seed": 7614,
+      "offset": 27648,
+      "sha256": "2a78cfa608ae5efb0f981b506553c555b4523a2d314ba320fe030a2f0717b2bb",
+      "start": 22425652544,
+      "checked": 22489357966
+    }
+  ],
+  "failed": [
+    {
+      "wave": 0,
+      "seed": 7612,
+      "stage": "archive",
+      "start": 6281804304,
+      "end": 6282344187
+    },
+    {
+      "wave": 0,
+      "seed": 7614,
+      "stage": "archive",
+      "start": 6716573047,
+      "end": 6751409257
+    },
+    {
+      "wave": 1,
+      "seed": 7614,
+      "stage": "archive",
+      "start": 14428414655,
+      "end": 14429013845
+    },
+    {
+      "wave": 2,
+      "seed": 7613,
+      "stage": "archive",
+      "start": 21768092004,
+      "end": 21768701897
+    }
+  ]
+}
