@@ -1,0 +1,10 @@
+seed,arm,triage,first_fit,first_high,fresh_at_fit,initial,earlier_high,post_fit_checks,fit_lost,fit_back,pair_start,pair_end,lag_to_first,lag_to_pair,later_joint_drop,last_pair,sustained,trajectory
+7612,sham,unresolved,15360,15360,287,high,0,4,,,18432,21504,3072,6144,,1,0,high_at_fit
+7612,target,acquired,6144,6144,286,high,0,7,,,9216,12288,3072,6144,,1,0,high_at_fit
+7612,swap,acquired,9216,9216,279,high,0,6,,,12288,15360,3072,6144,,1,0,high_at_fit
+7613,sham,unresolved,15360,12288,284,high,1,4,,,18432,21504,3072,6144,,1,0,high_at_fit
+7613,target,acquired,9216,9216,278,high,0,6,,,12288,15360,3072,6144,,1,0,high_at_fit
+7613,swap,unresolved,15360,12288,263,high,1,4,21504,24576,24576,27648,9216,12288,,1,0,high_at_fit
+7614,sham,unresolved,12288,9216,276,high,1,5,15360,27648,,,,,,0,0,high_at_fit
+7614,target,acquired,3072,3072,285,high,0,8,,,6144,9216,3072,6144,,1,0,high_at_fit
+7614,swap,acquired,6144,3072,285,high,1,7,18432,21504,9216,12288,3072,6144,18432,1,0,high_at_fit
