@@ -1,5 +1,9 @@
 # Packet lookup evidence index
 
+[All 21 Level 0 skills](study-30m/SKILLS.md) ·
+[Fresh counts and fixed-panel retention](study-30m/by-skill.csv) ·
+[Measured costs by seed](study-30m/by-seed.csv)
+
 [Seed 7311 at 16 times the original training budget](structured-teaching/delayed/UPDATE-7311.md) · [Learning curve](structured-teaching/delayed/seed-7311.svg)
 
 [Search the 30M comparisons, generators, controls and branch evidence](SEARCH-30M.md)
