@@ -1,0 +1,573 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" width="1440" height="920" role="img">
+<title>All eight paths correct on the fresh development panel</title>
+<desc>Two rows of three learning curves. Each panel shows four supervision schedules for one seed. Lines connect measured checkpoints. The CSV gives exact values.</desc>
+<rect width="100%" height="100%" fill="#f4f7fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="38" y="45" font-size="16" fill="#15634e" font-weight="700" text-anchor="start">SSS    /    RETURNED KEYS    /    SYMBOLIC READER</text>
+<text x="38" y="94" font-size="37" fill="#192f46" font-weight="700" text-anchor="start">All eight paths correct</text>
+<text x="38" y="130" font-size="20" fill="#435a71" font-weight="400" text-anchor="start">Fresh development panel   ·   384 possible per reading   ·   2,377 trainable parameters per selector</text>
+<line x1="40" y1="171" x2="85" y2="171" stroke="#234c98" stroke-width="4" stroke-dasharray="none"/>
+<text x="97" y="177" font-size="18" fill="#192f46" font-weight="700" text-anchor="start">Action only</text>
+<line x1="280" y1="171" x2="325" y2="171" stroke="#c24e14" stroke-width="4" stroke-dasharray="10 5"/>
+<text x="337" y="177" font-size="18" fill="#192f46" font-weight="700" text-anchor="start">Always</text>
+<line x1="520" y1="171" x2="565" y2="171" stroke="#007864" stroke-width="4" stroke-dasharray="5 3"/>
+<text x="577" y="177" font-size="18" fill="#192f46" font-weight="700" text-anchor="start">Fade</text>
+<line x1="760" y1="171" x2="805" y2="171" stroke="#814cb9" stroke-width="4" stroke-dasharray="2 4"/>
+<text x="817" y="177" font-size="18" fill="#192f46" font-weight="700" text-anchor="start">Shuffled</text>
+<line x1="1035" y1="171" x2="1073" y2="171" stroke="#617383" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1086" y="177" font-size="18" fill="#192f46" font-weight="400" text-anchor="start">Fade reaches zero</text>
+<rect x="32" y="205" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="53" y="238" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Flat</text>
+<text x="459" y="237" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8212</text>
+<line x1="98" y1="450.0" x2="450" y2="450.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="455.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="98" y1="403.5" x2="450" y2="403.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="408.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="98" y1="357.0" x2="450" y2="357.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="362.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="98" y1="310.5" x2="450" y2="310.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="315.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="98" y1="264.0" x2="450" y2="264.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="269.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="98" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="164" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="230" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="274" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="362" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="450" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="274" y1="255" x2="274" y2="456" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="98,450.0 120,450.0 142,448.06 164,440.31 186,401.56 208,357.97 230,349.25 252,354.09 274,349.25 296,347.31 318,346.34 340,343.44 362,345.38 384,337.62 406,331.81 428,329.88 450,319.22" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="98" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="448.06" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 4 of 384</title></circle>
+<circle cx="164" cy="440.31" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 20 of 384</title></circle>
+<circle cx="186" cy="401.56" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 100 of 384</title></circle>
+<circle cx="208" cy="357.97" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 190 of 384</title></circle>
+<circle cx="230" cy="349.25" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 208 of 384</title></circle>
+<circle cx="252" cy="354.09" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 198 of 384</title></circle>
+<circle cx="274" cy="349.25" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 208 of 384</title></circle>
+<circle cx="296" cy="347.31" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 212 of 384</title></circle>
+<circle cx="318" cy="346.34" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 214 of 384</title></circle>
+<circle cx="340" cy="343.44" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 220 of 384</title></circle>
+<circle cx="362" cy="345.38" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 216 of 384</title></circle>
+<circle cx="384" cy="337.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 232 of 384</title></circle>
+<circle cx="406" cy="331.81" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 244 of 384</title></circle>
+<circle cx="428" cy="329.88" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 248 of 384</title></circle>
+<circle cx="450" cy="319.22" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 270 of 384</title></circle>
+<polyline points="98,450.0 120,450.0 142,449.03 164,441.28 186,405.44 208,361.84 230,343.44 252,326.97 274,329.88 296,328.91 318,329.88 340,327.94 362,335.69 384,335.69 406,329.88 428,334.72 450,335.69" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="98" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="449.03" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 2 of 384</title></circle>
+<circle cx="164" cy="441.28" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 18 of 384</title></circle>
+<circle cx="186" cy="405.44" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 92 of 384</title></circle>
+<circle cx="208" cy="361.84" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 182 of 384</title></circle>
+<circle cx="230" cy="343.44" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 220 of 384</title></circle>
+<circle cx="252" cy="326.97" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 254 of 384</title></circle>
+<circle cx="274" cy="329.88" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 248 of 384</title></circle>
+<circle cx="296" cy="328.91" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 250 of 384</title></circle>
+<circle cx="318" cy="329.88" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 248 of 384</title></circle>
+<circle cx="340" cy="327.94" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 252 of 384</title></circle>
+<circle cx="362" cy="335.69" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 236 of 384</title></circle>
+<circle cx="384" cy="335.69" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 236 of 384</title></circle>
+<circle cx="406" cy="329.88" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 248 of 384</title></circle>
+<circle cx="428" cy="334.72" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 238 of 384</title></circle>
+<circle cx="450" cy="335.69" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 236 of 384</title></circle>
+<polyline points="98,450.0 120,450.0 142,449.03 164,441.28 186,405.44 208,361.84 230,343.44 252,326.97 274,329.88 296,330.84 318,329.88 340,328.91 362,329.88 384,335.69 406,329.88 428,337.62 450,324.06" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="98" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="449.03" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 2 of 384</title></circle>
+<circle cx="164" cy="441.28" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 18 of 384</title></circle>
+<circle cx="186" cy="405.44" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 92 of 384</title></circle>
+<circle cx="208" cy="361.84" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 182 of 384</title></circle>
+<circle cx="230" cy="343.44" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 220 of 384</title></circle>
+<circle cx="252" cy="326.97" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 254 of 384</title></circle>
+<circle cx="274" cy="329.88" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 248 of 384</title></circle>
+<circle cx="296" cy="330.84" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 246 of 384</title></circle>
+<circle cx="318" cy="329.88" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 248 of 384</title></circle>
+<circle cx="340" cy="328.91" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 250 of 384</title></circle>
+<circle cx="362" cy="329.88" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 248 of 384</title></circle>
+<circle cx="384" cy="335.69" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 236 of 384</title></circle>
+<circle cx="406" cy="329.88" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 248 of 384</title></circle>
+<circle cx="428" cy="337.62" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 232 of 384</title></circle>
+<circle cx="450" cy="324.06" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 260 of 384</title></circle>
+<polyline points="98,450.0 120,450.0 142,450.0 164,448.06 186,421.91 208,387.03 230,340.53 252,339.56 274,331.81 296,331.81 318,325.03 340,320.19 362,320.19 384,318.25 406,320.19 428,334.72 450,326.0" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="98" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 0 of 384</title></circle>
+<circle cx="164" cy="448.06" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 4 of 384</title></circle>
+<circle cx="186" cy="421.91" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 58 of 384</title></circle>
+<circle cx="208" cy="387.03" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 130 of 384</title></circle>
+<circle cx="230" cy="340.53" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 226 of 384</title></circle>
+<circle cx="252" cy="339.56" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 228 of 384</title></circle>
+<circle cx="274" cy="331.81" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 244 of 384</title></circle>
+<circle cx="296" cy="331.81" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 244 of 384</title></circle>
+<circle cx="318" cy="325.03" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 258 of 384</title></circle>
+<circle cx="340" cy="320.19" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 268 of 384</title></circle>
+<circle cx="362" cy="320.19" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 268 of 384</title></circle>
+<circle cx="384" cy="318.25" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 272 of 384</title></circle>
+<circle cx="406" cy="320.19" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 268 of 384</title></circle>
+<circle cx="428" cy="334.72" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 238 of 384</title></circle>
+<circle cx="450" cy="326.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 256 of 384</title></circle>
+<rect x="494" y="205" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="515" y="238" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Flat</text>
+<text x="921" y="237" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8213</text>
+<line x1="560" y1="450.0" x2="912" y2="450.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="455.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="560" y1="403.5" x2="912" y2="403.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="408.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="560" y1="357.0" x2="912" y2="357.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="362.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="560" y1="310.5" x2="912" y2="310.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="315.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="560" y1="264.0" x2="912" y2="264.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="269.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="560" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="626" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="692" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="736" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="824" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="912" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="736" y1="255" x2="736" y2="456" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="560,450.0 582,450.0 604,450.0 626,444.19 648,423.84 670,364.75 692,368.62 714,368.62 736,364.75 758,364.75 780,360.88 802,364.75 824,364.75 846,358.94 868,358.94 890,356.03 912,347.31" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="560" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="444.19" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 12 of 384</title></circle>
+<circle cx="648" cy="423.84" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 54 of 384</title></circle>
+<circle cx="670" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 176 of 384</title></circle>
+<circle cx="692" cy="368.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 168 of 384</title></circle>
+<circle cx="714" cy="368.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 168 of 384</title></circle>
+<circle cx="736" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 176 of 384</title></circle>
+<circle cx="758" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 176 of 384</title></circle>
+<circle cx="780" cy="360.88" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 184 of 384</title></circle>
+<circle cx="802" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 176 of 384</title></circle>
+<circle cx="824" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 176 of 384</title></circle>
+<circle cx="846" cy="358.94" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 188 of 384</title></circle>
+<circle cx="868" cy="358.94" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 188 of 384</title></circle>
+<circle cx="890" cy="356.03" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 194 of 384</title></circle>
+<circle cx="912" cy="347.31" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 212 of 384</title></circle>
+<polyline points="560,450.0 582,450.0 604,448.06 626,449.03 648,407.38 670,366.69 692,358.94 714,364.75 736,372.5 758,362.81 780,373.47 802,362.81 824,367.66 846,361.84 868,348.28 890,358.94 912,357.0" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="560" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="448.06" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 4 of 384</title></circle>
+<circle cx="626" cy="449.03" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 2 of 384</title></circle>
+<circle cx="648" cy="407.38" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 88 of 384</title></circle>
+<circle cx="670" cy="366.69" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 172 of 384</title></circle>
+<circle cx="692" cy="358.94" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 188 of 384</title></circle>
+<circle cx="714" cy="364.75" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 176 of 384</title></circle>
+<circle cx="736" cy="372.5" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 160 of 384</title></circle>
+<circle cx="758" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 180 of 384</title></circle>
+<circle cx="780" cy="373.47" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 158 of 384</title></circle>
+<circle cx="802" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 180 of 384</title></circle>
+<circle cx="824" cy="367.66" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 170 of 384</title></circle>
+<circle cx="846" cy="361.84" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 182 of 384</title></circle>
+<circle cx="868" cy="348.28" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 210 of 384</title></circle>
+<circle cx="890" cy="358.94" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 188 of 384</title></circle>
+<circle cx="912" cy="357.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 192 of 384</title></circle>
+<polyline points="560,450.0 582,450.0 604,448.06 626,449.03 648,407.38 670,366.69 692,358.94 714,368.62 736,372.5 758,363.78 780,372.5 802,362.81 824,369.59 846,367.66 868,352.16 890,358.94 912,367.66" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="560" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="448.06" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 4 of 384</title></circle>
+<circle cx="626" cy="449.03" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 2 of 384</title></circle>
+<circle cx="648" cy="407.38" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 88 of 384</title></circle>
+<circle cx="670" cy="366.69" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 172 of 384</title></circle>
+<circle cx="692" cy="358.94" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 188 of 384</title></circle>
+<circle cx="714" cy="368.62" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 168 of 384</title></circle>
+<circle cx="736" cy="372.5" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 160 of 384</title></circle>
+<circle cx="758" cy="363.78" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 178 of 384</title></circle>
+<circle cx="780" cy="372.5" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 160 of 384</title></circle>
+<circle cx="802" cy="362.81" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 180 of 384</title></circle>
+<circle cx="824" cy="369.59" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 166 of 384</title></circle>
+<circle cx="846" cy="367.66" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 170 of 384</title></circle>
+<circle cx="868" cy="352.16" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 202 of 384</title></circle>
+<circle cx="890" cy="358.94" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 188 of 384</title></circle>
+<circle cx="912" cy="367.66" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 170 of 384</title></circle>
+<polyline points="560,450.0 582,449.03 604,450.0 626,449.03 648,422.88 670,380.25 692,357.97 714,357.0 736,360.88 758,358.94 780,357.97 802,349.25 824,347.31 846,338.59 868,325.03 890,353.12 912,336.66" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="560" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="449.03" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 2 of 384</title></circle>
+<circle cx="604" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="449.03" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 2 of 384</title></circle>
+<circle cx="648" cy="422.88" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 56 of 384</title></circle>
+<circle cx="670" cy="380.25" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 144 of 384</title></circle>
+<circle cx="692" cy="357.97" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 190 of 384</title></circle>
+<circle cx="714" cy="357.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 192 of 384</title></circle>
+<circle cx="736" cy="360.88" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 184 of 384</title></circle>
+<circle cx="758" cy="358.94" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 188 of 384</title></circle>
+<circle cx="780" cy="357.97" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 190 of 384</title></circle>
+<circle cx="802" cy="349.25" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 208 of 384</title></circle>
+<circle cx="824" cy="347.31" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 212 of 384</title></circle>
+<circle cx="846" cy="338.59" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 230 of 384</title></circle>
+<circle cx="868" cy="325.03" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 258 of 384</title></circle>
+<circle cx="890" cy="353.12" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 200 of 384</title></circle>
+<circle cx="912" cy="336.66" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 234 of 384</title></circle>
+<rect x="956" y="205" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="977" y="238" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Flat</text>
+<text x="1383" y="237" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8214</text>
+<line x1="1022" y1="450.0" x2="1374" y2="450.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="455.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="1022" y1="403.5" x2="1374" y2="403.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="408.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="1022" y1="357.0" x2="1374" y2="357.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="362.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="1022" y1="310.5" x2="1374" y2="310.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="315.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="1022" y1="264.0" x2="1374" y2="264.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="269.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="1022" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="1088" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="1154" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="1198" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="1286" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="1374" y="476" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="1198" y1="255" x2="1198" y2="456" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="1022,450.0 1044,450.0 1066,447.09 1088,440.31 1110,430.62 1132,388.97 1154,382.19 1176,376.38 1198,374.44 1220,366.69 1242,368.62 1264,364.75 1286,368.62 1308,366.69 1330,368.62 1352,351.19 1374,358.94" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="1022" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="450.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="447.09" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 6 of 384</title></circle>
+<circle cx="1088" cy="440.31" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 20 of 384</title></circle>
+<circle cx="1110" cy="430.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 40 of 384</title></circle>
+<circle cx="1132" cy="388.97" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 126 of 384</title></circle>
+<circle cx="1154" cy="382.19" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 140 of 384</title></circle>
+<circle cx="1176" cy="376.38" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 152 of 384</title></circle>
+<circle cx="1198" cy="374.44" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 156 of 384</title></circle>
+<circle cx="1220" cy="366.69" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 172 of 384</title></circle>
+<circle cx="1242" cy="368.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 168 of 384</title></circle>
+<circle cx="1264" cy="364.75" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 176 of 384</title></circle>
+<circle cx="1286" cy="368.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 168 of 384</title></circle>
+<circle cx="1308" cy="366.69" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 172 of 384</title></circle>
+<circle cx="1330" cy="368.62" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 168 of 384</title></circle>
+<circle cx="1352" cy="351.19" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 204 of 384</title></circle>
+<circle cx="1374" cy="358.94" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 188 of 384</title></circle>
+<polyline points="1022,450.0 1044,450.0 1066,447.09 1088,446.12 1110,429.66 1132,383.16 1154,362.81 1176,360.88 1198,362.81 1220,362.81 1242,362.81 1264,359.91 1286,362.81 1308,358.94 1330,358.94 1352,362.81 1374,373.47" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="1022" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="450.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="447.09" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 6 of 384</title></circle>
+<circle cx="1088" cy="446.12" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 8 of 384</title></circle>
+<circle cx="1110" cy="429.66" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 42 of 384</title></circle>
+<circle cx="1132" cy="383.16" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 138 of 384</title></circle>
+<circle cx="1154" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 180 of 384</title></circle>
+<circle cx="1176" cy="360.88" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 184 of 384</title></circle>
+<circle cx="1198" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 180 of 384</title></circle>
+<circle cx="1220" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 180 of 384</title></circle>
+<circle cx="1242" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 180 of 384</title></circle>
+<circle cx="1264" cy="359.91" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 186 of 384</title></circle>
+<circle cx="1286" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 180 of 384</title></circle>
+<circle cx="1308" cy="358.94" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 188 of 384</title></circle>
+<circle cx="1330" cy="358.94" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 188 of 384</title></circle>
+<circle cx="1352" cy="362.81" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 180 of 384</title></circle>
+<circle cx="1374" cy="373.47" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 158 of 384</title></circle>
+<polyline points="1022,450.0 1044,450.0 1066,447.09 1088,446.12 1110,429.66 1132,383.16 1154,362.81 1176,360.88 1198,362.81 1220,362.81 1242,362.81 1264,363.78 1286,358.94 1308,359.91 1330,357.97 1352,353.12 1374,368.62" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="1022" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="450.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="447.09" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 6 of 384</title></circle>
+<circle cx="1088" cy="446.12" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 8 of 384</title></circle>
+<circle cx="1110" cy="429.66" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 42 of 384</title></circle>
+<circle cx="1132" cy="383.16" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 138 of 384</title></circle>
+<circle cx="1154" cy="362.81" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 180 of 384</title></circle>
+<circle cx="1176" cy="360.88" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 184 of 384</title></circle>
+<circle cx="1198" cy="362.81" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 180 of 384</title></circle>
+<circle cx="1220" cy="362.81" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 180 of 384</title></circle>
+<circle cx="1242" cy="362.81" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 180 of 384</title></circle>
+<circle cx="1264" cy="363.78" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 178 of 384</title></circle>
+<circle cx="1286" cy="358.94" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 188 of 384</title></circle>
+<circle cx="1308" cy="359.91" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 186 of 384</title></circle>
+<circle cx="1330" cy="357.97" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 190 of 384</title></circle>
+<circle cx="1352" cy="353.12" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 200 of 384</title></circle>
+<circle cx="1374" cy="368.62" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 168 of 384</title></circle>
+<polyline points="1022,450.0 1044,448.06 1066,446.12 1088,443.22 1110,443.22 1132,396.72 1154,392.84 1176,392.84 1198,383.16 1220,383.16 1242,382.19 1264,383.16 1286,382.19 1308,366.69 1330,364.75 1352,364.75 1374,357.97" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="1022" cy="450.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="448.06" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 4 of 384</title></circle>
+<circle cx="1066" cy="446.12" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 8 of 384</title></circle>
+<circle cx="1088" cy="443.22" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 14 of 384</title></circle>
+<circle cx="1110" cy="443.22" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 14 of 384</title></circle>
+<circle cx="1132" cy="396.72" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 110 of 384</title></circle>
+<circle cx="1154" cy="392.84" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 118 of 384</title></circle>
+<circle cx="1176" cy="392.84" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 118 of 384</title></circle>
+<circle cx="1198" cy="383.16" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 138 of 384</title></circle>
+<circle cx="1220" cy="383.16" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 138 of 384</title></circle>
+<circle cx="1242" cy="382.19" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 140 of 384</title></circle>
+<circle cx="1264" cy="383.16" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 138 of 384</title></circle>
+<circle cx="1286" cy="382.19" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 140 of 384</title></circle>
+<circle cx="1308" cy="366.69" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 172 of 384</title></circle>
+<circle cx="1330" cy="364.75" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 176 of 384</title></circle>
+<circle cx="1352" cy="364.75" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 176 of 384</title></circle>
+<circle cx="1374" cy="357.97" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 190 of 384</title></circle>
+<rect x="32" y="511" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="53" y="544" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Aligned</text>
+<text x="459" y="543" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8212</text>
+<line x1="98" y1="756.0" x2="450" y2="756.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="761.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="98" y1="709.5" x2="450" y2="709.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="714.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="98" y1="663.0" x2="450" y2="663.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="668.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="98" y1="616.5" x2="450" y2="616.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="621.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="98" y1="570.0" x2="450" y2="570.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="575.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="98" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="164" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="230" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="274" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="362" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="450" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="274" y1="561" x2="274" y2="762" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="98,756.0 120,756.0 142,756.0 164,756.0 186,570.0 208,570.0 230,570.0 252,570.0 274,570.0 296,570.0 318,570.0 340,570.0 362,570.0 384,570.0 406,570.0 428,570.0 450,756.0" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="98" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 0 of 384</title></circle>
+<circle cx="164" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 0 of 384</title></circle>
+<circle cx="186" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 384 of 384</title></circle>
+<circle cx="208" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 384 of 384</title></circle>
+<circle cx="230" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 384 of 384</title></circle>
+<circle cx="252" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 384 of 384</title></circle>
+<circle cx="274" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 384 of 384</title></circle>
+<circle cx="296" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 384 of 384</title></circle>
+<circle cx="318" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 384 of 384</title></circle>
+<circle cx="340" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 384 of 384</title></circle>
+<circle cx="362" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 384 of 384</title></circle>
+<circle cx="384" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 384 of 384</title></circle>
+<circle cx="406" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 384 of 384</title></circle>
+<circle cx="428" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 384 of 384</title></circle>
+<circle cx="450" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 0 of 384</title></circle>
+<polyline points="98,756.0 120,756.0 142,756.0 164,756.0 186,570.0 208,570.0 230,570.0 252,570.0 274,570.0 296,570.0 318,570.0 340,570.0 362,570.0 384,570.0 406,570.0 428,570.0 450,570.0" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="98" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 0 of 384</title></circle>
+<circle cx="164" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 0 of 384</title></circle>
+<circle cx="186" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 384 of 384</title></circle>
+<circle cx="208" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 384 of 384</title></circle>
+<circle cx="230" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 384 of 384</title></circle>
+<circle cx="252" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 384 of 384</title></circle>
+<circle cx="274" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 384 of 384</title></circle>
+<circle cx="296" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 384 of 384</title></circle>
+<circle cx="318" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 384 of 384</title></circle>
+<circle cx="340" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 384 of 384</title></circle>
+<circle cx="362" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 384 of 384</title></circle>
+<circle cx="384" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 384 of 384</title></circle>
+<circle cx="406" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 384 of 384</title></circle>
+<circle cx="428" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 384 of 384</title></circle>
+<circle cx="450" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 384 of 384</title></circle>
+<polyline points="98,756.0 120,756.0 142,756.0 164,756.0 186,570.0 208,570.0 230,570.0 252,570.0 274,570.0 296,570.0 318,570.0 340,570.0 362,570.0 384,570.0 406,570.0 428,570.0 450,756.0" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="98" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 0 of 384</title></circle>
+<circle cx="164" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 0 of 384</title></circle>
+<circle cx="186" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 384 of 384</title></circle>
+<circle cx="208" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 384 of 384</title></circle>
+<circle cx="230" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 384 of 384</title></circle>
+<circle cx="252" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 384 of 384</title></circle>
+<circle cx="274" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 384 of 384</title></circle>
+<circle cx="296" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 384 of 384</title></circle>
+<circle cx="318" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 384 of 384</title></circle>
+<circle cx="340" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 384 of 384</title></circle>
+<circle cx="362" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 384 of 384</title></circle>
+<circle cx="384" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 384 of 384</title></circle>
+<circle cx="406" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 384 of 384</title></circle>
+<circle cx="428" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 384 of 384</title></circle>
+<circle cx="450" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 0 of 384</title></circle>
+<polyline points="98,756.0 120,756.0 142,756.0 164,756.0 186,756.0 208,570.0 230,570.0 252,570.0 274,570.0 296,570.0 318,570.0 340,570.0 362,570.0 384,570.0 406,570.0 428,570.0 450,570.0" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="98" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="120" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 0 of 384</title></circle>
+<circle cx="142" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 0 of 384</title></circle>
+<circle cx="164" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 0 of 384</title></circle>
+<circle cx="186" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 0 of 384</title></circle>
+<circle cx="208" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 384 of 384</title></circle>
+<circle cx="230" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 384 of 384</title></circle>
+<circle cx="252" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 384 of 384</title></circle>
+<circle cx="274" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 384 of 384</title></circle>
+<circle cx="296" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 384 of 384</title></circle>
+<circle cx="318" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 384 of 384</title></circle>
+<circle cx="340" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 384 of 384</title></circle>
+<circle cx="362" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 384 of 384</title></circle>
+<circle cx="384" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 384 of 384</title></circle>
+<circle cx="406" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 384 of 384</title></circle>
+<circle cx="428" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 384 of 384</title></circle>
+<circle cx="450" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 384 of 384</title></circle>
+<rect x="494" y="511" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="515" y="544" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Aligned</text>
+<text x="921" y="543" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8213</text>
+<line x1="560" y1="756.0" x2="912" y2="756.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="761.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="560" y1="709.5" x2="912" y2="709.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="714.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="560" y1="663.0" x2="912" y2="663.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="668.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="560" y1="616.5" x2="912" y2="616.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="621.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="560" y1="570.0" x2="912" y2="570.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="575.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="560" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="626" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="692" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="736" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="824" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="912" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="736" y1="561" x2="736" y2="762" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="560,756.0 582,756.0 604,756.0 626,570.0 648,570.0 670,570.0 692,570.0 714,570.0 736,570.0 758,570.0 780,570.0 802,570.0 824,570.0 846,570.0 868,570.0 890,570.0 912,756.0" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="560" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 384 of 384</title></circle>
+<circle cx="648" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 384 of 384</title></circle>
+<circle cx="670" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 384 of 384</title></circle>
+<circle cx="692" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 384 of 384</title></circle>
+<circle cx="714" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 384 of 384</title></circle>
+<circle cx="736" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 384 of 384</title></circle>
+<circle cx="758" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 384 of 384</title></circle>
+<circle cx="780" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 384 of 384</title></circle>
+<circle cx="802" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 384 of 384</title></circle>
+<circle cx="824" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 384 of 384</title></circle>
+<circle cx="846" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 384 of 384</title></circle>
+<circle cx="868" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 384 of 384</title></circle>
+<circle cx="890" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 384 of 384</title></circle>
+<circle cx="912" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 0 of 384</title></circle>
+<polyline points="560,756.0 582,756.0 604,756.0 626,570.0 648,570.0 670,570.0 692,570.0 714,570.0 736,570.0 758,570.0 780,570.0 802,570.0 824,570.0 846,570.0 868,570.0 890,570.0 912,756.0" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="560" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 384 of 384</title></circle>
+<circle cx="648" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 384 of 384</title></circle>
+<circle cx="670" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 384 of 384</title></circle>
+<circle cx="692" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 384 of 384</title></circle>
+<circle cx="714" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 384 of 384</title></circle>
+<circle cx="736" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 384 of 384</title></circle>
+<circle cx="758" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 384 of 384</title></circle>
+<circle cx="780" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 384 of 384</title></circle>
+<circle cx="802" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 384 of 384</title></circle>
+<circle cx="824" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 384 of 384</title></circle>
+<circle cx="846" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 384 of 384</title></circle>
+<circle cx="868" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 384 of 384</title></circle>
+<circle cx="890" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 384 of 384</title></circle>
+<circle cx="912" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 0 of 384</title></circle>
+<polyline points="560,756.0 582,756.0 604,756.0 626,570.0 648,570.0 670,570.0 692,570.0 714,570.0 736,570.0 758,570.0 780,570.0 802,570.0 824,570.0 846,570.0 868,570.0 890,570.0 912,570.0" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="560" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 384 of 384</title></circle>
+<circle cx="648" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 384 of 384</title></circle>
+<circle cx="670" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 384 of 384</title></circle>
+<circle cx="692" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 384 of 384</title></circle>
+<circle cx="714" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 384 of 384</title></circle>
+<circle cx="736" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 384 of 384</title></circle>
+<circle cx="758" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 384 of 384</title></circle>
+<circle cx="780" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 384 of 384</title></circle>
+<circle cx="802" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 384 of 384</title></circle>
+<circle cx="824" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 384 of 384</title></circle>
+<circle cx="846" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 384 of 384</title></circle>
+<circle cx="868" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 384 of 384</title></circle>
+<circle cx="890" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 384 of 384</title></circle>
+<circle cx="912" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 384 of 384</title></circle>
+<polyline points="560,756.0 582,756.0 604,756.0 626,756.0 648,570.0 670,570.0 692,570.0 714,570.0 736,570.0 758,570.0 780,570.0 802,570.0 824,570.0 846,570.0 868,570.0 890,570.0 912,570.0" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="560" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="582" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 0 of 384</title></circle>
+<circle cx="604" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 0 of 384</title></circle>
+<circle cx="626" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 0 of 384</title></circle>
+<circle cx="648" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 384 of 384</title></circle>
+<circle cx="670" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 384 of 384</title></circle>
+<circle cx="692" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 384 of 384</title></circle>
+<circle cx="714" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 384 of 384</title></circle>
+<circle cx="736" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 384 of 384</title></circle>
+<circle cx="758" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 384 of 384</title></circle>
+<circle cx="780" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 384 of 384</title></circle>
+<circle cx="802" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 384 of 384</title></circle>
+<circle cx="824" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 384 of 384</title></circle>
+<circle cx="846" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 384 of 384</title></circle>
+<circle cx="868" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 384 of 384</title></circle>
+<circle cx="890" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 384 of 384</title></circle>
+<circle cx="912" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 384 of 384</title></circle>
+<rect x="956" y="511" width="449" height="292" rx="10" fill="#ffffff" stroke="#d5dfe9"/>
+<text x="977" y="544" font-size="21" fill="#192f46" font-weight="700" text-anchor="start">Aligned</text>
+<text x="1383" y="543" font-size="16" fill="#435a71" font-weight="400" text-anchor="end">Seed 8214</text>
+<line x1="1022" y1="756.0" x2="1374" y2="756.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="761.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">0</text>
+<line x1="1022" y1="709.5" x2="1374" y2="709.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="714.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">96</text>
+<line x1="1022" y1="663.0" x2="1374" y2="663.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="668.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">192</text>
+<line x1="1022" y1="616.5" x2="1374" y2="616.5" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="621.5" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">288</text>
+<line x1="1022" y1="570.0" x2="1374" y2="570.0" stroke="#dbe3ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="575.0" font-size="14" fill="#435a71" font-weight="400" text-anchor="end">384</text>
+<text x="1022" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">0</text>
+<text x="1088" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">384</text>
+<text x="1154" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">3,072</text>
+<text x="1198" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">6,144</text>
+<text x="1286" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">12,288</text>
+<text x="1374" y="782" font-size="14" fill="#435a71" font-weight="400" text-anchor="middle">49,152</text>
+<line x1="1198" y1="561" x2="1198" y2="762" stroke="#617383" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="1022,756.0 1044,756.0 1066,756.0 1088,756.0 1110,756.0 1132,570.0 1154,570.0 1176,570.0 1198,570.0 1220,570.0 1242,570.0 1264,570.0 1286,570.0 1308,570.0 1330,570.0 1352,756.0 1374,756.0" fill="none" stroke="#234c98" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="1022" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 192 updates, 0 of 384</title></circle>
+<circle cx="1088" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 384 updates, 0 of 384</title></circle>
+<circle cx="1110" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 768 updates, 0 of 384</title></circle>
+<circle cx="1132" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 1,536 updates, 384 of 384</title></circle>
+<circle cx="1154" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 3,072 updates, 384 of 384</title></circle>
+<circle cx="1176" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 4,608 updates, 384 of 384</title></circle>
+<circle cx="1198" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,144 updates, 384 of 384</title></circle>
+<circle cx="1220" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 6,528 updates, 384 of 384</title></circle>
+<circle cx="1242" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 7,680 updates, 384 of 384</title></circle>
+<circle cx="1264" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 9,216 updates, 384 of 384</title></circle>
+<circle cx="1286" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 12,288 updates, 384 of 384</title></circle>
+<circle cx="1308" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 18,432 updates, 384 of 384</title></circle>
+<circle cx="1330" cy="570.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 24,576 updates, 384 of 384</title></circle>
+<circle cx="1352" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 36,864 updates, 0 of 384</title></circle>
+<circle cx="1374" cy="756.0" r="5.5" stroke="#234c98" fill="none" stroke-width="1.5"><title>Action only at 49,152 updates, 0 of 384</title></circle>
+<polyline points="1022,756.0 1044,756.0 1066,756.0 1088,756.0 1110,570.0 1132,570.0 1154,570.0 1176,570.0 1198,570.0 1220,570.0 1242,570.0 1264,570.0 1286,570.0 1308,570.0 1330,570.0 1352,570.0 1374,570.0" fill="none" stroke="#c24e14" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="1022" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 192 updates, 0 of 384</title></circle>
+<circle cx="1088" cy="756.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 384 updates, 0 of 384</title></circle>
+<circle cx="1110" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 768 updates, 384 of 384</title></circle>
+<circle cx="1132" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 1,536 updates, 384 of 384</title></circle>
+<circle cx="1154" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 3,072 updates, 384 of 384</title></circle>
+<circle cx="1176" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 4,608 updates, 384 of 384</title></circle>
+<circle cx="1198" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,144 updates, 384 of 384</title></circle>
+<circle cx="1220" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 6,528 updates, 384 of 384</title></circle>
+<circle cx="1242" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 7,680 updates, 384 of 384</title></circle>
+<circle cx="1264" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 9,216 updates, 384 of 384</title></circle>
+<circle cx="1286" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 12,288 updates, 384 of 384</title></circle>
+<circle cx="1308" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 18,432 updates, 384 of 384</title></circle>
+<circle cx="1330" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 24,576 updates, 384 of 384</title></circle>
+<circle cx="1352" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 36,864 updates, 384 of 384</title></circle>
+<circle cx="1374" cy="570.0" r="4.25" stroke="#c24e14" fill="none" stroke-width="1.5"><title>Always at 49,152 updates, 384 of 384</title></circle>
+<polyline points="1022,756.0 1044,756.0 1066,756.0 1088,756.0 1110,570.0 1132,570.0 1154,570.0 1176,570.0 1198,570.0 1220,570.0 1242,570.0 1264,570.0 1286,570.0 1308,570.0 1330,570.0 1352,570.0 1374,570.0" fill="none" stroke="#007864" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="1022" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 192 updates, 0 of 384</title></circle>
+<circle cx="1088" cy="756.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 384 updates, 0 of 384</title></circle>
+<circle cx="1110" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 768 updates, 384 of 384</title></circle>
+<circle cx="1132" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 1,536 updates, 384 of 384</title></circle>
+<circle cx="1154" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 3,072 updates, 384 of 384</title></circle>
+<circle cx="1176" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 4,608 updates, 384 of 384</title></circle>
+<circle cx="1198" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,144 updates, 384 of 384</title></circle>
+<circle cx="1220" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 6,528 updates, 384 of 384</title></circle>
+<circle cx="1242" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 7,680 updates, 384 of 384</title></circle>
+<circle cx="1264" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 9,216 updates, 384 of 384</title></circle>
+<circle cx="1286" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 12,288 updates, 384 of 384</title></circle>
+<circle cx="1308" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 18,432 updates, 384 of 384</title></circle>
+<circle cx="1330" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 24,576 updates, 384 of 384</title></circle>
+<circle cx="1352" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 36,864 updates, 384 of 384</title></circle>
+<circle cx="1374" cy="570.0" r="3.0" stroke="#007864" fill="none" stroke-width="1.5"><title>Fade at 49,152 updates, 384 of 384</title></circle>
+<polyline points="1022,756.0 1044,756.0 1066,756.0 1088,756.0 1110,756.0 1132,570.0 1154,570.0 1176,570.0 1198,570.0 1220,570.0 1242,570.0 1264,570.0 1286,570.0 1308,570.0 1330,570.0 1352,570.0 1374,570.0" fill="none" stroke="#814cb9" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<circle cx="1022" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 0 updates, 0 of 384</title></circle>
+<circle cx="1044" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 96 updates, 0 of 384</title></circle>
+<circle cx="1066" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 192 updates, 0 of 384</title></circle>
+<circle cx="1088" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 384 updates, 0 of 384</title></circle>
+<circle cx="1110" cy="756.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 768 updates, 0 of 384</title></circle>
+<circle cx="1132" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 1,536 updates, 384 of 384</title></circle>
+<circle cx="1154" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 3,072 updates, 384 of 384</title></circle>
+<circle cx="1176" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 4,608 updates, 384 of 384</title></circle>
+<circle cx="1198" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,144 updates, 384 of 384</title></circle>
+<circle cx="1220" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 6,528 updates, 384 of 384</title></circle>
+<circle cx="1242" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 7,680 updates, 384 of 384</title></circle>
+<circle cx="1264" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 9,216 updates, 384 of 384</title></circle>
+<circle cx="1286" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 12,288 updates, 384 of 384</title></circle>
+<circle cx="1308" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 18,432 updates, 384 of 384</title></circle>
+<circle cx="1330" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 24,576 updates, 384 of 384</title></circle>
+<circle cx="1352" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 36,864 updates, 384 of 384</title></circle>
+<circle cx="1374" cy="570.0" r="1.75" stroke="#814cb9" fill="none" stroke-width="1.5"><title>Shuffled at 49,152 updates, 384 of 384</title></circle>
+<text x="38" y="853" font-size="17" fill="#192f46" font-weight="700" text-anchor="start">Optimizer updates   ·   Readings are equally spaced on the chart. Intervals vary in training time.</text>
+<text x="38" y="889" font-size="17" fill="#435a71" font-weight="400" text-anchor="start">Each ring marks a measured score. Ties overlap. Fade and Shuffled lose position supervision at 6,144 updates.</text>
+</g></svg>
