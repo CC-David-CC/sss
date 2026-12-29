@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 954" width="1420" height="954" role="img">
+<title>Did the selector stay perfect?</title>
+<desc>Each row shows action and row prediction separately. Each column is one reading. Full counts are in readings.csv.</desc>
+<rect width="100%" height="100%" fill="#f6f8f9"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="53" font-size="35" fill="#142f3c" font-weight="700" text-anchor="start">Did the selector stay perfect?</text>
+<text x="36" y="88" font-size="18" fill="#425b68" font-weight="400" text-anchor="start">Every 96 updates on the same fresh groups   ·   Two bands per run   ·   The three lines mark the earlier measurements</text>
+<rect x="38" y="116" width="29" height="16" fill="#00735e"></rect>
+<text x="78" y="131" font-size="17" fill="#142f3c" font-weight="600" text-anchor="start">Action perfect</text>
+<rect x="274" y="116" width="29" height="16" fill="#c04420"></rect>
+<text x="314" y="131" font-size="17" fill="#142f3c" font-weight="600" text-anchor="start">Action below full</text>
+<rect x="557" y="116" width="29" height="16" fill="#2d56a0"></rect>
+<text x="597" y="131" font-size="17" fill="#142f3c" font-weight="600" text-anchor="start">Row perfect</text>
+<rect x="789" y="116" width="29" height="16" fill="#d2dae5"></rect>
+<text x="829" y="131" font-size="17" fill="#142f3c" font-weight="600" text-anchor="start">Row below full</text>
+<text x="36" y="178" font-size="16" fill="#142f3c" font-weight="700" text-anchor="start">Schedule</text>
+<text x="183" y="178" font-size="16" fill="#142f3c" font-weight="700" text-anchor="start">Seed</text>
+<text x="288" y="178" font-size="17" fill="#142f3c" font-weight="600" text-anchor="middle">24,576</text>
+<text x="544" y="178" font-size="17" fill="#142f3c" font-weight="600" text-anchor="middle">30,720</text>
+<text x="800" y="178" font-size="17" fill="#142f3c" font-weight="600" text-anchor="middle">36,864</text>
+<text x="1056" y="178" font-size="17" fill="#142f3c" font-weight="600" text-anchor="middle">43,008</text>
+<text x="1312" y="178" font-size="17" fill="#142f3c" font-weight="600" text-anchor="middle">49,152</text>
+<rect x="25" y="192" width="1370" height="154" fill="#ffffff"></rect>
+<text x="36" y="225" font-size="17" fill="#142f3c" font-weight="700" text-anchor="start">Action only</text>
+<text x="183" y="225" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8212</text>
+<rect x="286" y="201" width="848" height="21" fill="#00735e"><title>8212 Action only, 24,576 to 44,832 updates, action 3,072/3,072</title></rect>
+<rect x="1134" y="201" width="44" height="21" fill="#c04420"><title>8212 Action only, 44,928 to 45,888 updates, action 1,536/3,072</title></rect>
+<rect x="1178" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 45,984 updates, action 768/3,072</title></rect>
+<rect x="1182" y="201" width="64" height="21" fill="#c04420"><title>8212 Action only, 46,080 to 47,520 updates, action 1,536/3,072</title></rect>
+<rect x="1246" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 47,616 updates, action 768/3,072</title></rect>
+<rect x="1250" y="201" width="8" height="21" fill="#c04420"><title>8212 Action only, 47,712 to 47,808 updates, action 1,536/3,072</title></rect>
+<rect x="1258" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 47,904 updates, action 768/3,072</title></rect>
+<rect x="1262" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 48,000 updates, action 2,304/3,072</title></rect>
+<rect x="1266" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 48,096 updates, action 1,536/3,072</title></rect>
+<rect x="1270" y="201" width="4" height="21" fill="#c04420"><title>8212 Action only, 48,192 updates, action 768/3,072</title></rect>
+<rect x="1274" y="201" width="40" height="21" fill="#c04420"><title>8212 Action only, 48,288 to 49,152 updates, action 1,536/3,072</title></rect>
+<rect x="286" y="225" width="1028" height="9" fill="#d2dae5"><title>8212 Action only, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="274" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8213</text>
+<rect x="286" y="250" width="452" height="21" fill="#00735e"><title>8213 Action only, 24,576 to 35,328 updates, action 3,072/3,072</title></rect>
+<rect x="738" y="250" width="4" height="21" fill="#c04420"><title>8213 Action only, 35,424 updates, action 2,304/3,072</title></rect>
+<rect x="742" y="250" width="440" height="21" fill="#00735e"><title>8213 Action only, 35,520 to 45,984 updates, action 3,072/3,072</title></rect>
+<rect x="1182" y="250" width="16" height="21" fill="#c04420"><title>8213 Action only, 46,080 to 46,368 updates, action 1,536/3,072</title></rect>
+<rect x="1198" y="250" width="12" height="21" fill="#c04420"><title>8213 Action only, 46,464 to 46,656 updates, action 2,304/3,072</title></rect>
+<rect x="1210" y="250" width="4" height="21" fill="#c04420"><title>8213 Action only, 46,752 updates, action 1,536/3,072</title></rect>
+<rect x="1214" y="250" width="8" height="21" fill="#c04420"><title>8213 Action only, 46,848 to 46,944 updates, action 2,304/3,072</title></rect>
+<rect x="1222" y="250" width="4" height="21" fill="#c04420"><title>8213 Action only, 47,040 updates, action 1,536/3,072</title></rect>
+<rect x="1226" y="250" width="4" height="21" fill="#c04420"><title>8213 Action only, 47,136 updates, action 768/3,072</title></rect>
+<rect x="1230" y="250" width="84" height="21" fill="#c04420"><title>8213 Action only, 47,232 to 49,152 updates, action 1,536/3,072</title></rect>
+<rect x="286" y="274" width="1028" height="9" fill="#d2dae5"><title>8213 Action only, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="323" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8214</text>
+<rect x="286" y="299" width="468" height="21" fill="#00735e"><title>8214 Action only, 24,576 to 35,712 updates, action 3,072/3,072</title></rect>
+<rect x="754" y="299" width="260" height="21" fill="#c04420"><title>8214 Action only, 35,808 to 41,952 updates, action 1,536/3,072</title></rect>
+<rect x="1014" y="299" width="4" height="21" fill="#c04420"><title>8214 Action only, 42,048 updates, action 768/3,072</title></rect>
+<rect x="1018" y="299" width="4" height="21" fill="#c04420"><title>8214 Action only, 42,144 updates, action 2,304/3,072</title></rect>
+<rect x="1022" y="299" width="56" height="21" fill="#c04420"><title>8214 Action only, 42,240 to 43,488 updates, action 1,536/3,072</title></rect>
+<rect x="1078" y="299" width="4" height="21" fill="#c04420"><title>8214 Action only, 43,584 updates, action 768/3,072</title></rect>
+<rect x="1082" y="299" width="68" height="21" fill="#c04420"><title>8214 Action only, 43,680 to 45,216 updates, action 1,536/3,072</title></rect>
+<rect x="1150" y="299" width="4" height="21" fill="#c04420"><title>8214 Action only, 45,312 updates, action 768/3,072</title></rect>
+<rect x="1154" y="299" width="80" height="21" fill="#c04420"><title>8214 Action only, 45,408 to 47,232 updates, action 1,536/3,072</title></rect>
+<rect x="1234" y="299" width="4" height="21" fill="#c04420"><title>8214 Action only, 47,328 updates, action 2,304/3,072</title></rect>
+<rect x="1238" y="299" width="76" height="21" fill="#c04420"><title>8214 Action only, 47,424 to 49,152 updates, action 1,536/3,072</title></rect>
+<rect x="286" y="323" width="1028" height="9" fill="#d2dae5"><title>8214 Action only, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<rect x="25" y="360" width="1370" height="154" fill="#ffffff"></rect>
+<text x="36" y="393" font-size="17" fill="#142f3c" font-weight="700" text-anchor="start">Always</text>
+<text x="183" y="393" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8212</text>
+<rect x="286" y="369" width="464" height="21" fill="#00735e"><title>8212 Always, 24,576 to 35,616 updates, action 3,072/3,072</title></rect>
+<rect x="750" y="369" width="4" height="21" fill="#c04420"><title>8212 Always, 35,712 updates, action 2,304/3,072</title></rect>
+<rect x="754" y="369" width="436" height="21" fill="#00735e"><title>8212 Always, 35,808 to 46,176 updates, action 3,072/3,072</title></rect>
+<rect x="1190" y="369" width="4" height="21" fill="#c04420"><title>8212 Always, 46,272 updates, action 1,536/3,072</title></rect>
+<rect x="1194" y="369" width="120" height="21" fill="#00735e"><title>8212 Always, 46,368 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="393" width="464" height="9" fill="#2d56a0"><title>8212 Always, 24,576 to 35,616 updates, row 3,072/3,072</title></rect>
+<rect x="750" y="393" width="4" height="9" fill="#d2dae5"><title>8212 Always, 35,712 updates, row 2,304/3,072</title></rect>
+<rect x="754" y="393" width="560" height="9" fill="#2d56a0"><title>8212 Always, 35,808 to 49,152 updates, row 3,072/3,072</title></rect>
+<text x="183" y="442" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8213</text>
+<rect x="286" y="418" width="856" height="21" fill="#00735e"><title>8213 Always, 24,576 to 45,024 updates, action 3,072/3,072</title></rect>
+<rect x="1142" y="418" width="8" height="21" fill="#c04420"><title>8213 Always, 45,120 to 45,216 updates, action 1,536/3,072</title></rect>
+<rect x="1150" y="418" width="4" height="21" fill="#c04420"><title>8213 Always, 45,312 updates, action 768/3,072</title></rect>
+<rect x="1154" y="418" width="4" height="21" fill="#c04420"><title>8213 Always, 45,408 updates, action 1,536/3,072</title></rect>
+<rect x="1158" y="418" width="4" height="21" fill="#c04420"><title>8213 Always, 45,504 updates, action 768/3,072</title></rect>
+<rect x="1162" y="418" width="84" height="21" fill="#c04420"><title>8213 Always, 45,600 to 47,520 updates, action 1,536/3,072</title></rect>
+<rect x="1246" y="418" width="4" height="21" fill="#c04420"><title>8213 Always, 47,616 updates, action 768/3,072</title></rect>
+<rect x="1250" y="418" width="60" height="21" fill="#c04420"><title>8213 Always, 47,712 to 49,056 updates, action 1,536/3,072</title></rect>
+<rect x="1310" y="418" width="4" height="21" fill="#c04420"><title>8213 Always, 49,152 updates, action 768/3,072</title></rect>
+<rect x="286" y="442" width="1028" height="9" fill="#2d56a0"><title>8213 Always, 24,576 to 49,152 updates, row 3,072/3,072</title></rect>
+<text x="183" y="491" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8214</text>
+<rect x="286" y="467" width="1028" height="21" fill="#00735e"><title>8214 Always, 24,576 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="491" width="888" height="9" fill="#2d56a0"><title>8214 Always, 24,576 to 45,792 updates, row 3,072/3,072</title></rect>
+<rect x="1174" y="491" width="4" height="9" fill="#d2dae5"><title>8214 Always, 45,888 updates, row 1,536/3,072</title></rect>
+<rect x="1178" y="491" width="136" height="9" fill="#2d56a0"><title>8214 Always, 45,984 to 49,152 updates, row 3,072/3,072</title></rect>
+<rect x="25" y="528" width="1370" height="154" fill="#ffffff"></rect>
+<text x="36" y="561" font-size="17" fill="#142f3c" font-weight="700" text-anchor="start">Fade</text>
+<text x="183" y="561" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8212</text>
+<rect x="286" y="537" width="972" height="21" fill="#00735e"><title>8212 Fade, 24,576 to 47,808 updates, action 3,072/3,072</title></rect>
+<rect x="1258" y="537" width="44" height="21" fill="#c04420"><title>8212 Fade, 47,904 to 48,864 updates, action 1,536/3,072</title></rect>
+<rect x="1302" y="537" width="4" height="21" fill="#c04420"><title>8212 Fade, 48,960 updates, action 2,304/3,072</title></rect>
+<rect x="1306" y="537" width="4" height="21" fill="#c04420"><title>8212 Fade, 49,056 updates, action 1,536/3,072</title></rect>
+<rect x="1310" y="537" width="4" height="21" fill="#c04420"><title>8212 Fade, 49,152 updates, action 768/3,072</title></rect>
+<rect x="286" y="561" width="1028" height="9" fill="#d2dae5"><title>8212 Fade, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="610" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8213</text>
+<rect x="286" y="586" width="1028" height="21" fill="#00735e"><title>8213 Fade, 24,576 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="610" width="280" height="9" fill="#2d56a0"><title>8213 Fade, 24,576 to 31,200 updates, row 3,072/3,072</title></rect>
+<rect x="566" y="610" width="56" height="9" fill="#d2dae5"><title>8213 Fade, 31,296 to 32,544 updates, row 2,304/3,072</title></rect>
+<rect x="622" y="610" width="20" height="9" fill="#2d56a0"><title>8213 Fade, 32,640 to 33,024 updates, row 3,072/3,072</title></rect>
+<rect x="642" y="610" width="12" height="9" fill="#d2dae5"><title>8213 Fade, 33,120 to 33,312 updates, row 2,304/3,072</title></rect>
+<rect x="654" y="610" width="660" height="9" fill="#d2dae5"><title>8213 Fade, 33,408 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="659" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8214</text>
+<rect x="286" y="635" width="1028" height="21" fill="#00735e"><title>8214 Fade, 24,576 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="659" width="28" height="9" fill="#2d56a0"><title>8214 Fade, 24,576 to 25,152 updates, row 3,072/3,072</title></rect>
+<rect x="314" y="659" width="12" height="9" fill="#d2dae5"><title>8214 Fade, 25,248 to 25,440 updates, row 2,304/3,072</title></rect>
+<rect x="326" y="659" width="988" height="9" fill="#d2dae5"><title>8214 Fade, 25,536 to 49,152 updates, row 1,536/3,072</title></rect>
+<rect x="25" y="696" width="1370" height="154" fill="#ffffff"></rect>
+<text x="36" y="729" font-size="17" fill="#142f3c" font-weight="700" text-anchor="start">Shuffled</text>
+<text x="183" y="729" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8212</text>
+<rect x="286" y="705" width="720" height="21" fill="#00735e"><title>8212 Shuffled, 24,576 to 41,760 updates, action 3,072/3,072</title></rect>
+<rect x="1006" y="705" width="4" height="21" fill="#c04420"><title>8212 Shuffled, 41,856 updates, action 1,536/3,072</title></rect>
+<rect x="1010" y="705" width="304" height="21" fill="#00735e"><title>8212 Shuffled, 41,952 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="729" width="1028" height="9" fill="#d2dae5"><title>8212 Shuffled, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="778" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8213</text>
+<rect x="286" y="754" width="508" height="21" fill="#00735e"><title>8213 Shuffled, 24,576 to 36,672 updates, action 3,072/3,072</title></rect>
+<rect x="794" y="754" width="4" height="21" fill="#c04420"><title>8213 Shuffled, 36,768 updates, action 1,536/3,072</title></rect>
+<rect x="798" y="754" width="4" height="21" fill="#00735e"><title>8213 Shuffled, 36,864 updates, action 3,072/3,072</title></rect>
+<rect x="802" y="754" width="8" height="21" fill="#c04420"><title>8213 Shuffled, 36,960 to 37,056 updates, action 2,304/3,072</title></rect>
+<rect x="810" y="754" width="4" height="21" fill="#00735e"><title>8213 Shuffled, 37,152 updates, action 3,072/3,072</title></rect>
+<rect x="814" y="754" width="4" height="21" fill="#c04420"><title>8213 Shuffled, 37,248 updates, action 2,304/3,072</title></rect>
+<rect x="818" y="754" width="12" height="21" fill="#00735e"><title>8213 Shuffled, 37,344 to 37,536 updates, action 3,072/3,072</title></rect>
+<rect x="830" y="754" width="4" height="21" fill="#c04420"><title>8213 Shuffled, 37,632 updates, action 2,304/3,072</title></rect>
+<rect x="834" y="754" width="4" height="21" fill="#00735e"><title>8213 Shuffled, 37,728 updates, action 3,072/3,072</title></rect>
+<rect x="838" y="754" width="4" height="21" fill="#c04420"><title>8213 Shuffled, 37,824 updates, action 2,304/3,072</title></rect>
+<rect x="842" y="754" width="12" height="21" fill="#00735e"><title>8213 Shuffled, 37,920 to 38,112 updates, action 3,072/3,072</title></rect>
+<rect x="854" y="754" width="4" height="21" fill="#c04420"><title>8213 Shuffled, 38,208 updates, action 1,536/3,072</title></rect>
+<rect x="858" y="754" width="456" height="21" fill="#00735e"><title>8213 Shuffled, 38,304 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="778" width="1028" height="9" fill="#d2dae5"><title>8213 Shuffled, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<text x="183" y="827" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">8214</text>
+<rect x="286" y="803" width="1028" height="21" fill="#00735e"><title>8214 Shuffled, 24,576 to 49,152 updates, action 3,072/3,072</title></rect>
+<rect x="286" y="827" width="1028" height="9" fill="#d2dae5"><title>8214 Shuffled, 24,576 to 49,152 updates, row 1,536/3,072</title></rect>
+<path d="M288 188V844" fill="none" stroke="#102937" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M800 188V844" fill="none" stroke="#102937" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M1312 188V844" fill="none" stroke="#102937" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="36" y="891" font-size="18" fill="#142f3c" font-weight="700" text-anchor="start">The upper band shows actions. The thinner band shows matching-row predictions.</text>
+<text x="36" y="923" font-size="17" fill="#425b68" font-weight="400" text-anchor="start">Perfect means 3,072 of 3,072. Colors show the saved readings only. Changes between readings can be missed.</text>
+</g></svg>
