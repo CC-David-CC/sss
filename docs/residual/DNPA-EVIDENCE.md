@@ -256,6 +256,17 @@ separate familiar learning, two calls, one prompt and a caller
 that changes the names. These checks use 96 starts per program
 per development panel, a smaller sample than RELABEL.
 
+**Did stopping the reminders cause the loss?**
+[KEEP](reader-transfer/paired/substeps/KEEP.md) replayed the
+[original withdrawal](reader-transfer/paired/substeps/REHEARSE.md)
+before continuing reminders from the same nine saved states.
+Of 187 strict fresh two-call groups initially correct under Target,
+123 passed every reading with reminders and zero did without them.
+With a single prompt, no strict fresh Target group passed at the
+fork. Just one passed at both late checks with reminders. The
+[paired decisions](reader-transfer/paired/substeps/keep-gates.csv)
+separate continuous retention from current performance.
+
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
 seed 7614 gained 673 fresh stopped answers and lost 76 between

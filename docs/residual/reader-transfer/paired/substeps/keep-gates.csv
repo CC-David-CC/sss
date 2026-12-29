@@ -1,0 +1,9 @@
+arm,interface,decision,pairs,checks_per_pair,no_opportunity,all_positive,all_negative,min_net,max_net,result
+target,native,continuous,6,2,5,0,0,-1,1,empty_baseline
+target,native,current,6,6,0,0,0,-8,3,no_common_sign
+target,external,continuous,6,2,0,6,0,5,96,benefit
+target,external,current,6,6,0,2,0,-1,96,no_common_sign
+swap,native,continuous,6,2,6,0,0,0,0,empty_baseline
+swap,native,current,6,6,0,0,0,-2,3,no_common_sign
+swap,external,continuous,6,2,0,5,0,0,29,no_common_sign
+swap,external,current,6,6,0,4,0,-28,75,no_common_sign
