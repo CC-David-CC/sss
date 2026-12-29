@@ -267,6 +267,15 @@ fork. Just one passed at both late checks with reminders. The
 [paired decisions](reader-transfer/paired/substeps/keep-gates.csv)
 separate continuous retention from current performance.
 
+**Could confidence pick a better spelling?**
+[PREFER](reader-transfer/paired/substeps/PREFER.md) tried both spellings
+on 18 frozen rehearsal states. For Target, choosing the more probable
+reply improved BA over the original prompt and the opposite choice at
+both checkpoints across all seeds and panels. Only one of the 36
+[comparisons](reader-transfer/paired/substeps/prefer-decisions.csv)
+beat every matched shift of the choices. All 36 showed a familiar cost.
+The caller paid for both decodes.
+
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
 seed 7614 gained 673 fresh stopped answers and lost 76 between
