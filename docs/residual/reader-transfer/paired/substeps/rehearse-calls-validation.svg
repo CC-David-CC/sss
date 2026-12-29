@@ -1,0 +1,1058 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1090" width="1320" height="1090" role="img" aria-labelledby="title desc">
+<title id="title">Where does the handoff between two calls fail? B then A   /   Validation panel</title>
+<desc id="desc">B must produce the right key and stop. A must use it, give the final answer and stop. Each card shows a single training trajectory. The last interval has no extra practice.</desc>
+<rect width="1320" height="1090" fill="#f7f8f6"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="31" y="43" font-size="28" font-weight="700" fill="#193145" text-anchor="start">Where does the handoff between two calls fail?</text>
+<text x="1288" y="42" font-size="16" font-weight="700" fill="#426071" text-anchor="end">B then A   /   Validation panel</text>
+<text x="31" y="78" font-size="18" font-weight="400" fill="#193145" text-anchor="start">B must produce the right key and stop. A must use it, give the final answer and stop.</text>
+<circle cx="43" cy="113" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="60" y="119" font-size="16" font-weight="700" fill="#184d74" text-anchor="start">B returns the key</text>
+<path d="M341 108l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="358" y="119" font-size="16" font-weight="700" fill="#b34a18" text-anchor="start">A with the correct key</text>
+<rect x="636.3" y="110.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="656" y="119" font-size="16" font-weight="700" fill="#007665" text-anchor="start">Both calls work</text>
+<rect x="931" y="103" width="20" height="20" rx="0" fill="#ede2f6"/>
+<text x="964" y="119" font-size="16" font-weight="700" fill="#193145" text-anchor="start">After the last reminder</text>
+<text x="31" y="158" font-size="16" font-weight="700" fill="#193145" text-anchor="start">Correct out of 96</text>
+<text x="1288" y="158" font-size="16" font-weight="400" fill="#426071" text-anchor="end">Updates after 49,152 steps of single-operation training</text>
+<rect x="28" y="177" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="44" y="203" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Discard</text>
+<text x="423" y="203" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7612</text>
+<rect x="378" y="222" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="82" y="345" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="350" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="82" y="287" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="292" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="82" y="229" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="234" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="82" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="156" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="230" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="304" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="378" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="44" y="398" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="82,229.0 119,345.0 156,345.0 193,345.0 230,345.0 267,345.0 304,345.0 341,345.0 378,345.0 415,345.0" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7612 Discard, +0. B returns the key 96/96</title>
+<circle cx="82" cy="229.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +3,072. B returns the key 0/96</title>
+<circle cx="119" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +6,144. B returns the key 0/96</title>
+<circle cx="156" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +9,216. B returns the key 0/96</title>
+<circle cx="193" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +12,288. B returns the key 0/96</title>
+<circle cx="230" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +15,360. B returns the key 0/96</title>
+<circle cx="267" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +18,432. B returns the key 0/96</title>
+<circle cx="304" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +21,504. B returns the key 0/96</title>
+<circle cx="341" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +24,576. B returns the key 0/96</title>
+<circle cx="378" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Discard, +27,648. B returns the key 0/96</title>
+<circle cx="415" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="184" cy="392" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="198" y="398" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">0</text>
+<polyline points="82,229.0 119,337.75 156,332.92 193,338.96 230,335.33 267,340.17 304,335.33 341,334.12 378,334.12 415,331.71" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7612 Discard, +0. A with the correct key 96/96</title>
+<path d="M82 224.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +3,072. A with the correct key 6/96</title>
+<path d="M119 332.75l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +6,144. A with the correct key 10/96</title>
+<path d="M156 327.92l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +9,216. A with the correct key 5/96</title>
+<path d="M193 333.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +12,288. A with the correct key 8/96</title>
+<path d="M230 330.33l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +15,360. A with the correct key 4/96</title>
+<path d="M267 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +18,432. A with the correct key 8/96</title>
+<path d="M304 330.33l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +21,504. A with the correct key 9/96</title>
+<path d="M341 329.12l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +24,576. A with the correct key 9/96</title>
+<path d="M378 329.12l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Discard, +27,648. A with the correct key 11/96</title>
+<path d="M415 326.71l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M267 387l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="281" y="398" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">11</text>
+<polyline points="82,229.0 119,345.0 156,345.0 193,345.0 230,345.0 267,345.0 304,345.0 341,345.0 378,345.0 415,345.0" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7612 Discard, +0. Both calls work 96/96</title>
+<rect x="79.3" y="226.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +3,072. Both calls work 0/96</title>
+<rect x="116.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +6,144. Both calls work 0/96</title>
+<rect x="153.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +9,216. Both calls work 0/96</title>
+<rect x="190.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +12,288. Both calls work 0/96</title>
+<rect x="227.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +15,360. Both calls work 0/96</title>
+<rect x="264.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +18,432. Both calls work 0/96</title>
+<rect x="301.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +21,504. Both calls work 0/96</title>
+<rect x="338.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +24,576. Both calls work 0/96</title>
+<rect x="375.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Discard, +27,648. Both calls work 0/96</title>
+<rect x="412.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="347.3" y="389.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="364" y="398" font-size="17" font-weight="700" fill="#007665" text-anchor="start">0</text>
+<rect x="454" y="177" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="470" y="203" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Discard</text>
+<text x="849" y="203" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7613</text>
+<rect x="804" y="222" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="508" y="345" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="350" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="508" y="287" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="292" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="508" y="229" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="234" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="508" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="582" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="656" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="730" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="804" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="470" y="398" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="508,229.0 545,345.0 582,345.0 619,345.0 656,345.0 693,345.0 730,345.0 767,345.0 804,345.0 841,345.0" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7613 Discard, +0. B returns the key 96/96</title>
+<circle cx="508" cy="229.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +3,072. B returns the key 0/96</title>
+<circle cx="545" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +6,144. B returns the key 0/96</title>
+<circle cx="582" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +9,216. B returns the key 0/96</title>
+<circle cx="619" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +12,288. B returns the key 0/96</title>
+<circle cx="656" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +15,360. B returns the key 0/96</title>
+<circle cx="693" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +18,432. B returns the key 0/96</title>
+<circle cx="730" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +21,504. B returns the key 0/96</title>
+<circle cx="767" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +24,576. B returns the key 0/96</title>
+<circle cx="804" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Discard, +27,648. B returns the key 0/96</title>
+<circle cx="841" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="610" cy="392" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="624" y="398" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">0</text>
+<polyline points="508,229.0 545,340.17 582,335.33 619,324.46 656,330.5 693,337.75 730,334.12 767,338.96 804,342.58 841,338.96" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7613 Discard, +0. A with the correct key 96/96</title>
+<path d="M508 224.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +3,072. A with the correct key 4/96</title>
+<path d="M545 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +6,144. A with the correct key 8/96</title>
+<path d="M582 330.33l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +9,216. A with the correct key 17/96</title>
+<path d="M619 319.46l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +12,288. A with the correct key 12/96</title>
+<path d="M656 325.5l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +15,360. A with the correct key 6/96</title>
+<path d="M693 332.75l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +18,432. A with the correct key 9/96</title>
+<path d="M730 329.12l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +21,504. A with the correct key 5/96</title>
+<path d="M767 333.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +24,576. A with the correct key 2/96</title>
+<path d="M804 337.58l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Discard, +27,648. A with the correct key 5/96</title>
+<path d="M841 333.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M693 387l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="707" y="398" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">5</text>
+<polyline points="508,229.0 545,345.0 582,345.0 619,345.0 656,345.0 693,345.0 730,345.0 767,345.0 804,345.0 841,345.0" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7613 Discard, +0. Both calls work 96/96</title>
+<rect x="505.3" y="226.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +3,072. Both calls work 0/96</title>
+<rect x="542.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +6,144. Both calls work 0/96</title>
+<rect x="579.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +9,216. Both calls work 0/96</title>
+<rect x="616.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +12,288. Both calls work 0/96</title>
+<rect x="653.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +15,360. Both calls work 0/96</title>
+<rect x="690.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +18,432. Both calls work 0/96</title>
+<rect x="727.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +21,504. Both calls work 0/96</title>
+<rect x="764.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +24,576. Both calls work 0/96</title>
+<rect x="801.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Discard, +27,648. Both calls work 0/96</title>
+<rect x="838.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="773.3" y="389.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="790" y="398" font-size="17" font-weight="700" fill="#007665" text-anchor="start">0</text>
+<rect x="880" y="177" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="896" y="203" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Discard</text>
+<text x="1275" y="203" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7614</text>
+<rect x="1230" y="222" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="934" y="345" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="350" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="934" y="287" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="292" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="934" y="229" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="234" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="934" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="1008" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="1082" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="1156" y="368" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="1230" y="368" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="896" y="398" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="934,229.0 971,345.0 1008,345.0 1045,345.0 1082,345.0 1119,345.0 1156,345.0 1193,345.0 1230,345.0 1267,345.0" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7614 Discard, +0. B returns the key 96/96</title>
+<circle cx="934" cy="229.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +3,072. B returns the key 0/96</title>
+<circle cx="971" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +6,144. B returns the key 0/96</title>
+<circle cx="1008" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +9,216. B returns the key 0/96</title>
+<circle cx="1045" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +12,288. B returns the key 0/96</title>
+<circle cx="1082" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +15,360. B returns the key 0/96</title>
+<circle cx="1119" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +18,432. B returns the key 0/96</title>
+<circle cx="1156" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +21,504. B returns the key 0/96</title>
+<circle cx="1193" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +24,576. B returns the key 0/96</title>
+<circle cx="1230" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Discard, +27,648. B returns the key 0/96</title>
+<circle cx="1267" cy="345.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="1036" cy="392" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="1050" y="398" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">0</text>
+<polyline points="934,229.0 971,330.5 1008,340.17 1045,341.38 1082,342.58 1119,340.17 1156,340.17 1193,331.71 1230,338.96 1267,340.17" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7614 Discard, +0. A with the correct key 96/96</title>
+<path d="M934 224.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +3,072. A with the correct key 12/96</title>
+<path d="M971 325.5l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +6,144. A with the correct key 4/96</title>
+<path d="M1008 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +9,216. A with the correct key 3/96</title>
+<path d="M1045 336.38l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +12,288. A with the correct key 2/96</title>
+<path d="M1082 337.58l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +15,360. A with the correct key 4/96</title>
+<path d="M1119 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +18,432. A with the correct key 4/96</title>
+<path d="M1156 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +21,504. A with the correct key 11/96</title>
+<path d="M1193 326.71l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +24,576. A with the correct key 5/96</title>
+<path d="M1230 333.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Discard, +27,648. A with the correct key 4/96</title>
+<path d="M1267 335.17l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M1119 387l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="1133" y="398" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">4</text>
+<polyline points="934,229.0 971,345.0 1008,345.0 1045,345.0 1082,345.0 1119,345.0 1156,345.0 1193,345.0 1230,345.0 1267,345.0" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7614 Discard, +0. Both calls work 96/96</title>
+<rect x="931.3" y="226.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +3,072. Both calls work 0/96</title>
+<rect x="968.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +6,144. Both calls work 0/96</title>
+<rect x="1005.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +9,216. Both calls work 0/96</title>
+<rect x="1042.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +12,288. Both calls work 0/96</title>
+<rect x="1079.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +15,360. Both calls work 0/96</title>
+<rect x="1116.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +18,432. Both calls work 0/96</title>
+<rect x="1153.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +21,504. Both calls work 0/96</title>
+<rect x="1190.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +24,576. Both calls work 0/96</title>
+<rect x="1227.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Discard, +27,648. Both calls work 0/96</title>
+<rect x="1264.3" y="342.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="1199.3" y="389.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="1216" y="398" font-size="17" font-weight="700" fill="#007665" text-anchor="start">0</text>
+<rect x="28" y="426" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="44" y="452" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Target</text>
+<text x="423" y="452" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7612</text>
+<rect x="378" y="471" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="82" y="594" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="599" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="82" y="536" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="541" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="82" y="478" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="483" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="82" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="156" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="230" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="304" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="378" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="44" y="647" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="82,478.0 119,478.0 156,478.0 193,478.0 230,478.0 267,478.0 304,478.0 341,478.0 378,478.0 415,527.54" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7612 Target, +0. B returns the key 96/96</title>
+<circle cx="82" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +3,072. B returns the key 96/96</title>
+<circle cx="119" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +6,144. B returns the key 96/96</title>
+<circle cx="156" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +9,216. B returns the key 96/96</title>
+<circle cx="193" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +12,288. B returns the key 96/96</title>
+<circle cx="230" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +15,360. B returns the key 96/96</title>
+<circle cx="267" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +18,432. B returns the key 96/96</title>
+<circle cx="304" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +21,504. B returns the key 96/96</title>
+<circle cx="341" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +24,576. B returns the key 96/96</title>
+<circle cx="378" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Target, +27,648. B returns the key 55/96</title>
+<circle cx="415" cy="527.54" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="184" cy="641" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="198" y="647" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">55</text>
+<polyline points="82,478.0 119,478.0 156,478.0 193,478.0 230,478.0 267,478.0 304,478.0 341,478.0 378,478.0 415,580.71" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7612 Target, +0. A with the correct key 96/96</title>
+<path d="M82 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +3,072. A with the correct key 96/96</title>
+<path d="M119 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +6,144. A with the correct key 96/96</title>
+<path d="M156 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +9,216. A with the correct key 96/96</title>
+<path d="M193 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +12,288. A with the correct key 96/96</title>
+<path d="M230 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +15,360. A with the correct key 96/96</title>
+<path d="M267 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +18,432. A with the correct key 96/96</title>
+<path d="M304 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +21,504. A with the correct key 96/96</title>
+<path d="M341 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +24,576. A with the correct key 96/96</title>
+<path d="M378 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Target, +27,648. A with the correct key 11/96</title>
+<path d="M415 575.71l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M267 636l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="281" y="647" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">11</text>
+<polyline points="82,478.0 119,478.0 156,478.0 193,478.0 230,478.0 267,478.0 304,478.0 341,478.0 378,478.0 415,585.54" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7612 Target, +0. Both calls work 96/96</title>
+<rect x="79.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +3,072. Both calls work 96/96</title>
+<rect x="116.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +6,144. Both calls work 96/96</title>
+<rect x="153.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +9,216. Both calls work 96/96</title>
+<rect x="190.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +12,288. Both calls work 96/96</title>
+<rect x="227.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +15,360. Both calls work 96/96</title>
+<rect x="264.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +18,432. Both calls work 96/96</title>
+<rect x="301.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +21,504. Both calls work 96/96</title>
+<rect x="338.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +24,576. Both calls work 96/96</title>
+<rect x="375.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Target, +27,648. Both calls work 7/96</title>
+<rect x="412.3" y="582.8399999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="347.3" y="638.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="364" y="647" font-size="17" font-weight="700" fill="#007665" text-anchor="start">7</text>
+<rect x="454" y="426" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="470" y="452" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Target</text>
+<text x="849" y="452" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7613</text>
+<rect x="804" y="471" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="508" y="594" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="599" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="508" y="536" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="541" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="508" y="478" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="483" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="508" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="582" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="656" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="730" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="804" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="470" y="647" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="508,478.0 545,478.0 582,478.0 619,481.62 656,478.0 693,478.0 730,478.0 767,480.42 804,481.62 841,568.62" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7613 Target, +0. B returns the key 96/96</title>
+<circle cx="508" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +3,072. B returns the key 96/96</title>
+<circle cx="545" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +6,144. B returns the key 96/96</title>
+<circle cx="582" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +9,216. B returns the key 93/96</title>
+<circle cx="619" cy="481.62" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +12,288. B returns the key 96/96</title>
+<circle cx="656" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +15,360. B returns the key 96/96</title>
+<circle cx="693" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +18,432. B returns the key 96/96</title>
+<circle cx="730" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +21,504. B returns the key 94/96</title>
+<circle cx="767" cy="480.42" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +24,576. B returns the key 93/96</title>
+<circle cx="804" cy="481.62" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Target, +27,648. B returns the key 21/96</title>
+<circle cx="841" cy="568.62" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="610" cy="641" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="624" y="647" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">21</text>
+<polyline points="508,478.0 545,478.0 582,478.0 619,480.42 656,478.0 693,478.0 730,478.0 767,479.21 804,479.21 841,509.42" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7613 Target, +0. A with the correct key 96/96</title>
+<path d="M508 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +3,072. A with the correct key 96/96</title>
+<path d="M545 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +6,144. A with the correct key 96/96</title>
+<path d="M582 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +9,216. A with the correct key 94/96</title>
+<path d="M619 475.42l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +12,288. A with the correct key 96/96</title>
+<path d="M656 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +15,360. A with the correct key 96/96</title>
+<path d="M693 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +18,432. A with the correct key 96/96</title>
+<path d="M730 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +21,504. A with the correct key 95/96</title>
+<path d="M767 474.21l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +24,576. A with the correct key 95/96</title>
+<path d="M804 474.21l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Target, +27,648. A with the correct key 70/96</title>
+<path d="M841 504.42l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M693 636l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="707" y="647" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">70</text>
+<polyline points="508,478.0 545,478.0 582,478.0 619,484.04 656,478.0 693,478.0 730,478.0 767,481.62 804,482.83 841,573.46" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7613 Target, +0. Both calls work 96/96</title>
+<rect x="505.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +3,072. Both calls work 96/96</title>
+<rect x="542.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +6,144. Both calls work 96/96</title>
+<rect x="579.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +9,216. Both calls work 91/96</title>
+<rect x="616.3" y="481.34000000000003" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +12,288. Both calls work 96/96</title>
+<rect x="653.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +15,360. Both calls work 96/96</title>
+<rect x="690.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +18,432. Both calls work 96/96</title>
+<rect x="727.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +21,504. Both calls work 93/96</title>
+<rect x="764.3" y="478.92" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +24,576. Both calls work 92/96</title>
+<rect x="801.3" y="480.13" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Target, +27,648. Both calls work 17/96</title>
+<rect x="838.3" y="570.76" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="773.3" y="638.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="790" y="647" font-size="17" font-weight="700" fill="#007665" text-anchor="start">17</text>
+<rect x="880" y="426" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="896" y="452" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Target</text>
+<text x="1275" y="452" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7614</text>
+<rect x="1230" y="471" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="934" y="594" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="599" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="934" y="536" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="541" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="934" y="478" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="483" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="934" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="1008" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="1082" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="1156" y="617" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="1230" y="617" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="896" y="647" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="934,478.0 971,479.21 1008,478.0 1045,478.0 1082,478.0 1119,478.0 1156,478.0 1193,478.0 1230,478.0 1267,542.04" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7614 Target, +0. B returns the key 96/96</title>
+<circle cx="934" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +3,072. B returns the key 95/96</title>
+<circle cx="971" cy="479.21" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +6,144. B returns the key 96/96</title>
+<circle cx="1008" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +9,216. B returns the key 96/96</title>
+<circle cx="1045" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +12,288. B returns the key 96/96</title>
+<circle cx="1082" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +15,360. B returns the key 96/96</title>
+<circle cx="1119" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +18,432. B returns the key 96/96</title>
+<circle cx="1156" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +21,504. B returns the key 96/96</title>
+<circle cx="1193" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +24,576. B returns the key 96/96</title>
+<circle cx="1230" cy="478.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Target, +27,648. B returns the key 43/96</title>
+<circle cx="1267" cy="542.04" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="1036" cy="641" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="1050" y="647" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">43</text>
+<polyline points="934,478.0 971,480.42 1008,478.0 1045,478.0 1082,478.0 1119,478.0 1156,478.0 1193,478.0 1230,478.0 1267,556.54" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7614 Target, +0. A with the correct key 96/96</title>
+<path d="M934 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +3,072. A with the correct key 94/96</title>
+<path d="M971 475.42l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +6,144. A with the correct key 96/96</title>
+<path d="M1008 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +9,216. A with the correct key 96/96</title>
+<path d="M1045 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +12,288. A with the correct key 96/96</title>
+<path d="M1082 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +15,360. A with the correct key 96/96</title>
+<path d="M1119 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +18,432. A with the correct key 96/96</title>
+<path d="M1156 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +21,504. A with the correct key 96/96</title>
+<path d="M1193 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +24,576. A with the correct key 96/96</title>
+<path d="M1230 473.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Target, +27,648. A with the correct key 31/96</title>
+<path d="M1267 551.54l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M1119 636l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="1133" y="647" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">31</text>
+<polyline points="934,478.0 971,481.62 1008,478.0 1045,478.0 1082,478.0 1119,478.0 1156,478.0 1193,478.0 1230,478.0 1267,577.08" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7614 Target, +0. Both calls work 96/96</title>
+<rect x="931.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +3,072. Both calls work 93/96</title>
+<rect x="968.3" y="478.92" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +6,144. Both calls work 96/96</title>
+<rect x="1005.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +9,216. Both calls work 96/96</title>
+<rect x="1042.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +12,288. Both calls work 96/96</title>
+<rect x="1079.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +15,360. Both calls work 96/96</title>
+<rect x="1116.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +18,432. Both calls work 96/96</title>
+<rect x="1153.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +21,504. Both calls work 96/96</title>
+<rect x="1190.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +24,576. Both calls work 96/96</title>
+<rect x="1227.3" y="475.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Target, +27,648. Both calls work 14/96</title>
+<rect x="1264.3" y="574.38" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="1199.3" y="638.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="1216" y="647" font-size="17" font-weight="700" fill="#007665" text-anchor="start">14</text>
+<rect x="28" y="675" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="44" y="701" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Swap</text>
+<text x="423" y="701" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7612</text>
+<rect x="378" y="720" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="82" y="843" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="848" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="82" y="785" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="790" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="82" y="727" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="72" y="732" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="82" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="156" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="230" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="304" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="378" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="44" y="896" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="82,727.0 119,727.0 156,727.0 193,728.21 230,727.0 267,741.5 304,728.21 341,727.0 378,727.0 415,737.88" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7612 Swap, +0. B returns the key 96/96</title>
+<circle cx="82" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +3,072. B returns the key 96/96</title>
+<circle cx="119" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +6,144. B returns the key 96/96</title>
+<circle cx="156" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +9,216. B returns the key 95/96</title>
+<circle cx="193" cy="728.21" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +12,288. B returns the key 96/96</title>
+<circle cx="230" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +15,360. B returns the key 84/96</title>
+<circle cx="267" cy="741.5" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +18,432. B returns the key 95/96</title>
+<circle cx="304" cy="728.21" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +21,504. B returns the key 96/96</title>
+<circle cx="341" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +24,576. B returns the key 96/96</title>
+<circle cx="378" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7612 Swap, +27,648. B returns the key 87/96</title>
+<circle cx="415" cy="737.88" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="184" cy="890" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="198" y="896" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">87</text>
+<polyline points="82,727.0 119,727.0 156,736.67 193,731.83 230,743.92 267,748.75 304,749.96 341,763.25 378,765.67 415,807.96" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7612 Swap, +0. A with the correct key 96/96</title>
+<path d="M82 722.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +3,072. A with the correct key 96/96</title>
+<path d="M119 722.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +6,144. A with the correct key 88/96</title>
+<path d="M156 731.67l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +9,216. A with the correct key 92/96</title>
+<path d="M193 726.83l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +12,288. A with the correct key 82/96</title>
+<path d="M230 738.92l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +15,360. A with the correct key 78/96</title>
+<path d="M267 743.75l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +18,432. A with the correct key 77/96</title>
+<path d="M304 744.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +21,504. A with the correct key 66/96</title>
+<path d="M341 758.25l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +24,576. A with the correct key 64/96</title>
+<path d="M378 760.67l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7612 Swap, +27,648. A with the correct key 29/96</title>
+<path d="M415 802.96l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M267 885l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="281" y="896" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">29</text>
+<polyline points="82,727.0 119,727.0 156,736.67 193,733.04 230,743.92 267,760.83 304,751.17 341,763.25 378,765.67 415,811.58" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7612 Swap, +0. Both calls work 96/96</title>
+<rect x="79.3" y="724.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +3,072. Both calls work 96/96</title>
+<rect x="116.3" y="724.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +6,144. Both calls work 88/96</title>
+<rect x="153.3" y="733.9699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +9,216. Both calls work 91/96</title>
+<rect x="190.3" y="730.3399999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +12,288. Both calls work 82/96</title>
+<rect x="227.3" y="741.2199999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +15,360. Both calls work 68/96</title>
+<rect x="264.3" y="758.13" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +18,432. Both calls work 76/96</title>
+<rect x="301.3" y="748.4699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +21,504. Both calls work 66/96</title>
+<rect x="338.3" y="760.55" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +24,576. Both calls work 64/96</title>
+<rect x="375.3" y="762.9699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7612 Swap, +27,648. Both calls work 26/96</title>
+<rect x="412.3" y="808.88" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="347.3" y="887.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="364" y="896" font-size="17" font-weight="700" fill="#007665" text-anchor="start">26</text>
+<rect x="454" y="675" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="470" y="701" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Swap</text>
+<text x="849" y="701" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7613</text>
+<rect x="804" y="720" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="508" y="843" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="848" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="508" y="785" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="790" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="508" y="727" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="498" y="732" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="508" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="582" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="656" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="730" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="804" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="470" y="896" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="508,727.0 545,735.46 582,734.25 619,749.96 656,729.42 693,727.0 730,749.96 767,733.04 804,749.96 841,839.38" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7613 Swap, +0. B returns the key 96/96</title>
+<circle cx="508" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +3,072. B returns the key 89/96</title>
+<circle cx="545" cy="735.46" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +6,144. B returns the key 90/96</title>
+<circle cx="582" cy="734.25" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +9,216. B returns the key 77/96</title>
+<circle cx="619" cy="749.96" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +12,288. B returns the key 94/96</title>
+<circle cx="656" cy="729.42" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +15,360. B returns the key 96/96</title>
+<circle cx="693" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +18,432. B returns the key 77/96</title>
+<circle cx="730" cy="749.96" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +21,504. B returns the key 91/96</title>
+<circle cx="767" cy="733.04" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +24,576. B returns the key 77/96</title>
+<circle cx="804" cy="749.96" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7613 Swap, +27,648. B returns the key 3/96</title>
+<circle cx="841" cy="839.38" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="610" cy="890" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="624" y="896" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">3</text>
+<polyline points="508,727.0 545,739.08 582,733.04 619,743.92 656,766.88 693,765.67 730,772.92 767,777.75 804,766.88 841,791.04" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7613 Swap, +0. A with the correct key 96/96</title>
+<path d="M508 722.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +3,072. A with the correct key 86/96</title>
+<path d="M545 734.08l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +6,144. A with the correct key 91/96</title>
+<path d="M582 728.04l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +9,216. A with the correct key 82/96</title>
+<path d="M619 738.92l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +12,288. A with the correct key 63/96</title>
+<path d="M656 761.88l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +15,360. A with the correct key 64/96</title>
+<path d="M693 760.67l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +18,432. A with the correct key 58/96</title>
+<path d="M730 767.92l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +21,504. A with the correct key 54/96</title>
+<path d="M767 772.75l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +24,576. A with the correct key 63/96</title>
+<path d="M804 761.88l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7613 Swap, +27,648. A with the correct key 43/96</title>
+<path d="M841 786.04l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M693 885l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="707" y="896" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">43</text>
+<polyline points="508,727.0 545,747.54 582,740.29 619,763.25 656,766.88 693,765.67 730,793.46 767,781.38 804,780.17 841,843.0" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7613 Swap, +0. Both calls work 96/96</title>
+<rect x="505.3" y="724.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +3,072. Both calls work 79/96</title>
+<rect x="542.3" y="744.8399999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +6,144. Both calls work 85/96</title>
+<rect x="579.3" y="737.5899999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +9,216. Both calls work 66/96</title>
+<rect x="616.3" y="760.55" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +12,288. Both calls work 63/96</title>
+<rect x="653.3" y="764.18" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +15,360. Both calls work 64/96</title>
+<rect x="690.3" y="762.9699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +18,432. Both calls work 41/96</title>
+<rect x="727.3" y="790.76" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +21,504. Both calls work 51/96</title>
+<rect x="764.3" y="778.68" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +24,576. Both calls work 52/96</title>
+<rect x="801.3" y="777.4699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7613 Swap, +27,648. Both calls work 0/96</title>
+<rect x="838.3" y="840.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="773.3" y="887.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="790" y="896" font-size="17" font-weight="700" fill="#007665" text-anchor="start">0</text>
+<rect x="880" y="675" width="412" height="237" rx="9" fill="#ffffff"/>
+<text x="896" y="701" font-size="18" font-weight="700" fill="#193145" text-anchor="start">Swap</text>
+<text x="1275" y="701" font-size="16" font-weight="400" fill="#466179" text-anchor="end">Reader 7614</text>
+<rect x="1230" y="720" width="44" height="130" rx="0" fill="#f3edf9"/>
+<rect x="934" y="843" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="848" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">0</text>
+<rect x="934" y="785" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="790" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">48</text>
+<rect x="934" y="727" width="333" height="1" rx="0" fill="#c4d1d6"/>
+<text x="924" y="732" font-size="15" font-weight="400" fill="#47657a" text-anchor="end">96</text>
+<text x="934" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">0</text>
+<text x="1008" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">6,144</text>
+<text x="1082" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">12,288</text>
+<text x="1156" y="866" font-size="15" font-weight="400" fill="#47657a" text-anchor="middle">18,432</text>
+<text x="1230" y="866" font-size="15" font-weight="700" fill="#193145" text-anchor="middle">24,576</text>
+<text x="896" y="896" font-size="15" font-weight="700" fill="#193145" text-anchor="start">At +27,648</text>
+<polyline points="934,727.0 971,728.21 1008,735.46 1045,728.21 1082,729.42 1119,730.62 1156,737.88 1193,737.88 1230,727.0 1267,741.5" fill="none" stroke="#184d74" stroke-width="2.4" stroke-dasharray="none"/>
+<g><title>7614 Swap, +0. B returns the key 96/96</title>
+<circle cx="934" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +3,072. B returns the key 95/96</title>
+<circle cx="971" cy="728.21" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +6,144. B returns the key 89/96</title>
+<circle cx="1008" cy="735.46" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +9,216. B returns the key 95/96</title>
+<circle cx="1045" cy="728.21" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +12,288. B returns the key 94/96</title>
+<circle cx="1082" cy="729.42" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +15,360. B returns the key 93/96</title>
+<circle cx="1119" cy="730.62" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +18,432. B returns the key 87/96</title>
+<circle cx="1156" cy="737.88" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +21,504. B returns the key 87/96</title>
+<circle cx="1193" cy="737.88" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +24,576. B returns the key 96/96</title>
+<circle cx="1230" cy="727.0" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<g><title>7614 Swap, +27,648. B returns the key 84/96</title>
+<circle cx="1267" cy="741.5" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+</g>
+<circle cx="1036" cy="890" r="6" stroke="#184d74" stroke-width="2" fill="white"/>
+<text x="1050" y="896" font-size="17" font-weight="700" fill="#184d74" text-anchor="start">84</text>
+<polyline points="934,727.0 971,752.38 1008,806.75 1045,824.88 1082,834.54 1119,822.46 1156,827.29 1193,741.5 1230,729.42 1267,829.71" fill="none" stroke="#b34a18" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g><title>7614 Swap, +0. A with the correct key 96/96</title>
+<path d="M934 722.0l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +3,072. A with the correct key 75/96</title>
+<path d="M971 747.38l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +6,144. A with the correct key 30/96</title>
+<path d="M1008 801.75l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +9,216. A with the correct key 15/96</title>
+<path d="M1045 819.88l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +12,288. A with the correct key 7/96</title>
+<path d="M1082 829.54l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +15,360. A with the correct key 17/96</title>
+<path d="M1119 817.46l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +18,432. A with the correct key 13/96</title>
+<path d="M1156 822.29l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +21,504. A with the correct key 84/96</title>
+<path d="M1193 736.5l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +24,576. A with the correct key 94/96</title>
+<path d="M1230 724.42l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<g><title>7614 Swap, +27,648. A with the correct key 11/96</title>
+<path d="M1267 824.71l5 5-5 5-5-5Z" fill="#b34a18"/>
+</g>
+<path d="M1119 885l5 5-5 5-5-5Z" fill="#b34a18"/>
+<text x="1133" y="896" font-size="17" font-weight="700" fill="#b34a18" text-anchor="start">11</text>
+<polyline points="934,727.0 971,753.58 1008,809.17 1045,824.88 1082,834.54 1119,823.67 1156,828.5 1193,751.17 1230,729.42 1267,830.92" fill="none" stroke="#007665" stroke-width="2.4" stroke-dasharray="3 3"/>
+<g><title>7614 Swap, +0. Both calls work 96/96</title>
+<rect x="931.3" y="724.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +3,072. Both calls work 74/96</title>
+<rect x="968.3" y="750.88" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +6,144. Both calls work 28/96</title>
+<rect x="1005.3" y="806.4699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +9,216. Both calls work 15/96</title>
+<rect x="1042.3" y="822.18" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +12,288. Both calls work 7/96</title>
+<rect x="1079.3" y="831.8399999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +15,360. Both calls work 16/96</title>
+<rect x="1116.3" y="820.9699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +18,432. Both calls work 12/96</title>
+<rect x="1153.3" y="825.8" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +21,504. Both calls work 76/96</title>
+<rect x="1190.3" y="748.4699999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +24,576. Both calls work 94/96</title>
+<rect x="1227.3" y="726.7199999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<g><title>7614 Swap, +27,648. Both calls work 10/96</title>
+<rect x="1264.3" y="828.2199999999999" width="5.4" height="5.4" rx="0" fill="#007665"/>
+</g>
+<rect x="1199.3" y="887.3" width="5.4" height="5.4" rx="0" fill="#007665"/>
+<text x="1216" y="896" font-size="17" font-weight="700" fill="#007665" text-anchor="start">10</text>
+<rect x="30" y="938" width="1258" height="2" rx="0" fill="#c7d5d9"/>
+<text x="31" y="974" font-size="17" font-weight="400" fill="#193145" text-anchor="start">Checks are 3,072 updates apart. The last reminder is at +24,576. The final check is at +27,648.</text>
+<text x="31" y="1010" font-size="17" font-weight="400" fill="#193145" text-anchor="start">Target rehearses B keys and A values. Swap reverses the roles. Discard ignores the extra gradient.</text>
+<text x="31" y="1046" font-size="17" font-weight="400" fill="#193145" text-anchor="start">The final values appear under each plot. A line connects readings and can hide losses between checks.</text>
+</g></svg>
