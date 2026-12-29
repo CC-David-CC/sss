@@ -222,6 +222,12 @@ Its [replay instructions](reader-transfer/SUBSTEPS-SUSTAIN-REPLAY.md)
 and [history tables](reader-transfer/SUBSTEPS-SUSTAIN-TIMELINE.md)
 distinguish a reader answering a single combined prompt from an
 external caller passing the reader's first answer into a second call.
+The [results](reader-transfer/paired/substeps/SUSTAIN.md) and
+[practice and edit checks](reader-transfer/paired/substeps/SUSTAIN-CONTROLS.md)
+found at most 26/96 correct for any familiar practice program at any
+reading. At withdrawal, targeted readers completed 87–96 of 96 fresh
+two-call paths but only 7–9 combined BA originals. Neither interface
+retained any strict BA successes at +6,144.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
