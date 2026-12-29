@@ -276,6 +276,14 @@ both checkpoints across all seeds and panels. Only one of the 36
 beat every matched shift of the choices. All 36 showed a familiar cost.
 The caller paid for both decodes.
 
+**Can the caller reuse a field across changes of instruction?**
+[RECODE](reader-transfer/paired/substeps/RECODE.md) tried six ways
+to link two calls on those same frozen states. Choosing fields by
+operation improved strict BA over the matching fixed pair for Swap
+in all six seed and panel comparisons at 73,728, then four at 76,800.
+No rule met the [reuse criterion](reader-transfer/paired/substeps/recode-reuse.csv).
+The caller supplied both the rule and a conversion specific to these tables.
+
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
 seed 7614 gained 673 fresh stopped answers and lost 76 between
