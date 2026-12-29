@@ -6,6 +6,12 @@ to read, the system retained **571, 576 and 576 of 576** fresh B-then-A
 groups. With action training alone it retained **zero** in all three
 seeds. Reliable transfer in a single prompt remains unresolved.
 
+A [separate selector study](../learned-composition/KEY-SELECTION/README.md)
+made the next operation depend on the first result. All twelve aligned
+selectors learned the complete rule. Only four passed every late check.
+[Closer measurements](../learned-composition/KEY-SELECTION/TIMING/README.md)
+revealed losses and recoveries between checkpoints.
+
 CC-David-CC prioritized practicing the individual steps longer before
 combining them. Reader counts follow seeds 7612, 7613 and 7614.
 Fresh tables stayed outside practice. We evaluated them repeatedly.
@@ -146,24 +152,83 @@ at round 32. Shorter credit kept five and lost 26. The histories already
 differed at round 16. Rotating questions cannot measure this retention.
 No finite horizon establishes a learning ceiling.
 
-## Next test
+## Can a returned key choose the next instruction?
 
-**Keep the 30M reader and full credit. Make the second operation depend
-on the first generated key.** Today the controller can pass a returned
-key without inspecting its identity. Let the selector inspect that key.
-Split keys randomly into two sets, show which instruction goes with
-each set and counterbalance their order.
-Change one fact so both the required instruction and the answer change.
-Separately reorder rows and rename identifiers consistently, including
-set membership, to preserve the mapped answer.
+In BA the second instruction is always A. In the
+[conditional task](../learned-composition/KEY-CHOICE.md), the returned
+key selects between two displayed sets of six keys. Each set names the
+instruction to run next. Switching the key to the other set must
+change the instruction. Moving both sets to opposite display positions
+must preserve it.
 
-Compare fading position feedback, shuffled feedback and action loss
-alone with matched starts, examples and budgets. Include a supplied
-solver, a fixed order and a selector denied the key while the reader
-still receives it. Require both edited answers and complete paths
-to last after help ends. Charge training, reads, evaluation and retries.
-This proposed test would distinguish using the key to choose an
-operation from replaying a two-position schedule.
+**All twelve aligned selectors learned the rule. Five finished with
+zero complete groups.** Only the 2,377-parameter selector trained here.
+[Both layouts](../learned-composition/KEY-SELECTION/METHOD.md)
+received the same information. The flat model saw all bits together.
+The aligned model processed each key with its row membership, then
+summed across keys. That design supplies invariance to renaming.
+In exact arithmetic only four cases remain, from two possible matching rows
+and two display orders. All four occur in practice. The aligned model required
+4,392 linear weight multiplications per example, versus 2,312.
+
+[With exact symbolic reads](../learned-composition/KEY-SELECTION/README.md),
+each fresh group required eight correct paths. Retention counts the
+same groups correct at both readings. Ranges cover twelve runs per
+layout across three seeds and four feedback schedules.
+
+| Layout | Retained at 9,216 and 12,288 | Retained at 36,864 and 49,152 |
+| --- | ---: | ---: |
+| Flat | 136–268 of 384 | 134–220 of 384 |
+| Aligned | All twelve kept 384 | Seven kept 384, five kept zero |
+
+[Checking every legal input](../learned-composition/KEY-SELECTION/FINITE.md)
+showed that all twelve aligned selectors got 22,176/22,176 right at
+12,288. At 49,152 each action-only run had adopted a shortcut.
+One always chose C, one always chose D and one always followed the
+first displayed row. With continuous row feedback, seed 8213
+identified the right row on all 3,072 fresh views but chose correctly
+on only 768. All three shuffled-feedback controls passed both late
+readings. These comparisons cannot attribute stability to correct hints.
+
+**A perfect final score can hide repeated failures.** We
+[replayed the same twelve histories](../learned-composition/KEY-SELECTION/TIMING/README.md)
+from update 24,576 and checked every 96 updates. Four passed all
+257 checks, three fell to zero and recovered by the end, and five
+ended at zero. Across the twelve histories we observed 15 drops and
+10 returns. One shuffled control scored perfectly at all three
+original checkpoints but fell to zero six times between them.
+
+Individual action accuracy on practice and fresh inputs matched at
+all 3,084 readings. Both were below 100% at 286 readings. At 44
+of those, the row head was still perfect. These failures affected
+the practiced rule itself. The replay cannot identify the cause or
+resolve changes within a 96-update interval.
+
+[Replaying saved calls from reader 7614](../learned-composition/KEY-SELECTION/RECORDED.md)
+gave the same split. All twelve aligned selectors retained 1,152/1,152
+groups early. The same seven kept them all late. This test used seven
+views of previously evaluated tables, changing the starting query
+instead of editing a fact. It cannot establish live speed or transfer
+across readers.
+
+## Recommendation for the next model
+
+**Keep the 30M reader with full backpropagation. Train a small caller
+separately and test the pair after long practice.** Track when the
+reader returns the right key, when the caller chooses the right next
+operation and when the resulting answer survives edits. Report fresh
+acquisition and retention separately, including regressions after
+practice fit. Count the cost of training both parts and making both
+calls.
+
+The next controlled comparison should vary the learning rate after
+the rule is learned. Fork the same weights and AdamW state at 24,576,
+keep the example order fixed, and compare unchanged and reduced rates
+with a frozen copy. Keep all seeds and teaching controls. Check both
+action and row margins across the full rule and test unchanged and
+edited calls on fresh tables with multiple live readers. This would
+test whether late failure can be prevented and whether the advantage
+survives a change of reader.
 
 [Reproduction and evidence index](../DNPA-EVIDENCE.md) ·
 [Search the studies](../SEARCH-30M.md) ·

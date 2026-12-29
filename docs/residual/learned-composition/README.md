@@ -17,6 +17,14 @@ Each question has a table, a starting key and a program. **BA** means follow B f
 
 **What counts as a pass?** On the original task a strict group requires all six views. Some edits of practiced programs cross into BA. We also keep the instruction unchanged and score the original, a new key and reordered rows together. For learned callers every operation, source, intermediate symbol, final answer and stop must be right. Retention intersects the same successful groups at 9,216 and 12,288 controller updates. The gate is 90% strict retention separately for familiar and withheld groups on both development panels, for each of three seeds. Tables are the units of the paired uncertainty intervals.
 
+**When the first answer changes the program.** In a separate
+[conditional task](KEY-CHOICE.md) the first result determines which
+instruction to run next. [Twelve aligned selectors](KEY-SELECTION/README.md)
+learned the rule. Seven finished perfect, but only four stayed perfect at
+[all 257 late checks](KEY-SELECTION/TIMING/README.md). Compare the
+[complete finite check](KEY-SELECTION/FINITE.md) with
+[replay on one frozen reader](KEY-SELECTION/RECORDED.md).
+
 ## E1 Alternatives
 
 The [collision audit](E1-COLLISIONS.md) found that AB and BA give the same final value for 68 of 576 fresh requests and 51 of 576 validation requests. A correct final answer on those requests cannot tell us which order the model followed.
