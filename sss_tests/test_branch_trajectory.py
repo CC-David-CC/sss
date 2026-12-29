@@ -82,4 +82,7 @@ class BranchEvidence(TestCase):
                 self.assertTrue((ROOT / path).is_file(), path)
         self.assertEqual([r["id"] for r in search(["READER", "circuit"], "protocol")], ["circuits"])
         self.assertEqual(list(search(["circuit"], "measurements")), [])
-        self.assertEqual([r["id"] for r in search(["packet", "dialogue"])], ["dialogue"])
+        self.assertCountEqual(
+            [r["id"] for r in search(["packet", "dialogue"])],
+            ["dialogue", "arithmetic-probe", "number-mix"],
+        )
