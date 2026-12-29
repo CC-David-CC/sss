@@ -1,0 +1,425 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 940" width="1216" height="940" role="img" aria-labelledby="title desc">
+<title id="title">Which requests survive all six checks? Validation panel</title>
+<desc id="desc">One original plus five edits must all pass. The caller decides whether to exchange names on each view. Six readers at 73,728 updates. Counts out of 576. Bar order from the top is Original names, Exchange every request, Exchange BA only.</desc>
+<g font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1216" height="940" fill="#fff"/>
+<text x="29" y="37" fill="#19354b" font-size="26" text-anchor="start" font-weight="700">Which requests survive all six checks?</text>
+<text x="1185" y="35" fill="#19354b" font-size="16" text-anchor="end" font-weight="700">Validation   /   576 starts per reader</text>
+<text x="29" y="69" fill="#19354b" font-size="16" text-anchor="start" font-weight="400">One original plus five edits must all pass. The caller decides whether to exchange names on each view.</text>
+<rect x="29" y="94" width="21" height="11" fill="#334c70"/>
+<text x="60" y="105" fill="#334c70" font-size="15" text-anchor="start" font-weight="700">Original names</text>
+<rect x="263" y="94" width="21" height="11" fill="#a24a14"/>
+<text x="294" y="105" fill="#a24a14" font-size="15" text-anchor="start" font-weight="700">Exchange every request</text>
+<rect x="535" y="94" width="21" height="11" fill="#007361"/>
+<text x="566" y="105" fill="#007361" font-size="15" text-anchor="start" font-weight="700">Exchange BA only</text>
+<text x="1185" y="105" fill="#19354b" font-size="15" text-anchor="end" font-weight="400">Frozen at 73,728 updates</text>
+<text x="29" y="145" fill="#19354b" font-size="16" text-anchor="start" font-weight="700">Seed</text>
+<text x="135" y="145" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">B → A</text>
+<text x="401" y="145" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">A → B</text>
+<text x="667" y="145" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">A → A</text>
+<text x="933" y="145" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">B → B</text>
+<rect x="22" y="159" width="1172" height="33" fill="#deefec"/>
+<text x="31" y="181" fill="#19354b" font-size="16" text-anchor="start" font-weight="700">Composition practice began at update 24,576</text>
+<rect x="22" y="198" width="1172" height="93" fill="#f7f9fc"/>
+<text x="32" y="254" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7612</text>
+<g><title>24576 / 7612 / BA / strict / Original names / 1 of 576</title>
+<rect x="135" y="212" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="212" width="0.323" height="13" fill="#334c70"/>
+<text x="364" y="225" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7612 / BA / strict / Exchange every request / 553 of 576</title>
+<rect x="135" y="237" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="237" width="178.573" height="13" fill="#a24a14"/>
+<text x="364" y="250" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">553</text>
+</g>
+<g><title>24576 / 7612 / BA / strict / Exchange BA only / 553 of 576</title>
+<rect x="135" y="262" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="262" width="178.573" height="13" fill="#007361"/>
+<text x="364" y="275" fill="#007361" font-size="16" text-anchor="end" font-weight="700">553</text>
+</g>
+<path d="M 302.4 207 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7612 / AB / strict / Original names / 563 of 576</title>
+<rect x="401" y="212" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="212" width="181.802" height="13" fill="#334c70"/>
+<text x="630" y="225" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">563</text>
+</g>
+<g><title>24576 / 7612 / AB / strict / Exchange every request / 1 of 576</title>
+<rect x="401" y="237" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="237" width="0.323" height="13" fill="#a24a14"/>
+<text x="630" y="250" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7612 / AB / strict / Exchange BA only / 563 of 576</title>
+<rect x="401" y="262" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="262" width="181.802" height="13" fill="#007361"/>
+<text x="630" y="275" fill="#007361" font-size="16" text-anchor="end" font-weight="700">563</text>
+</g>
+<path d="M 568.4 207 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7612 / AA / strict / Original names / 2 of 576</title>
+<rect x="667" y="212" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="212" width="0.646" height="13" fill="#334c70"/>
+<text x="896" y="225" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">2</text>
+</g>
+<g><title>24576 / 7612 / AA / strict / Exchange every request / 20 of 576</title>
+<rect x="667" y="237" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="237" width="6.458" height="13" fill="#a24a14"/>
+<text x="896" y="250" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">20</text>
+</g>
+<g><title>24576 / 7612 / AA / strict / Exchange BA only / 550 of 576</title>
+<rect x="667" y="262" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="262" width="177.604" height="13" fill="#007361"/>
+<text x="896" y="275" fill="#007361" font-size="16" text-anchor="end" font-weight="700">550</text>
+</g>
+<path d="M 834.4 207 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7612 / BB / strict / Original names / 23 of 576</title>
+<rect x="933" y="212" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="212" width="7.427" height="13" fill="#334c70"/>
+<text x="1162" y="225" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">23</text>
+</g>
+<g><title>24576 / 7612 / BB / strict / Exchange every request / 0 of 576</title>
+<rect x="933" y="237" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="237" width="0.0" height="13" fill="#a24a14"/>
+<text x="1162" y="250" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>24576 / 7612 / BB / strict / Exchange BA only / 553 of 576</title>
+<rect x="933" y="262" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="262" width="178.573" height="13" fill="#007361"/>
+<text x="1162" y="275" fill="#007361" font-size="16" text-anchor="end" font-weight="700">553</text>
+</g>
+<path d="M 1100.4 207 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="296" width="1172" height="93" fill="#fff"/>
+<text x="32" y="352" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7613</text>
+<g><title>24576 / 7613 / BA / strict / Original names / 1 of 576</title>
+<rect x="135" y="310" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="310" width="0.323" height="13" fill="#334c70"/>
+<text x="364" y="323" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7613 / BA / strict / Exchange every request / 555 of 576</title>
+<rect x="135" y="335" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="335" width="179.219" height="13" fill="#a24a14"/>
+<text x="364" y="348" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">555</text>
+</g>
+<g><title>24576 / 7613 / BA / strict / Exchange BA only / 532 of 576</title>
+<rect x="135" y="360" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="360" width="171.792" height="13" fill="#007361"/>
+<text x="364" y="373" fill="#007361" font-size="16" text-anchor="end" font-weight="700">532</text>
+</g>
+<path d="M 302.4 305 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7613 / AB / strict / Original names / 516 of 576</title>
+<rect x="401" y="310" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="310" width="166.625" height="13" fill="#334c70"/>
+<text x="630" y="323" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">516</text>
+</g>
+<g><title>24576 / 7613 / AB / strict / Exchange every request / 0 of 576</title>
+<rect x="401" y="335" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="335" width="0.0" height="13" fill="#a24a14"/>
+<text x="630" y="348" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>24576 / 7613 / AB / strict / Exchange BA only / 516 of 576</title>
+<rect x="401" y="360" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="360" width="166.625" height="13" fill="#007361"/>
+<text x="630" y="373" fill="#007361" font-size="16" text-anchor="end" font-weight="700">516</text>
+</g>
+<path d="M 568.4 305 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7613 / AA / strict / Original names / 0 of 576</title>
+<rect x="667" y="310" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="310" width="0.0" height="13" fill="#334c70"/>
+<text x="896" y="323" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>24576 / 7613 / AA / strict / Exchange every request / 29 of 576</title>
+<rect x="667" y="335" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="335" width="9.365" height="13" fill="#a24a14"/>
+<text x="896" y="348" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">29</text>
+</g>
+<g><title>24576 / 7613 / AA / strict / Exchange BA only / 518 of 576</title>
+<rect x="667" y="360" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="360" width="167.271" height="13" fill="#007361"/>
+<text x="896" y="373" fill="#007361" font-size="16" text-anchor="end" font-weight="700">518</text>
+</g>
+<path d="M 834.4 305 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7613 / BB / strict / Original names / 23 of 576</title>
+<rect x="933" y="310" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="310" width="7.427" height="13" fill="#334c70"/>
+<text x="1162" y="323" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">23</text>
+</g>
+<g><title>24576 / 7613 / BB / strict / Exchange every request / 1 of 576</title>
+<rect x="933" y="335" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="335" width="0.323" height="13" fill="#a24a14"/>
+<text x="1162" y="348" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7613 / BB / strict / Exchange BA only / 511 of 576</title>
+<rect x="933" y="360" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="360" width="165.01" height="13" fill="#007361"/>
+<text x="1162" y="373" fill="#007361" font-size="16" text-anchor="end" font-weight="700">511</text>
+</g>
+<path d="M 1100.4 305 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="394" width="1172" height="93" fill="#f7f9fc"/>
+<text x="32" y="450" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7614</text>
+<g><title>24576 / 7614 / BA / strict / Original names / 0 of 576</title>
+<rect x="135" y="408" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="408" width="0.0" height="13" fill="#334c70"/>
+<text x="364" y="421" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>24576 / 7614 / BA / strict / Exchange every request / 539 of 576</title>
+<rect x="135" y="433" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="433" width="174.052" height="13" fill="#a24a14"/>
+<text x="364" y="446" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">539</text>
+</g>
+<g><title>24576 / 7614 / BA / strict / Exchange BA only / 543 of 576</title>
+<rect x="135" y="458" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="458" width="175.344" height="13" fill="#007361"/>
+<text x="364" y="471" fill="#007361" font-size="16" text-anchor="end" font-weight="700">543</text>
+</g>
+<path d="M 302.4 403 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7614 / AB / strict / Original names / 544 of 576</title>
+<rect x="401" y="408" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="408" width="175.667" height="13" fill="#334c70"/>
+<text x="630" y="421" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">544</text>
+</g>
+<g><title>24576 / 7614 / AB / strict / Exchange every request / 1 of 576</title>
+<rect x="401" y="433" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="433" width="0.323" height="13" fill="#a24a14"/>
+<text x="630" y="446" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7614 / AB / strict / Exchange BA only / 544 of 576</title>
+<rect x="401" y="458" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="458" width="175.667" height="13" fill="#007361"/>
+<text x="630" y="471" fill="#007361" font-size="16" text-anchor="end" font-weight="700">544</text>
+</g>
+<path d="M 568.4 403 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7614 / AA / strict / Original names / 2 of 576</title>
+<rect x="667" y="408" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="408" width="0.646" height="13" fill="#334c70"/>
+<text x="896" y="421" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">2</text>
+</g>
+<g><title>24576 / 7614 / AA / strict / Exchange every request / 33 of 576</title>
+<rect x="667" y="433" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="433" width="10.656" height="13" fill="#a24a14"/>
+<text x="896" y="446" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">33</text>
+</g>
+<g><title>24576 / 7614 / AA / strict / Exchange BA only / 542 of 576</title>
+<rect x="667" y="458" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="458" width="175.021" height="13" fill="#007361"/>
+<text x="896" y="471" fill="#007361" font-size="16" text-anchor="end" font-weight="700">542</text>
+</g>
+<path d="M 834.4 403 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>24576 / 7614 / BB / strict / Original names / 38 of 576</title>
+<rect x="933" y="408" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="408" width="12.271" height="13" fill="#334c70"/>
+<text x="1162" y="421" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">38</text>
+</g>
+<g><title>24576 / 7614 / BB / strict / Exchange every request / 1 of 576</title>
+<rect x="933" y="433" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="433" width="0.323" height="13" fill="#a24a14"/>
+<text x="1162" y="446" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>24576 / 7614 / BB / strict / Exchange BA only / 540 of 576</title>
+<rect x="933" y="458" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="458" width="174.375" height="13" fill="#007361"/>
+<text x="1162" y="471" fill="#007361" font-size="16" text-anchor="end" font-weight="700">540</text>
+</g>
+<path d="M 1100.4 403 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="507" width="1172" height="33" fill="#deefec"/>
+<text x="31" y="529" fill="#19354b" font-size="16" text-anchor="start" font-weight="700">Composition practice began at update 49,152</text>
+<rect x="22" y="546" width="1172" height="93" fill="#f7f9fc"/>
+<text x="32" y="602" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7612</text>
+<g><title>49152 / 7612 / BA / strict / Original names / 1 of 576</title>
+<rect x="135" y="560" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="560" width="0.323" height="13" fill="#334c70"/>
+<text x="364" y="573" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>49152 / 7612 / BA / strict / Exchange every request / 431 of 576</title>
+<rect x="135" y="585" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="585" width="139.177" height="13" fill="#a24a14"/>
+<text x="364" y="598" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">431</text>
+</g>
+<g><title>49152 / 7612 / BA / strict / Exchange BA only / 431 of 576</title>
+<rect x="135" y="610" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="610" width="139.177" height="13" fill="#007361"/>
+<text x="364" y="623" fill="#007361" font-size="16" text-anchor="end" font-weight="700">431</text>
+</g>
+<path d="M 302.4 555 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7612 / AB / strict / Original names / 428 of 576</title>
+<rect x="401" y="560" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="560" width="138.208" height="13" fill="#334c70"/>
+<text x="630" y="573" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">428</text>
+</g>
+<g><title>49152 / 7612 / AB / strict / Exchange every request / 0 of 576</title>
+<rect x="401" y="585" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="585" width="0.0" height="13" fill="#a24a14"/>
+<text x="630" y="598" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>49152 / 7612 / AB / strict / Exchange BA only / 428 of 576</title>
+<rect x="401" y="610" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="610" width="138.208" height="13" fill="#007361"/>
+<text x="630" y="623" fill="#007361" font-size="16" text-anchor="end" font-weight="700">428</text>
+</g>
+<path d="M 568.4 555 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7612 / AA / strict / Original names / 1 of 576</title>
+<rect x="667" y="560" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="560" width="0.323" height="13" fill="#334c70"/>
+<text x="896" y="573" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>49152 / 7612 / AA / strict / Exchange every request / 31 of 576</title>
+<rect x="667" y="585" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="585" width="10.01" height="13" fill="#a24a14"/>
+<text x="896" y="598" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">31</text>
+</g>
+<g><title>49152 / 7612 / AA / strict / Exchange BA only / 433 of 576</title>
+<rect x="667" y="610" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="610" width="139.823" height="13" fill="#007361"/>
+<text x="896" y="623" fill="#007361" font-size="16" text-anchor="end" font-weight="700">433</text>
+</g>
+<path d="M 834.4 555 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7612 / BB / strict / Original names / 24 of 576</title>
+<rect x="933" y="560" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="560" width="7.75" height="13" fill="#334c70"/>
+<text x="1162" y="573" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">24</text>
+</g>
+<g><title>49152 / 7612 / BB / strict / Exchange every request / 3 of 576</title>
+<rect x="933" y="585" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="585" width="0.969" height="13" fill="#a24a14"/>
+<text x="1162" y="598" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">3</text>
+</g>
+<g><title>49152 / 7612 / BB / strict / Exchange BA only / 424 of 576</title>
+<rect x="933" y="610" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="610" width="136.917" height="13" fill="#007361"/>
+<text x="1162" y="623" fill="#007361" font-size="16" text-anchor="end" font-weight="700">424</text>
+</g>
+<path d="M 1100.4 555 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="644" width="1172" height="93" fill="#fff"/>
+<text x="32" y="700" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7613</text>
+<g><title>49152 / 7613 / BA / strict / Original names / 1 of 576</title>
+<rect x="135" y="658" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="658" width="0.323" height="13" fill="#334c70"/>
+<text x="364" y="671" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>49152 / 7613 / BA / strict / Exchange every request / 568 of 576</title>
+<rect x="135" y="683" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="683" width="183.417" height="13" fill="#a24a14"/>
+<text x="364" y="696" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">568</text>
+</g>
+<g><title>49152 / 7613 / BA / strict / Exchange BA only / 565 of 576</title>
+<rect x="135" y="708" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="708" width="182.448" height="13" fill="#007361"/>
+<text x="364" y="721" fill="#007361" font-size="16" text-anchor="end" font-weight="700">565</text>
+</g>
+<path d="M 302.4 653 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7613 / AB / strict / Original names / 565 of 576</title>
+<rect x="401" y="658" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="658" width="182.448" height="13" fill="#334c70"/>
+<text x="630" y="671" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">565</text>
+</g>
+<g><title>49152 / 7613 / AB / strict / Exchange every request / 0 of 576</title>
+<rect x="401" y="683" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="683" width="0.0" height="13" fill="#a24a14"/>
+<text x="630" y="696" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>49152 / 7613 / AB / strict / Exchange BA only / 565 of 576</title>
+<rect x="401" y="708" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="708" width="182.448" height="13" fill="#007361"/>
+<text x="630" y="721" fill="#007361" font-size="16" text-anchor="end" font-weight="700">565</text>
+</g>
+<path d="M 568.4 653 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7613 / AA / strict / Original names / 1 of 576</title>
+<rect x="667" y="658" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="658" width="0.323" height="13" fill="#334c70"/>
+<text x="896" y="671" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">1</text>
+</g>
+<g><title>49152 / 7613 / AA / strict / Exchange every request / 16 of 576</title>
+<rect x="667" y="683" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="683" width="5.167" height="13" fill="#a24a14"/>
+<text x="896" y="696" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">16</text>
+</g>
+<g><title>49152 / 7613 / AA / strict / Exchange BA only / 563 of 576</title>
+<rect x="667" y="708" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="708" width="181.802" height="13" fill="#007361"/>
+<text x="896" y="721" fill="#007361" font-size="16" text-anchor="end" font-weight="700">563</text>
+</g>
+<path d="M 834.4 653 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7613 / BB / strict / Original names / 27 of 576</title>
+<rect x="933" y="658" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="658" width="8.719" height="13" fill="#334c70"/>
+<text x="1162" y="671" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">27</text>
+</g>
+<g><title>49152 / 7613 / BB / strict / Exchange every request / 2 of 576</title>
+<rect x="933" y="683" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="683" width="0.646" height="13" fill="#a24a14"/>
+<text x="1162" y="696" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">2</text>
+</g>
+<g><title>49152 / 7613 / BB / strict / Exchange BA only / 565 of 576</title>
+<rect x="933" y="708" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="708" width="182.448" height="13" fill="#007361"/>
+<text x="1162" y="721" fill="#007361" font-size="16" text-anchor="end" font-weight="700">565</text>
+</g>
+<path d="M 1100.4 653 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="742" width="1172" height="93" fill="#f7f9fc"/>
+<text x="32" y="798" fill="#19354b" font-size="17" text-anchor="start" font-weight="700">7614</text>
+<g><title>49152 / 7614 / BA / strict / Original names / 0 of 576</title>
+<rect x="135" y="756" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="756" width="0.0" height="13" fill="#334c70"/>
+<text x="364" y="769" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>49152 / 7614 / BA / strict / Exchange every request / 424 of 576</title>
+<rect x="135" y="781" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="781" width="136.917" height="13" fill="#a24a14"/>
+<text x="364" y="794" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">424</text>
+</g>
+<g><title>49152 / 7614 / BA / strict / Exchange BA only / 422 of 576</title>
+<rect x="135" y="806" width="186" height="13" fill="#dfe6eb"/>
+<rect x="135" y="806" width="136.271" height="13" fill="#007361"/>
+<text x="364" y="819" fill="#007361" font-size="16" text-anchor="end" font-weight="700">422</text>
+</g>
+<path d="M 302.4 751 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7614 / AB / strict / Original names / 431 of 576</title>
+<rect x="401" y="756" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="756" width="139.177" height="13" fill="#334c70"/>
+<text x="630" y="769" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">431</text>
+</g>
+<g><title>49152 / 7614 / AB / strict / Exchange every request / 2 of 576</title>
+<rect x="401" y="781" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="781" width="0.646" height="13" fill="#a24a14"/>
+<text x="630" y="794" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">2</text>
+</g>
+<g><title>49152 / 7614 / AB / strict / Exchange BA only / 431 of 576</title>
+<rect x="401" y="806" width="186" height="13" fill="#dfe6eb"/>
+<rect x="401" y="806" width="139.177" height="13" fill="#007361"/>
+<text x="630" y="819" fill="#007361" font-size="16" text-anchor="end" font-weight="700">431</text>
+</g>
+<path d="M 568.4 751 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7614 / AA / strict / Original names / 2 of 576</title>
+<rect x="667" y="756" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="756" width="0.646" height="13" fill="#334c70"/>
+<text x="896" y="769" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">2</text>
+</g>
+<g><title>49152 / 7614 / AA / strict / Exchange every request / 26 of 576</title>
+<rect x="667" y="781" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="781" width="8.396" height="13" fill="#a24a14"/>
+<text x="896" y="794" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">26</text>
+</g>
+<g><title>49152 / 7614 / AA / strict / Exchange BA only / 419 of 576</title>
+<rect x="667" y="806" width="186" height="13" fill="#dfe6eb"/>
+<rect x="667" y="806" width="135.302" height="13" fill="#007361"/>
+<text x="896" y="819" fill="#007361" font-size="16" text-anchor="end" font-weight="700">419</text>
+</g>
+<path d="M 834.4 751 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<g><title>49152 / 7614 / BB / strict / Original names / 30 of 576</title>
+<rect x="933" y="756" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="756" width="9.688" height="13" fill="#334c70"/>
+<text x="1162" y="769" fill="#334c70" font-size="16" text-anchor="end" font-weight="700">30</text>
+</g>
+<g><title>49152 / 7614 / BB / strict / Exchange every request / 0 of 576</title>
+<rect x="933" y="781" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="781" width="0.0" height="13" fill="#a24a14"/>
+<text x="1162" y="794" fill="#a24a14" font-size="16" text-anchor="end" font-weight="700">0</text>
+</g>
+<g><title>49152 / 7614 / BB / strict / Exchange BA only / 439 of 576</title>
+<rect x="933" y="806" width="186" height="13" fill="#dfe6eb"/>
+<rect x="933" y="806" width="141.76" height="13" fill="#007361"/>
+<text x="1162" y="819" fill="#007361" font-size="16" text-anchor="end" font-weight="700">439</text>
+</g>
+<path d="M 1100.4 751 v 73" stroke="#182f41" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="22" y="861" width="1172" height="1" fill="#96b9bd"/>
+<text x="29" y="890" fill="#19354b" font-size="15" text-anchor="start" font-weight="400">An edit to AA or BB can ask for BA. Rewriting that edit can rescue the group while leaving the original unchanged.</text>
+<text x="29" y="915" fill="#19354b" font-size="15" text-anchor="start" font-weight="400">The dotted marker is 90% of 576. A reader needs at least 519 complete groups to reach it.</text>
+</g>
+</svg>
