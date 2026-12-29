@@ -53,7 +53,14 @@ In the two-operation curriculum, every practiced pair starting with B ends with 
 
 With the operations supplied, the [first-episode checks](E3-CONTROLS/README.md) passed 862 of 864 strict groups across tables and 862 of 864 within one table. Four groups failed on fresh tables for 7612. Each started with A. The [order guide](E3-ORDERS.md) sets out where following a practiced reverse, sorting the letters and repeating the first operation predict different calls.
 
-The [first paired history](E3-7612/FINDINGS.md) retained 491 of 720 strict groups across the five shared unseen orders with concentrated practice and 718 with balanced practice on fresh tables. [Live calls](E3-LIVE-7612/FINDINGS.md) reproduced the result. In the [second history](E3-7613/FINDINGS.md) both schedules reached **720 of 720** by the first reading. That comparison used recorded reader responses. The third history and remaining live checks are pending.
+The [first paired history](E3-7612/FINDINGS.md) retained 491 of 720 strict groups across the five shared unseen orders with concentrated practice and 718 with balanced practice on fresh tables. [Live calls](E3-LIVE-7612/FINDINGS.md) reproduced the result. In the [second history](E3-7613/FINDINGS.md) both schedules reached **720 of 720** by the first reading. That comparison used recorded reader responses.
+
+The [independent third comparison](E3-7614-independent/FINDINGS.md)
+also used recorded responses. Both schedules retained 720/720 on fresh
+tables. Across [all three paired histories](E3-independent/REPLICATION.md),
+balanced practice retained 227, 0 and 0 more fresh groups on the five
+shared unseen orders. All of the gain came from seed 7612. Live checks
+for 7613 and 7614 remain pending.
 
 [The A–Z proposal](ALPHABET-PROPOSAL.md) would separate familiar pairs from withheld pairs that were seen in reverse and pairs never practiced in either order. It is outside this six-experiment comparison.
 
