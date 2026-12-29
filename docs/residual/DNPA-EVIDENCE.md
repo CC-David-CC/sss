@@ -1,5 +1,6 @@
 # Packet lookup evidence index
 
+[What the reader learned and what the caller supplied](study-30m/README.md) ·
 [All 21 Level 0 skills](study-30m/SKILLS.md) ·
 [Fresh counts and fixed-panel retention](study-30m/by-skill.csv) ·
 [Measured costs by seed](study-30m/by-seed.csv)
