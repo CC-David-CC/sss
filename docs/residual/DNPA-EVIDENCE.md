@@ -216,6 +216,12 @@ On [paired edits after rehearsal](reader-transfer/paired/substeps/PREVENTION-PAI
 late target practice passed 390 of 2,880 comparisons at +32. Supplying
 the correct handoff still left 1,930 failures. By +128 none of the
 five schedules passed both paths on a changed key or row shuffle.
+The [SUSTAIN protocol](reader-transfer/SUBSTEPS-SUSTAIN.md) extends
+the reminders to 3,072 updates and then withdraws them for 3,072.
+Its [replay instructions](reader-transfer/SUBSTEPS-SUSTAIN-REPLAY.md)
+and [history tables](reader-transfer/SUBSTEPS-SUSTAIN-TIMELINE.md)
+distinguish a reader answering a single combined prompt from an
+external caller passing the reader's first answer into a second call.
 
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
