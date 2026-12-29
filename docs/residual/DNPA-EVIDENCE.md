@@ -229,6 +229,33 @@ reading. At withdrawal, targeted readers completed 87–96 of 96 fresh
 two-call paths but only 7–9 combined BA originals. Neither interface
 retained any strict BA successes at +6,144.
 
+**Can we rescue the same question without another update?**
+Six [frozen packet readers](reader-transfer/paired/substeps/RELABEL.md)
+passed 0–3 of 576 complete B → A groups under the original names.
+A caller exchanged A and B in each BA request and **every row**
+of its table. The correct rows, order and answer stayed fixed.
+The readers now passed 421–567 groups. On the earlier schedule,
+reader 7612 went from 0 to 555 on fresh tables. See the
+[paired changes](reader-transfer/paired/substeps/relabel-changes.csv)
+and [row locations](reader-transfer/paired/substeps/relabel-locations-fresh.svg).
+The [reverse change](reader-transfer/paired/substeps/relabel-groups-fresh.svg)
+hurt the familiar A → B operation. The
+[one-sided controls](reader-transfer/paired/substeps/relabel-edits.csv)
+ask different questions. The caller chose when to rename. These
+observations establish successful answers with help. They leave
+independent transfer and the internal mechanism open.
+
+**Can longer practice make the caller unnecessary?**
+[REHEARSE](reader-transfer/SUBSTEPS-REHEARSE.md) compares three uses
+of the same extra practice budget on each of three 30M readers.
+It schedules 24,576 combined updates with reminders and 3,072 more
+after withdrawal. BA remains absent from combined practice.
+The [decision rules](reader-transfer/SUBSTEPS-REHEARSE-GATES.md)
+and [measurement guide](reader-transfer/SUBSTEPS-REHEARSE-TIMELINE.md)
+separate familiar learning, two calls, one prompt and a caller
+that changes the names. These checks use 96 starts per program
+per development panel, a smaller sample than RELABEL.
+
 **Did fresh answers improve when both correct rows already ranked first?**
 In the [replay from 61,440 to 73,728 updates](reader-transfer/paired/substeps/timing-61440/README.md),
 seed 7614 gained 673 fresh stopped answers and lost 76 between
