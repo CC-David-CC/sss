@@ -24,7 +24,7 @@ if [[ $bw == yes || -n ${SSS_BW_ACTION_MODEL:-} ]]; then
 fi
 "$python_bin" --version
 echo "Core software tests for all models, including session lesson grading"
-"$python_bin" -B -m unittest discover -s sss_tests -p 'test_*.py'
+"$python_bin" -B -m unittest discover -s sss_tests -t . -p 'test_*.py'
 echo "Recovery tests and historical data audit"
 "$python_bin" -B -m unittest sss_integration.test_native_completion_recovery
 "$python_bin" -B -m sss tree --json >/dev/null

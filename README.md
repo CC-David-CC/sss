@@ -1,7 +1,9 @@
 [Local checks](scripts/check_local.sh) · [Core tests](sss_tests/) · [Model and gradient tests](sss_integration/) · [Packet results and reproduction commands](docs/residual/DNPA-EVIDENCE.md)
 
-Run `bash scripts/check_local.sh` locally with Python 3.11 or newer. Add
-`--packets` for the CPU PyTorch tests covering packet credit, recurrence,
+Run `bash scripts/check_local.sh` locally with Python 3.11 or newer.
+The full set of software tests includes the controller inventory and
+reader relabeling checks, which import PyTorch. A CPU installation is
+sufficient. Add `--packets` for additional tests of packet credit, recurrence,
 and the three-pass lookup experiment. Set `PYTHON` to the intended interpreter.
 The checks use the checkout and public fixtures. Model training, private-bank
 replay and GPU measurements have separate instructions in each study.
@@ -178,7 +180,14 @@ cd sss
 python -m pip install -e .
 sss tree
 sss suite tool-use
-python -m unittest discover -s sss_tests -p 'test_*.py'
+```
+
+For the full software tests, use an environment with PyTorch and run
+discovery from the checkout root. The top-level directory keeps tests
+in the `sss_tests` package so shared fixtures resolve correctly.
+
+```sh
+python -m unittest discover -s sss_tests -t . -p 'test_*.py'
 ```
 
 The native/BW integration tests are separate and require matching host checkouts.
