@@ -88,6 +88,58 @@ class ModelSocketTests(unittest.TestCase):
         self.assertEqual(len(self.seen),1);self.assertTrue(self.endpoint.stopped)
         self.assertEqual(self.endpoint.records[0]['outcome'],'infrastructure_error')
 
+    def test_early_refusal_allows_the_client_to_finish_sending(self):
+        # A client can send the headers and body in separate writes. Schedule
+        # the second write after the refusal and make it larger than the buffer.
+        from http.client import HTTPResponse
+
+        self.endpoint.stopped = True
+        data = b'x' * (256 * 1024)
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(4)
+            client.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
+            client.connect(str(self.endpoint.path))
+            client.sendall(b'POST /v1/chat/completions HTTP/1.1\r\nHost: localhost\r\n'
+                           b'Content-Length: %d\r\n\r\n' % len(data))
+            with HTTPResponse(client) as response:
+                response.begin()
+                self.assertEqual(response.status, 400)
+                response.read()
+            client.sendall(data)
+
+        # The endpoint serves one connection at a time. A subsequent request
+        # establishes that the first receipt has settled.
+        self.assertEqual(self.request()[0], 400)
+        self.assertTrue(self.endpoint.stopped)
+        self.assertEqual(self.endpoint.calls, 0)
+        self.assertEqual(self.seen, [])
+        first = self.endpoint.records[0]
+        self.assertEqual(first["outcome"], "rejected")
+        self.assertFalse(first["forwarded"])
+        self.assertIn("Endpoint stopped", first["error"])
+        self.assertEqual([f.name for f in self.endpoint.root.glob("request-1-*")],
+                         ["request-1-receipt.json"])
+
+    def test_an_absent_body_cannot_hold_the_stopped_endpoint(self):
+        from http.client import HTTPResponse
+
+        self.endpoint.stopped = True
+        self.endpoint.timeout = 10
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(4)
+            client.connect(str(self.endpoint.path))
+            client.sendall(b'POST /v1/chat/completions HTTP/1.1\r\nHost: localhost\r\n'
+                           b'Content-Length: 12\r\n\r\n')
+            with HTTPResponse(client) as response:
+                response.begin()
+                self.assertEqual(response.status, 400)
+                response.read()
+            # The first client still has its write side open. A second
+            # refusal must arrive before its own four-second client timeout.
+            self.assertEqual(self.request()[0], 400)
+        self.assertEqual(self.endpoint.calls, 0)
+        self.assertEqual(self.seen, [])
+
     def test_lost_response_is_uncertain_and_never_retried(self):
         self.endpoint.maximum_response_bytes=1
         self.assertEqual(self.request()[0],200)

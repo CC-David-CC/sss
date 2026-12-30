@@ -81,6 +81,35 @@ class ModelSocket:
             def do_POST(self):
                 self.handle_request('POST')
 
+            def post_length(self):
+                if self.headers.get('Transfer-Encoding'):
+                    raise ValueError('Explicit bounded Content-Length required')
+                length = int(self.headers.get('Content-Length', '-1'))
+                if not 0 < length <= owner.maximum_body_bytes:
+                    raise ValueError('Request body exceeds the declared bound')
+                return length
+
+            def discard_refused_body(self):
+                # The client can still be sending a separate body write. Finish
+                # the refusal first, then briefly drain only bounded input. No
+                # payload from a refused request is parsed, stored or forwarded.
+                try:
+                    left = self.post_length()
+                    self.connection.shutdown(socket.SHUT_WR)
+                    deadline = time.monotonic() + min(1.0, owner.timeout)
+                    while left:
+                        wait = deadline - time.monotonic()
+                        if wait <= 0:
+                            return
+                        self.connection.settimeout(wait)
+                        chunk = self.rfile.read1(min(65536, left))
+                        if not chunk:
+                            return
+                        left -= len(chunk)
+                except (ValueError, OSError):
+                    # Invalid framing, timeout or disconnect ends the drain.
+                    return
+
             def handle_request(self, method):
                 owner.requests += 1
                 number = owner.requests
@@ -88,6 +117,7 @@ class ModelSocket:
                 stem = owner.root/('request-' + str(number))
                 started = time.monotonic()
                 connection = None; response_started = False; forwarded = False
+                pending_body = method == 'POST'
                 record = dict(operation_id=operation, method=method, path=self.path, outcome='rejected', forwarded=False)
                 try:
                     if owner.requests > owner.maximum_calls+8 or owner.stopped:
@@ -97,11 +127,8 @@ class ModelSocket:
                     if method == 'GET' and self.path != '/v1/models':
                         raise ValueError('GET is only supported for model discovery')
                     if method == 'POST':
-                        if self.headers.get('Transfer-Encoding'):
-                            raise ValueError('Explicit bounded Content-Length required')
-                        length = int(self.headers.get('Content-Length', '-1'))
-                        if not 0 < length <= owner.maximum_body_bytes:
-                            raise ValueError('Request body exceeds the declared bound')
+                        pending_body = False
+                        length = self.post_length()
                         original = self.rfile.read(length)
                         if len(original) != length:
                             raise ValueError('Incomplete original request')
@@ -189,6 +216,8 @@ class ModelSocket:
                         owner.stopped = True
                     if not response_started:
                         self.send_error(502 if forwarded else 400, 'Model transport refused; inspect original receipt')
+                        if pending_body:
+                            self.discard_refused_body()
                 finally:
                     if connection:
                         connection.close()
