@@ -98,6 +98,7 @@ complete group that also passes edits.
 
 ```sh
 python -BS -m tools.residual.search_30m linking caller --kind measurements
+python -BS -m tools.residual.search_30m linking interleaved 61440 73728
 python -BS -m tools.residual.search_30m linking reminders
 python -BS -m tools.residual.search_30m linking frozen --kind protocol
 python -BS -m tools.residual.search_30m linking second row
@@ -117,6 +118,7 @@ each available test suite. The report describes what those checks cover.
 | Question | Start here | Compare with |
 | --- | --- | --- |
 | Did the practice order matter? | [One read](reader-transfer/paired/substeps/PAIR.md) | [Direct](reader-transfer/paired/substeps/DIRECT-PAIR.md), [interleaved](reader-transfer/paired/substeps/INTERLEAVED-PAIR.md) and [later calls](reader-transfer/paired/substeps/CALL-WINDOWS.md) |
+| Did a late gain on two calls last? | [Same groups through 73,728](reader-transfer/paired/substeps/INTERLEAVED-73728.md) | [Original criteria](reader-transfer/SUBSTEPS-INTERLEAVED-EXTENSION.md) and [four readings per group](reader-transfer/paired/substeps/interleaved-history.csv) |
 | Did the right record yield a usable key? | [Key emission](reader-transfer/paired/substeps/KEY-EMISSION.md) | [Supplying the key](reader-transfer/paired/substeps/KEYS.md) |
 | Which answers came back after more practice? | [Following each start](reader-transfer/paired/substeps/ORDER-73728.md) | [Longer training](reader-transfer/paired/substeps/LONGER-245760.md) and [varying row order](reader-transfer/paired/substeps/ROW-245760.md) |
 | Can a reader keep using a skill when reminders end? | [Shorter reminders](reader-transfer/paired/substeps/SUSTAIN.md) | [Longer reminders](reader-transfer/paired/substeps/REHEARSE.md) and the [paired continuation plan](reader-transfer/SUBSTEPS-KEEP.md) |

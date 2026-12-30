@@ -168,12 +168,17 @@ Of these, 536, zero and 475 also passed at 36,864. None of the six
 interleaved readers retained a complete BA group with both
 instructions together.
 The [registered continuation](reader-transfer/SUBSTEPS-INTERLEAVED-EXTENSION.md)
-asks which paths survive at 61,440 and 73,728 updates. The
+tested the same paths at 61,440 and 73,728 updates. The
 [practice stream](../../sss/suites/ascii_school/reader_interleaved.py),
 [training adapter](../../sss_integration/reader_interleaved.py),
 [report verifier](../../tools/residual/reader_interleaved.py) and
 [tests](../../sss_tests/test_reader_interleaved.py) use the six
-original 49,152 checkpoints. These are planned readings.
+original 49,152 checkpoints.
+In the [completed comparison](reader-transfer/paired/substeps/INTERLEAVED-73728.md),
+the value caller retained 576, 545 and 559 fresh groups in the final pair
+for the three packet readers. In one request they retained 0, 1 and 0.
+Only packet 7612 with the value caller kept at least 519 groups on each
+panel across all three readings starting at 49,152.
 The [replay instructions](reader-transfer/SUBSTEPS-INTERLEAVED-REPLAY.md)
 include the [timing audit](../../tools/residual/reader_interleaved_cost.py)
 and [retry checks](../../sss_tests/test_reader_interleaved_cost.py).

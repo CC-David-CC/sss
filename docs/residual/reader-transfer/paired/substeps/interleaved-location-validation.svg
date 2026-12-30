@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1036" viewBox="0 0 1170 1036" role="img" aria-labelledby="title desc">
+<title id="title">Finding the row and returning its value</title>
+<desc id="desc">Validation tables · Single lookup · 1,152 original requests per reading. Six readers at nine checkpoints. Row and answer are separate counts on the same requests. Groups additionally require four edits.</desc>
+<rect width="1170" height="1036" fill="#fff"/><g font-family="DejaVu Sans,sans-serif">
+<text x="30" y="42" fill="#173744" text-anchor="start" font-weight="700" font-size="30">Finding the row and returning its value</text>
+<text x="30" y="73" fill="#173744" text-anchor="start" font-weight="400" font-size="18">Validation tables · Single lookup · 1,152 original requests per reading</text>
+<circle cx="38" cy="106" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<text x="54" y="112" fill="#115d87" text-anchor="start" font-weight="700" font-size="17">Right row ranked first</text>
+<rect x="326.5" y="102.5" width="7" height="7" fill="#a44819"/>
+<text x="346" y="112" fill="#a44819" text-anchor="start" font-weight="700" font-size="17">Correct answer and stop</text>
+<text x="664" y="112" fill="#173744" text-anchor="start" font-weight="400" font-size="16">A square inside a circle means similar counts.</text>
+<text x="30" y="163" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Packet   7612</text>
+<text x="72" y="313.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M82,308.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="249.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M82,244.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="185.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M82,180.0 h466" stroke="#c9d2d6"/>
+<text x="89" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="313" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="537" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="89,180.0 145,180.22 201,180.0 257,180.0 313,180.0 369,180.0 425,180.0 481,180.0 537,180.0" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="89" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="145" cy="180.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="201" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="257" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="313" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="369" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="425" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="481" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="537" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="89,180.33 145,182.78 201,180.11 257,180.0 313,180.0 369,180.11 425,180.33 481,180.11 537,182.89" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="85.5" y="176.83" width="7" height="7" fill="#a44819"/>
+<rect x="141.5" y="179.28" width="7" height="7" fill="#a44819"/>
+<rect x="197.5" y="176.61" width="7" height="7" fill="#a44819"/>
+<rect x="253.5" y="176.5" width="7" height="7" fill="#a44819"/>
+<rect x="309.5" y="176.5" width="7" height="7" fill="#a44819"/>
+<rect x="365.5" y="176.61" width="7" height="7" fill="#a44819"/>
+<rect x="421.5" y="176.83" width="7" height="7" fill="#a44819"/>
+<rect x="477.5" y="176.61" width="7" height="7" fill="#a44819"/>
+<rect x="533.5" y="179.39" width="7" height="7" fill="#a44819"/>
+<text x="30" y="363" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 49,152</text>
+<text x="293" y="363" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="363" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,149 answers</text>
+<text x="566" y="363" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,139 groups</text>
+<text x="30" y="387" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="293" y="387" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="387" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,126 answers</text>
+<text x="566" y="387" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,110 groups</text>
+<text x="602" y="163" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Sequence   7612</text>
+<text x="644" y="313.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M654,308.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="249.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M654,244.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="185.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M654,180.0 h466" stroke="#c9d2d6"/>
+<text x="661" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="885" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="1109" y="332" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="661,180.0 717,180.56 773,180.22 829,180.22 885,180.0 941,180.0 997,180.11 1053,180.78 1109,180.22" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="661" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="717" cy="180.56" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="773" cy="180.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="829" cy="180.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="885" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="941" cy="180.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="997" cy="180.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1053" cy="180.78" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1109" cy="180.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="661,181.67 717,185.0 773,181.22 829,182.56 885,181.78 941,180.56 997,180.33 1053,182.22 1109,180.44" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="657.5" y="178.17" width="7" height="7" fill="#a44819"/>
+<rect x="713.5" y="181.5" width="7" height="7" fill="#a44819"/>
+<rect x="769.5" y="177.72" width="7" height="7" fill="#a44819"/>
+<rect x="825.5" y="179.06" width="7" height="7" fill="#a44819"/>
+<rect x="881.5" y="178.28" width="7" height="7" fill="#a44819"/>
+<rect x="937.5" y="177.06" width="7" height="7" fill="#a44819"/>
+<rect x="993.5" y="176.83" width="7" height="7" fill="#a44819"/>
+<rect x="1049.5" y="178.72" width="7" height="7" fill="#a44819"/>
+<rect x="1105.5" y="176.94" width="7" height="7" fill="#a44819"/>
+<text x="602" y="363" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 49,152</text>
+<text x="865" y="363" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="1004" y="363" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,137 answers</text>
+<text x="1138" y="363" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,068 groups</text>
+<text x="602" y="387" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="865" y="387" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,150 rows</text>
+<text x="1004" y="387" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,148 answers</text>
+<text x="1138" y="387" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,133 groups</text>
+<text x="30" y="441" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Packet   7613</text>
+<text x="72" y="591.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M82,586.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="527.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M82,522.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="463.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M82,458.0 h466" stroke="#c9d2d6"/>
+<text x="89" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="313" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="537" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="89,458.0 145,458.0 201,458.0 257,458.11 313,458.0 369,458.0 425,458.44 481,458.0 537,458.0" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="89" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="145" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="201" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="257" cy="458.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="313" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="369" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="425" cy="458.44" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="481" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="537" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="89,464.11 145,458.33 201,458.11 257,458.33 313,458.89 369,458.11 425,458.44 481,458.0 537,458.0" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="85.5" y="460.61" width="7" height="7" fill="#a44819"/>
+<rect x="141.5" y="454.83" width="7" height="7" fill="#a44819"/>
+<rect x="197.5" y="454.61" width="7" height="7" fill="#a44819"/>
+<rect x="253.5" y="454.83" width="7" height="7" fill="#a44819"/>
+<rect x="309.5" y="455.39" width="7" height="7" fill="#a44819"/>
+<rect x="365.5" y="454.61" width="7" height="7" fill="#a44819"/>
+<rect x="421.5" y="454.94" width="7" height="7" fill="#a44819"/>
+<rect x="477.5" y="454.5" width="7" height="7" fill="#a44819"/>
+<rect x="533.5" y="454.5" width="7" height="7" fill="#a44819"/>
+<text x="30" y="641" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 49,152</text>
+<text x="293" y="641" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="641" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,097 answers</text>
+<text x="566" y="641" fill="#173744" text-anchor="end" font-weight="400" font-size="15">912 groups</text>
+<text x="30" y="665" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="293" y="665" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="665" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,152 answers</text>
+<text x="566" y="665" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,152 groups</text>
+<text x="602" y="441" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Sequence   7613</text>
+<text x="644" y="591.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M654,586.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="527.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M654,522.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="463.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M654,458.0 h466" stroke="#c9d2d6"/>
+<text x="661" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="885" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="1109" y="610" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="661,458.22 717,468.89 773,458.89 829,458.0 885,458.0 941,459.78 997,460.0 1053,458.33 1109,458.0" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="661" cy="458.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="717" cy="468.89" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="773" cy="458.89" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="829" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="885" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="941" cy="459.78" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="997" cy="460.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1053" cy="458.33" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1109" cy="458.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="661,458.67 717,472.44 773,460.33 829,458.56 885,458.22 941,462.11 997,469.89 1053,459.0 1109,459.89" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="657.5" y="455.17" width="7" height="7" fill="#a44819"/>
+<rect x="713.5" y="468.94" width="7" height="7" fill="#a44819"/>
+<rect x="769.5" y="456.83" width="7" height="7" fill="#a44819"/>
+<rect x="825.5" y="455.06" width="7" height="7" fill="#a44819"/>
+<rect x="881.5" y="454.72" width="7" height="7" fill="#a44819"/>
+<rect x="937.5" y="458.61" width="7" height="7" fill="#a44819"/>
+<rect x="993.5" y="466.39" width="7" height="7" fill="#a44819"/>
+<rect x="1049.5" y="455.5" width="7" height="7" fill="#a44819"/>
+<rect x="1105.5" y="456.39" width="7" height="7" fill="#a44819"/>
+<text x="602" y="641" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 58,368</text>
+<text x="865" y="641" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="1004" y="641" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,147 answers</text>
+<text x="1138" y="641" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,127 groups</text>
+<text x="602" y="665" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="865" y="665" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="1004" y="665" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,135 answers</text>
+<text x="1138" y="665" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,075 groups</text>
+<text x="30" y="719" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Packet   7614</text>
+<text x="72" y="869.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M82,864.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="805.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M82,800.0 h466" stroke="#c9d2d6"/>
+<text x="72" y="741.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M82,736.0 h466" stroke="#c9d2d6"/>
+<text x="89" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="313" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="537" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="89,736.0 145,736.0 201,736.0 257,737.11 313,736.0 369,736.11 425,736.0 481,736.0 537,736.0" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="89" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="145" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="201" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="257" cy="737.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="313" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="369" cy="736.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="425" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="481" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="537" cy="736.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="89,737.67 145,736.11 201,736.22 257,737.67 313,736.0 369,737.56 425,736.0 481,736.33 537,736.0" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="85.5" y="734.17" width="7" height="7" fill="#a44819"/>
+<rect x="141.5" y="732.61" width="7" height="7" fill="#a44819"/>
+<rect x="197.5" y="732.72" width="7" height="7" fill="#a44819"/>
+<rect x="253.5" y="734.17" width="7" height="7" fill="#a44819"/>
+<rect x="309.5" y="732.5" width="7" height="7" fill="#a44819"/>
+<rect x="365.5" y="734.06" width="7" height="7" fill="#a44819"/>
+<rect x="421.5" y="732.5" width="7" height="7" fill="#a44819"/>
+<rect x="477.5" y="732.83" width="7" height="7" fill="#a44819"/>
+<rect x="533.5" y="732.5" width="7" height="7" fill="#a44819"/>
+<text x="30" y="919" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 49,152</text>
+<text x="293" y="919" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="919" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,137 answers</text>
+<text x="566" y="919" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,081 groups</text>
+<text x="30" y="943" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="293" y="943" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,152 rows</text>
+<text x="432" y="943" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">1,152 answers</text>
+<text x="566" y="943" fill="#173744" text-anchor="end" font-weight="400" font-size="15">1,149 groups</text>
+<text x="602" y="719" fill="#173744" text-anchor="start" font-weight="700" font-size="21">Sequence   7614</text>
+<text x="644" y="869.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">0</text>
+<path d="M654,864.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="805.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">576</text>
+<path d="M654,800.0 h466" stroke="#c9d2d6"/>
+<text x="644" y="741.0" fill="#173744" text-anchor="end" font-weight="400" font-size="14">1,152</text>
+<path d="M654,736.0 h466" stroke="#c9d2d6"/>
+<text x="661" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">49,152</text>
+<text x="885" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">61,440</text>
+<text x="1109" y="888" fill="#173744" text-anchor="middle" font-weight="400" font-size="14">73,728</text>
+<polyline points="661,854.0 717,848.0 773,803.11 829,772.11 885,763.0 941,756.67 997,741.22 1053,744.89 1109,757.78" fill="none" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="661" cy="854.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="717" cy="848.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="773" cy="803.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="829" cy="772.11" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="885" cy="763.0" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="941" cy="756.67" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="997" cy="741.22" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1053" cy="744.89" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<circle cx="1109" cy="757.78" r="6" fill="#fff" stroke="#115d87" stroke-width="2.5"/>
+<polyline points="661,853.44 717,853.33 773,853.22 829,855.11 885,853.44 941,853.33 997,853.33 1053,853.78 1109,853.33" fill="none" stroke="#a44819" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="657.5" y="849.94" width="7" height="7" fill="#a44819"/>
+<rect x="713.5" y="849.83" width="7" height="7" fill="#a44819"/>
+<rect x="769.5" y="849.72" width="7" height="7" fill="#a44819"/>
+<rect x="825.5" y="851.61" width="7" height="7" fill="#a44819"/>
+<rect x="881.5" y="849.94" width="7" height="7" fill="#a44819"/>
+<rect x="937.5" y="849.83" width="7" height="7" fill="#a44819"/>
+<rect x="993.5" y="849.83" width="7" height="7" fill="#a44819"/>
+<rect x="1049.5" y="850.28" width="7" height="7" fill="#a44819"/>
+<rect x="1105.5" y="849.83" width="7" height="7" fill="#a44819"/>
+<text x="602" y="919" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Row peak · 67,584</text>
+<text x="865" y="919" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">1,105 rows</text>
+<text x="1004" y="919" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">96 answers</text>
+<text x="1138" y="919" fill="#173744" text-anchor="end" font-weight="400" font-size="15">0 groups</text>
+<text x="602" y="943" fill="#173744" text-anchor="start" font-weight="400" font-size="15">Last check · 73,728</text>
+<text x="865" y="943" fill="#115d87" text-anchor="end" font-weight="700" font-size="15">956 rows</text>
+<text x="1004" y="943" fill="#a44819" text-anchor="end" font-weight="700" font-size="15">96 answers</text>
+<text x="1138" y="943" fill="#173744" text-anchor="end" font-weight="400" font-size="15">0 groups</text>
+<path d="M30 966 H1142" stroke="#bacbcf" stroke-width="2"/>
+<text x="30" y="993" fill="#173744" text-anchor="start" font-weight="400" font-size="16">Readings are 3,072 updates apart. Ties for the highest row count go to the earliest reading.</text>
+<text x="30" y="1019" fill="#173744" text-anchor="start" font-weight="400" font-size="16">Groups require the original and four edits. These single lookups do not measure two-step success.</text>
+</g>
+</svg>

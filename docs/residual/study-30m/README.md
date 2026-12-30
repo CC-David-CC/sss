@@ -98,6 +98,16 @@ beat every shifted choice in only one of 36 comparisons.
 helped readers practicing the opposite fields at the last reminder.
 The advantage failed the registered test after withdrawal.
 
+## What if the reader keeps practicing the individual steps?
+
+[Six interleaved readers through 73,728 updates](../reader-transfer/paired/substeps/INTERLEAVED-73728.md)
+practiced each step alongside AA, AB and BB. They never practiced BA.
+With a caller translating the value returned by B into the next key for A,
+all three packet readers kept at least 90% of the same complete BA groups
+at 61,440 and 73,728 on both development panels. None of the three sequence
+readers reached that threshold. With both instructions together, the best
+retention was one fresh group out of 576. The caller still chose the steps.
+
 ## Did more practice help?
 
 [Reader 7613](../reader-transfer/paired/substeps/LAG-147456.md)

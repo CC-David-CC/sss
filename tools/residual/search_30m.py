@@ -136,6 +136,9 @@ INDEX = (
      "reader_substep_interleaved", "packet sequence linking interleaved fields composition BA 12288"),
     ("fields", "measurements", STEPS + "FIELDS.md", "reader_substeps",
      "reader_substep_fields_report", "packet linking key emission field practice retention 24576"),
+    ("call-persistence", "measurements", STEPS + "INTERLEAVED-73728.md", "reader_interleaved",
+     "reader_call_persistence", "packet sequence linking VFCC interleaved caller value key BA "
+     "handoff retention 49152 61440 73728"),
     ("call-windows", "measurements", STEPS + "CALL-WINDOWS.md", "reader_substeps",
      "reader_call_windows", "packet linking interleaved staged external caller BA handoff 49152"),
     ("supplied-key", "measurements", STEPS + "KEYS.md", "reader_substeps",
@@ -179,6 +182,9 @@ INDEX = (
      "reader_recode_tables", "packet linking frozen caller handoff key value fields BA "
      "KV VK KK VV Target Swap Discard 73728 76800"),
     # These entries are plans even when the same study has a separate results file.
+    ("call-persistence-plan", "protocol", READER + "SUBSTEPS-INTERLEAVED-EXTENSION.md",
+     "reader_interleaved", "reader_interleaved", "packet sequence linking VFCC interleaved "
+     "caller value key BA handoff retention 49152 61440 73728"),
     ("keep-plan", "protocol", READER + "SUBSTEPS-KEEP.md", "reader_rehearse",
      "reader_keep", "packet linking paired reminders BA withdrawal gradient replay 73728 76800"),
     ("prefer-plan", "protocol", READER + "SUBSTEPS-PREFER.md", "reader_compose",

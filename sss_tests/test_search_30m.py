@@ -22,6 +22,22 @@ class StudySearchTests(TestCase):
         self.assertTrue(proposed.isdisjoint(measured))
         self.assertNotIn("keep-plan", ids(kind="measurements"))
 
+    def test_continued_calls_have_separate_protocol_and_measurements(self):
+        words = ["linking", "interleaved", "caller", "61440", "73728"]
+        for kind, label, report, check in (
+            ("protocol", "call-persistence-plan", "SUBSTEPS-INTERLEAVED-EXTENSION.md",
+             "reader_interleaved"),
+            ("measurements", "call-persistence", "paired/substeps/INTERLEAVED-73728.md",
+             "reader_call_persistence"),
+        ):
+            rows = {r["id"]: r for r in search(words, kind)}
+            self.assertIn(label, rows)
+            row = rows[label]
+            self.assertEqual(row["report"], "docs/residual/reader-transfer/" + report)
+            self.assertEqual(row["generator"], "sss/suites/ascii_school/reader_interleaved.py")
+            self.assertIn(f"sss_tests/test_{check}.py", row["tests"])
+            self.assertTrue((ROOT / row["report"]).is_file())
+
     def test_distinguish_long_histories(self):
         self.assertTrue({"longer", "row-order"} <= ids("245760", "packet"))
         self.assertIn("coast", ids("adamw", "reset"))
