@@ -1,5 +1,10 @@
 # Packet lookup evidence index
 
+[Coherence Lattice experiments CL-01–06](coherence-lattice/README.md) ·
+[Phase reset, reversal and interference controls](coherence-lattice/METHOD.md).
+These measurements use a fixed reader on public tables. Learned composition and
+transfer between 30M checkpoints remain separate questions.
+
 [What the reader learned and what the caller supplied](study-30m/README.md) ·
 [All 21 Level 0 skills](study-30m/SKILLS.md) ·
 [Fresh counts and fixed-panel retention](study-30m/by-skill.csv) ·

@@ -1,5 +1,8 @@
 # ASCII School experiment explorer
 
+[Can a memory survive a reset and still accept a correction?](coherence-lattice/README.md)
+· [Six CPU diagnostics and controls](coherence-lattice/METHOD.md)
+
 [A100 results, 22 December 2026](a100-20261222/README.md) · [30M learning curves](a100-20261222/learning.svg) · [115-category evidence matrix](a100-20261222/coverage.csv)
 
 [First switches from Q1, signed scores and retention](PRECISION-LADDER.md)

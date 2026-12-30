@@ -21,6 +21,14 @@ python -BS -m unittest sss_tests.test_branch_trajectory
 
 These studies use different tasks, vocabularies and panels. Compare methods within matched cells. Keep the frozen Level 0 checks separate. The index covers selected controlled studies and can grow independently of the benchmark.
 
+## Can a stored association survive a reset or accept a correction?
+
+Run `python -BS -m tools.residual.search_30m coherence`. The
+[CL-01 through CL-06 pilot](coherence-lattice/README.md) uses the same
+public tables with a fixed CPU reader. It measures the memory rule in
+isolation. CL-06 covers coordinate alignment. Transfer between trained
+checkpoints has yet to be tested.
+
 ## When does practice transfer?
 
 Run the same search for both sides of a question. For example, `7310 fixed`

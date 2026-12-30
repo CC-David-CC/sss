@@ -15,6 +15,10 @@ WORLD = "sss/suites/episodic_memory/"
 
 # The classification describes what the linked artifact establishes.
 INDEX = (
+    ("coherence-lattice", "measurements", "coherence-lattice/README.md", "coherence_lattice",
+     "coherence_lattice", "CPU mechanism only, no trained checkpoint. Oscillator coupling "
+     "CL-01 retention CL-02 reset CL-03 reversal CL-04 composition CL-05 interference "
+     "CL-06 coordinate alignment control. Transfer between models remains open."),
     ("credit", "measurements", "t3-r32/README.md", "t3_lookup", "t3_round32_evidence",
      "K2 K3 recurrence 3 passes credit depth session lessons"),
     ("support", "measurements", STRUCT + "README.md", "structured_teaching",

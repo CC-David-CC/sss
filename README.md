@@ -1,5 +1,9 @@
 [Local checks](scripts/check_local.sh) · [Core tests](sss_tests/) · [Model and gradient tests](sss_integration/) · [Packet results and reproduction commands](docs/residual/DNPA-EVIDENCE.md)
 
+[Coherence Lattice memory tests](docs/residual/coherence-lattice/README.md)
+compare adaptive links, a moving average and a simple count. This CPU simulation
+uses public tables and a supplied sequence of operations.
+
 Run `bash scripts/check_local.sh` locally with Python 3.11 or newer.
 The full set of software tests includes the controller inventory and
 reader relabeling checks, which import PyTorch. A CPU installation is
